@@ -785,7 +785,8 @@
   "errors": {
     "server": "Server error ({{status}})",
     "uploadFailed": "Upload failed ({{status}})",
-    "uploadNetwork": "Network error while uploading the file"
+    "uploadNetwork": "Network error while uploading the file",
+    "rateLimited": "Too many attempts. Wait a little and try again."
   },
   "promo": {
     "syncTitle": "Sync across all devices",
@@ -907,5 +908,12 @@
   "covers": {
     "retry": "Retry",
     "retryAria": "Retry loading the cover: {{title}}"
+  },
+  "captcha": {
+    "checking": "Checking that you are not a robot…",
+    "failed": "The “I am not a robot” check could not be loaded. Turn off your ad blocker for this site or check your connection, then press “Retry”.",
+    "retry": "Retry",
+    "cancelled": "The check was not completed, the action was cancelled",
+    "rejected": "We could not confirm that you are not a robot. Reload the page and try again."
   }
 }

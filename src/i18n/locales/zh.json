@@ -785,7 +785,8 @@
   "errors": {
     "server": "服务器错误({{status}})",
     "uploadFailed": "上传失败({{status}})",
-    "uploadNetwork": "上传文件时出现网络错误"
+    "uploadNetwork": "上传文件时出现网络错误",
+    "rateLimited": "尝试次数过多。请稍等片刻再试。"
   },
   "promo": {
     "syncTitle": "多设备同步",
@@ -907,5 +908,12 @@
   "covers": {
     "retry": "重试",
     "retryAria": "重新加载封面:{{title}}"
+  },
+  "captcha": {
+    "checking": "正在确认你不是机器人…",
+    "failed": "“我不是机器人”验证加载失败。请对本站关闭广告拦截器或检查网络,然后点击“重试”。",
+    "retry": "重试",
+    "cancelled": "验证未完成,操作已取消",
+    "rejected": "无法确认你不是机器人。请刷新页面后重试。"
   }
 }

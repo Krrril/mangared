@@ -237,11 +237,6 @@
   border-color: #fc3f1d;
 }
 
-.turnstileWrap {
-  display: flex;
-  justify-content: center;
-}
-
 .soonTag {
   font-size: 10px;
   font-weight: 700;

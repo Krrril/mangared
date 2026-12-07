@@ -785,7 +785,8 @@
   "errors": {
     "server": "Sunucu hatası ({{status}})",
     "uploadFailed": "Yükleme başarısız ({{status}})",
-    "uploadNetwork": "Dosya yüklenirken ağ hatası oluştu"
+    "uploadNetwork": "Dosya yüklenirken ağ hatası oluştu",
+    "rateLimited": "Çok fazla deneme. Biraz bekleyip tekrar deneyin."
   },
   "promo": {
     "syncTitle": "Tüm cihazlarında senkronize",
@@ -907,5 +908,12 @@
   "covers": {
     "retry": "Tekrar dene",
     "retryAria": "Kapağı yeniden yükle: {{title}}"
+  },
+  "captcha": {
+    "checking": "Robot olmadığınız kontrol ediliyor…",
+    "failed": "«Robot değilim» doğrulaması yüklenemedi. Bu site için reklam engelleyiciyi kapatın veya bağlantınızı kontrol edip «Tekrar dene»ye basın.",
+    "retry": "Tekrar dene",
+    "cancelled": "Doğrulama tamamlanmadı, işlem iptal edildi",
+    "rejected": "Robot olmadığınızı doğrulayamadık. Sayfayı yenileyip tekrar deneyin."
   }
 }

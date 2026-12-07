@@ -64,8 +64,14 @@ export default function CommentSection({ mangaId, chapterId }: Props) {
 
   async function handleReport(id: string) {
     if (!token) return
-    await reportComment(token, id).catch(() => {})
-    setReportedIds((prev) => new Set(prev).add(id))
+    setError(null)
+    try {
+      await reportComment(token, id)
+      // «Жалоба отправлена» — только если она действительно ушла (капча/лимит могли её отклонить).
+      setReportedIds((prev) => new Set(prev).add(id))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('comments.genericError'))
+    }
   }
 
   return (

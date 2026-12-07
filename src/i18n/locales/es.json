@@ -785,7 +785,8 @@
   "errors": {
     "server": "Error del servidor ({{status}})",
     "uploadFailed": "Error al subir el archivo ({{status}})",
-    "uploadNetwork": "Error de red al subir el archivo"
+    "uploadNetwork": "Error de red al subir el archivo",
+    "rateLimited": "Demasiados intentos. Espera un poco e inténtalo de nuevo."
   },
   "promo": {
     "syncTitle": "Sincronización en todos tus dispositivos",
@@ -907,5 +908,12 @@
   "covers": {
     "retry": "Reintentar",
     "retryAria": "Reintentar la carga de la portada: {{title}}"
+  },
+  "captcha": {
+    "checking": "Comprobando que no eres un robot…",
+    "failed": "No se pudo cargar la verificación «No soy un robot». Desactiva el bloqueador de anuncios en este sitio o revisa tu conexión y pulsa «Reintentar».",
+    "retry": "Reintentar",
+    "cancelled": "No se completó la verificación, se canceló la acción",
+    "rejected": "No pudimos confirmar que no eres un robot. Recarga la página e inténtalo de nuevo."
   }
 }

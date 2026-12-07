@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { z } from 'zod'
-import rateLimit from 'express-rate-limit'
+import { requireTurnstile } from '../middleware/turnstile.js'
+import { ipRateLimit } from '../middleware/ipRateLimit.js'
 import { prisma } from '../db.js'
 import { requireAuth, optionalAuth } from '../middleware/auth.js'
 import { containsProfanity } from '../constants/profanity.js'
@@ -22,21 +23,9 @@ const MAX_TEXT_LENGTH = 2000
 // 10 комментариев/минуту с IP — тот же подход к rate limiting, что и у
 // остальных пишущих эндпоинтов сайта (см. registerLimiter в routes/auth.ts,
 // uploadLimiter в routes/upload.ts) — защита от флуда, не от одного лишнего клика.
-const commentLimiter = rateLimit({
-  windowMs: 60 * 1000,
-  limit: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Слишком много комментариев, подождите немного' },
-})
+const commentLimiter = ipRateLimit(60 * 1000, 10, 'Слишком много комментариев, подождите немного')
 
-const reportLimiter = rateLimit({
-  windowMs: 60 * 1000,
-  limit: 20,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Слишком много жалоб, подождите немного' },
-})
+const reportLimiter = ipRateLimit(60 * 1000, 20, 'Слишком много жалоб, подождите немного')
 
 function publicCommentAuthor(u: {
   id: string
@@ -115,7 +104,7 @@ const createCommentSchema = z.object({
   text: z.string().trim().min(1, 'Комментарий не может быть пустым').max(MAX_TEXT_LENGTH, `Не длиннее ${MAX_TEXT_LENGTH} символов`),
 })
 
-commentsRouter.post('/', requireAuth, commentLimiter, async (req, res) => {
+commentsRouter.post('/', requireAuth, commentLimiter, requireTurnstile, async (req, res) => {
   const parsed = createCommentSchema.safeParse(req.body)
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Некорректные данные' })
@@ -173,7 +162,7 @@ commentsRouter.delete('/:id', requireAuth, async (req, res) => {
  * (см. задачу). Повторная жалоба того же пользователя на тот же
  * комментарий — идемпотентно ok:true, не ошибка (см. @@unique в схеме).
  */
-commentsRouter.post('/:id/report', requireAuth, reportLimiter, async (req, res) => {
+commentsRouter.post('/:id/report', requireAuth, reportLimiter, requireTurnstile, async (req, res) => {
   const comment = await prisma.comment.findUnique({ where: { id: req.params.id } })
   if (!comment || comment.deletedAt) {
     res.status(404).json({ error: 'Комментарий не найден' })

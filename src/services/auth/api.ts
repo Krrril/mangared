@@ -1,5 +1,6 @@
 import { API_BASE } from '../../config/api'
 import i18n from '../../i18n'
+import { captchaHeaders } from '../turnstile'
 
 /*
   Бесплатный план Render "усыпляет" backend после ~15 минут без запросов —
@@ -57,6 +58,9 @@ export class ApiError extends Error {
 async function parseJsonOrThrow(res: Response) {
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
+    // Лимит и капча — на языке интерфейса (сервер присылает код и запасной русский текст).
+    if (data.code === 'rate_limited') throw new ApiError(i18n.t('errors.rateLimited'), res.status)
+    if (data.code === 'captcha_required' || data.code === 'captcha_failed') throw new ApiError(i18n.t('captcha.rejected'), res.status)
     throw new ApiError(data.error ?? i18n.t('errors.server', { status: res.status }), res.status)
   }
   return data
@@ -67,12 +71,11 @@ export async function registerRequest(
   email: string,
   password: string,
   username: string,
-  turnstileToken?: string | null,
 ): Promise<AuthResponse> {
   const res = await fetch(`${API_BASE}/auth/register`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, email, password, username, turnstileToken: turnstileToken ?? undefined }),
+    headers: { 'Content-Type': 'application/json', ...(await captchaHeaders()) },
+    body: JSON.stringify({ name, email, password, username }),
   })
   return parseJsonOrThrow(res)
 }
@@ -80,7 +83,7 @@ export async function registerRequest(
 export async function loginRequest(email: string, password: string): Promise<AuthResponse> {
   const res = await fetch(`${API_BASE}/auth/login`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(await captchaHeaders()) },
     body: JSON.stringify({ email, password }),
   })
   return parseJsonOrThrow(res)
@@ -106,7 +109,7 @@ export async function meRequest(token: string): Promise<AuthUser> {
 export async function forgotPasswordRequest(email: string): Promise<void> {
   const res = await fetch(`${API_BASE}/auth/forgot-password`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(await captchaHeaders()) },
     body: JSON.stringify({ email }),
   })
   await parseJsonOrThrow(res)
@@ -115,7 +118,7 @@ export async function forgotPasswordRequest(email: string): Promise<void> {
 export async function resetPasswordRequest(token: string, newPassword: string): Promise<void> {
   const res = await fetch(`${API_BASE}/auth/reset-password`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(await captchaHeaders()) },
     body: JSON.stringify({ token, newPassword }),
   })
   await parseJsonOrThrow(res)

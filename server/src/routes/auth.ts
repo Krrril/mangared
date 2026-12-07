@@ -2,7 +2,6 @@ import { Router } from 'express'
 import type { Prisma } from '@prisma/client'
 import { randomBytes, createHash } from 'node:crypto'
 import { z } from 'zod'
-import rateLimit from 'express-rate-limit'
 import { OAuth2Client } from 'google-auth-library'
 import { prisma } from '../db.js'
 import { hashPassword, verifyPassword } from '../utils/password.js'
@@ -10,7 +9,8 @@ import { signToken } from '../utils/jwt.js'
 import { requireAuth } from '../middleware/auth.js'
 import { sendPasswordResetEmail } from '../services/email.js'
 import { ensureUniqueUsername } from './originals.js'
-import { isTurnstileConfigured, verifyTurnstileToken } from '../utils/turnstile.js'
+import { requireTurnstile } from '../middleware/turnstile.js'
+import { ipRateLimit } from '../middleware/ipRateLimit.js'
 import { signOauthState, verifyOauthState } from '../utils/oauthState.js'
 import { isPremiumActive, isPremiumPermanent } from '../constants/premium.js'
 import { IdentityError, sanitizeOauthName, usernameProblem, validateName } from '../services/identity.js'
@@ -33,24 +33,11 @@ const REGULAR_ACCOUNT_FILTER: Prisma.UserWhereInput = { OR: [{ passwordHash: { n
 // Cloudflare Turnstile временно не настроен (isTurnstileConfigured() ===
 // false) или сам недоступен, регистрация не должна остаться вообще без
 // защиты от перебора.
-const registerLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Слишком много попыток регистрации, попробуйте позже' },
-})
+const registerLimiter = ipRateLimit(15 * 60 * 1000, 10, 'Слишком много попыток регистрации, попробуйте позже')
 
-// 20 попыток / 15 минут с IP — вход не защищён капчей (см. задачу — на
-// форме входа Turnstile сочли неоправданным), поэтому лимит здесь чуть
-// мягче, чем на регистрации, но всё же ограничивает перебор пароля.
-const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 20,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Слишком много попыток входа, попробуйте позже' },
-})
+// 20 попыток / 15 минут с IP — вход тоже за Turnstile (middleware/turnstile.ts),
+// лимит — второй, независимый барьер против перебора пароля.
+const loginLimiter = ipRateLimit(15 * 60 * 1000, 20, 'Слишком много попыток входа, попробуйте позже')
 
 const credentialsSchema = z.object({
   name: z.string().trim().min(2, 'Имя должно быть не короче 2 символов'),
@@ -63,10 +50,6 @@ const credentialsSchema = z.object({
     .min(3, 'Юзернейм должен быть не короче 3 символов')
     .max(20, 'Юзернейм должен быть не длиннее 20 символов')
     .regex(/^[a-z0-9_]+$/, 'Юзернейм может содержать только латинские буквы, цифры и подчёркивание'),
-  // Опционально в схеме — фактическая обязательность включается на
-  // сервере через isTurnstileConfigured() (см. handler), не здесь: пока
-  // TURNSTILE_SECRET_KEY не задан, поле может вообще не прийти.
-  turnstileToken: z.string().optional(),
 })
 
 const loginSchema = z.object({
@@ -112,13 +95,13 @@ function publicUser(
   }
 }
 
-authRouter.post('/register', registerLimiter, async (req, res) => {
+authRouter.post('/register', registerLimiter, requireTurnstile, async (req, res) => {
   const parsed = credentialsSchema.safeParse(req.body)
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Некорректные данные' })
     return
   }
-  const { email, password, username, turnstileToken } = parsed.data
+  const { email, password, username } = parsed.data
 
   let name: string
   try {
@@ -129,14 +112,6 @@ authRouter.post('/register', registerLimiter, async (req, res) => {
       return
     }
     throw err
-  }
-
-  if (isTurnstileConfigured()) {
-    const turnstileOk = turnstileToken ? await verifyTurnstileToken(turnstileToken, req.ip) : false
-    if (!turnstileOk) {
-      res.status(400).json({ error: 'Не удалось подтвердить, что вы не робот. Обновите страницу и попробуйте снова.' })
-      return
-    }
   }
 
   const existingEmail = await prisma.user.findFirst({ where: { email, ...REGULAR_ACCOUNT_FILTER } })
@@ -168,7 +143,7 @@ authRouter.post('/register', registerLimiter, async (req, res) => {
   res.status(201).json({ token, user: publicUser(user, username) })
 })
 
-authRouter.post('/login', loginLimiter, async (req, res) => {
+authRouter.post('/login', loginLimiter, requireTurnstile, async (req, res) => {
   const parsed = loginSchema.safeParse(req.body)
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Некорректные данные' })
@@ -395,19 +370,13 @@ authRouter.get('/me', requireAuth, async (req, res) => {
 // (в теории) денег, поэтому этот конкретный эндпоинт защищён отдельно от
 // остальных, независимо от общей DDoS-защиты (см. ROADMAP.md — она пока
 // отложена, но рассылку спама почтой в любом случае не стоило открывать).
-const forgotPasswordLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 5,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Слишком много попыток, попробуйте позже' },
-})
+const forgotPasswordLimiter = ipRateLimit(15 * 60 * 1000, 5, 'Слишком много попыток, попробуйте позже')
 
 const RESET_TOKEN_TTL_MS = 60 * 60 * 1000 // 1 час
 
 const forgotPasswordSchema = z.object({ email: z.string().trim().toLowerCase().email() })
 
-authRouter.post('/forgot-password', forgotPasswordLimiter, async (req, res) => {
+authRouter.post('/forgot-password', forgotPasswordLimiter, requireTurnstile, async (req, res) => {
   const parsed = forgotPasswordSchema.safeParse(req.body)
   if (!parsed.success) {
     res.status(400).json({ error: 'Некорректный email' })
@@ -439,7 +408,7 @@ const resetPasswordSchema = z.object({
   newPassword: z.string().min(8, 'Пароль должен быть не короче 8 символов'),
 })
 
-authRouter.post('/reset-password', async (req, res) => {
+authRouter.post('/reset-password', requireTurnstile, async (req, res) => {
   const parsed = resetPasswordSchema.safeParse(req.body)
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Некорректные данные' })

@@ -785,7 +785,8 @@
   "errors": {
     "server": "Erreur du serveur ({{status}})",
     "uploadFailed": "Échec de l'envoi ({{status}})",
-    "uploadNetwork": "Erreur réseau lors de l'envoi du fichier"
+    "uploadNetwork": "Erreur réseau lors de l'envoi du fichier",
+    "rateLimited": "Trop de tentatives. Patientez un peu puis réessayez."
   },
   "promo": {
     "syncTitle": "Synchronisation sur tous vos appareils",
@@ -907,5 +908,12 @@
   "covers": {
     "retry": "Réessayer",
     "retryAria": "Réessayer de charger la couverture : {{title}}"
+  },
+  "captcha": {
+    "checking": "Vérification que vous n’êtes pas un robot…",
+    "failed": "Impossible de charger la vérification « Je ne suis pas un robot ». Désactivez votre bloqueur de publicités sur ce site ou vérifiez votre connexion, puis appuyez sur « Réessayer ».",
+    "retry": "Réessayer",
+    "cancelled": "La vérification n’a pas abouti, l’action est annulée",
+    "rejected": "Impossible de confirmer que vous n’êtes pas un robot. Rechargez la page et réessayez."
   }
 }

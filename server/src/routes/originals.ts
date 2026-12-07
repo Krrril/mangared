@@ -3,6 +3,7 @@ import { z } from 'zod'
 import type { AgeRating } from '@prisma/client'
 import { prisma } from '../db.js'
 import { requireAuth, optionalAuth } from '../middleware/auth.js'
+import { requireTurnstile } from '../middleware/turnstile.js'
 import { verifyToken } from '../utils/jwt.js'
 import { AGE_RATINGS } from '../constants/ageRating.js'
 import { CURATED_GENRE_SLUGS } from '../constants/genres.js'
@@ -319,7 +320,7 @@ const createMangaSchema = z.object({
   heardFrom: z.enum(HEARD_FROM_OPTIONS).optional(),
 })
 
-originalsRouter.post('/mangas', requireAuth, async (req, res) => {
+originalsRouter.post('/mangas', requireAuth, requireTurnstile, async (req, res) => {
   const parsed = createMangaSchema.safeParse(req.body)
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Некорректные данные' })
@@ -531,7 +532,7 @@ const createChapterSchema = z.object({
   pages: z.array(z.string().url()).min(1).max(300),
 })
 
-originalsRouter.post('/mine/:id/chapters', requireAuth, async (req, res) => {
+originalsRouter.post('/mine/:id/chapters', requireAuth, requireTurnstile, async (req, res) => {
   const manga = await loadOwnManga(req.userId!, req.params.id)
   if (!manga) {
     res.status(404).json({ error: 'Тайтл не найден' })
@@ -646,7 +647,7 @@ const addTranslationSchema = translationPagesSchema.extend({
  * другом языке (одна запись главы, один номер). Основной язык тайтла сюда
  * не подходит — это язык самой Chapter.pages, он уже есть.
  */
-originalsRouter.post('/mine/:id/chapters/:chapterId/languages', requireAuth, async (req, res) => {
+originalsRouter.post('/mine/:id/chapters/:chapterId/languages', requireAuth, requireTurnstile, async (req, res) => {
   const manga = await loadOwnManga(req.userId!, req.params.id)
   const chapter = manga?.chapters.find((c) => c.id === req.params.chapterId)
   if (!manga || !chapter) {

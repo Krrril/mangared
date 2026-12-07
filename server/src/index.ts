@@ -19,6 +19,7 @@ import { internalRouter } from './routes/internal.js'
 import { startTelegramScheduler } from './services/telegramPosts.js'
 import rateLimit from 'express-rate-limit'
 import { clientKey } from './utils/clientKey.js'
+import { isTurnstileEnforced } from './middleware/turnstile.js'
 
 const app = express()
 
@@ -88,6 +89,12 @@ app.use(
     },
   }),
 )
+
+// Нужна ли сейчас капча (см. middleware/turnstile.ts): фронтенд не грузит скрипт Cloudflare, если проверка выключена.
+app.get('/api/turnstile-status', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store')
+  res.json({ enforced: isTurnstileEnforced() })
+})
 
 app.use('/api/auth', authRouter)
 app.use('/api/favorites', favoritesRouter)

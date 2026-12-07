@@ -1,4 +1,5 @@
 import { authorizedFetch } from '../auth/api'
+import { captchaHeaders } from '../turnstile'
 import { API_BASE } from '../../config/api'
 
 export interface CommentAuthor {
@@ -32,14 +33,14 @@ export async function getComments(mangaId: string, chapterId?: string, token?: s
   return res.json()
 }
 
-export function postComment(token: string, mangaId: string, text: string, chapterId?: string): Promise<CommentEntry> {
-  return authorizedFetch('/comments', token, { method: 'POST', body: JSON.stringify({ mangaId, chapterId, text }) })
+export async function postComment(token: string, mangaId: string, text: string, chapterId?: string): Promise<CommentEntry> {
+  return authorizedFetch('/comments', token, { method: 'POST', headers: await captchaHeaders(), body: JSON.stringify({ mangaId, chapterId, text }) })
 }
 
 export function deleteComment(token: string, id: string): Promise<{ ok: true }> {
   return authorizedFetch(`/comments/${id}`, token, { method: 'DELETE' })
 }
 
-export function reportComment(token: string, id: string): Promise<{ ok: true }> {
-  return authorizedFetch(`/comments/${id}/report`, token, { method: 'POST' })
+export async function reportComment(token: string, id: string): Promise<{ ok: true }> {
+  return authorizedFetch(`/comments/${id}/report`, token, { method: 'POST', headers: await captchaHeaders() })
 }

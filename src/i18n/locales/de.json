@@ -785,7 +785,8 @@
   "errors": {
     "server": "Serverfehler ({{status}})",
     "uploadFailed": "Upload fehlgeschlagen ({{status}})",
-    "uploadNetwork": "Netzwerkfehler beim Hochladen der Datei"
+    "uploadNetwork": "Netzwerkfehler beim Hochladen der Datei",
+    "rateLimited": "Zu viele Versuche. Warte kurz und versuche es erneut."
   },
   "promo": {
     "syncTitle": "Auf allen Geräten synchronisiert",
@@ -907,5 +908,12 @@
   "covers": {
     "retry": "Erneut",
     "retryAria": "Cover erneut laden: {{title}}"
+  },
+  "captcha": {
+    "checking": "Wir prüfen, dass du kein Roboter bist …",
+    "failed": "Die Prüfung „Ich bin kein Roboter“ konnte nicht geladen werden. Deaktiviere den Werbeblocker für diese Seite oder prüfe deine Verbindung und tippe auf „Erneut versuchen“.",
+    "retry": "Erneut versuchen",
+    "cancelled": "Prüfung nicht abgeschlossen, die Aktion wurde abgebrochen",
+    "rejected": "Wir konnten nicht bestätigen, dass du kein Roboter bist. Lade die Seite neu und versuche es erneut."
   }
 }

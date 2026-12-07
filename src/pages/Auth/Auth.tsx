@@ -6,11 +6,9 @@ import { Apple, Loader2 } from 'lucide-react'
 import MainLayout from '../../layouts/MainLayout'
 import { useAuth } from '../../services/auth/AuthContext'
 import ContactsInline from '../../components/ContactsInline'
-import TurnstileWidget from '../../components/TurnstileWidget'
 import YandexMark from '../../components/YandexMark'
 import { GOOGLE_CLIENT_ID } from '../../config/google'
 import { YANDEX_CLIENT_ID } from '../../config/yandex'
-import { TURNSTILE_SITE_KEY } from '../../config/turnstile'
 import { API_BASE } from '../../config/api'
 import { pingServer } from '../../services/auth/api'
 import styles from './Auth.module.css'
@@ -33,7 +31,6 @@ export default function Auth() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   // Бесплатный план Render "усыпляет" backend — первый запрос после паузы
   // может занять до ~50 секунд (см. pingServer() ниже и DECISIONS.md).
   // Без этого флага долгий ответ выглядит как зависшая форма — пользователь
@@ -85,7 +82,7 @@ export default function Auth() {
       if (mode === 'login') {
         await login(email, password)
       } else {
-        await register(name, email, password, username, turnstileToken)
+        await register(name, email, password, username)
       }
       goToRedirect()
     } catch (err) {
@@ -190,18 +187,12 @@ export default function Auth() {
               />
             </label>
 
-            {mode === 'register' && TURNSTILE_SITE_KEY && (
-              <div className={styles.turnstileWrap}>
-                <TurnstileWidget onVerify={setTurnstileToken} />
-              </div>
-            )}
-
             {error && <p className={styles.error}>{error}</p>}
 
             <button
               type="submit"
               className={styles.submit}
-              disabled={submitting || (mode === 'register' && !!TURNSTILE_SITE_KEY && !turnstileToken)}
+              disabled={submitting}
             >
               {submitting && <Loader2 size={16} className={styles.spinner} />}
               {submitting ? t('common.loading') : mode === 'login' ? t('auth.login') : t('auth.register')}

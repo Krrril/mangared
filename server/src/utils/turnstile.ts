@@ -1,6 +1,6 @@
 /*
-  Cloudflare Turnstile — проверка токена с виджета на форме регистрации
-  (см. src/components/TurnstileWidget.tsx). Секретный ключ — только на
+  Cloudflare Turnstile — проверка токена виджета (см. middleware/turnstile.ts
+  и src/services/turnstile на фронтенде). Секретный ключ — только на
   бэкенде, никогда не уходит на фронтенд (в отличие от публичного site key).
 */
 
@@ -27,13 +27,13 @@ export async function verifyTurnstileToken(token: string, remoteIp?: string): Pr
   if (remoteIp) body.set('remoteip', remoteIp)
 
   try {
-    const res = await fetch(VERIFY_URL, { method: 'POST', body })
+    const res = await fetch(VERIFY_URL, { method: 'POST', body, signal: AbortSignal.timeout(8000) })
     const data = (await res.json()) as { success: boolean }
     return data.success === true
   } catch (err) {
     console.error('Turnstile verify request failed:', err)
     // Сеть/Cloudflare недоступны — безопаснее отказать, чем молча
-    // пропустить регистрацию без проверки (см. isTurnstileConfigured для
+    // пропустить действие без проверки (см. isTurnstileConfigured для
     // случая "не настроено вообще", это другой случай).
     return false
   }

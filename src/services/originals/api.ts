@@ -1,4 +1,5 @@
 import { authorizedFetch } from '../auth/api'
+import { captchaHeaders } from '../turnstile'
 import { getStoredToken } from '../auth/token'
 import { API_BASE } from '../../config/api'
 import i18n from '../../i18n'
@@ -21,8 +22,8 @@ import type {
   SocialLink,
 } from './types'
 
-export function createManga(token: string, input: CreateMangaInput): Promise<MyManga> {
-  return authorizedFetch('/originals/mangas', token, { method: 'POST', body: JSON.stringify(input) })
+export async function createManga(token: string, input: CreateMangaInput): Promise<MyManga> {
+  return authorizedFetch('/originals/mangas', token, { method: 'POST', headers: await captchaHeaders(), body: JSON.stringify(input) })
 }
 
 export function getMyMangas(token: string): Promise<MyManga[]> {
@@ -59,8 +60,8 @@ export function deleteManga(token: string, id: string): Promise<{ ok: true }> {
   return authorizedFetch(`/originals/mine/${id}`, token, { method: 'DELETE' })
 }
 
-export function addChapter(token: string, mangaId: string, input: CreateChapterInput) {
-  return authorizedFetch(`/originals/mine/${mangaId}/chapters`, token, { method: 'POST', body: JSON.stringify(input) })
+export async function addChapter(token: string, mangaId: string, input: CreateChapterInput) {
+  return authorizedFetch(`/originals/mine/${mangaId}/chapters`, token, { method: 'POST', headers: await captchaHeaders(), body: JSON.stringify(input) })
 }
 
 /**
@@ -78,9 +79,10 @@ export function updateChapterPages(token: string, mangaId: string, chapterId: st
 }
 
 /** Языковые версии главы (см. ChapterTranslation на бэкенде): та же глава, страницы на другом языке. */
-export function addChapterTranslation(token: string, mangaId: string, chapterId: string, language: string, pages: string[]): Promise<ChapterTranslation> {
+export async function addChapterTranslation(token: string, mangaId: string, chapterId: string, language: string, pages: string[]): Promise<ChapterTranslation> {
   return authorizedFetch(`/originals/mine/${mangaId}/chapters/${chapterId}/languages`, token, {
     method: 'POST',
+    headers: await captchaHeaders(),
     body: JSON.stringify({ language, pages }),
   })
 }
