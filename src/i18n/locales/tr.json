@@ -914,6 +914,7 @@
     "failed": "«Robot değilim» doğrulaması yüklenemedi. Bu site için reklam engelleyiciyi kapatın veya bağlantınızı kontrol edip «Tekrar dene»ye basın.",
     "retry": "Tekrar dene",
     "cancelled": "Doğrulama tamamlanmadı, işlem iptal edildi",
-    "rejected": "Robot olmadığınızı doğrulayamadık. Sayfayı yenileyip tekrar deneyin."
+    "rejected": "Robot olmadığınızı doğrulayamadık. Sayfayı yenileyip tekrar deneyin.",
+    "gate": "Siteyi açmak için robot olmadığınızı doğrulayın"
   }
 }

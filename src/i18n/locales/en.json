@@ -914,6 +914,7 @@
     "failed": "The “I am not a robot” check could not be loaded. Turn off your ad blocker for this site or check your connection, then press “Retry”.",
     "retry": "Retry",
     "cancelled": "The check was not completed, the action was cancelled",
-    "rejected": "We could not confirm that you are not a robot. Reload the page and try again."
+    "rejected": "We could not confirm that you are not a robot. Reload the page and try again.",
+    "gate": "Confirm you are not a robot to open the site"
   }
 }

@@ -914,6 +914,7 @@
     "failed": "No se pudo cargar la verificación «No soy un robot». Desactiva el bloqueador de anuncios en este sitio o revisa tu conexión y pulsa «Reintentar».",
     "retry": "Reintentar",
     "cancelled": "No se completó la verificación, se canceló la acción",
-    "rejected": "No pudimos confirmar que no eres un robot. Recarga la página e inténtalo de nuevo."
+    "rejected": "No pudimos confirmar que no eres un robot. Recarga la página e inténtalo de nuevo.",
+    "gate": "Confirma que no eres un robot para abrir el sitio"
   }
 }

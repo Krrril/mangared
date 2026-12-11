@@ -914,6 +914,7 @@
     "failed": "Impossible de charger la vérification « Je ne suis pas un robot ». Désactivez votre bloqueur de publicités sur ce site ou vérifiez votre connexion, puis appuyez sur « Réessayer ».",
     "retry": "Réessayer",
     "cancelled": "La vérification n’a pas abouti, l’action est annulée",
-    "rejected": "Impossible de confirmer que vous n’êtes pas un robot. Rechargez la page et réessayez."
+    "rejected": "Impossible de confirmer que vous n’êtes pas un robot. Rechargez la page et réessayez.",
+    "gate": "Confirmez que vous n’êtes pas un robot pour ouvrir le site"
   }
 }

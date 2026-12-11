@@ -7,6 +7,7 @@ import App from './app/App'
 import { AuthProvider } from './services/auth/AuthContext'
 import { ThemeProvider } from './services/theme/ThemeContext'
 import { GOOGLE_CLIENT_ID } from './config/google'
+import { runEntryGate } from './services/turnstile'
 
 /** Оборачивает в GoogleOAuthProvider, только если Client ID вообще настроен (см. src/config/google.ts) */
 function MaybeGoogleProvider({ children }: { children: ReactNode }) {
@@ -17,7 +18,11 @@ function MaybeGoogleProvider({ children }: { children: ReactNode }) {
   )
 }
 
-createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root')!
+// Капча при заходе: закрывает приложение, пока не пройдена (роботы поисковиков проходят без неё).
+void runEntryGate(rootElement)
+
+createRoot(rootElement).render(
   <StrictMode>
     <ThemeProvider>
       <MaybeGoogleProvider>

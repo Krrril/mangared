@@ -19,7 +19,7 @@ import { internalRouter } from './routes/internal.js'
 import { startTelegramScheduler } from './services/telegramPosts.js'
 import rateLimit from 'express-rate-limit'
 import { clientKey } from './utils/clientKey.js'
-import { isTurnstileEnforced } from './middleware/turnstile.js'
+import { isTurnstileEnforced, requireTurnstile } from './middleware/turnstile.js'
 
 const app = express()
 
@@ -94,6 +94,11 @@ app.use(
 app.get('/api/turnstile-status', (_req, res) => {
   res.setHeader('Cache-Control', 'no-store')
   res.json({ enforced: isTurnstileEnforced() })
+})
+
+// Капча при заходе на сайт (src/services/turnstile, runEntryGate): только проверяет токен.
+app.post('/api/turnstile-gate', requireTurnstile, (_req, res) => {
+  res.json({ ok: true })
 })
 
 app.use('/api/auth', authRouter)
