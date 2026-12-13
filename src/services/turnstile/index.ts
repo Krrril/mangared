@@ -131,7 +131,7 @@ function requestToken(gate = false): Promise<string> {
       if (done || forAttempt !== attempt) return
       window.clearTimeout(timer)
       removeWidget()
-      message.textContent = i18n.t('captcha.failed')
+      message.textContent = i18n.t(gate ? 'captcha.gateFailed' : 'captcha.failed')
       retry.hidden = false
       show()
       retry.focus()

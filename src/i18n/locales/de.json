@@ -915,6 +915,7 @@
     "retry": "Erneut versuchen",
     "cancelled": "Prüfung nicht abgeschlossen, die Aktion wurde abgebrochen",
     "rejected": "Wir konnten nicht bestätigen, dass du kein Roboter bist. Lade die Seite neu und versuche es erneut.",
-    "gate": "Bestätige, dass du kein Roboter bist, um die Seite zu öffnen"
+    "gate": "Bestätige, dass du kein Roboter bist, um die Seite zu öffnen",
+    "gateFailed": "Die Prüfung konnte nicht geladen werden. Deaktiviere den Werbeblocker für diese Seite oder öffne die Seite in einem anderen Browser."
   }
 }

@@ -915,6 +915,7 @@
     "retry": "Tekrar dene",
     "cancelled": "Doğrulama tamamlanmadı, işlem iptal edildi",
     "rejected": "Robot olmadığınızı doğrulayamadık. Sayfayı yenileyip tekrar deneyin.",
-    "gate": "Siteyi açmak için robot olmadığınızı doğrulayın"
+    "gate": "Siteyi açmak için robot olmadığınızı doğrulayın",
+    "gateFailed": "Doğrulama yüklenemedi. Bu site için reklam engelleyiciyi kapatın veya siteyi başka bir tarayıcıda açın."
   }
 }

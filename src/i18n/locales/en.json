@@ -915,6 +915,7 @@
     "retry": "Retry",
     "cancelled": "The check was not completed, the action was cancelled",
     "rejected": "We could not confirm that you are not a robot. Reload the page and try again.",
-    "gate": "Confirm you are not a robot to open the site"
+    "gate": "Confirm you are not a robot to open the site",
+    "gateFailed": "The check could not be loaded. Turn off your ad blocker for this site or open the site in another browser."
   }
 }

@@ -915,6 +915,7 @@
     "retry": "Reintentar",
     "cancelled": "No se completó la verificación, se canceló la acción",
     "rejected": "No pudimos confirmar que no eres un robot. Recarga la página e inténtalo de nuevo.",
-    "gate": "Confirma que no eres un robot para abrir el sitio"
+    "gate": "Confirma que no eres un robot para abrir el sitio",
+    "gateFailed": "No se pudo cargar la verificación. Desactiva el bloqueador de anuncios en este sitio o abre el sitio en otro navegador."
   }
 }

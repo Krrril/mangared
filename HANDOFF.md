@@ -12,10 +12,11 @@
 - **Лимиты по IP (429)**: вход 20 и регистрация 10 за 15 минут, восстановление пароля 5 за 15 минут, комментарии 10 и жалобы 20 в минуту. Ключ — CF-Connecting-IP (подменой X-Forwarded-For не обойти).
 
 ### Что открыто и почему
-- Роботы поисковиков (`src/services/turnstile/bots.ts`: Google, Яндекс, Bing, DuckDuckGo, Baidu, Naver, Apple и др.) проходят без окна — иначе сайт выпадет из поиска. User-Agent можно подделать.
+- Роботы проходят без окна (`src/services/turnstile/bots.ts`, список правится там): Google (Googlebot, Google-InspectionTool, Google-Read-Aloud, PageSpeed/Lighthouse, реклама), все роботы Яндекса (любой User-Agent с «Yandex»), Bing, DuckDuckGo, Apple, Baidu, Naver; боты превью ссылок (Telegram, Facebook, Twitter, WhatsApp, Discord, Slack, LinkedIn, VK); мониторинг (UptimeRobot, Pingdom, StatusCake, Better Uptime, Site24x7, cron-job.org). Проверено на настоящих строках User-Agent: роботы пропускаются, люди (Chrome, Edge, Firefox, Safari, Яндекс.Браузер, Samsung, встроенные браузеры Facebook/Instagram/Telegram) окно видят. User-Agent можно подделать.
+- Мониторинг и cron капчей не блокируются: Render health check (`/health`) и оба задания cron-job.org (`/health`, `POST /api/internal/telegram-digest`) ходят прямо на Render, там Turnstile нет (у подборки свой `X-Cron-Secret`). Окно при заходе — это JavaScript на фронтенде, обычные HTTP-проверки получают 200.
 - Окно при заходе — заслон только в интерфейсе: API чтения на Render и статика на Vercel доступны напрямую. От парсеров и DDoS оно не защищает.
 - Посетителя пускаем без капчи, если backend не ответил за 5 с (холодный Render), вернул не 403 на проверке или трижды отклонил токен (похоже на неверные ключи).
-- Если скрипт Cloudflare заблокирован (блокировщик рекламы) или проверка не пройдена — сайт ЗАКРЫТ: сообщение и «Повторить». Часть посетителей из-за этого может не попасть на сайт.
+- Если скрипт Cloudflare заблокирован (блокировщик рекламы) или проверка не пройдена — сайт ЗАКРЫТ: сообщение «Отключите блокировщик рекламы для этого сайта или откройте сайт в другом браузере» (ключ `captcha.gateFailed`, 10 языков) и «Повторить». Часть посетителей из-за этого может не попасть на сайт.
 - `/api/upload` (по файлу на страницу, токен одноразовый), PATCH уже загруженных страниц, вход через Google/Яндекс — без токена (авторизация и лимиты).
 
 ### Переменные
