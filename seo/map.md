@@ -16,7 +16,7 @@
 | № | Страница | Адрес | Тип | Главный запрос | Интент и задача читателя | Приоритет | Состояние |
 |---|---|---|---|---|---|---|---|
 | 1 | Раздел «Для авторов» | `/become-author`, `/publish-guide`, `/publishing-rules` | transactional + support | — | автор решает, публиковаться ли здесь | — | есть, тексты не менялись |
-| 2 | Статья «Как опубликовать мангу или веб-комикс бесплатно» | `/blog/how-to-publish-manga-online` | child (hub автора) | publish your manga online | пошагово: подготовка, формат, права, площадка, публикация | **P0** | написать |
+| 2 | Статья «Как опубликовать мангу или веб-комикс бесплатно» | `/blog/how-to-publish-manga-online` | child (hub автора) | publish your manga online | пошагово: подготовка, формат, права, площадка, публикация | **P0** | написана 2026-12-20 (ветка work/seo), ждёт публикации |
 | 3 | Статья «Манга, манхва, маньхуа: чем отличаются» | `/blog/manga-vs-manhwa-vs-manhua` | glossary / comparison_hub | manga vs manhwa vs manhua | понять разницу и выбрать, что читать | **P0** | написать |
 | 4 | Статья «С чего начать читать мангу» | `/blog/where-to-start-reading-manga` | child (hub читателя) | where to start reading manga | новичок выбирает первую книгу и где её читать | P1 | гипотеза |
 | 5 | Разделы типов | `/catalog/manga`, `/manhwa`, `/manhua`, `/comic` | category_or_listing | read manga online и т.д. | открыть список и выбрать | — | сделано (ветка work/seo) |

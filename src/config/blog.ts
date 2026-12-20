@@ -4,4 +4,4 @@
   /blog не существует и ссылка вела бы на «страница не найдена».
   Включить вместе с первой опубликованной статьёй.
 */
-export const BLOG_ENABLED = false
+export const BLOG_ENABLED = true
