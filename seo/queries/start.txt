@@ -1,9 +1,47 @@
-# Стартовые запросы — гипотезы, спрос не проверен. Одна строка — один запрос.
+# Стартовые запросы: гипотезы, спрос не проверен. Одна строка — один запрос, # — комментарий.
+# Рынок по умолчанию: Google, США, английский (seo/project-rules.md).
+
+# Типы: страницы /catalog/manga, /manhwa, /manhua, /comic
 read manga online
 read manhwa online
 read manhua online
+read comics online free
+read webcomics online
+manga online free
+manhwa online free
+
+# Новичкам: статьи
 where to start reading manga
+how to read manga
+how to read manhwa
 manga vs manhwa vs manhua
+manga vs manhwa
+what is manhwa
+what is manhua
+difference between manga and comics
+
+# Подборки: статьи или разделы
 best completed manhwa
+best manhwa for beginners
+best manga for beginners
 short manga series
+best one shot manga
+best webtoons to read
+best romance manhwa
+best fantasy manhwa
+best isekai manhwa
+best manga to read online
+
+# Для авторов: страница /become-author и статьи
 publish your manga online
+how to publish a webcomic
+where to post your comic online
+where to publish your manga for free
+how to start a webcomic
+best platforms for webcomic creators
+publish manhwa online
+
+# Конкуренты и бренд (понять, кто в выдаче)
+mangadex alternative
+manga reader website
+webtoon alternative
