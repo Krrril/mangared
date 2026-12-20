@@ -43,6 +43,7 @@ export default function App() {
         <Route path="/title/:titleId/read/:chapterId" element={<Reader />} />
         <Route path="/search" element={<Search />} />
         <Route path="/catalog" element={<Catalog />} />
+        <Route path="/catalog/:type" element={<Catalog />} />
         <Route path="/categories" element={<Categories />} />
         <Route path="/top" element={<Top />} />
         <Route path="/library" element={<Library />} />

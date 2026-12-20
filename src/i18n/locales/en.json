@@ -22,6 +22,32 @@
     "catalog": {
       "title": "Catalog of Manga, Manhwa and Comics — MangaGreen",
       "description": "Browse the whole MangaGreen catalog: original works by our authors first, then thousands of manga, manhwa and comics. Sort by popularity, rating or date and filter by genre."
+    },
+    "catalogType": {
+      "manga": {
+        "title": "Manga Catalog: Read Manga Online — MangaGreen",
+        "description": "Browse manga on MangaGreen: original works from our authors first, then thousands of titles. Sort by popularity, rating or date and filter by genre.",
+        "h1": "Manga",
+        "intro": "Manga are comics from Japan, traditionally read from right to left. This page lists original manga by MangaGreen authors first, followed by titles from the wider catalog. Sort by popularity, rating or newest, and use the genre filter to narrow the list to romance, action, fantasy and more. Open any title to see its chapters and start reading."
+      },
+      "manhwa": {
+        "title": "Manhwa Catalog: Read Manhwa Online — MangaGreen",
+        "description": "Browse manhwa on MangaGreen: original works from our authors first, then thousands of titles. Sort by popularity, rating or date and filter by genre.",
+        "h1": "Manhwa",
+        "intro": "Manhwa are comics from Korea. Many are made for scrolling: long vertical strips, often in full color. This page lists original manhwa by MangaGreen authors first, followed by titles from the wider catalog. Sort by popularity, rating or newest, and filter by genre to find fantasy, romance, thrillers and more."
+      },
+      "manhua": {
+        "title": "Manhua Catalog: Read Manhua Online — MangaGreen",
+        "description": "Browse manhua, comics originally published in Chinese, on MangaGreen. Sort by popularity, rating or date and filter by genre to find your next read.",
+        "h1": "Manhua",
+        "intro": "Manhua are comics originally published in Chinese, from mainland China, Hong Kong and Taiwan. Many are in full color and read as vertical strips. Sort the list by popularity, rating or newest, and use the genre filter to narrow it down, for example to martial arts, fantasy or romance."
+      },
+      "comic": {
+        "title": "Comics Catalog: Read Comics Online — MangaGreen",
+        "description": "Browse comics on MangaGreen: works originally published in English, including webcomics. Sort by popularity, rating or date and filter by genre.",
+        "h1": "Comics",
+        "intro": "Here comics means works originally published in English, from webcomics to graphic novels. This page lists original comics by MangaGreen authors first, followed by titles from the wider catalog. Sort by popularity, rating or newest, and filter by genre to find what you want to read."
+      }
     }
   },
   "publishGuide": {

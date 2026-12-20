@@ -56,9 +56,14 @@ async function fetchWithTimeout(url: string, ms: number): Promise<Response | nul
   }
 }
 
+/** Типы каталога с отдельными адресами: /catalog/<тип> (см. src/pages/Catalog/Catalog.tsx). */
+const CATALOG_TYPES = ['manga', 'manhwa', 'manhua', 'comic'] as const
+
 interface PageMeta {
   title: string
   description: string
+  /** Видимый заголовок и вступление страницы — вставляются прямо в HTML, чтобы поисковик видел их без JavaScript. */
+  heading?: { h1: string; intro: string }
   /** Если задан — вместо страницы отдаём 301 на этот путь (например, смена ника автора). */
   redirectTo?: string
 }
@@ -93,6 +98,12 @@ async function resolvePageMeta(pathname: string, lang: Lang): Promise<PageMeta> 
       title: t?.seo?.catalog?.title ?? tEn.seo.catalog.title,
       description: t?.seo?.catalog?.description ?? tEn.seo.catalog.description,
     }
+  }
+
+  if ((match = pathname.match(/^\/catalog\/(manga|manhwa|manhua|comic)$/))) {
+    const k = match[1]
+    const pick = (field: string): string => t?.seo?.catalogType?.[k]?.[field] ?? tEn.seo.catalogType[k][field]
+    return { title: pick('title'), description: pick('description'), heading: { h1: pick('h1'), intro: pick('intro') } }
   }
 
   if (pathname === '/publish-guide') {
@@ -206,6 +217,7 @@ export const config = {
     '/',
     '/search',
     '/catalog',
+    '/catalog/:type',
     '/publish-guide',
     '/become-author',
     '/title/:id',
@@ -218,6 +230,7 @@ function isKnownSeoPath(pathname: string): boolean {
   if (pathname === '/' || pathname === '' || pathname === '/search' || pathname === '/catalog' || pathname === '/publish-guide' || pathname === '/become-author') {
     return true
   }
+  if (/^\/catalog\/(manga|manhwa|manhua|comic)$/.test(pathname)) return true
   return /^\/title\/[^/]+$/.test(pathname) || /^\/originals\/[^/]+$/.test(pathname) || /^\/author\/[^/]+$/.test(pathname)
 }
 
@@ -227,6 +240,18 @@ export default async function middleware(request: Request): Promise<Response | u
   if (!isKnownSeoPath(url.pathname)) return undefined
   const accept = request.headers.get('accept') ?? ''
   if (accept && !accept.includes('text/html') && !accept.includes('*/*')) return undefined
+
+  // Старые адреса вкладок: /catalog?type=manga → /catalog/manga (остальные параметры остаются).
+  const legacyType = url.pathname === '/catalog' ? url.searchParams.get('type') : null
+  if (legacyType && (CATALOG_TYPES as readonly string[]).includes(legacyType)) {
+    const rest = new URLSearchParams(url.searchParams)
+    rest.delete('type')
+    const query = rest.toString()
+    return new Response(null, {
+      status: 301,
+      headers: { location: `${SITE_ORIGIN}/catalog/${legacyType}${query ? `?${query}` : ''}`, 'cache-control': 'public, max-age=3600, s-maxage=86400' },
+    })
+  }
 
   const lang = langFromRequest(url)
 
@@ -253,6 +278,10 @@ export default async function middleware(request: Request): Promise<Response | u
   html = html.replace(/<meta\s+name="description"[\s\S]*?\/>/, '')
   html = html.replace(/<meta\s+name="keywords"[\s\S]*?\/>/, '')
   html = html.replace('</head>', `    ${headExtra}\n  </head>`)
+  // H1 и вступление в самом HTML: React при запуске заменяет содержимое #root своим (тот же текст).
+  if (meta.heading) {
+    html = html.replace('<div id="root"></div>', `<div id="root"><h1>${escapeHtml(meta.heading.h1)}</h1><p>${escapeHtml(meta.heading.intro)}</p></div>`)
+  }
 
   return new Response(html, {
     status: 200,
