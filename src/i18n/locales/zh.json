@@ -94,7 +94,8 @@
     "publishGuideLink": "如何发布",
     "save": "保存",
     "cancel": "取消",
-    "loadFailed": "加载失败"
+    "loadFailed": "加载失败",
+    "blog": "博客"
   },
   "settings": {
     "language": "语言",

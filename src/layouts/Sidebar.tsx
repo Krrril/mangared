@@ -1,4 +1,5 @@
 import { NavLink, Link, useSearchParams } from 'react-router-dom'
+import { BLOG_ENABLED } from '../config/blog'
 import {
   Home,
   Search,
@@ -119,6 +120,8 @@ export default function Sidebar() {
       <nav className={styles.legalLinks} aria-label={t('a11y.aboutNav') ?? ''}>
         <Link to="/become-author">{t('common.becomeAuthorLink')}</Link>
         <Link to="/publish-guide">{t('common.publishGuideLink')}</Link>
+        {/* Блог — отдельные готовые HTML-страницы, не часть SPA: обычная ссылка, не Link. */}
+        {BLOG_ENABLED && <a href="/blog">{t('common.blog')}</a>}
       </nav>
       <nav className={styles.legalLinks} aria-label={t('a11y.legalNav') ?? ''}>
         <Link to="/terms">{t('common.terms')}</Link>

@@ -94,7 +94,8 @@
     "publishGuideLink": "Cómo Publicar",
     "save": "Guardar",
     "cancel": "Cancelar",
-    "loadFailed": "No se pudo cargar"
+    "loadFailed": "No se pudo cargar",
+    "blog": "Blog"
   },
   "settings": {
     "language": "Idioma",

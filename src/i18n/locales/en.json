@@ -149,7 +149,8 @@
     "publishGuideLink": "How to Publish",
     "save": "Save",
     "cancel": "Cancel",
-    "loadFailed": "Failed to load"
+    "loadFailed": "Failed to load",
+    "blog": "Blog"
   },
   "settings": {
     "language": "Language",

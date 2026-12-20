@@ -94,7 +94,8 @@
     "publishGuideLink": "Қалай жариялау керек",
     "save": "Сақтау",
     "cancel": "Бас тарту",
-    "loadFailed": "Жүктеу мүмкін болмады"
+    "loadFailed": "Жүктеу мүмкін болмады",
+    "blog": "Блог"
   },
   "settings": {
     "language": "Тіл",

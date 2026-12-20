@@ -94,7 +94,8 @@
     "publishGuideLink": "Nasıl Yayınlanır",
     "save": "Kaydet",
     "cancel": "İptal",
-    "loadFailed": "Yüklenemedi"
+    "loadFailed": "Yüklenemedi",
+    "blog": "Blog"
   },
   "settings": {
     "language": "Dil",

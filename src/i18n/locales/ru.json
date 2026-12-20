@@ -149,7 +149,8 @@
     "publishGuideLink": "Как опубликовать",
     "save": "Сохранить",
     "cancel": "Отмена",
-    "loadFailed": "Не удалось загрузить"
+    "loadFailed": "Не удалось загрузить",
+    "blog": "Блог"
   },
   "settings": {
     "language": "Язык",

@@ -94,7 +94,8 @@
     "publishGuideLink": "投稿方法",
     "save": "保存",
     "cancel": "キャンセル",
-    "loadFailed": "読み込めませんでした"
+    "loadFailed": "読み込めませんでした",
+    "blog": "ブログ"
   },
   "settings": {
     "language": "言語",

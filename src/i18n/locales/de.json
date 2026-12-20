@@ -94,7 +94,8 @@
     "publishGuideLink": "So veröffentlichst du",
     "save": "Speichern",
     "cancel": "Abbrechen",
-    "loadFailed": "Laden fehlgeschlagen"
+    "loadFailed": "Laden fehlgeschlagen",
+    "blog": "Blog"
   },
   "settings": {
     "language": "Sprache",
