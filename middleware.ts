@@ -56,6 +56,18 @@ async function fetchWithTimeout(url: string, ms: number): Promise<Response | nul
   }
 }
 
+/** Страницы с общими title/description из seo.pages.* в локалях (без данных с бэкенда). */
+const SIMPLE_PAGES: Record<string, string> = {
+  '/originals': 'originals',
+  '/top': 'top',
+  '/updates': 'updates',
+  '/categories': 'categories',
+  '/terms': 'terms',
+  '/privacy': 'privacy',
+  '/publishing-rules': 'publishingRules',
+  '/premium': 'premium',
+}
+
 /** Типы каталога с отдельными адресами: /catalog/<тип> (см. src/pages/Catalog/Catalog.tsx). */
 const CATALOG_TYPES = ['manga', 'manhwa', 'manhua', 'comic'] as const
 
@@ -104,6 +116,14 @@ async function resolvePageMeta(pathname: string, lang: Lang): Promise<PageMeta> 
     const k = match[1]
     const pick = (field: string): string => t?.seo?.catalogType?.[k]?.[field] ?? tEn.seo.catalogType[k][field]
     return { title: pick('title'), description: pick('description'), heading: { h1: pick('h1'), intro: pick('intro') } }
+  }
+
+  if (SIMPLE_PAGES[pathname]) {
+    const key = SIMPLE_PAGES[pathname]
+    return {
+      title: t?.seo?.pages?.[key]?.title ?? tEn.seo.pages[key].title,
+      description: t?.seo?.pages?.[key]?.description ?? tEn.seo.pages[key].description,
+    }
   }
 
   if (pathname === '/publish-guide') {
@@ -218,6 +238,14 @@ export const config = {
     '/search',
     '/catalog',
     '/catalog/:type',
+    '/originals',
+    '/top',
+    '/updates',
+    '/categories',
+    '/terms',
+    '/privacy',
+    '/publishing-rules',
+    '/premium',
     '/publish-guide',
     '/become-author',
     '/title/:id',
@@ -230,7 +258,7 @@ function isKnownSeoPath(pathname: string): boolean {
   if (pathname === '/' || pathname === '' || pathname === '/search' || pathname === '/catalog' || pathname === '/publish-guide' || pathname === '/become-author') {
     return true
   }
-  if (/^\/catalog\/(manga|manhwa|manhua|comic)$/.test(pathname)) return true
+  if (/^\/catalog\/(manga|manhwa|manhua|comic)$/.test(pathname) || SIMPLE_PAGES[pathname]) return true
   return /^\/title\/[^/]+$/.test(pathname) || /^\/originals\/[^/]+$/.test(pathname) || /^\/author\/[^/]+$/.test(pathname)
 }
 

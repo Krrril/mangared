@@ -38,7 +38,7 @@ export default function Premium() {
 
   return (
     <MainLayout>
-      <SeoHead title={t('premium.title')} description={t('premium.pageIntro')} />
+      <SeoHead title={t('seo.pages.premium.title')} description={t('seo.pages.premium.description')} />
 
       <div className={styles.hero}>
         <Crown size={40} className={styles.heroIcon} />

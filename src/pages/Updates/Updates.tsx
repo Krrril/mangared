@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
+import SeoHead from '../../components/SeoHead'
 import UpdateRow from '../../components/UpdateRow'
 import { getUpdatesFeed } from '../../services/content'
 import type { UpdateFeedEntry } from '../../services/content'
@@ -20,6 +21,7 @@ export default function Updates() {
 
   return (
     <MainLayout>
+      <SeoHead title={t('seo.pages.updates.title')} description={t('seo.pages.updates.description')} />
       <h1 className={styles.heading}>{t('nav.updates')}</h1>
       {loading ? (
         <p className={styles.loading}>{t('common.loading')}</p>

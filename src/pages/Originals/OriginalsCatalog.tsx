@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowUpDown } from 'lucide-react'
 import MainLayout from '../../layouts/MainLayout'
+import SeoHead from '../../components/SeoHead'
 import OriginalCard from '../../components/OriginalCard'
 import { getPublicMangas } from '../../services/originals/api'
 import type { MangaContentType, OriginalsSort, PublicManga } from '../../services/originals/types'
@@ -31,6 +32,7 @@ export default function OriginalsCatalog() {
 
   return (
     <MainLayout>
+      <SeoHead title={t('seo.pages.originals.title')} description={t('seo.pages.originals.description')} />
       <div className={styles.headerRow}>
         <h1 className={styles.pageTitle}>{t('originals.catalogTitle')}</h1>
         <button
