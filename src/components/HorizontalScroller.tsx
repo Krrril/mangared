@@ -14,11 +14,54 @@ import styles from './HorizontalScroller.module.css'
  * стрелки скрыты (см. CSS, hover:hover and pointer:fine) — там прокрутка
  * свайпом, стрелки были бы лишним элементом поверх него.
  */
-export default function HorizontalScroller({ children }: { children: React.ReactNode }) {
+export default function HorizontalScroller({ children, itemWidth }: { children: React.ReactNode; itemWidth?: number }) {
   const { t } = useTranslation()
   const scrollerRef = useRef<HTMLDivElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
   const [canScrollRight, setCanScrollRight] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  // Перетаскивание зажатой мышкой (тач и так листается свайпом, его не трогаем).
+  const drag = useRef({ active: false, moved: false, startX: 0, startLeft: 0, pointerId: 0 })
+
+  function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return
+    const el = scrollerRef.current
+    if (!el) return
+    drag.current = { active: true, moved: false, startX: e.clientX, startLeft: el.scrollLeft, pointerId: e.pointerId }
+  }
+
+  function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    const d = drag.current
+    const el = scrollerRef.current
+    if (!d.active || !el) return
+    const dx = e.clientX - d.startX
+    if (!d.moved && Math.abs(dx) < 6) return
+    if (!d.moved) {
+      d.moved = true
+      setDragging(true)
+      el.setPointerCapture(d.pointerId)
+    }
+    el.scrollLeft = d.startLeft - dx
+  }
+
+  function endDrag() {
+    const d = drag.current
+    if (!d.active) return
+    d.active = false
+    if (d.moved) {
+      setDragging(false)
+      scrollerRef.current?.releasePointerCapture?.(d.pointerId)
+    }
+  }
+
+  // После перетаскивания браузер шлёт click по карточке под курсором: гасим его, иначе лента случайно откроет работу.
+  function onClickCapture(e: React.MouseEvent) {
+    if (drag.current.moved) {
+      e.preventDefault()
+      e.stopPropagation()
+      drag.current.moved = false
+    }
+  }
 
   function updateArrows() {
     const el = scrollerRef.current
@@ -57,9 +100,20 @@ export default function HorizontalScroller({ children }: { children: React.React
       >
         <ChevronLeft size={20} />
       </button>
-      <div className={styles.scroller} ref={scrollerRef}>
+      <div
+        className={`${styles.scroller} ${dragging ? styles.dragging : ''}`}
+        ref={scrollerRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onClickCapture={onClickCapture}
+        onDragStart={(e) => e.preventDefault()}
+      >
         {Children.map(children, (child) => (
-          <div className={styles.item}>{child}</div>
+          <div className={styles.item} style={itemWidth ? { flexBasis: itemWidth } : undefined}>
+            {child}
+          </div>
         ))}
       </div>
       <button
