@@ -14,6 +14,12 @@ const SRC = process.env.BLOG_SRC ?? 'content/blog'
 const OUT = join(process.env.BLOG_OUT ?? 'dist', 'blog')
 const REQUIRED = ['title', 'description', 'slug', 'lang', 'h1', 'date']
 
+const LABELS = {
+  en: { catalog: 'Catalog', top: 'Top', authors: 'Authors', blog: 'Blog', publish: 'Publish your work', forAuthors: 'For authors', become: 'Become an author', howTo: 'How to publish', rules: 'Publishing rules', about: 'About', terms: 'Terms', privacy: 'Privacy', manga: 'Manga', manhwa: 'Manhwa', manhua: 'Manhua', comic: 'Comic', published: 'Published', updated: 'updated', blogTitle: 'MangaGreen blog', blogLead: 'Guides to reading manga, manhwa and comics, and to publishing your own.', ruTitle: 'Articles in Russian' },
+  ru: { catalog: 'Каталог', top: 'Топ', authors: 'Авторы', blog: 'Блог', publish: 'Опубликовать работу', forAuthors: 'Авторам', become: 'Стать автором', howTo: 'Как опубликовать', rules: 'Правила публикации', about: 'О проекте', terms: 'Условия', privacy: 'Конфиденциальность', manga: 'Манга', manhwa: 'Манхва', manhua: 'Маньхуа', comic: 'Комиксы', published: 'Опубликовано', updated: 'обновлено', blogTitle: 'Блог MangaGreen', blogLead: 'Руководства по чтению манги, манхвы и комиксов и по публикации собственных работ.', ruTitle: 'Статьи на русском' },
+}
+const L = (lang) => LABELS[lang] ?? LABELS.en
+
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 function parse(file, text) {
@@ -75,7 +81,8 @@ footer .legal{max-width:1100px;margin:var(--space-6) auto 0;padding-top:var(--sp
 
 const themeScript = `try{var t=localStorage.getItem('mangared:theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){}`
 
-function page({ lang, title, description, canonical, body, ogType = 'website', ogImage, jsonLd }) {
+function page({ lang, title, description, canonical, body, ogType = 'website', ogImage, jsonLd, alternates = [] }) {
+  const l = L(lang)
   return `<!doctype html>
 <html lang="${esc(lang)}">
 <head>
@@ -84,6 +91,7 @@ function page({ lang, title, description, canonical, body, ogType = 'website', o
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${esc(canonical)}" />
+${alternates.map((a) => `<link rel="alternate" hreflang="${esc(a.lang)}" href="${esc(a.url)}" />`).join('\n')}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta property="og:site_name" content="MangaGreen" />
 <meta property="og:type" content="${ogType}" />
@@ -98,15 +106,15 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <body>
 <header class="top">
 <a class="logo" href="/"><span class="mark">M</span>MangaGreen</a>
-<nav aria-label="Main"><a href="/catalog">Catalog</a><a href="/top">Top</a><a href="/authors">Authors</a><a href="/blog">Blog</a></nav>
-<a class="publish" href="/become-author">Publish your work</a>
+<nav aria-label="Main"><a href="/catalog">${l.catalog}</a><a href="/top">${l.top}</a><a href="/authors">${l.authors}</a><a href="/blog">${l.blog}</a></nav>
+<a class="publish" href="/become-author">${l.publish}</a>
 </header>
 ${body}
 <footer>
 <div class="cols">
-<div><h3>Catalog</h3><a href="/catalog/manga">Manga</a><a href="/catalog/manhwa">Manhwa</a><a href="/catalog/manhua">Manhua</a><a href="/catalog/comic">Comic</a></div>
-<div><h3>For authors</h3><a href="/become-author">Become an author</a><a href="/publish-guide">How to publish</a><a href="/publishing-rules">Publishing rules</a><a href="/authors">Authors</a></div>
-<div><h3>About</h3><a href="/blog">Blog</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
+<div><h3>${l.catalog}</h3><a href="/catalog/manga">${l.manga}</a><a href="/catalog/manhwa">${l.manhwa}</a><a href="/catalog/manhua">${l.manhua}</a><a href="/catalog/comic">${l.comic}</a></div>
+<div><h3>${l.forAuthors}</h3><a href="/become-author">${l.become}</a><a href="/publish-guide">${l.howTo}</a><a href="/publishing-rules">${l.rules}</a><a href="/authors">${l.authors}</a></div>
+<div><h3>${l.about}</h3><a href="/blog">${l.blog}</a><a href="/terms">${l.terms}</a><a href="/privacy">${l.privacy}</a></div>
 </div>
 <p class="legal">&copy; MangaGreen</p>
 </footer>
@@ -145,7 +153,7 @@ for (const { meta, html } of posts) {
 <article>
 <h1>${esc(meta.h1)}</h1>
 ${meta.lead ? `<p class="lead">${esc(meta.lead)}</p>` : ''}
-<p class="meta">Published <time datetime="${meta.date}">${meta.date}</time>${updated !== meta.date ? `, updated <time datetime="${updated}">${updated}</time>` : ''}</p>
+<p class="meta">${L(meta.lang).published} <time datetime="${meta.date}">${meta.date}</time>${updated !== meta.date ? `, ${L(meta.lang).updated} <time datetime="${updated}">${updated}</time>` : ''}</p>
 ${cover ? `<img class="cover" src="${esc(meta.cover)}" alt="${esc(meta.coverAlt)}" width="720" />` : ''}
 ${html}
 </article>
@@ -163,16 +171,27 @@ ${html}
     author: { '@type': 'Organization', name: 'MangaGreen', url: SITE },
     publisher: { '@type': 'Organization', name: 'MangaGreen', url: SITE },
   }
+  // Версия на другом языке (поле alternate: slug второй статьи) — для hreflang в обе стороны.
+  const other = posts.find((p) => p.meta.slug === meta.alternate || p.meta.alternate === meta.slug)
+  const alternates = other
+    ? [{ lang: meta.lang, url }, { lang: other.meta.lang, url: `${SITE}/blog/${other.meta.slug}` }]
+    : []
   mkdirSync(join(OUT, meta.slug), { recursive: true })
-  writeFileSync(join(OUT, meta.slug, 'index.html'), page({ lang: meta.lang, title: meta.title, description: meta.description, canonical: url, body, ogType: 'article', ogImage: cover, jsonLd }))
+  writeFileSync(join(OUT, meta.slug, 'index.html'), page({ lang: meta.lang, title: meta.title, description: meta.description, canonical: url, body, ogType: 'article', ogImage: cover, jsonLd, alternates }))
 }
+
+const card = ({ meta }) => `<li><a class="card" href="/blog/${meta.slug}"><h2>${esc(meta.h1)}</h2><p>${esc(meta.lead || meta.description)}</p><time datetime="${meta.date}">${meta.date}</time></a></li>`
 
 const listBody = `<main>
 <h1>MangaGreen blog</h1>
 <p class="lead">Guides to reading manga, manhwa and comics, and to publishing your own.</p>
 <ul class="list">
-${posts.map(({ meta }) => `<li><a class="card" href="/blog/${meta.slug}"><h2>${esc(meta.h1)}</h2><p>${esc(meta.lead || meta.description)}</p><time datetime="${meta.date}">${meta.date}</time></a></li>`).join('\n')}
+${posts.filter((p) => p.meta.lang === 'en').map(card).join('\n')}
 </ul>
+${posts.some((p) => p.meta.lang === 'ru') ? `<h2 lang="ru">${L('ru').ruTitle}</h2>
+<ul class="list" lang="ru">
+${posts.filter((p) => p.meta.lang === 'ru').map(card).join('\n')}
+</ul>` : ''}
 </main>`
 mkdirSync(OUT, { recursive: true })
 writeFileSync(

@@ -9,18 +9,23 @@ interface Post {
   title: string
   lead?: string
   date: string
+  lang?: string
 }
 
 /** Три свежие статьи блога на главной. Список создаёт scripts/build-blog.mjs (posts.json); нет файла или статей — блок не показывается. */
 export default function LatestArticles() {
-  const { t } = useTranslation()
-  const [posts, setPosts] = useState<Post[]>([])
+  const { t, i18n } = useTranslation()
+  const [all, setAll] = useState<Post[]>([])
+  // Статьи на языке интерфейса (русский или английский); если на нём пусто, показываем английские.
+  const wanted = (i18n.resolvedLanguage ?? i18n.language) === 'ru' ? 'ru' : 'en'
+  const matching = all.filter((p) => (p.lang ?? 'en') === wanted)
+  const posts = (matching.length > 0 ? matching : all.filter((p) => (p.lang ?? 'en') === 'en')).slice(0, 3)
 
   useEffect(() => {
     if (!BLOG_ENABLED) return
     fetch('/blog/posts.json')
       .then((r) => (r.ok && (r.headers.get('content-type') ?? '').includes('json') ? r.json() : []))
-      .then((list: Post[]) => setPosts(Array.isArray(list) ? list.filter((p) => p.title).slice(0, 3) : []))
+      .then((list: Post[]) => setAll(Array.isArray(list) ? list.filter((p) => p.title) : []))
       .catch(() => {})
   }, [])
 
