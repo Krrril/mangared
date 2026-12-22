@@ -454,7 +454,20 @@
     "adminPreviewBanner": "관리자 미리보기 — 이 작품은 “{{status}}” 상태라 일반 독자에게는 보이지 않아요.",
     "deleteMangaConfirm": "“{{title}}” 작품을 {{count}}개 화와 함께 삭제할까요? 되돌릴 수 없어요.",
     "deleteChapterConfirm": "{{number}}화를 삭제할까요? 되돌릴 수 없어요.",
-    "tabComments": "댓글"
+    "tabComments": "댓글",
+    "votes": "{{count}}표",
+    "noVotes": "아직 평가 없음",
+    "rate": "평가하기",
+    "similar": "비슷한 작품",
+    "tabAbout": "작품 정보",
+    "infoAuthor": "작가",
+    "infoType": "유형",
+    "infoAge": "연령",
+    "infoLanguages": "언어",
+    "infoGenres": "장르",
+    "searchChapters": "챕터 검색",
+    "sortNewest": "최신순",
+    "sortOldest": "오래된순"
   },
   "admin": {
     "menuItem": "관리자 패널",
@@ -822,7 +835,9 @@
     "previousPage": "이전 페이지",
     "nextPage": "다음 페이지",
     "viewDetails": "자세히 보기",
-    "mainNav": "메인 메뉴"
+    "mainNav": "메인 메뉴",
+    "like": "좋아요",
+    "dislike": "싫어요"
   },
   "legal": {
     "terms": {
@@ -952,5 +967,25 @@
     "title": "작가",
     "intro": "MangaGreen에 작품을 게시한 모든 작가입니다. 프로필을 열어 작품을 읽고 팔로우하세요.",
     "empty": "게시된 작품이 있는 작가가 아직 없습니다"
+  },
+  "level": {
+    "title": "독자 레벨",
+    "levelN": "레벨 {{level}}",
+    "xp": "{{current}} / {{next}} 포인트",
+    "read": "읽음",
+    "comments": "댓글",
+    "favorites": "즐겨찾기",
+    "reactions": "평가",
+    "achievements": "업적",
+    "ach": {
+      "first_read": "첫 독서",
+      "reader_10": "독자: 10작품",
+      "reader_50": "책벌레: 50작품",
+      "first_comment": "첫 댓글",
+      "commenter_25": "수다쟁이: 댓글 25개",
+      "collector_5": "컬렉션: 즐겨찾기 5개",
+      "collector_25": "수집가: 즐겨찾기 25개",
+      "critic_10": "비평가: 평가 10개"
+    }
   }
 }

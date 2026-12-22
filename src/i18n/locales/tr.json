@@ -454,7 +454,20 @@
     "adminPreviewBanner": "Yönetici önizlemesi — bu eserin durumu “{{status}}” ve normal okuyucular tarafından görünmüyor.",
     "deleteMangaConfirm": "“{{title}}” eseri tüm {{count}} bölümüyle birlikte silinsin mi? Bu işlem geri alınamaz.",
     "deleteChapterConfirm": "{{number}}. bölüm silinsin mi? Bu işlem geri alınamaz.",
-    "tabComments": "Yorumlar"
+    "tabComments": "Yorumlar",
+    "votes": "{{count}} oy",
+    "noVotes": "Henüz oy yok",
+    "rate": "Oyla",
+    "similar": "Benzerleri",
+    "tabAbout": "Hakkında",
+    "infoAuthor": "Yazar",
+    "infoType": "Tür",
+    "infoAge": "Yaş",
+    "infoLanguages": "Diller",
+    "infoGenres": "Türler",
+    "searchChapters": "Bölüm ara",
+    "sortNewest": "Önce yeniler",
+    "sortOldest": "Önce eskiler"
   },
   "admin": {
     "menuItem": "Yönetici paneli",
@@ -822,7 +835,9 @@
     "previousPage": "Önceki sayfa",
     "nextPage": "Sonraki sayfa",
     "viewDetails": "Ayrıntıları gör",
-    "mainNav": "Ana menü"
+    "mainNav": "Ana menü",
+    "like": "Beğen",
+    "dislike": "Beğenme"
   },
   "legal": {
     "terms": {
@@ -952,5 +967,25 @@
     "title": "Yazarlar",
     "intro": "Eserlerini MangaGreen’de yayınlayan herkes. Eserlerini okumak ve takip etmek için profili açın.",
     "empty": "Henüz yayınlanmış eseri olan yazar yok"
+  },
+  "level": {
+    "title": "Okuyucu seviyesi",
+    "levelN": "Seviye {{level}}",
+    "xp": "{{current}} / {{next}} puan",
+    "read": "okundu",
+    "comments": "yorum",
+    "favorites": "favori",
+    "reactions": "değerlendirme",
+    "achievements": "Başarımlar",
+    "ach": {
+      "first_read": "İlk okuma",
+      "reader_10": "Okuyucu: 10 eser",
+      "reader_50": "Kitap kurdu: 50 eser",
+      "first_comment": "İlk yorum",
+      "commenter_25": "Sohbetçi: 25 yorum",
+      "collector_5": "Koleksiyon: 5 favori",
+      "collector_25": "Koleksiyoncu: 25 favori",
+      "critic_10": "Eleştirmen: 10 değerlendirme"
+    }
   }
 }

@@ -454,7 +454,20 @@
     "adminPreviewBanner": "管理者プレビュー — この作品のステータスは「{{status}}」で、一般の読者には表示されません。",
     "deleteMangaConfirm": "「{{title}}」を全{{count}}話ごと削除しますか？この操作は取り消せません。",
     "deleteChapterConfirm": "第{{number}}話を削除しますか？この操作は取り消せません。",
-    "tabComments": "コメント"
+    "tabComments": "コメント",
+    "votes": "{{count}}票",
+    "noVotes": "まだ評価なし",
+    "rate": "評価する",
+    "similar": "似た作品",
+    "tabAbout": "作品情報",
+    "infoAuthor": "作者",
+    "infoType": "タイプ",
+    "infoAge": "年齢区分",
+    "infoLanguages": "言語",
+    "infoGenres": "ジャンル",
+    "searchChapters": "話を検索",
+    "sortNewest": "新しい順",
+    "sortOldest": "古い順"
   },
   "admin": {
     "menuItem": "管理パネル",
@@ -822,7 +835,9 @@
     "previousPage": "前のページ",
     "nextPage": "次のページ",
     "viewDetails": "詳細を見る",
-    "mainNav": "メインメニュー"
+    "mainNav": "メインメニュー",
+    "like": "好き",
+    "dislike": "好きじゃない"
   },
   "legal": {
     "terms": {
@@ -952,5 +967,25 @@
     "title": "作者",
     "intro": "MangaGreen に作品を公開しているすべての作者です。プロフィールから作品を読んだりフォローしたりできます。",
     "empty": "作品を公開している作者はまだいません"
+  },
+  "level": {
+    "title": "読者レベル",
+    "levelN": "レベル {{level}}",
+    "xp": "{{current}} / {{next}} ポイント",
+    "read": "既読",
+    "comments": "コメント",
+    "favorites": "お気に入り",
+    "reactions": "評価",
+    "achievements": "実績",
+    "ach": {
+      "first_read": "初めての読書",
+      "reader_10": "読者：10作品",
+      "reader_50": "本の虫：50作品",
+      "first_comment": "初コメント",
+      "commenter_25": "おしゃべり：25コメント",
+      "collector_5": "コレクション：お気に入り5件",
+      "collector_25": "コレクター：お気に入り25件",
+      "critic_10": "評論家：評価10件"
+    }
   }
 }

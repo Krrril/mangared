@@ -573,7 +573,20 @@
     "adminPreviewBanner": "Admin preview — this title has the status “{{status}}” and isn't visible to regular readers.",
     "deleteMangaConfirm": "Delete “{{title}}” together with all {{count}} chapters? This can't be undone.",
     "deleteChapterConfirm": "Delete chapter {{number}}? This can't be undone.",
-    "tabComments": "Comments"
+    "tabComments": "Comments",
+    "votes": "{{count}} votes",
+    "noVotes": "No votes yet",
+    "rate": "Rate",
+    "similar": "Similar",
+    "tabAbout": "About",
+    "infoAuthor": "Author",
+    "infoType": "Type",
+    "infoAge": "Age rating",
+    "infoLanguages": "Languages",
+    "infoGenres": "Genres",
+    "searchChapters": "Search chapters",
+    "sortNewest": "Newest first",
+    "sortOldest": "Oldest first"
   },
   "admin": {
     "menuItem": "Admin panel",
@@ -886,7 +899,9 @@
     "previousPage": "Previous page",
     "nextPage": "Next page",
     "viewDetails": "View details",
-    "mainNav": "Main menu"
+    "mainNav": "Main menu",
+    "like": "Like",
+    "dislike": "Dislike"
   },
   "legal": {
     "terms": {
@@ -1016,5 +1031,25 @@
     "title": "Authors",
     "intro": "Everyone who has published their work on MangaGreen. Open a profile to read their work and follow them.",
     "empty": "No authors with published works yet"
+  },
+  "level": {
+    "title": "Reader level",
+    "levelN": "Level {{level}}",
+    "xp": "{{current}} / {{next}} points",
+    "read": "read",
+    "comments": "comments",
+    "favorites": "favorites",
+    "reactions": "ratings",
+    "achievements": "Achievements",
+    "ach": {
+      "first_read": "First read",
+      "reader_10": "Reader: 10 titles",
+      "reader_50": "Bookworm: 50 titles",
+      "first_comment": "First comment",
+      "commenter_25": "Talker: 25 comments",
+      "collector_5": "Collection: 5 favorites",
+      "collector_25": "Collector: 25 favorites",
+      "critic_10": "Critic: 10 ratings"
+    }
   }
 }

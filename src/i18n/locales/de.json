@@ -454,7 +454,20 @@
     "adminPreviewBanner": "Admin-Vorschau – dieser Titel hat den Status „{{status}}“ und ist für normale Leser nicht sichtbar.",
     "deleteMangaConfirm": "„{{title}}“ samt allen {{count}} Kapiteln löschen? Das kann nicht rückgängig gemacht werden.",
     "deleteChapterConfirm": "Kapitel {{number}} löschen? Das kann nicht rückgängig gemacht werden.",
-    "tabComments": "Kommentare"
+    "tabComments": "Kommentare",
+    "votes": "{{count}} Stimmen",
+    "noVotes": "Noch keine Bewertungen",
+    "rate": "Bewerten",
+    "similar": "Ähnliches",
+    "tabAbout": "Info",
+    "infoAuthor": "Autor",
+    "infoType": "Typ",
+    "infoAge": "Altersfreigabe",
+    "infoLanguages": "Sprachen",
+    "infoGenres": "Genres",
+    "searchChapters": "Kapitel suchen",
+    "sortNewest": "Neueste zuerst",
+    "sortOldest": "Älteste zuerst"
   },
   "admin": {
     "menuItem": "Admin-Bereich",
@@ -822,7 +835,9 @@
     "previousPage": "Vorherige Seite",
     "nextPage": "Nächste Seite",
     "viewDetails": "Details ansehen",
-    "mainNav": "Hauptmenü"
+    "mainNav": "Hauptmenü",
+    "like": "Gefällt mir",
+    "dislike": "Gefällt mir nicht"
   },
   "legal": {
     "terms": {
@@ -952,5 +967,25 @@
     "title": "Autoren",
     "intro": "Alle, die ihre Werke auf MangaGreen veröffentlicht haben. Öffne ein Profil, um die Werke zu lesen und zu folgen.",
     "empty": "Noch keine Autoren mit veröffentlichten Werken"
+  },
+  "level": {
+    "title": "Leserlevel",
+    "levelN": "Level {{level}}",
+    "xp": "{{current}} / {{next}} Punkte",
+    "read": "gelesen",
+    "comments": "Kommentare",
+    "favorites": "Favoriten",
+    "reactions": "Bewertungen",
+    "achievements": "Erfolge",
+    "ach": {
+      "first_read": "Erstes Lesen",
+      "reader_10": "Leser: 10 Titel",
+      "reader_50": "Bücherwurm: 50 Titel",
+      "first_comment": "Erster Kommentar",
+      "commenter_25": "Plauderer: 25 Kommentare",
+      "collector_5": "Sammlung: 5 Favoriten",
+      "collector_25": "Sammler: 25 Favoriten",
+      "critic_10": "Kritiker: 10 Bewertungen"
+    }
   }
 }

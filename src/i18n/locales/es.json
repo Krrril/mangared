@@ -454,7 +454,20 @@
     "adminPreviewBanner": "Vista previa de administrador: esta obra tiene el estado “{{status}}” y los lectores normales no pueden verla.",
     "deleteMangaConfirm": "¿Eliminar “{{title}}” junto con sus {{count}} capítulos? Esta acción no se puede deshacer.",
     "deleteChapterConfirm": "¿Eliminar el capítulo {{number}}? Esta acción no se puede deshacer.",
-    "tabComments": "Comentarios"
+    "tabComments": "Comentarios",
+    "votes": "{{count}} votos",
+    "noVotes": "Aún sin votos",
+    "rate": "Valorar",
+    "similar": "Similares",
+    "tabAbout": "Acerca de",
+    "infoAuthor": "Autor",
+    "infoType": "Tipo",
+    "infoAge": "Edad",
+    "infoLanguages": "Idiomas",
+    "infoGenres": "Géneros",
+    "searchChapters": "Buscar capítulos",
+    "sortNewest": "Más nuevos primero",
+    "sortOldest": "Más antiguos primero"
   },
   "admin": {
     "menuItem": "Panel de administración",
@@ -822,7 +835,9 @@
     "previousPage": "Página anterior",
     "nextPage": "Página siguiente",
     "viewDetails": "Ver detalles",
-    "mainNav": "Menú principal"
+    "mainNav": "Menú principal",
+    "like": "Me gusta",
+    "dislike": "No me gusta"
   },
   "legal": {
     "terms": {
@@ -952,5 +967,25 @@
     "title": "Autores",
     "intro": "Todos los que han publicado su obra en MangaGreen. Abre un perfil para leer sus obras y seguirlos.",
     "empty": "Aún no hay autores con obras publicadas"
+  },
+  "level": {
+    "title": "Nivel de lector",
+    "levelN": "Nivel {{level}}",
+    "xp": "{{current}} / {{next}} puntos",
+    "read": "leídos",
+    "comments": "comentarios",
+    "favorites": "favoritos",
+    "reactions": "valoraciones",
+    "achievements": "Logros",
+    "ach": {
+      "first_read": "Primera lectura",
+      "reader_10": "Lector: 10 títulos",
+      "reader_50": "Ratón de biblioteca: 50 títulos",
+      "first_comment": "Primer comentario",
+      "commenter_25": "Conversador: 25 comentarios",
+      "collector_5": "Colección: 5 favoritos",
+      "collector_25": "Coleccionista: 25 favoritos",
+      "critic_10": "Crítico: 10 valoraciones"
+    }
   }
 }

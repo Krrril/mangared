@@ -454,7 +454,20 @@
     "adminPreviewBanner": "管理员预览 — 这部作品当前状态为“{{status}}”，普通读者看不到。",
     "deleteMangaConfirm": "确定删除“{{title}}”及其全部 {{count}} 话吗？此操作无法撤销。",
     "deleteChapterConfirm": "确定删除第{{number}}话吗？此操作无法撤销。",
-    "tabComments": "评论"
+    "tabComments": "评论",
+    "votes": "{{count}} 票",
+    "noVotes": "暂无评分",
+    "rate": "评分",
+    "similar": "相似作品",
+    "tabAbout": "作品信息",
+    "infoAuthor": "作者",
+    "infoType": "类型",
+    "infoAge": "年龄分级",
+    "infoLanguages": "语言",
+    "infoGenres": "类型标签",
+    "searchChapters": "搜索章节",
+    "sortNewest": "最新优先",
+    "sortOldest": "最早优先"
   },
   "admin": {
     "menuItem": "管理面板",
@@ -822,7 +835,9 @@
     "previousPage": "上一页",
     "nextPage": "下一页",
     "viewDetails": "查看详情",
-    "mainNav": "主菜单"
+    "mainNav": "主菜单",
+    "like": "喜欢",
+    "dislike": "不喜欢"
   },
   "legal": {
     "terms": {
@@ -952,5 +967,25 @@
     "title": "作者",
     "intro": "所有在 MangaGreen 发布作品的作者。打开作者主页即可阅读作品并关注。",
     "empty": "暂时还没有发布作品的作者"
+  },
+  "level": {
+    "title": "读者等级",
+    "levelN": "等级 {{level}}",
+    "xp": "{{current}} / {{next}} 点",
+    "read": "已读",
+    "comments": "评论",
+    "favorites": "收藏",
+    "reactions": "评分",
+    "achievements": "成就",
+    "ach": {
+      "first_read": "初次阅读",
+      "reader_10": "读者：10部",
+      "reader_50": "书虫：50部",
+      "first_comment": "第一条评论",
+      "commenter_25": "话痨：25条评论",
+      "collector_5": "收藏：5部",
+      "collector_25": "收藏家：25部",
+      "critic_10": "评论家：10次评分"
+    }
   }
 }

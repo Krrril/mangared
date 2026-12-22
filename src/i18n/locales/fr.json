@@ -454,7 +454,20 @@
     "adminPreviewBanner": "Aperçu administrateur : cette œuvre a le statut « {{status}} » et n'est pas visible par les lecteurs.",
     "deleteMangaConfirm": "Supprimer « {{title}} » avec ses {{count}} chapitres ? Cette action est irréversible.",
     "deleteChapterConfirm": "Supprimer le chapitre {{number}} ? Cette action est irréversible.",
-    "tabComments": "Commentaires"
+    "tabComments": "Commentaires",
+    "votes": "{{count}} votes",
+    "noVotes": "Pas encore de votes",
+    "rate": "Noter",
+    "similar": "Similaires",
+    "tabAbout": "À propos",
+    "infoAuthor": "Auteur",
+    "infoType": "Type",
+    "infoAge": "Âge",
+    "infoLanguages": "Langues",
+    "infoGenres": "Genres",
+    "searchChapters": "Rechercher un chapitre",
+    "sortNewest": "Plus récents d'abord",
+    "sortOldest": "Plus anciens d'abord"
   },
   "admin": {
     "menuItem": "Panneau d'administration",
@@ -822,7 +835,9 @@
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
     "viewDetails": "Voir les détails",
-    "mainNav": "Menu principal"
+    "mainNav": "Menu principal",
+    "like": "J'aime",
+    "dislike": "Je n'aime pas"
   },
   "legal": {
     "terms": {
@@ -952,5 +967,25 @@
     "title": "Auteurs",
     "intro": "Tous ceux qui ont publié leurs œuvres sur MangaGreen. Ouvrez un profil pour les lire et les suivre.",
     "empty": "Aucun auteur avec des œuvres publiées pour le moment"
+  },
+  "level": {
+    "title": "Niveau de lecteur",
+    "levelN": "Niveau {{level}}",
+    "xp": "{{current}} / {{next}} points",
+    "read": "lus",
+    "comments": "commentaires",
+    "favorites": "favoris",
+    "reactions": "notes",
+    "achievements": "Succès",
+    "ach": {
+      "first_read": "Première lecture",
+      "reader_10": "Lecteur : 10 titres",
+      "reader_50": "Rat de bibliothèque : 50 titres",
+      "first_comment": "Premier commentaire",
+      "commenter_25": "Bavard : 25 commentaires",
+      "collector_5": "Collection : 5 favoris",
+      "collector_25": "Collectionneur : 25 favoris",
+      "critic_10": "Critique : 10 notes"
+    }
   }
 }
