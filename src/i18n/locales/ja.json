@@ -997,5 +997,10 @@
     "newChapterHint": "作品を選んでページをアップロード",
     "profile": "作者プロフィール",
     "profileHint": "リンク、自己紹介、フォロワー"
+  },
+  "articles": {
+    "howToPublish": "マンガやウェブコミックを無料で公開する方法",
+    "mangaVsManhwa": "日本のマンガ、韓国のマンファ、中国のマンファの違い",
+    "whereToStart": "マンガを読み始めるには"
   }
 }

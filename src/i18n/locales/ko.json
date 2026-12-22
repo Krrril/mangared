@@ -997,5 +997,10 @@
     "newChapterHint": "작품을 선택하고 페이지를 업로드하세요",
     "profile": "작가 프로필",
     "profileHint": "링크, 소개, 팔로워"
+  },
+  "articles": {
+    "howToPublish": "만화나 웹코믹을 무료로 게시하는 방법",
+    "mangaVsManhwa": "일본 만화, 한국 웹툰, 중국 만화의 차이",
+    "whereToStart": "만화 읽기, 어디서 시작할까"
   }
 }

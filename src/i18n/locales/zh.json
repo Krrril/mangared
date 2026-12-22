@@ -997,5 +997,10 @@
     "newChapterHint": "选择作品并上传页面",
     "profile": "作者主页",
     "profileHint": "链接、简介、关注者"
+  },
+  "articles": {
+    "howToPublish": "如何免费发布你的漫画或网络漫画",
+    "mangaVsManhwa": "日漫、韩漫、国漫有什么区别",
+    "whereToStart": "从哪里开始读漫画"
   }
 }

@@ -997,5 +997,10 @@
     "newChapterHint": "Bir eser seçip sayfaları yükleyin",
     "profile": "Yazar profili",
     "profileHint": "Bağlantılar, biyografi, takipçiler"
+  },
+  "articles": {
+    "howToPublish": "Manganızı veya webcomic’inizi ücretsiz nasıl yayınlarsınız",
+    "mangaVsManhwa": "Manga, manhwa ve manhua: farkları nedir",
+    "whereToStart": "Manga okumaya nereden başlanır"
   }
 }

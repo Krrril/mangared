@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, Loader2, SearchX, SlidersHorizontal } from 'lucide-
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import SeoHead from '../../components/SeoHead'
+import ArticleLink from '../../components/ArticleLink'
 import CatalogCard, { type CatalogItem } from '../../components/CatalogCard'
 import { getCatalogPage } from '../../services/content'
 import type { Title } from '../../services/content'
@@ -226,6 +227,7 @@ function Catalog({ type }: { type: TypeTab }) {
       />
       <h1 className={styles.heading}>{type === 'all' ? t('catalog.title') : t(`seo.catalogType.${type}.h1`)}</h1>
       {type !== 'all' && <p className={styles.intro}>{t(`seo.catalogType.${type}.intro`)}</p>}
+      {type !== 'all' && <ArticleLink slug="manga-vs-manhwa-vs-manhua" />}
 
       <div className={styles.controls}>
         <label className={styles.sortWrap}>

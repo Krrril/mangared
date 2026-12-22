@@ -1061,5 +1061,10 @@
     "newChapterHint": "Pick a work and upload pages",
     "profile": "Author profile",
     "profileHint": "Links, bio, followers"
+  },
+  "articles": {
+    "howToPublish": "How to publish your manga or webcomic for free",
+    "mangaVsManhwa": "Manga, manhwa and manhua: what is the difference",
+    "whereToStart": "Where to start reading manga"
   }
 }

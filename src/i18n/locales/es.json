@@ -997,5 +997,10 @@
     "newChapterHint": "Elige una obra y sube las páginas",
     "profile": "Perfil de autor",
     "profileHint": "Enlaces, biografía, seguidores"
+  },
+  "articles": {
+    "howToPublish": "Cómo publicar tu manga o webcómic gratis",
+    "mangaVsManhwa": "Manga, manhwa y manhua: en qué se diferencian",
+    "whereToStart": "Por dónde empezar a leer manga"
   }
 }
