@@ -659,7 +659,7 @@ originalsRouter.post('/mine/:id/chapters/:chapterId/languages', requireAuth, asy
     return
   }
   if (parsed.data.language === manga.primaryLanguage) {
-    res.status(409).json({ error: 'Это основной язык тайтла — его версия главы уже есть' })
+    res.status(409).json({ error: 'Это основной язык тайтла, его версия главы уже есть' })
     return
   }
   if (chapter.translations.some((t) => t.language === parsed.data.language)) {

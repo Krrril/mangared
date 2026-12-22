@@ -235,10 +235,10 @@ async function sendChapterGroup(mangaId: string, chapters: { id: string; number:
       ? `${t.chapterWord} ${nums[0]}`
       : sorted.length <= 5
         ? `${t.chaptersWord} ${nums.join(', ')}`
-        : `${t.chaptersWord} ${nums[0]}–${nums[nums.length - 1]} (${sorted.length})`
+        : `${t.chaptersWord} ${nums[0]}-${nums[nums.length - 1]} (${sorted.length})`
     const text = [
       `<b>${many ? t.newChapters : t.newChapter}</b>`,
-      `<a href="${escapeHtml(url)}">${escapeHtml(manga.title)}</a> — ${escapeHtml(label)}`,
+      `<a href="${escapeHtml(url)}">${escapeHtml(manga.title)}</a>: ${escapeHtml(label)}`,
       `${t.author}: ${escapeHtml(manga.author.displayName)}`,
     ].join('\n')
     const result = await sendMessage(text)

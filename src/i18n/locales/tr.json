@@ -4,23 +4,23 @@
   },
   "seo": {
     "home": {
-      "title": "MangaGreen — Okumak ya da Yayınlamak için Manga ve Manhwa",
+      "title": "MangaGreen | Okumak ya da Yayınlamak için Manga ve Manhwa",
       "description": "Manga ve manhwayı ücretsiz oku, ya da kendi eserini burada yayınevi ve gereksiz formaliteler olmadan yayınla. MangaGreen'de başka hiçbir yerde bulamayacağın özgün çizgi romanlar zaten var."
     },
     "titlePage": {
-      "titleTemplate": "{{name}} Ücretsiz Oku — MangaGreen",
-      "descriptionTemplate": "{{name}} ({{genre}}) MangaGreen'de ücretsiz okuyun — tüm bölümler, kayıt gerektirmez."
+      "titleTemplate": "{{name}} Ücretsiz Oku | MangaGreen",
+      "descriptionTemplate": "{{name}} ({{genre}}) MangaGreen'de ücretsiz okuyun, tüm bölümler, kayıt gerektirmez."
     },
     "authorPage": {
-      "titleTemplate": "{{name}} (@{{username}}) — MangaGreen'de Yazar",
+      "titleTemplate": "{{name}} (@{{username}}): MangaGreen'de Yazar",
       "descriptionTemplate": "{{name}} kişisinin özgün eserlerini MangaGreen'de ücretsiz okuyun, yeni bölümleri kaçırmamak için takip edin."
     },
     "search": {
-      "title": "Manga, Manhwa ve Çizgi Roman Ara — MangaGreen",
+      "title": "Manga, Manhwa ve Çizgi Roman Ara | MangaGreen",
       "description": "MangaGreen'de binlerce manga, manhwa ve çizgi roman başlığını isim, tür veya yazara göre arayın."
     },
     "catalog": {
-      "title": "Manga, Manhwa ve Çizgi Roman Kataloğu — MangaGreen",
+      "title": "Manga, Manhwa ve Çizgi Roman Kataloğu | MangaGreen",
       "description": "MangaGreen kataloğuna göz at: önce yazarlarımızın orijinal eserleri, ardından binlerce manga, manhwa ve çizgi roman. Popülerliğe, puana veya tarihe göre sırala, türe göre filtrele."
     }
   },
@@ -45,7 +45,7 @@
   },
   "premium": {
     "badge": "Premium",
-    "tryOnHint": "Deneyin — görünümünüzü kaydetmek için Premium'a geçin.",
+    "tryOnHint": "Deneyin: görünümünüzü kaydetmek için Premium'a geçin.",
     "learnMore": "Daha fazla bilgi",
     "frame": "Avatar çerçevesi",
     "none": "Yok",
@@ -108,9 +108,9 @@
     "title": "Profil ayarları",
     "lead": "Burada kullanıcı adınızı (@kullaniciadi) ve adınızı değiştirirsiniz. Bunlar farklı şeylerdir: kullanıcı adı profil adresinizin parçasıdır, ad ise insanların gördüğü addır.",
     "errors": {
-      "invalid_username": "Kullanıcı adı: {{min}}–{{max}} karakter — Latin harfleri, rakamlar ve “_”.",
+      "invalid_username": "Kullanıcı adı: {{min}}-{{max}} karakter. Latin harfleri, rakamlar ve “_”.",
       "username_unavailable": "Bu kullanıcı adı kullanılamıyor. Lütfen başka birini seçin.",
-      "invalid_name": "Ad: {{min}}–{{max}} karakter, bağlantı veya özel karakter olmadan.",
+      "invalid_name": "Ad: {{min}}-{{max}} karakter, bağlantı veya özel karakter olmadan.",
       "name_unavailable": "Bu ad kullanılamıyor. Lütfen başka birini seçin.",
       "cooldown": "Çok erken. Bir sonraki değişiklik {{date}} tarihinde mümkün.",
       "rate_limited": "Çok fazla deneme. Biraz bekleyip tekrar deneyin.",
@@ -120,17 +120,17 @@
       "title": "Kullanıcı adı (@kullaniciadi)",
       "about": "Kullanıcı adınız profil adresinizin parçasıdır: mangagreen.com/author/{{username}}. İnsanlar sizi @ ile böyle bulur.",
       "current": "Şu an: @{{username}}",
-      "none": "Henüz bir kullanıcı adınız yok — aşağıdan belirleyin.",
+      "none": "Henüz bir kullanıcı adınız yok, aşağıdan belirleyin.",
       "openProfile": "Profili aç",
       "label": "Yeni kullanıcı adı",
-      "rules": "Latin harfleri, rakamlar ve “_”, {{min}}–{{max}} karakter.",
+      "rules": "Latin harfleri, rakamlar ve “_”, {{min}}-{{max}} karakter.",
       "firstFree": "İlk değişiklik beklemesizdir; sonrasında {{days}} günde bir.",
       "cooldownRule": "Kullanıcı adını {{days}} günde bir değiştirebilirsiniz.",
       "locked": "Kullanıcı adını {{days}} günde bir değiştirebilirsiniz. Bir sonraki değişiklik {{date}} tarihinde mümkün.",
       "checking": "Kontrol ediliyor…",
       "available": "Kullanıcı adı müsait",
       "same": "Bu şu anki kullanıcı adınız",
-      "invalid": "Yalnızca Latin harfleri, rakamlar ve “_”, {{min}}–{{max}} karakter",
+      "invalid": "Yalnızca Latin harfleri, rakamlar ve “_”, {{min}}-{{max}} karakter",
       "unavailable": "Bu kullanıcı adı kullanılamıyor",
       "save": "Kullanıcı adını değiştir",
       "saved": "Kullanıcı adı değişti: @{{username}}"
@@ -145,15 +145,15 @@
     },
     "name": {
       "title": "Ad",
-      "about": "Adınızı herkes görür: yorumlarda, kartlarda, yazar aramasında ve bildirimlerde. Aynı ad Originals’ta yazar adı olarak da gösterilir — ayrı bir “yazar adı” yoktur.",
+      "about": "Adınızı herkes görür: yorumlarda, kartlarda, yazar aramasında ve bildirimlerde. Aynı ad Originals’ta yazar adı olarak da gösterilir, ayrı bir “yazar adı” yoktur.",
       "label": "Adınız",
-      "rules": "{{min}}–{{max}} karakter, bağlantı olmadan. {{days}} günde bir değiştirilebilir.",
+      "rules": "{{min}}-{{max}} karakter, bağlantı olmadan. {{days}} günde bir değiştirilebilir.",
       "nextChange": "Bir sonraki değişiklik {{date}} tarihinde mümkün.",
       "save": "Adı kaydet",
       "saved": "Ad güncellendi"
     },
     "nickPrompt": {
-      "text": "Kendi @kullaniciadinizi seçin. Size otomatik olarak @{{username}} verildi — değiştirebilirsiniz.",
+      "text": "Kendi @kullaniciadinizi seçin. Size otomatik olarak @{{username}} verildi, değiştirebilirsiniz.",
       "action": "Kullanıcı adı seç",
       "dismiss": "İpucunu kapat"
     }
@@ -164,7 +164,7 @@
     "similar": "Benzer",
     "readExternal": "Resmi sitede oku",
     "chapterMissingSingle": "Bölüm 1 bu çeviri için MangaDex'te mevcut değil",
-    "chaptersMissingRange": "1–{{to}} arası bölümler bu çeviri için MangaDex'te mevcut değil",
+    "chaptersMissingRange": "1-{{to}} arası bölümler bu çeviri için MangaDex'te mevcut değil",
     "mirrorsLabel": "Bağlantı açılmadıysa şunu deneyin:",
     "noChaptersInLanguage": "Bu dilde MangaDex'te mevcut değil",
     "viewOnMangadex": "MangaDex'te görüntüle",
@@ -179,16 +179,16 @@
     "prevChapter": "Önceki bölüm",
     "nextChapter": "Sonraki bölüm",
     "chapterEnd": "Bölüm {{number}} bitti",
-    "chapterSkipped": "Bölüm {{skipped}} atlandı — sıradaki bölüm {{next}}",
+    "chapterSkipped": "Bölüm {{skipped}} atlandı, sıradaki bölüm {{next}}",
     "readNextChapter": "Bölüm {{number}} oku",
     "lastChapterNotice": "Bu mevcut son bölüm",
     "backToTitle": "Başlığa dön",
     "backToPrevChapter": "Bölüm {{number}}",
-    "pageLoadFailed": "Sayfa yüklenemedi — tekrar denemek için dokun",
+    "pageLoadFailed": "Sayfa yüklenemedi: tekrar denemek için dokun",
     "pagesLoadFailed": "Bu bölümün sayfaları yüklenemedi",
     "retry": "Tekrar dene",
     "loadingPages": "Sayfalar yükleniyor...",
-    "externalChapterNotice": "Bu bölüm lisanslı ve MangaDex dışında barındırılıyor — yalnızca hak sahibinin sitesinde açılabilir.",
+    "externalChapterNotice": "Bu bölüm lisanslı ve MangaDex dışında barındırılıyor, yalnızca hak sahibinin sitesinde açılabilir.",
     "deletePageConfirm": "{{number}}. sayfa silinsin mi? Bu işlem geri alınamaz.",
     "deletePageFailed": "Sayfa silinemedi",
     "deletePageTooltip": "Bu sayfayı sil (yönetici)",
@@ -215,10 +215,10 @@
     "allGenres": "Tüm türler",
     "allRatingsOriginals": "Yaş sınırı (Orijinaller)",
     "mangadexSection": "MangaDex kataloğundan",
-    "originalsSection": "Orijinaller — yazarlarımızdan"
+    "originalsSection": "Orijinaller: yazarlarımızdan"
   },
   "library": {
-    "empty": "Burada henüz bir şey yok — bir şey okumaya başla, burada görünecek",
+    "empty": "Burada henüz bir şey yok, bir şey okumaya başla, burada görünecek",
     "browse": "Ana sayfaya git"
   },
   "favorites": {
@@ -242,19 +242,19 @@
     "guest": "Misafir",
     "or": "veya",
     "continueWithApple": "Apple ile devam et",
-    "appleSoonHint": "Ücretli bir Apple Developer hesabı gerekiyor — daha sonra eklenecek",
+    "appleSoonHint": "Ücretli bir Apple Developer hesabı gerekiyor, daha sonra eklenecek",
     "soon": "yakında",
-    "wakingUp": "Sunucu uyanıyor — bu bir dakikaya kadar sürebilir…",
+    "wakingUp": "Sunucu uyanıyor: bu bir dakikaya kadar sürebilir…",
     "forgotPassword": "Şifrenizi mi unuttunuz?",
     "username": "Kullanıcı adı",
     "usernamePlaceholder": "kullaniciadi",
-    "usernameHint": "Harfler, rakamlar, alt çizgi, 3–20 karakter — sizi böyle bulurlar (@kullaniciadi). Daha sonra profil ayarlarından değiştirebilirsiniz",
+    "usernameHint": "Harfler, rakamlar, alt çizgi, 3-20 karakter, sizi böyle bulurlar (@kullaniciadi). Daha sonra profil ayarlarından değiştirebilirsiniz",
     "continueWithYandex": "Yandex ile devam et",
-    "yandexError": "Yandex ile giriş yapılamadı — lütfen tekrar deneyin."
+    "yandexError": "Yandex ile giriş yapılamadı, lütfen tekrar deneyin."
   },
   "forgotPassword": {
     "title": "Şifreyi sıfırla",
-    "description": "Kayıt olurken kullandığınız e-postayı girin — bir hesap varsa, şifre sıfırlama bağlantısını gönderelim.",
+    "description": "Kayıt olurken kullandığınız e-postayı girin, bir hesap varsa, şifre sıfırlama bağlantısını gönderelim.",
     "submit": "Bağlantıyı gönder",
     "sent": "Bu e-posta kayıtlıysa bağlantı gönderildi. Birkaç dakika içinde görmezseniz spam klasörünü kontrol edin.",
     "backToLogin": "Girişe dön"
@@ -263,8 +263,8 @@
     "title": "Yeni şifre",
     "newPassword": "Yeni şifre",
     "submit": "Şifreyi kaydet",
-    "success": "Şifre güncellendi — artık yeni şifrenizle giriş yapabilirsiniz.",
-    "invalidToken": "Bu bağlantı geçersiz veya süresi dolmuş — yenisini isteyin.",
+    "success": "Şifre güncellendi: artık yeni şifrenizle giriş yapabilirsiniz.",
+    "invalidToken": "Bu bağlantı geçersiz veya süresi dolmuş, yenisini isteyin.",
     "goToLogin": "Girişe git"
   },
   "cookies": {
@@ -277,13 +277,13 @@
     "readerHeading": "Yeni bölümler ve duyurular",
     "readerText": "Yeni bölümlerden ilk siz haberdar olun, Telegram kanalımıza katılın.",
     "homeHeading": "Telegram'da bizi takip edin",
-    "homeText": "Yeni bölümler, duyurular ve perde arkası — hepsi tek kanalda.",
+    "homeText": "Yeni bölümler, duyurular ve perde arkası, hepsi tek kanalda.",
     "button": "Katıl",
     "close": "Kapat"
   },
   "randomFeed": {
     "title": "Rastgele Seçki",
-    "subtitle": "Senin için seçildi — bir başlığı bir süreliğine gizlemek için sola kaydır ya da ✕'e dokun",
+    "subtitle": "Senin için seçildi, bir başlığı bir süreliğine gizlemek için sola kaydır ya da ✕'e dokun",
     "rollDice": "Zar at",
     "hide": "Gizle",
     "readFull": "Tamamını oku"
@@ -295,7 +295,7 @@
     "cta": "Eserini yayınla",
     "howItWorks": "Nasıl çalışır",
     "topbarCta": "Yayınla",
-    "authNotice": "Eserini yayınlamak için giriş yap veya kaydol — bir dakika sürer."
+    "authNotice": "Eserini yayınlamak için giriş yap veya kaydol, bir dakika sürer."
   },
   "creator": {
     "genericError": "Bir şeyler ters gitti, tekrar dene",
@@ -346,7 +346,7 @@
     "home": {
       "title": "Eserlerim",
       "newWork": "Yeni eser",
-      "empty": "Henüz bir şey yayınlamadın — ilk eserini oluştur",
+      "empty": "Henüz bir şey yayınlamadın, ilk eserini oluştur",
       "chaptersCount": "{{count}} bölüm"
     },
     "dashboard": {
@@ -373,15 +373,15 @@
       "pageCount": "{{count}} sayfa",
       "submitForReview": "İncelemeye gönder",
       "rejectedNotice": "Bu eser moderasyon tarafından reddedildi. Düzenleyip tekrar gönderebilirsin.",
-      "pendingNotice": "Bu eser moderasyon bekliyor — henüz katalogda görünmüyor.",
+      "pendingNotice": "Bu eser moderasyon bekliyor, henüz katalogda görünmüyor.",
       "removeDraft": "Bu formu kaldır",
       "deleteManga": "Bu eseri sil",
       "deleteConfirm": "Bu eser ve tüm bölümleri silinsin mi? Bu işlem geri alınamaz.",
       "editGenresRating": "Türleri ve yaş sınırını düzenle",
       "managePages": "Sayfaları yönet",
       "feedThumbnailLabel": "Akış küçük resmi",
-      "feedThumbnailHint": "Bu bölüm için profilindeki 'Son bölümler' akışında gösterilir — eserin kapağını başka hiçbir yerde değiştirmez. Varsayılan olarak bölümün ilk sayfası kullanılır.",
-      "managePagesHint": "Sayfaları değiştir, yeniden sırala, ekle veya kaldır — \"Kaydet\"e bastığında kaydedilir.",
+      "feedThumbnailHint": "Bu bölüm için profilindeki 'Son bölümler' akışında gösterilir, eserin kapağını başka hiçbir yerde değiştirmez. Varsayılan olarak bölümün ilk sayfası kullanılır.",
+      "managePagesHint": "Sayfaları değiştir, yeniden sırala, ekle veya kaldır, \"Kaydet\"e bastığında kaydedilir.",
       "proposeNewCover": "Yeni kapak öner",
       "coverPending": "Yeni kapak moderasyon onayı bekliyor.",
       "coverRejected": "Önerdiğiniz son kapak reddedildi. Başka bir tane yüklemeyi deneyebilirsiniz.",
@@ -452,7 +452,7 @@
     "notFound": "Başlık bulunamadı",
     "editButton": "Düzenle",
     "filterAllRatings": "Tüm yaş sınırları",
-    "adminPreviewBanner": "Yönetici önizlemesi — bu eserin durumu “{{status}}” ve normal okuyucular tarafından görünmüyor.",
+    "adminPreviewBanner": "Yönetici önizlemesi: bu eserin durumu “{{status}}” ve normal okuyucular tarafından görünmüyor.",
     "deleteMangaConfirm": "“{{title}}” eseri tüm {{count}} bölümüyle birlikte silinsin mi? Bu işlem geri alınamaz.",
     "deleteChapterConfirm": "{{number}}. bölüm silinsin mi? Bu işlem geri alınamaz.",
     "tabComments": "Yorumlar",
@@ -473,7 +473,7 @@
   "admin": {
     "menuItem": "Yönetici paneli",
     "title": "Yönetim",
-    "accessDenied": "Erişim reddedildi — bu sayfa yalnızca yöneticiler içindir.",
+    "accessDenied": "Erişim reddedildi: bu sayfa yalnızca yöneticiler içindir.",
     "tabUsers": "Kullanıcılar",
     "tabModeration": "Moderasyon",
     "tabContent": "İçerik",
@@ -553,7 +553,7 @@
     "errResolve": "İşlem tamamlanamadı",
     "errDelete": "Silinemedi",
     "byAuthorHandle": "yazar: {{name}} (@{{username}}) · {{type}} ·",
-    "ageRatingNotSet": "Yaş sınırı belirlenmemiş — onaylamadan önce veya sonra herkese açık eser sayfasından düzenle.",
+    "ageRatingNotSet": "Yaş sınırı belirlenmemiş, onaylamadan önce veya sonra herkese açık eser sayfasından düzenle.",
     "chaptersHeading": "Bölümler ({{count}})",
     "noChaptersYet": "Henüz bölüm yüklenmedi.",
     "pagesCount": "{{count}} sayfa",
@@ -586,9 +586,9 @@
     "suspiciousHint": "User-Agent bilgisi bot, tarayıcı robotu veya erişim izleyicisine benzeyen ziyaretler. Ana rakamlara dahil edilmez.",
     "visitsNote": "Ziyaret, sayfa görüntüleme değil bir oturumdur (tarayıcı başına yaklaşık 9 saatte bir). Botlar hariçtir.",
     "recordsNote": "Günlükteki kayıt: {{all}}, bunların {{bots}} tanesi bot olarak işaretlendi.",
-    "unclassifiedNote": "Bot algılama öncesine ait eski kayıtlar: {{count}} — normal sayılıyor.",
+    "unclassifiedNote": "Bot algılama öncesine ait eski kayıtlar: {{count}}, normal sayılıyor.",
     "hideDatacenters": "Şüpheli veri merkezlerini gizle",
-    "datacentersHidden": "Gizlenen ziyaret: {{count}} (şuradan: {{rules}}). Yalnızca görünüm — kimse engellenmez.",
+    "datacentersHidden": "Gizlenen ziyaret: {{count}} (şuradan: {{rules}}). Yalnızca görünüm: kimse engellenmez.",
     "sourcesTitle": "Ziyaretçiler nereden geliyor",
     "colSource": "Kaynak",
     "colDomain": "Alan adı",
@@ -647,7 +647,7 @@
       "reasonNoChapter": "okunabilir bölüm yok",
       "yes": "Evet",
       "no": "Hayır",
-      "notReady": "Render ortamında TELEGRAM_BOT_TOKEN ve/veya TELEGRAM_CHANNEL_ID tanımlı değil — paylaşım çalışmaz.",
+      "notReady": "Render ortamında TELEGRAM_BOT_TOKEN ve/veya TELEGRAM_CHANNEL_ID tanımlı değil, paylaşım çalışmaz.",
       "flagOffNote": "Otomatik paylaşım kapalı. Açmak için Render ortamında TELEGRAM_POST_ENABLED=true tanımlayın. Test gönderimleri yine de çalışır.",
       "originalsNoCoverNote": "Originals paylaşımları yazarın kapağı olmadan gider: kullanım koşulları kapakların site dışında gösterilmesine izin vermez.",
       "actionsTitle": "Test gönderimleri",
@@ -658,7 +658,7 @@
       "deleteDigestConfirm": "Son derlemenin mesajları kanaldan silinsin mi? Eserleri sonraki derlemeye yeniden girebilir.",
       "testMessageSent": "Test mesajı gönderildi",
       "testDigestSent": "Test derlemesi gönderildi: {{titles}} eser, {{messages}} mesaj",
-      "digestNoItems": "Uygun yeni eser yok — hiçbir şey gönderilmedi",
+      "digestNoItems": "Uygun yeni eser yok, hiçbir şey gönderilmedi",
       "digestDeleted": "Silinen mesaj: {{messages}}, serbest bırakılan eser: {{titles}}",
       "retryStarted": "Yeniden gönderim başlatıldı",
       "retry": "Tekrar dene",
@@ -685,17 +685,17 @@
       "varToken": "@BotFather’dan alınan bot belirteci (gizli)",
       "varChannel": "kanal kimliği: herkese açık kanalın @adı veya -100… biçiminde bir sayı (aşağıya bakın)",
       "varCron": "cron-job.org çağrısını koruyan uzun rastgele bir dize (gizli)",
-      "varEnabled": "true — otomatik paylaşımı aç (varsayılan false)",
-      "varOriginals": "true — Originals paylaşımları: eser onayı ve yeni bölümler (varsayılan false)",
+      "varEnabled": "true: otomatik paylaşımı aç (varsayılan false)",
+      "varOriginals": "true, Originals paylaşımları: eser onayı ve yeni bölümler (varsayılan false)",
       "varLang": "paylaşım dili: ru veya en (varsayılan ru)",
-      "varCovers": "true — derlemede MangaDex kapakları (varsayılan false)",
+      "varCovers": "true: derlemede MangaDex kapakları (varsayılan false)",
       "channelTitle": "Sayısal kanal kimliği nasıl bulunur",
       "channelStep1": "Herkese açık kanalda kimlik aramanız gerekmez: TELEGRAM_CHANNEL_ID için @kanal_adi yeterlidir.",
       "channelStep2": "Botu kanala mesaj yayımlama yetkisi olan yönetici olarak ekleyin.",
       "channelStep3": "Kanalda herhangi bir mesaj yayımlayın.",
-      "channelStep4": "Tarayıcıda https://api.telegram.org/bot<BELİRTEÇ>/getUpdates adresini açın (belirteci yalnızca kendi tarafınızda yazın) ve channel_post içinde \"chat\":{\"id\":-100…} satırını bulun — kimlik budur. Bu sayfayı kimseye göstermeyin.",
+      "channelStep4": "Tarayıcıda https://api.telegram.org/bot<BELİRTEÇ>/getUpdates adresini açın (belirteci yalnızca kendi tarafınızda yazın) ve channel_post içinde \"chat\":{\"id\":-100…} satırını bulun, kimlik budur. Bu sayfayı kimseye göstermeyin.",
       "cronTitle": "Cron (cron-job.org)",
-      "cronText": "POST {{url}} — X-Cron-Secret başlığı = CRON_SECRET değeri, günde bir kez, zaman aşımı en az 60 saniye. Bundan 2–3 dakika önce /health adresine GET gönderin (sunucuyu uyandırır)."
+      "cronText": "POST {{url}}: X-Cron-Secret başlığı = CRON_SECRET değeri, günde bir kez, zaman aşımı en az 60 saniye. Bundan 2-3 dakika önce /health adresine GET gönderin (sunucuyu uyandırır)."
     }
   },
   "profileMenu": {
@@ -724,10 +724,10 @@
       "description": "Manganı ya da manhwanı MangaGreen'de nasıl yayınlayacağını adım adım anlatıyoruz: kayıttan katalogdaki ilk bölümüne kadar, gereksiz formalite olmadan."
     },
     "heading": "MangaGreen'de mangan nasıl yayınlanır",
-    "intro": "Manga, manhwa veya çizgi romanını okuyucuların bulması için yüklemek mi istiyorsun? MangaGreen, bağımsız yayınlanan özgün eserlere ayrılmış bir bölümü olan ücretsiz bir manga okuma sitesidir. Herkes yayınlayabilir — yayınevi, portföy veya ücret gerekmeden.",
+    "intro": "Manga, manhwa veya çizgi romanını okuyucuların bulması için yüklemek mi istiyorsun? MangaGreen, bağımsız yayınlanan özgün eserlere ayrılmış bir bölümü olan ücretsiz bir manga okuma sitesidir. Herkes yayınlayabilir: yayınevi, portföy veya ücret gerekmeden.",
     "stepsHeading": "Dört adımda yayınlama",
     "step1Title": "1. Hesap oluştur",
-    "step1Text": "E-posta ve şifreyle veya Google ile kaydol — bir dakikadan az sürer.",
+    "step1Text": "E-posta ve şifreyle veya Google ile kaydol, bir dakikadan az sürer.",
     "step2Title": "2. Yazar stüdyonu aç",
     "step2Text": "Yazar stüdyona git ve yeni bir eser oluştur: başlık, açıklama, türler ve bir kapak görseli.",
     "step3Title": "3. Bölümlerini yükle",
@@ -735,8 +735,8 @@
     "step4Title": "4. İncelemeye gönder, sonra yayında",
     "step4Text": "Eserini hızlı bir moderasyon incelemesine gönder. Onaylandıktan sonra Originals kataloğunda tüm ziyaretçilerin okumasına açılır.",
     "benefitsHeading": "Neden burada yayınlamalısın",
-    "benefit1": "Tamamen ücretsiz — ücret yok, ücretli yükleme yok.",
-    "benefit2": "Eserinin tüm haklarını sen elinde tutarsın — MangaGreen sadece okuyucular için barındırır.",
+    "benefit1": "Tamamen ücretsiz: ücret yok, ücretli yükleme yok.",
+    "benefit2": "Eserinin tüm haklarını sen elinde tutarsın | MangaGreen sadece okuyucular için barındırır.",
     "benefit3": "Takipçi sayısı ve okunma istatistikleriyle herkese açık bir yazar profili.",
     "benefit4": "Diğer sosyal medya ve bağış sayfalarına bağlantılar ekle.",
     "ctaButton": "Eserini yayınla",
@@ -744,21 +744,21 @@
   },
   "becomeAuthor": {
     "seo": {
-      "title": "MangaGreen'de Yazar Ol — Manganı Ücretsiz Yayınla",
-      "description": "Yayınevi, portföy ya da deneyim gerekmiyor — manganı, manhwanı ya da çizgi romanını yükle ve okuyucu bulmaya başla. Burada başka hiçbir yerde bulamayacağın eserler şimdiden yayınlanıyor."
+      "title": "MangaGreen'de Yazar Ol. Manganı Ücretsiz Yayınla",
+      "description": "Yayınevi, portföy ya da deneyim gerekmiyor, manganı, manhwanı ya da çizgi romanını yükle ve okuyucu bulmaya başla. Burada başka hiçbir yerde bulamayacağın eserler şimdiden yayınlanıyor."
     },
-    "heading": "Manga veya manhwanı nereye yayınlayabilirsin — yayınevine gerek kalmadan",
-    "intro": "Manga, manhwa veya çizgi romanını yayınlayacak bir yer mi arıyorsun? MangaGreen'in Originals bölümü, bağımsız yazarların eserlerini doğrudan yükleyip gerçek okuyuculara ulaştığı ücretsiz bir platform — yayın sözleşmesi, ajan veya yıllarca deneyim gerekmeden.",
+    "heading": "Manga veya manhwanı nereye yayınlayabilirsin, yayınevine gerek kalmadan",
+    "intro": "Manga, manhwa veya çizgi romanını yayınlayacak bir yer mi arıyorsun? MangaGreen'in Originals bölümü, bağımsız yazarların eserlerini doğrudan yükleyip gerçek okuyuculara ulaştığı ücretsiz bir platform, yayın sözleşmesi, ajan veya yıllarca deneyim gerekmeden.",
     "whoHeading": "Eğer şunlar seninse, burası tam sana göre...",
     "who1": "Bir manga, manhwa veya çizgi roman bitirdin (ya da üzerinde çalışıyorsun) ve yayınlayacak bir yerin yok.",
     "who2": "Sadece bir dosya klasörü değil, gerçek okuyucular ve geri bildirim istiyorsun.",
     "who3": "Eserinin tüm haklarını bir yayınevine devretmek yerine kendinde tutmayı tercih ediyorsun.",
     "whatYouGetHeading": "Yazar olarak neler kazanırsın",
-    "get1": "Herkese açık bir yazar profili — takipçiler, toplam okunma sayısı ve tüm eserlerin tek yerde.",
-    "get2": "Eserinin her zaman tam sahipliği — MangaGreen yayınladığın şey üzerinde asla hak iddia etmez.",
+    "get1": "Herkese açık bir yazar profili, takipçiler, toplam okunma sayısı ve tüm eserlerin tek yerde.",
+    "get2": "Eserinin her zaman tam sahipliği | MangaGreen yayınladığın şey üzerinde asla hak iddia etmez.",
     "get3": "Sosyal medya ve bağış sayfalarına, doğrudan profilinde bağlantılar.",
     "get4": "İlk bölümünden itibaren platform ve okuyucularıyla birlikte büyüme alanı.",
-    "communityNote": "MangaGreen'de zaten birkaç bağımsız yazarın özgün eserleri yayınlanıyor — sıfırdan değil, var olan ve büyüyen bir kataloğa katılmış olursun.",
+    "communityNote": "MangaGreen'de zaten birkaç bağımsız yazarın özgün eserleri yayınlanıyor, sıfırdan değil, var olan ve büyüyen bir kataloğa katılmış olursun.",
     "ctaHeading": "İlk bölümünü yayınlamaya hazır mısın?",
     "ctaButton": "Yayınlamaya başla",
     "ctaSecondary": "Önce adım adım bir rehber mi istersin? Yayınlamanın tam olarak nasıl işlediğini gör."
@@ -793,7 +793,7 @@
     "placeholder": "Bir yorum yazın…",
     "submit": "Gönder",
     "loginToComment": "Yorum yapmak için giriş yapın",
-    "empty": "Henüz yorum yok — ilk yorumu siz yazın.",
+    "empty": "Henüz yorum yok, ilk yorumu siz yazın.",
     "delete": "Sil",
     "deleteConfirm": "Bu yorum silinsin mi?",
     "report": "Şikayet et",

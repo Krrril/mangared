@@ -58,7 +58,7 @@ export default class ErrorBoundary extends Component<Props, State> {
         >
           <p style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>Что-то пошло не так</p>
           <p style={{ fontSize: 14, color: '#9b99a8', margin: 0, maxWidth: 360 }}>
-            Страница не смогла отрисоваться. Попробуйте обновить её — обычно это помогает.
+            Страница не смогла отрисоваться. Попробуйте обновить её, обычно это помогает.
           </p>
           <button
             type="button"

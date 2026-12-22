@@ -37,7 +37,7 @@ export async function mdFetch<T>(path: string, params: QueryParams = {}): Promis
 
   const res = await fetch(url)
   if (!res.ok) {
-    throw new Error(`MangaDex API ${res.status} ${res.statusText} — ${url}`)
+    throw new Error(`MangaDex API ${res.status} ${res.statusText}: ${url}`)
   }
   return res.json() as Promise<T>
 }

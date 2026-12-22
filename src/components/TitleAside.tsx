@@ -47,7 +47,7 @@ export default function TitleAside({ manga }: { manga: Pick<PublicManga, 'id' | 
   return (
     <aside className={styles.aside}>
       <div className={styles.rating}>
-        <span className={`${styles.score} ${scoreClass}`}>{score ?? '—'}</span>
+        <span className={`${styles.score} ${scoreClass}`}>{score ?? '-'}</span>
         <span className={styles.votes}>{votes > 0 ? t('originals.votes', { count: votes }) : t('originals.noVotes')}</span>
         <div className={styles.vote}>
           <span className={styles.rate}>{t('originals.rate')}</span>

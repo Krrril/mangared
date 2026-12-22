@@ -208,7 +208,7 @@ adminRouter.post('/users/:id/premium/grant', async (req, res) => {
     return
   }
   if (user.isAdmin) {
-    res.status(400).json({ error: 'У администратора Premium постоянный (по роли) — выдавать не нужно' })
+    res.status(400).json({ error: 'У администратора Premium постоянный (по роли), выдавать не нужно' })
     return
   }
 
@@ -241,7 +241,7 @@ adminRouter.post('/users/:id/premium/grant', async (req, res) => {
     'premium.grant',
     'user',
     user.id,
-    `${user.email} до ${isPremiumForever(until) ? 'навсегда' : until.toISOString()}${extended ? ' (продление)' : ''}${parsed.data.note ? ` — ${parsed.data.note}` : ''}`,
+    `${user.email} до ${isPremiumForever(until) ? 'навсегда' : until.toISOString()}${extended ? ' (продление)' : ''}${parsed.data.note ? `: ${parsed.data.note}` : ''}`,
   )
   res.json({ ok: true, premiumUntil: until, forever: isPremiumForever(until), extended })
 })
@@ -256,7 +256,7 @@ adminRouter.post('/users/:id/premium/revoke', async (req, res) => {
     return
   }
   if (user.isAdmin) {
-    res.status(400).json({ error: 'Нельзя снять Premium у администратора — он выдаётся ролью' })
+    res.status(400).json({ error: 'Нельзя снять Premium у администратора, он выдаётся ролью' })
     return
   }
   if (!isPremiumActive(user)) {

@@ -4,23 +4,23 @@
   },
   "seo": {
     "home": {
-      "title": "MangaGreen — Manga y Manhwa para Leer o Publicar",
+      "title": "MangaGreen | Manga y Manhwa para Leer o Publicar",
       "description": "Lee manga y manhwa gratis, o publica aquí tu propia obra sin editorial ni trámites de más. En MangaGreen ya hay cómics de autor que no vas a encontrar en ningún otro sitio."
     },
     "titlePage": {
-      "titleTemplate": "Leer {{name}} Online Gratis — MangaGreen",
-      "descriptionTemplate": "Lee {{name}} ({{genre}}) online gratis en MangaGreen — todos los capítulos, sin registro."
+      "titleTemplate": "Leer {{name}} Online Gratis | MangaGreen",
+      "descriptionTemplate": "Lee {{name}} ({{genre}}) online gratis en MangaGreen, todos los capítulos, sin registro."
     },
     "authorPage": {
-      "titleTemplate": "{{name}} (@{{username}}) — Autor en MangaGreen",
+      "titleTemplate": "{{name}} (@{{username}}): Autor en MangaGreen",
       "descriptionTemplate": "Lee las obras originales de {{name}} gratis en MangaGreen y síguelo para no perderte los nuevos capítulos."
     },
     "search": {
-      "title": "Buscar Manga, Manhwa y Cómics — MangaGreen",
+      "title": "Buscar Manga, Manhwa y Cómics | MangaGreen",
       "description": "Busca miles de títulos de manga, manhwa y cómics por nombre, género o autor en MangaGreen."
     },
     "catalog": {
-      "title": "Catálogo de manga, manhwa y cómics — MangaGreen",
+      "title": "Catálogo de manga, manhwa y cómics | MangaGreen",
       "description": "Explora todo el catálogo de MangaGreen: primero las obras originales de nuestros autores y después miles de manga, manhwa y cómics. Ordena por popularidad, valoración o fecha y filtra por género."
     }
   },
@@ -45,7 +45,7 @@
   },
   "premium": {
     "badge": "Premium",
-    "tryOnHint": "Pruébalo — hazte Premium para guardar tu estilo.",
+    "tryOnHint": "Pruébalo: hazte Premium para guardar tu estilo.",
     "learnMore": "Saber más",
     "frame": "Marco de avatar",
     "none": "Ninguno",
@@ -108,7 +108,7 @@
     "title": "Ajustes del perfil",
     "lead": "Aquí cambias tu nombre de usuario (@usuario) y tu nombre. Son cosas distintas: el usuario forma parte de la dirección de tu perfil y el nombre es lo que ve la gente.",
     "errors": {
-      "invalid_username": "Usuario: de {{min}} a {{max}} caracteres — letras latinas, números y «_».",
+      "invalid_username": "Usuario: de {{min}} a {{max}} caracteres, letras latinas, números y «_».",
       "username_unavailable": "Este nombre de usuario no está disponible. Elige otro.",
       "invalid_name": "Nombre: de {{min}} a {{max}} caracteres, sin enlaces ni caracteres especiales.",
       "name_unavailable": "Este nombre no está disponible. Elige otro.",
@@ -120,7 +120,7 @@
       "title": "Usuario (@usuario)",
       "about": "Tu usuario forma parte de la dirección de tu perfil: mangagreen.com/author/{{username}}. Con él te encuentran mediante @.",
       "current": "Ahora: @{{username}}",
-      "none": "Aún no tienes nombre de usuario — créalo abajo.",
+      "none": "Aún no tienes nombre de usuario, créalo abajo.",
       "openProfile": "Abrir perfil",
       "label": "Nuevo usuario",
       "rules": "Letras latinas, números y «_», de {{min}} a {{max}} caracteres.",
@@ -145,7 +145,7 @@
     },
     "name": {
       "title": "Nombre",
-      "about": "Todos ven tu nombre: en comentarios, tarjetas, búsqueda de autores y notificaciones. Este mismo nombre se muestra como nombre de autor en Originals — no hay un «nombre de autor» aparte.",
+      "about": "Todos ven tu nombre: en comentarios, tarjetas, búsqueda de autores y notificaciones. Este mismo nombre se muestra como nombre de autor en Originals, no hay un «nombre de autor» aparte.",
       "label": "Tu nombre",
       "rules": "De {{min}} a {{max}} caracteres, sin enlaces. Puedes cambiarlo una vez cada {{days}} días.",
       "nextChange": "El próximo cambio es posible el {{date}}.",
@@ -153,7 +153,7 @@
       "saved": "Nombre actualizado"
     },
     "nickPrompt": {
-      "text": "Elige tu propio @usuario. Se te asignó @{{username}} automáticamente — puedes cambiarlo.",
+      "text": "Elige tu propio @usuario. Se te asignó @{{username}} automáticamente, puedes cambiarlo.",
       "action": "Elegir usuario",
       "dismiss": "Cerrar la sugerencia"
     }
@@ -164,7 +164,7 @@
     "similar": "Similares",
     "readExternal": "Leer en el sitio oficial",
     "chapterMissingSingle": "El capítulo 1 no está disponible en MangaDex para esta traducción",
-    "chaptersMissingRange": "Los capítulos 1–{{to}} no están disponibles en MangaDex para esta traducción",
+    "chaptersMissingRange": "Los capítulos 1-{{to}} no están disponibles en MangaDex para esta traducción",
     "mirrorsLabel": "Si el enlace no funcionó, prueba:",
     "noChaptersInLanguage": "No disponible en MangaDex en este idioma",
     "viewOnMangadex": "Ver en MangaDex",
@@ -179,12 +179,12 @@
     "prevChapter": "Capítulo anterior",
     "nextChapter": "Siguiente capítulo",
     "chapterEnd": "Capítulo {{number}} terminado",
-    "chapterSkipped": "Se omitió el capítulo {{skipped}} — sigue el capítulo {{next}}",
+    "chapterSkipped": "Se omitió el capítulo {{skipped}}, sigue el capítulo {{next}}",
     "readNextChapter": "Leer capítulo {{number}}",
     "lastChapterNotice": "Este es el último capítulo disponible",
     "backToTitle": "Volver al título",
     "backToPrevChapter": "Capítulo {{number}}",
-    "pageLoadFailed": "No se pudo cargar la página — toca para reintentar",
+    "pageLoadFailed": "No se pudo cargar la página, toca para reintentar",
     "pagesLoadFailed": "No se pudieron cargar las páginas de este capítulo",
     "retry": "Reintentar",
     "loadingPages": "Cargando páginas...",
@@ -215,10 +215,10 @@
     "allGenres": "Todos los géneros",
     "allRatingsOriginals": "Clasificación (Originales)",
     "mangadexSection": "Del catálogo de MangaDex",
-    "originalsSection": "Originales — de nuestros autores"
+    "originalsSection": "Originales: de nuestros autores"
   },
   "library": {
-    "empty": "Aún no hay nada aquí — empieza a leer algo y aparecerá aquí",
+    "empty": "Aún no hay nada aquí, empieza a leer algo y aparecerá aquí",
     "browse": "Ir al inicio"
   },
   "favorites": {
@@ -242,19 +242,19 @@
     "guest": "Invitado",
     "or": "o",
     "continueWithApple": "Continuar con Apple",
-    "appleSoonHint": "Requiere una cuenta de pago de Apple Developer — disponible más adelante",
+    "appleSoonHint": "Requiere una cuenta de pago de Apple Developer, disponible más adelante",
     "soon": "próximamente",
-    "wakingUp": "El servidor se está activando — puede tardar hasta un minuto…",
+    "wakingUp": "El servidor se está activando, puede tardar hasta un minuto…",
     "forgotPassword": "¿Olvidaste tu contraseña?",
     "username": "Nombre de usuario",
     "usernamePlaceholder": "usuario",
-    "usernameHint": "Letras, números y guion bajo, de 3 a 20 caracteres — así es como te encuentran (@usuario). Luego puedes cambiarlo en los ajustes del perfil",
+    "usernameHint": "Letras, números y guion bajo, de 3 a 20 caracteres, así es como te encuentran (@usuario). Luego puedes cambiarlo en los ajustes del perfil",
     "continueWithYandex": "Continuar con Yandex",
-    "yandexError": "No se pudo iniciar sesión con Yandex — inténtalo de nuevo."
+    "yandexError": "No se pudo iniciar sesión con Yandex, inténtalo de nuevo."
   },
   "forgotPassword": {
     "title": "Restablecer contraseña",
-    "description": "Introduce el email con el que te registraste — si existe una cuenta, te enviaremos un enlace para restablecer la contraseña.",
+    "description": "Introduce el email con el que te registraste, si existe una cuenta, te enviaremos un enlace para restablecer la contraseña.",
     "submit": "Enviar enlace",
     "sent": "Si ese email está registrado, ya hemos enviado el enlace. Revisa la carpeta de spam si no lo ves en unos minutos.",
     "backToLogin": "Volver al inicio de sesión"
@@ -263,8 +263,8 @@
     "title": "Nueva contraseña",
     "newPassword": "Nueva contraseña",
     "submit": "Guardar contraseña",
-    "success": "Contraseña actualizada — ya puedes iniciar sesión con tu nueva contraseña.",
-    "invalidToken": "Este enlace no es válido o ha caducado — solicita uno nuevo.",
+    "success": "Contraseña actualizada: ya puedes iniciar sesión con tu nueva contraseña.",
+    "invalidToken": "Este enlace no es válido o ha caducado, solicita uno nuevo.",
     "goToLogin": "Ir a inicio de sesión"
   },
   "cookies": {
@@ -283,7 +283,7 @@
   },
   "randomFeed": {
     "title": "Selección aleatoria",
-    "subtitle": "Elegido pensando en ti — desliza a la izquierda o toca ✕ para ocultar un título por un tiempo",
+    "subtitle": "Elegido pensando en ti, desliza a la izquierda o toca ✕ para ocultar un título por un tiempo",
     "rollDice": "Tirar el dado",
     "hide": "Ocultar",
     "readFull": "Leer completo"
@@ -295,7 +295,7 @@
     "cta": "Publicar mi obra",
     "howItWorks": "Cómo funciona",
     "topbarCta": "Publicar",
-    "authNotice": "Inicia sesión o regístrate para publicar tu obra — toma un minuto."
+    "authNotice": "Inicia sesión o regístrate para publicar tu obra, toma un minuto."
   },
   "creator": {
     "genericError": "Algo salió mal, inténtalo de nuevo",
@@ -346,7 +346,7 @@
     "home": {
       "title": "Mis obras",
       "newWork": "Nueva obra",
-      "empty": "Aún no has publicado nada — crea tu primera obra",
+      "empty": "Aún no has publicado nada, crea tu primera obra",
       "chaptersCount": "{{count}} capítulos"
     },
     "dashboard": {
@@ -373,15 +373,15 @@
       "pageCount": "{{count}} páginas",
       "submitForReview": "Enviar a revisión",
       "rejectedNotice": "Esta obra fue rechazada por moderación. Puedes editarla y enviarla de nuevo.",
-      "pendingNotice": "Esta obra está pendiente de moderación — todavía no aparece en el catálogo.",
+      "pendingNotice": "Esta obra está pendiente de moderación, todavía no aparece en el catálogo.",
       "removeDraft": "Quitar este formulario",
       "deleteManga": "Eliminar esta obra",
       "deleteConfirm": "¿Eliminar esta obra y todos sus capítulos? Esta acción no se puede deshacer.",
       "editGenresRating": "Editar géneros y clasificación",
       "managePages": "Gestionar páginas",
       "feedThumbnailLabel": "Miniatura del feed",
-      "feedThumbnailHint": "Se muestra para este capítulo en el feed de capítulos recientes de tu perfil — no cambia la portada del título en ningún otro sitio. Por defecto, la primera página del capítulo.",
-      "managePagesHint": "Reemplaza, reordena, añade o elimina páginas individuales — se guarda al pulsar «Guardar».",
+      "feedThumbnailHint": "Se muestra para este capítulo en el feed de capítulos recientes de tu perfil, no cambia la portada del título en ningún otro sitio. Por defecto, la primera página del capítulo.",
+      "managePagesHint": "Reemplaza, reordena, añade o elimina páginas individuales, se guarda al pulsar «Guardar».",
       "proposeNewCover": "Proponer nueva portada",
       "coverPending": "La nueva portada está pendiente de moderación.",
       "coverRejected": "Tu última portada propuesta fue rechazada. Puedes intentar subir otra.",
@@ -685,17 +685,17 @@
       "varToken": "token del bot de @BotFather (secreto)",
       "varChannel": "ID del canal: @nombre de un canal público o un número tipo -100… (ver abajo)",
       "varCron": "una cadena larga y aleatoria (secreto) que protege la llamada de cron-job.org",
-      "varEnabled": "true — activa la publicación automática (por defecto false)",
-      "varOriginals": "true — publicaciones de Originals: aprobación de títulos y capítulos nuevos (por defecto false)",
+      "varEnabled": "true: activa la publicación automática (por defecto false)",
+      "varOriginals": "true, publicaciones de Originals: aprobación de títulos y capítulos nuevos (por defecto false)",
       "varLang": "idioma de las publicaciones: ru o en (por defecto ru)",
-      "varCovers": "true — portadas de MangaDex en la selección (por defecto false)",
+      "varCovers": "true: portadas de MangaDex en la selección (por defecto false)",
       "channelTitle": "Cómo averiguar el ID numérico del canal",
       "channelStep1": "En un canal público no hace falta el ID: en TELEGRAM_CHANNEL_ID sirve @nombre_del_canal.",
       "channelStep2": "Añade el bot al canal como administrador con permiso para publicar mensajes.",
       "channelStep3": "Publica cualquier mensaje en el canal.",
       "channelStep4": "Abre en el navegador https://api.telegram.org/bot<TOKEN>/getUpdates (pon el token solo en tu equipo) y busca \"chat\":{\"id\":-100…} dentro de channel_post: ese es el ID. No muestres esta página a nadie.",
       "cronTitle": "Cron (cron-job.org)",
-      "cronText": "POST {{url}} con la cabecera X-Cron-Secret = el valor de CRON_SECRET, una vez al día, con un tiempo de espera de al menos 60 segundos. 2–3 minutos antes, un GET a /health (despierta el servidor)."
+      "cronText": "POST {{url}} con la cabecera X-Cron-Secret = el valor de CRON_SECRET, una vez al día, con un tiempo de espera de al menos 60 segundos. 2-3 minutos antes, un GET a /health (despierta el servidor)."
     }
   },
   "profileMenu": {
@@ -724,10 +724,10 @@
       "description": "Te contamos paso a paso cómo subir tu manga o manhwa a MangaGreen: desde crear tu cuenta hasta tu primer capítulo en el catálogo, sin trámites de más."
     },
     "heading": "Cómo publicar tu manga en MangaGreen",
-    "intro": "¿Quieres subir tu manga, manhwa o cómic para que los lectores lo encuentren? MangaGreen es un sitio gratuito para leer manga con una sección dedicada a obras originales publicadas de forma independiente. Cualquiera puede publicar — sin editorial, sin portafolio, sin coste.",
+    "intro": "¿Quieres subir tu manga, manhwa o cómic para que los lectores lo encuentren? MangaGreen es un sitio gratuito para leer manga con una sección dedicada a obras originales publicadas de forma independiente. Cualquiera puede publicar, sin editorial, sin portafolio, sin coste.",
     "stepsHeading": "Publicar en cuatro pasos",
     "step1Title": "1. Crea una cuenta",
-    "step1Text": "Regístrate con un email y contraseña, o con Google — lleva menos de un minuto.",
+    "step1Text": "Regístrate con un email y contraseña, o con Google, lleva menos de un minuto.",
     "step2Title": "2. Abre tu estudio de autor",
     "step2Text": "Ve a tu estudio de autor y crea una nueva obra: título, descripción, géneros y una portada.",
     "step3Title": "3. Sube tus capítulos",
@@ -735,8 +735,8 @@
     "step4Title": "4. Envíalo a revisión y estará en línea",
     "step4Text": "Envía tu obra a una revisión rápida de moderación. Una vez aprobada, aparecerá en el catálogo de Originals para que cualquier visitante la lea.",
     "benefitsHeading": "Por qué publicar aquí",
-    "benefit1": "Totalmente gratis — sin cuotas, sin subidas de pago.",
-    "benefit2": "Conservas todos los derechos de tu obra — MangaGreen solo la aloja para los lectores.",
+    "benefit1": "Totalmente gratis: sin cuotas, sin subidas de pago.",
+    "benefit2": "Conservas todos los derechos de tu obra | MangaGreen solo la aloja para los lectores.",
     "benefit3": "Un perfil público de autor con número de seguidores y estadísticas de lectura.",
     "benefit4": "Añade enlaces a tus otras redes sociales y páginas de donaciones.",
     "ctaButton": "Publica tu obra",
@@ -744,21 +744,21 @@
   },
   "becomeAuthor": {
     "seo": {
-      "title": "Publica tu Manga Gratis — Conviértete en Autor de MangaGreen",
-      "description": "Sin editorial, sin portafolio, sin experiencia — solo sube tu manga, manhwa o cómic y empieza a conseguir lectores. Aquí ya se publican historias que no vas a encontrar en ningún otro lado."
+      "title": "Publica tu Manga Gratis. Conviértete en Autor de MangaGreen",
+      "description": "Sin editorial, sin portafolio, sin experiencia, solo sube tu manga, manhwa o cómic y empieza a conseguir lectores. Aquí ya se publican historias que no vas a encontrar en ningún otro lado."
     },
-    "heading": "Dónde publicar tu manga o manhwa — sin necesitar una editorial",
-    "intro": "¿Buscas dónde publicar tu manga, manhwa o cómic? La sección Originals de MangaGreen es una plataforma gratuita donde los autores independientes suben su obra directamente y llegan a lectores reales — sin contrato editorial, sin agente, sin años de experiencia necesarios.",
+    "heading": "Dónde publicar tu manga o manhwa, sin necesitar una editorial",
+    "intro": "¿Buscas dónde publicar tu manga, manhwa o cómic? La sección Originals de MangaGreen es una plataforma gratuita donde los autores independientes suben su obra directamente y llegan a lectores reales, sin contrato editorial, sin agente, sin años de experiencia necesarios.",
     "whoHeading": "Esto es para ti si...",
     "who1": "Has terminado (o estás trabajando en) un manga, manhwa o cómic y no tienes dónde publicarlo.",
     "who2": "Quieres lectores reales y comentarios, no solo una carpeta de archivos.",
     "who3": "Prefieres mantener la propiedad total de tu obra en vez de cedérsela a una editorial.",
     "whatYouGetHeading": "Qué obtienes como autor",
-    "get1": "Un perfil público de autor — seguidores, lecturas totales y todas tus obras en un solo lugar.",
-    "get2": "Propiedad total de tu obra, siempre — MangaGreen nunca reclama derechos sobre lo que publicas.",
+    "get1": "Un perfil público de autor, seguidores, lecturas totales y todas tus obras en un solo lugar.",
+    "get2": "Propiedad total de tu obra, siempre | MangaGreen nunca reclama derechos sobre lo que publicas.",
     "get3": "Enlaces a tus redes sociales y páginas de donaciones, directamente en tu perfil.",
     "get4": "Espacio para crecer junto a la plataforma y sus lectores, desde tu primer capítulo.",
-    "communityNote": "MangaGreen ya cuenta con obras originales de varios autores independientes — te unirías a un catálogo existente y en crecimiento, no empezarías de cero.",
+    "communityNote": "MangaGreen ya cuenta con obras originales de varios autores independientes, te unirías a un catálogo existente y en crecimiento, no empezarías de cero.",
     "ctaHeading": "¿Listo para publicar tu primer capítulo?",
     "ctaButton": "Empieza a publicar",
     "ctaSecondary": "¿Prefieres ver antes una guía paso a paso? Mira exactamente cómo funciona la publicación."
@@ -793,7 +793,7 @@
     "placeholder": "Escribe un comentario…",
     "submit": "Publicar",
     "loginToComment": "Inicia sesión para comentar",
-    "empty": "Aún no hay comentarios — sé el primero.",
+    "empty": "Aún no hay comentarios, sé el primero.",
     "delete": "Eliminar",
     "deleteConfirm": "¿Eliminar este comentario?",
     "report": "Denunciar",
