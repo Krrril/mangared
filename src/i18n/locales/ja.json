@@ -1002,5 +1002,22 @@
     "howToPublish": "マンガやウェブコミックを無料で公開する方法",
     "mangaVsManhwa": "日本のマンガ、韓国のマンファ、中国のマンファの違い",
     "whereToStart": "マンガを読み始めるには"
+  },
+  "authorBadges": {
+    "title": "作者バッジ",
+    "firstWork": "初作品",
+    "firstWorkHint": "最初の作品を公開しました",
+    "threeWorks": "3作品",
+    "threeWorksHint": "3作品を公開しました",
+    "reads100": "100回閲覧",
+    "reads100Hint": "作品が100回読まれました",
+    "reads1000": "1000回閲覧",
+    "reads1000Hint": "作品が1000回読まれました",
+    "likes50": "50いいね",
+    "likes50Hint": "作品が50いいねを獲得しました",
+    "followers10": "フォロワー10人",
+    "followers10Hint": "10人がフォローしています",
+    "followers100": "フォロワー100人",
+    "followers100Hint": "100人がフォローしています"
   }
 }

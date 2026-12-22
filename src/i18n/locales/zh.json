@@ -1002,5 +1002,22 @@
     "howToPublish": "如何免费发布你的漫画或网络漫画",
     "mangaVsManhwa": "日漫、韩漫、国漫有什么区别",
     "whereToStart": "从哪里开始读漫画"
+  },
+  "authorBadges": {
+    "title": "作者徽章",
+    "firstWork": "首部作品",
+    "firstWorkHint": "发布了第一部作品",
+    "threeWorks": "3部作品",
+    "threeWorksHint": "发布了3部作品",
+    "reads100": "100次阅读",
+    "reads100Hint": "作品被阅读100次",
+    "reads1000": "1000次阅读",
+    "reads1000Hint": "作品被阅读1000次",
+    "likes50": "50个赞",
+    "likes50Hint": "作品获得50个赞",
+    "followers10": "10位关注者",
+    "followers10Hint": "10人关注",
+    "followers100": "100位关注者",
+    "followers100Hint": "100人关注"
   }
 }

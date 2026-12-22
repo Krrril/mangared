@@ -1002,5 +1002,22 @@
     "howToPublish": "Manganızı veya webcomic’inizi ücretsiz nasıl yayınlarsınız",
     "mangaVsManhwa": "Manga, manhwa ve manhua: farkları nedir",
     "whereToStart": "Manga okumaya nereden başlanır"
+  },
+  "authorBadges": {
+    "title": "Yazar rozetleri",
+    "firstWork": "İlk eser",
+    "firstWorkHint": "İlk eserini yayınladı",
+    "threeWorks": "3 eser",
+    "threeWorksHint": "3 eser yayınladı",
+    "reads100": "100 okunma",
+    "reads100Hint": "Eserler 100 kez okundu",
+    "reads1000": "1000 okunma",
+    "reads1000Hint": "Eserler 1000 kez okundu",
+    "likes50": "50 beğeni",
+    "likes50Hint": "Eserler 50 beğeni aldı",
+    "followers10": "10 takipçi",
+    "followers10Hint": "10 kişi takip ediyor",
+    "followers100": "100 takipçi",
+    "followers100Hint": "100 kişi takip ediyor"
   }
 }

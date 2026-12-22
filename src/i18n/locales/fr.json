@@ -1002,5 +1002,22 @@
     "howToPublish": "Comment publier gratuitement votre manga ou webcomic",
     "mangaVsManhwa": "Manga, manhwa et manhua : quelles différences",
     "whereToStart": "Par où commencer la lecture de mangas"
+  },
+  "authorBadges": {
+    "title": "Badges de l'auteur",
+    "firstWork": "Première œuvre",
+    "firstWorkHint": "A publié une première œuvre",
+    "threeWorks": "3 œuvres",
+    "threeWorksHint": "A publié 3 œuvres",
+    "reads100": "100 lectures",
+    "reads100Hint": "Œuvres lues 100 fois",
+    "reads1000": "1000 lectures",
+    "reads1000Hint": "Œuvres lues 1000 fois",
+    "likes50": "50 j’aime",
+    "likes50Hint": "Œuvres aimées 50 fois",
+    "followers10": "10 abonnés",
+    "followers10Hint": "10 personnes suivent cet auteur",
+    "followers100": "100 abonnés",
+    "followers100Hint": "100 personnes suivent cet auteur"
   }
 }

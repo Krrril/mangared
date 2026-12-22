@@ -1002,5 +1002,22 @@
     "howToPublish": "만화나 웹코믹을 무료로 게시하는 방법",
     "mangaVsManhwa": "일본 만화, 한국 웹툰, 중국 만화의 차이",
     "whereToStart": "만화 읽기, 어디서 시작할까"
+  },
+  "authorBadges": {
+    "title": "작가 배지",
+    "firstWork": "첫 작품",
+    "firstWorkHint": "첫 작품을 게시했어요",
+    "threeWorks": "작품 3개",
+    "threeWorksHint": "작품 3개를 게시했어요",
+    "reads100": "조회 100",
+    "reads100Hint": "작품이 100번 읽혔어요",
+    "reads1000": "조회 1000",
+    "reads1000Hint": "작품이 1000번 읽혔어요",
+    "likes50": "좋아요 50",
+    "likes50Hint": "작품이 좋아요 50개를 받았어요",
+    "followers10": "팔로워 10",
+    "followers10Hint": "10명이 팔로우해요",
+    "followers100": "팔로워 100",
+    "followers100Hint": "100명이 팔로우해요"
   }
 }

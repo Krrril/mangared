@@ -10,6 +10,7 @@ import CoverDropzone from '../../components/CoverDropzone'
 import FollowListModal from '../../components/FollowListModal'
 import AvatarLightbox from '../../components/AvatarLightbox'
 import AuthorRecentChapters from '../../components/AuthorRecentChapters'
+import AuthorBadges from '../../components/AuthorBadges'
 import SeoHead from '../../components/SeoHead'
 import AgeRatingBadge from '../../components/AgeRatingBadge'
 import AvatarWithFrame from '../../components/AvatarWithFrame'
@@ -272,6 +273,8 @@ export default function AuthorProfile() {
               )}
 
               {profile.bio && <p className={styles.bio}>{profile.bio}</p>}
+
+              <AuthorBadges profile={profile} />
 
               <div className={styles.statsRow}>
                 <span className={styles.statItem}>
