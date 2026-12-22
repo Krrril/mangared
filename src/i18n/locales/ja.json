@@ -22,6 +22,12 @@
     "catalog": {
       "title": "マンガ・マンファ・コミックのカタログ | MangaGreen",
       "description": "MangaGreen のカタログ：まず作者たちのオリジナル作品、その次に数千点のマンガ、マンファ、コミックスです。人気順、評価順、日付順で並べ替え、ジャンルで絞り込めます。"
+    },
+    "pages": {
+      "forum": {
+        "title": "MangaGreen フォーラム：マンガとオリジナル作品の話題",
+        "description": "マンガ、マンファ、MangaGreen の作者の作品について話し、質問し、見つけたものを共有しましょう。"
+      }
     }
   },
   "nav": {
@@ -37,7 +43,8 @@
     "catalog": "カタログ",
     "authors": "作者",
     "titlesGroup": "作品",
-    "discoverGroup": "探す"
+    "discoverGroup": "探す",
+    "forum": "フォーラム"
   },
   "topbar": {
     "searchPlaceholder": "マンガ、作者、ジャンルで検索...",
@@ -965,7 +972,8 @@
     "next": "次へ",
     "recentComments": "読者の声",
     "readingNow": "今読まれている作品",
-    "recentReviews": "最新のレビュー"
+    "recentReviews": "最新のレビュー",
+    "forumTitle": "フォーラムの最新トピック"
   },
   "authors": {
     "title": "作者",
@@ -1038,5 +1046,32 @@
     "ownWork": "作者は自分の作品を評価できません。",
     "scoreOf": "10 点中 {{score}} 点",
     "genericError": "レビューを送信できませんでした"
+  },
+  "forum": {
+    "title": "フォーラム",
+    "intro": "マンガ、マンファ、作者たちの作品について話しましょう。",
+    "newTopic": "新しいトピック",
+    "loginToPost": "書き込むにはログインしてください",
+    "titlePlaceholder": "タイトル（5 文字以上）",
+    "bodyPlaceholder": "話したい内容（10 文字以上）",
+    "publish": "投稿",
+    "search": "トピックを検索",
+    "empty": "まだトピックはありません。最初の1つを立てましょう。",
+    "nothingFound": "見つかりませんでした",
+    "loadError": "フォーラムを読み込めませんでした",
+    "replies": "返信",
+    "prev": "前へ",
+    "next": "次へ",
+    "backToList": "すべてのトピック",
+    "topicNotFound": "トピックが見つからないか、削除されました",
+    "repliesHeading": "返信（{{count}}）",
+    "replyPlaceholder": "返信を入力",
+    "reply": "返信する",
+    "delete": "削除",
+    "deleteConfirm": "この返信を削除しますか？",
+    "deleteTopic": "トピックを削除",
+    "deleteTopicConfirm": "このトピックを削除しますか？",
+    "genericError": "送信できませんでした",
+    "allTopics": "すべてのトピック"
   }
 }

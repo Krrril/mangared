@@ -22,6 +22,12 @@
     "catalog": {
       "title": "Catálogo de manga, manhwa y cómics | MangaGreen",
       "description": "El catálogo de MangaGreen: primero las obras originales de nuestros autores, después miles de títulos de manga, manhwa y cómics. Ordena por popularidad, valoración o fecha y filtra por género."
+    },
+    "pages": {
+      "forum": {
+        "title": "Foro de MangaGreen: manga y obras originales",
+        "description": "Habla de manga, manhwa y de las obras de los autores de MangaGreen, haz preguntas y comparte lo que encuentres."
+      }
     }
   },
   "nav": {
@@ -37,7 +43,8 @@
     "catalog": "Catálogo",
     "authors": "Autores",
     "titlesGroup": "Títulos",
-    "discoverGroup": "Explorar"
+    "discoverGroup": "Explorar",
+    "forum": "Foro"
   },
   "topbar": {
     "searchPlaceholder": "Buscar manga, autor o género...",
@@ -965,7 +972,8 @@
     "next": "Siguiente",
     "recentComments": "Lo que dicen los lectores",
     "readingNow": "Leyendo ahora",
-    "recentReviews": "Últimas reseñas"
+    "recentReviews": "Últimas reseñas",
+    "forumTitle": "Últimos temas del foro"
   },
   "authors": {
     "title": "Autores",
@@ -1038,5 +1046,32 @@
     "ownWork": "Los autores no pueden puntuar su propia obra.",
     "scoreOf": "{{score}} de 10",
     "genericError": "No se pudo enviar la reseña"
+  },
+  "forum": {
+    "title": "Foro",
+    "intro": "Hablamos de manga, manhwa y de las obras de nuestros autores.",
+    "newTopic": "Nuevo tema",
+    "loginToPost": "Inicia sesión para escribir",
+    "titlePlaceholder": "Título del tema (mínimo 5 caracteres)",
+    "bodyPlaceholder": "De qué quieres hablar (mínimo 10 caracteres)",
+    "publish": "Publicar",
+    "search": "Buscar temas",
+    "empty": "Aún no hay temas. Crea el primero.",
+    "nothingFound": "No se encontró nada",
+    "loadError": "No se pudo cargar el foro",
+    "replies": "Respuestas",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "backToList": "Todos los temas",
+    "topicNotFound": "Tema no encontrado o eliminado",
+    "repliesHeading": "Respuestas ({{count}})",
+    "replyPlaceholder": "Tu respuesta",
+    "reply": "Responder",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar esta respuesta?",
+    "deleteTopic": "Eliminar tema",
+    "deleteTopicConfirm": "¿Eliminar este tema?",
+    "genericError": "No se pudo enviar",
+    "allTopics": "Todos los temas"
   }
 }

@@ -22,6 +22,12 @@
     "catalog": {
       "title": "Katalog für Manga, Manhwa und Comics | MangaGreen",
       "description": "Der MangaGreen-Katalog: zuerst die Originalwerke unserer Autoren, danach Tausende Manga, Manhwa und Comics. Sortiere nach Beliebtheit, Bewertung oder Datum und filtere nach Genre."
+    },
+    "pages": {
+      "forum": {
+        "title": "MangaGreen-Forum: Manga und Originalwerke",
+        "description": "Sprich über Manga, Manhwa und die Werke der MangaGreen-Autoren, stell Fragen und teile deine Funde."
+      }
     }
   },
   "nav": {
@@ -37,7 +43,8 @@
     "catalog": "Katalog",
     "authors": "Autoren",
     "titlesGroup": "Titel",
-    "discoverGroup": "Entdecken"
+    "discoverGroup": "Entdecken",
+    "forum": "Forum"
   },
   "topbar": {
     "searchPlaceholder": "Manga, Autor oder Genre suchen...",
@@ -965,7 +972,8 @@
     "next": "Weiter",
     "recentComments": "Das sagen die Leser",
     "readingNow": "Wird gerade gelesen",
-    "recentReviews": "Neueste Rezensionen"
+    "recentReviews": "Neueste Rezensionen",
+    "forumTitle": "Neueste Forenthemen"
   },
   "authors": {
     "title": "Autoren",
@@ -1038,5 +1046,32 @@
     "ownWork": "Autoren können ihr eigenes Werk nicht bewerten.",
     "scoreOf": "{{score}} von 10",
     "genericError": "Die Rezension konnte nicht gesendet werden"
+  },
+  "forum": {
+    "title": "Forum",
+    "intro": "Wir reden über Manga, Manhwa und die Werke unserer Autoren.",
+    "newTopic": "Neues Thema",
+    "loginToPost": "Zum Schreiben anmelden",
+    "titlePlaceholder": "Titel des Themas (mindestens 5 Zeichen)",
+    "bodyPlaceholder": "Worüber möchtest du sprechen (mindestens 10 Zeichen)",
+    "publish": "Veröffentlichen",
+    "search": "Themen durchsuchen",
+    "empty": "Noch keine Themen. Starte das erste.",
+    "nothingFound": "Nichts gefunden",
+    "loadError": "Das Forum konnte nicht geladen werden",
+    "replies": "Antworten",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "backToList": "Alle Themen",
+    "topicNotFound": "Thema nicht gefunden oder gelöscht",
+    "repliesHeading": "Antworten ({{count}})",
+    "replyPlaceholder": "Deine Antwort",
+    "reply": "Antworten",
+    "delete": "Löschen",
+    "deleteConfirm": "Antwort löschen?",
+    "deleteTopic": "Thema löschen",
+    "deleteTopicConfirm": "Thema löschen?",
+    "genericError": "Senden nicht möglich",
+    "allTopics": "Alle Themen"
   }
 }

@@ -22,6 +22,12 @@
     "catalog": {
       "title": "만화·만화책·코믹스 카탈로그 | MangaGreen",
       "description": "MangaGreen 카탈로그: 먼저 작가들의 오리지널 작품, 그다음 수천 편의 만화, 웹툰, 코믹스. 인기순, 평점순, 날짜순으로 정렬하고 장르로 거를 수 있습니다."
+    },
+    "pages": {
+      "forum": {
+        "title": "MangaGreen 포럼: 만화와 오리지널 작품 이야기",
+        "description": "만화, 웹툰, MangaGreen 작가들의 작품에 대해 이야기하고 질문하고 발견한 것을 나눠 보세요."
+      }
     }
   },
   "nav": {
@@ -37,7 +43,8 @@
     "catalog": "카탈로그",
     "authors": "작가",
     "titlesGroup": "작품",
-    "discoverGroup": "둘러보기"
+    "discoverGroup": "둘러보기",
+    "forum": "포럼"
   },
   "topbar": {
     "searchPlaceholder": "만화, 작가 또는 장르 검색...",
@@ -965,7 +972,8 @@
     "next": "다음",
     "recentComments": "독자들의 한마디",
     "readingNow": "지금 읽는 작품",
-    "recentReviews": "최근 리뷰"
+    "recentReviews": "최근 리뷰",
+    "forumTitle": "포럼 최신 글"
   },
   "authors": {
     "title": "작가",
@@ -1038,5 +1046,32 @@
     "ownWork": "작가는 자신의 작품을 평가할 수 없습니다.",
     "scoreOf": "10점 중 {{score}}점",
     "genericError": "리뷰를 보내지 못했습니다"
+  },
+  "forum": {
+    "title": "포럼",
+    "intro": "만화, 웹툰, 우리 작가들의 작품에 대해 이야기합니다.",
+    "newTopic": "새 글 쓰기",
+    "loginToPost": "글을 쓰려면 로그인하세요",
+    "titlePlaceholder": "제목 (5자 이상)",
+    "bodyPlaceholder": "나누고 싶은 이야기 (10자 이상)",
+    "publish": "등록",
+    "search": "글 검색",
+    "empty": "아직 글이 없습니다. 첫 글을 써 보세요.",
+    "nothingFound": "검색 결과가 없습니다",
+    "loadError": "포럼을 불러오지 못했습니다",
+    "replies": "댓글",
+    "prev": "이전",
+    "next": "다음",
+    "backToList": "전체 글",
+    "topicNotFound": "글을 찾을 수 없거나 삭제되었습니다",
+    "repliesHeading": "댓글 ({{count}})",
+    "replyPlaceholder": "댓글을 입력하세요",
+    "reply": "댓글 달기",
+    "delete": "삭제",
+    "deleteConfirm": "이 댓글을 삭제할까요?",
+    "deleteTopic": "글 삭제",
+    "deleteTopicConfirm": "이 글을 삭제할까요?",
+    "genericError": "보내지 못했습니다",
+    "allTopics": "전체 글"
   }
 }

@@ -22,6 +22,12 @@
     "catalog": {
       "title": "Manga, Manhwa ve Çizgi Roman Kataloğu | MangaGreen",
       "description": "MangaGreen kataloğu: önce yazarlarımızın özgün eserleri, sonra binlerce manga, manhwa ve çizgi roman. Popülerliğe, puana veya tarihe göre sıralayın, türe göre filtreleyin."
+    },
+    "pages": {
+      "forum": {
+        "title": "MangaGreen Forum: manga ve özgün eserler",
+        "description": "Manga, manhwa ve MangaGreen yazarlarının eserleri hakkında konuşun, soru sorun, bulduklarınızı paylaşın."
+      }
     }
   },
   "nav": {
@@ -37,7 +43,8 @@
     "catalog": "Katalog",
     "authors": "Yazarlar",
     "titlesGroup": "Eserler",
-    "discoverGroup": "Keşfet"
+    "discoverGroup": "Keşfet",
+    "forum": "Forum"
   },
   "topbar": {
     "searchPlaceholder": "Manga, yazar veya tür ara...",
@@ -965,7 +972,8 @@
     "next": "Sonraki",
     "recentComments": "Okuyucular ne diyor",
     "readingNow": "Şu an okunanlar",
-    "recentReviews": "Son incelemeler"
+    "recentReviews": "Son incelemeler",
+    "forumTitle": "Forumdaki son konular"
   },
   "authors": {
     "title": "Yazarlar",
@@ -1038,5 +1046,32 @@
     "ownWork": "Yazarlar kendi eserlerini puanlayamaz.",
     "scoreOf": "10 üzerinden {{score}}",
     "genericError": "İnceleme gönderilemedi"
+  },
+  "forum": {
+    "title": "Forum",
+    "intro": "Manga, manhwa ve yazarlarımızın eserleri hakkında konuşuyoruz.",
+    "newTopic": "Yeni konu",
+    "loginToPost": "Yazmak için giriş yapın",
+    "titlePlaceholder": "Konu başlığı (en az 5 karakter)",
+    "bodyPlaceholder": "Ne hakkında konuşmak istiyorsunuz (en az 10 karakter)",
+    "publish": "Yayınla",
+    "search": "Konularda ara",
+    "empty": "Henüz konu yok. İlkini siz açın.",
+    "nothingFound": "Hiçbir şey bulunamadı",
+    "loadError": "Forum yüklenemedi",
+    "replies": "Yanıtlar",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "backToList": "Tüm konular",
+    "topicNotFound": "Konu bulunamadı ya da silindi",
+    "repliesHeading": "Yanıtlar ({{count}})",
+    "replyPlaceholder": "Yanıtınız",
+    "reply": "Yanıtla",
+    "delete": "Sil",
+    "deleteConfirm": "Yanıt silinsin mi?",
+    "deleteTopic": "Konuyu sil",
+    "deleteTopicConfirm": "Konu silinsin mi?",
+    "genericError": "Gönderilemedi",
+    "allTopics": "Tüm konular"
   }
 }

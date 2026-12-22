@@ -22,6 +22,12 @@
     "catalog": {
       "title": "漫画、韩漫与美漫目录 | MangaGreen",
       "description": "MangaGreen 目录：先是我们作者的原创作品，然后是数千部漫画、条漫和美漫。可按热度、评分或日期排序，也可按类型筛选。"
+    },
+    "pages": {
+      "forum": {
+        "title": "MangaGreen 论坛：漫画与原创作品讨论",
+        "description": "讨论漫画、条漫和 MangaGreen 作者的作品，提问并分享你的发现。"
+      }
     }
   },
   "nav": {
@@ -37,7 +43,8 @@
     "catalog": "目录",
     "authors": "作者",
     "titlesGroup": "作品",
-    "discoverGroup": "发现"
+    "discoverGroup": "发现",
+    "forum": "论坛"
   },
   "topbar": {
     "searchPlaceholder": "搜索漫画、作者或类型...",
@@ -965,7 +972,8 @@
     "next": "下一个",
     "recentComments": "读者说",
     "readingNow": "正在阅读",
-    "recentReviews": "最新评价"
+    "recentReviews": "最新评价",
+    "forumTitle": "论坛最新话题"
   },
   "authors": {
     "title": "作者",
@@ -1038,5 +1046,32 @@
     "ownWork": "作者不能给自己的作品打分。",
     "scoreOf": "{{score}} 分（满分 10）",
     "genericError": "评价发送失败"
+  },
+  "forum": {
+    "title": "论坛",
+    "intro": "一起聊漫画、条漫和我们作者的作品。",
+    "newTopic": "发新帖",
+    "loginToPost": "登录后发言",
+    "titlePlaceholder": "标题（至少 5 个字符）",
+    "bodyPlaceholder": "想聊什么（至少 10 个字符）",
+    "publish": "发布",
+    "search": "搜索话题",
+    "empty": "还没有话题，来发第一帖吧。",
+    "nothingFound": "没有找到结果",
+    "loadError": "论坛加载失败",
+    "replies": "回复",
+    "prev": "上一页",
+    "next": "下一页",
+    "backToList": "全部话题",
+    "topicNotFound": "话题不存在或已删除",
+    "repliesHeading": "回复（{{count}}）",
+    "replyPlaceholder": "你的回复",
+    "reply": "回复",
+    "delete": "删除",
+    "deleteConfirm": "删除这条回复吗？",
+    "deleteTopic": "删除话题",
+    "deleteTopicConfirm": "删除这个话题吗？",
+    "genericError": "发送失败",
+    "allTopics": "全部话题"
   }
 }

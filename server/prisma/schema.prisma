@@ -78,6 +78,8 @@ model User {
   notifications  Notification[]
   comments       Comment[]
   reviews        Review[]
+  forumTopics    ForumTopic[]
+  forumPosts     ForumPost[]
   commentReports CommentReport[]
   reactions      Reaction[]
 
@@ -641,6 +643,40 @@ model Review {
   @@unique([userId, mangaId])
   @@index([mangaId, createdAt])
   @@map("reviews")
+}
+
+// Форум: темы и ответы. Soft delete, как у комментариев. repliesCount и lastPostAt денормализованы,
+// чтобы список тем не считал ответы на каждый запрос.
+model ForumTopic {
+  id           String    @id @default(uuid())
+  userId       String    @map("user_id")
+  title        String
+  body         String
+  createdAt    DateTime  @default(now()) @map("created_at")
+  lastPostAt   DateTime  @default(now()) @map("last_post_at")
+  repliesCount Int       @default(0) @map("replies_count")
+  deletedAt    DateTime? @map("deleted_at")
+
+  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  posts ForumPost[]
+
+  @@index([lastPostAt])
+  @@map("forum_topics")
+}
+
+model ForumPost {
+  id        String    @id @default(uuid())
+  topicId   String    @map("topic_id")
+  userId    String    @map("user_id")
+  text      String
+  createdAt DateTime  @default(now()) @map("created_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  topic ForumTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([topicId, createdAt])
+  @@map("forum_posts")
 }
 
 // Жалоба на комментарий ("Пожаловаться", см. задачу) — попадает в очередь /admin → Moderation → Comment reports.

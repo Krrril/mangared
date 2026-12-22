@@ -22,6 +22,12 @@
     "catalog": {
       "title": "Catalogue de mangas, manhwas et comics | MangaGreen",
       "description": "Le catalogue de MangaGreen : d’abord les œuvres originales de nos auteurs, puis des milliers de mangas, manhwas et BD. Triez par popularité, note ou date, et filtrez par genre."
+    },
+    "pages": {
+      "forum": {
+        "title": "Forum MangaGreen : mangas et œuvres originales",
+        "description": "Parlez de mangas, de manhwas et des œuvres des auteurs de MangaGreen, posez vos questions et partagez vos trouvailles."
+      }
     }
   },
   "nav": {
@@ -37,7 +43,8 @@
     "catalog": "Catalogue",
     "authors": "Auteurs",
     "titlesGroup": "Titres",
-    "discoverGroup": "Explorer"
+    "discoverGroup": "Explorer",
+    "forum": "Forum"
   },
   "topbar": {
     "searchPlaceholder": "Rechercher un manga, auteur ou genre...",
@@ -965,7 +972,8 @@
     "next": "Suivant",
     "recentComments": "Ce que disent les lecteurs",
     "readingNow": "Lu en ce moment",
-    "recentReviews": "Derniers avis"
+    "recentReviews": "Derniers avis",
+    "forumTitle": "Derniers sujets du forum"
   },
   "authors": {
     "title": "Auteurs",
@@ -1038,5 +1046,32 @@
     "ownWork": "Les auteurs ne peuvent pas noter leur propre œuvre.",
     "scoreOf": "{{score}} sur 10",
     "genericError": "Impossible d’envoyer l’avis"
+  },
+  "forum": {
+    "title": "Forum",
+    "intro": "On parle de mangas, de manhwas et des œuvres de nos auteurs.",
+    "newTopic": "Nouveau sujet",
+    "loginToPost": "Connectez-vous pour écrire",
+    "titlePlaceholder": "Titre du sujet (au moins 5 caractères)",
+    "bodyPlaceholder": "De quoi voulez-vous parler (au moins 10 caractères)",
+    "publish": "Publier",
+    "search": "Rechercher un sujet",
+    "empty": "Aucun sujet pour l’instant. Lancez le premier.",
+    "nothingFound": "Rien trouvé",
+    "loadError": "Impossible de charger le forum",
+    "replies": "Réponses",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "backToList": "Tous les sujets",
+    "topicNotFound": "Sujet introuvable ou supprimé",
+    "repliesHeading": "Réponses ({{count}})",
+    "replyPlaceholder": "Votre réponse",
+    "reply": "Répondre",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer cette réponse ?",
+    "deleteTopic": "Supprimer le sujet",
+    "deleteTopicConfirm": "Supprimer ce sujet ?",
+    "genericError": "Envoi impossible",
+    "allTopics": "Tous les sujets"
   }
 }

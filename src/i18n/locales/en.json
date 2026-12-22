@@ -85,6 +85,10 @@
       "authors": {
         "title": "Authors on MangaGreen: Original Manga and Comics",
         "description": "Meet the authors publishing original manga, manhwa and comics on MangaGreen. Open a profile to read their work and follow for new chapters."
+      },
+      "forum": {
+        "title": "MangaGreen Forum: manga and original works discussion",
+        "description": "Discuss manga, manhwa and the works of MangaGreen authors, ask questions and share what you found."
       }
     }
   },
@@ -146,7 +150,8 @@
     "catalog": "Catalog",
     "authors": "Authors",
     "titlesGroup": "Titles",
-    "discoverGroup": "Explore"
+    "discoverGroup": "Explore",
+    "forum": "Forum"
   },
   "topbar": {
     "searchPlaceholder": "Search manga, author or genre...",
@@ -1029,7 +1034,8 @@
     "next": "Next",
     "recentComments": "What readers are saying",
     "readingNow": "Reading now",
-    "recentReviews": "Latest reviews"
+    "recentReviews": "Latest reviews",
+    "forumTitle": "Latest forum topics"
   },
   "authors": {
     "title": "Authors",
@@ -1102,5 +1108,32 @@
     "ownWork": "Authors cannot rate their own work.",
     "scoreOf": "{{score}} out of 10",
     "genericError": "Could not send the review"
+  },
+  "forum": {
+    "title": "Forum",
+    "intro": "Talk about manga, manhwa and the works of our authors.",
+    "newTopic": "New topic",
+    "loginToPost": "Sign in to post",
+    "titlePlaceholder": "Topic title (at least 5 characters)",
+    "bodyPlaceholder": "What do you want to talk about (at least 10 characters)",
+    "publish": "Post",
+    "search": "Search topics",
+    "empty": "No topics yet. Start the first one.",
+    "nothingFound": "Nothing found",
+    "loadError": "Could not load the forum",
+    "replies": "Replies",
+    "prev": "Previous",
+    "next": "Next",
+    "backToList": "All topics",
+    "topicNotFound": "Topic not found or deleted",
+    "repliesHeading": "Replies ({{count}})",
+    "replyPlaceholder": "Your reply",
+    "reply": "Reply",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this reply?",
+    "deleteTopic": "Delete topic",
+    "deleteTopicConfirm": "Delete this topic?",
+    "genericError": "Could not send",
+    "allTopics": "All topics"
   }
 }

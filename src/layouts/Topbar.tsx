@@ -111,6 +111,9 @@ export default function Topbar() {
         <Link to="/authors" className={styles.navLink}>
           {t('nav.authors')}
         </Link>
+        <Link to="/forum" className={styles.navLink}>
+          {t('nav.forum')}
+        </Link>
         {/* Блог — отдельные готовые HTML-страницы, не часть SPA: обычная ссылка, не Link. */}
         {BLOG_ENABLED && (
           <a href="/blog" className={styles.navLink}>
