@@ -38,8 +38,11 @@ html,body{margin:0;padding:0}
 body{background:var(--bg-base);color:var(--text-primary);font-family:var(--font-sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--accent-hover)}
 img{max-width:100%;height:auto;display:block}
-.top{display:flex;align-items:center;gap:var(--space-6);flex-wrap:wrap;padding:var(--space-4) var(--space-4);border-bottom:1px solid var(--border-subtle);background:var(--bg-sidebar)}
-.top .logo{font-weight:800;font-size:18px;color:var(--text-primary);text-decoration:none}
+.top{display:flex;align-items:center;gap:var(--space-6);flex-wrap:wrap;padding:var(--space-3) var(--space-6);border-bottom:1px solid var(--border-subtle);background:var(--bg-sidebar);position:sticky;top:0;z-index:5}
+.top .logo{display:inline-flex;align-items:center;gap:var(--space-2);font-weight:800;font-size:18px;color:var(--text-primary);text-decoration:none}
+.top .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;font-weight:800;font-size:16px}
+.top .publish{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:0 var(--space-4);border-radius:var(--radius-full);background:var(--accent);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.top .publish:hover{filter:brightness(1.08)}
 .top nav{display:flex;gap:var(--space-5);flex-wrap:wrap;font-size:15px}
 .top nav a{color:var(--text-secondary);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover{color:var(--text-primary)}
@@ -62,8 +65,12 @@ code{background:var(--bg-input);padding:1px 6px;border-radius:var(--radius-sm);f
 .card h2{margin:0 0 var(--space-2);font-size:1.2rem}
 .card p{margin:0;color:var(--text-secondary);font-size:15px}
 .card time{display:block;margin-top:var(--space-2);font-size:13px;color:var(--text-tertiary)}
-footer{border-top:1px solid var(--border-subtle);padding:var(--space-6) var(--space-4);text-align:center;font-size:14px;color:var(--text-tertiary)}
-footer a{color:var(--text-secondary);margin:0 var(--space-3);text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
+footer{border-top:1px solid var(--border-subtle);padding:var(--space-8) var(--space-6);font-size:14px;color:var(--text-tertiary)}
+footer .cols{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-6)}
+footer h3{margin:0 0 var(--space-2);font-size:13px;color:var(--text-primary)}
+footer a{display:flex;align-items:center;min-height:40px;color:var(--text-secondary);text-decoration:none}
+footer a:hover{color:var(--text-primary)}
+footer .legal{max-width:1100px;margin:var(--space-6) auto 0;padding-top:var(--space-4);border-top:1px solid var(--border-subtle);text-align:center}
 @media (max-width:480px){body{font-size:16px}h1{font-size:1.6rem}}`
 
 const themeScript = `try{var t=localStorage.getItem('mangared:theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){}`
@@ -90,12 +97,18 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 </head>
 <body>
 <header class="top">
-<a class="logo" href="/">MangaGreen</a>
-<nav aria-label="Main"><a href="/catalog">Catalog</a><a href="/search">Search</a><a href="/blog">Blog</a><a href="/become-author">Publish your work</a></nav>
+<a class="logo" href="/"><span class="mark">M</span>MangaGreen</a>
+<nav aria-label="Main"><a href="/catalog">Catalog</a><a href="/top">Top</a><a href="/authors">Authors</a><a href="/blog">Blog</a></nav>
+<a class="publish" href="/become-author">Publish your work</a>
 </header>
 ${body}
 <footer>
-<a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/publishing-rules">Publishing rules</a>
+<div class="cols">
+<div><h3>Catalog</h3><a href="/catalog/manga">Manga</a><a href="/catalog/manhwa">Manhwa</a><a href="/catalog/manhua">Manhua</a><a href="/catalog/comic">Comic</a></div>
+<div><h3>For authors</h3><a href="/become-author">Become an author</a><a href="/publish-guide">How to publish</a><a href="/publishing-rules">Publishing rules</a><a href="/authors">Authors</a></div>
+<div><h3>About</h3><a href="/blog">Blog</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
+</div>
+<p class="legal">&copy; MangaGreen</p>
 </footer>
 </body>
 </html>
