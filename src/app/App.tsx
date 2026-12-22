@@ -19,6 +19,7 @@ import NewManga from '../pages/Creator/NewManga'
 import MangaDetail from '../pages/Creator/MangaDetail'
 import AuthorProfile from '../pages/Author/AuthorProfile'
 import OriginalsCatalog from '../pages/Originals/OriginalsCatalog'
+import Authors from '../pages/Authors/Authors'
 import OriginalDetail from '../pages/Originals/OriginalDetail'
 import PrivacyPolicy from '../pages/PrivacyPolicy/PrivacyPolicy'
 import PublishingRules from '../pages/PublishingRules/PublishingRules'
@@ -67,6 +68,7 @@ export default function App() {
         <Route path="/creator/:mangaId" element={<MangaDetail />} />
         <Route path="/author/:username" element={<AuthorProfile />} />
         <Route path="/originals" element={<OriginalsCatalog />} />
+        <Route path="/authors" element={<Authors />} />
         <Route path="/originals/:mangaId" element={<OriginalDetail />} />
         {/* Тот же компонент читалки, что и для MangaDex (/title/.../read/...) —
             параметр называется titleId, а не mangaId, чтобы совпадать с

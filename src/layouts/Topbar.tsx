@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, SquarePen, Lock, User, Heart, History, Languages, Check, HelpCircle, Settings } from 'lucide-react'
+import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, SquarePen, Lock, User, Heart, History, Languages, Check, Settings } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { usePublishCta } from '../hooks/usePublishCta'
@@ -10,6 +10,8 @@ import { getNotifications, getUnreadNotificationCount, markAllNotificationsRead,
 import type { NotificationEntry } from '../services/notifications/api'
 import NotificationRow from '../components/NotificationRow'
 import { APP_LANGUAGES } from '../i18n/languages'
+import { BLOG_ENABLED } from '../config/blog'
+import CatalogMenu from './CatalogMenu'
 import styles from './Topbar.module.css'
 
 export default function Topbar() {
@@ -97,6 +99,27 @@ export default function Topbar() {
 
   return (
     <header className={styles.topbar}>
+      <Link to="/" className={styles.brand} aria-label={t('app.name') ?? ''}>
+        <span className={styles.logoMark}>M</span>
+        <span className={styles.logoText}>{t('app.name')}</span>
+      </Link>
+
+      <nav className={styles.nav} aria-label={t('a11y.mainNav') ?? ''}>
+        <CatalogMenu />
+        <Link to="/top" className={styles.navLink}>
+          {t('nav.top')}
+        </Link>
+        <Link to="/authors" className={styles.navLink}>
+          {t('nav.authors')}
+        </Link>
+        {/* Блог — отдельные готовые HTML-страницы, не часть SPA: обычная ссылка, не Link. */}
+        {BLOG_ENABLED && (
+          <a href="/blog" className={styles.navLink}>
+            {t('common.blog')}
+          </a>
+        )}
+      </nav>
+
       <form
         className={styles.searchBox}
         role="search"
@@ -117,11 +140,6 @@ export default function Topbar() {
       </form>
 
       <div className={styles.actions}>
-        <Link to="/publish-guide" className={styles.guideButton} title={t('common.publishGuideLink') ?? ''}>
-          <HelpCircle size={16} />
-          <span className={styles.guideButtonLabel}>{t('common.publishGuideLink')}</span>
-        </Link>
-
         <button type="button" className={styles.publishButton} onClick={goToPublish}>
           <SquarePen size={16} />
           <span className={styles.publishButtonLabel}>{t('publish.topbarCta')}</span>

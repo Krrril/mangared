@@ -66,6 +66,7 @@ const SIMPLE_PAGES: Record<string, string> = {
   '/privacy': 'privacy',
   '/publishing-rules': 'publishingRules',
   '/premium': 'premium',
+  '/authors': 'authors',
 }
 
 /** Типы каталога с отдельными адресами: /catalog/<тип> (см. src/pages/Catalog/Catalog.tsx). */
@@ -246,6 +247,7 @@ export const config = {
     '/privacy',
     '/publishing-rules',
     '/premium',
+    '/authors',
     '/publish-guide',
     '/become-author',
     '/title/:id',

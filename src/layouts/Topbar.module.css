@@ -2,12 +2,79 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-6);
-  padding: var(--space-5) var(--space-8);
+  gap: var(--space-5);
+  /* Содержимое выровнено по центру страницы (контейнер 1320px), фон шапки — на всю ширину. */
+  padding: var(--space-3) max(var(--space-6), calc((100% - 1320px) / 2));
   position: sticky;
   top: 0;
   background: var(--bg-base);
+  border-bottom: 1px solid var(--border-subtle);
   z-index: 10;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.logoMark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gradient);
+  color: var(--text-on-accent);
+  font-weight: 800;
+}
+
+.logoText {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.navLink:hover {
+  background: var(--bg-surface-hover);
+}
+
+@media (max-width: 1100px) {
+  .logoText {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+}
+
+/* На телефоне те же разделы — в нижней панели, логотип не нужен (тесная шапка). */
+@media (max-width: 767px) {
+  .brand {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {
@@ -160,22 +227,24 @@
   }
 }
 
+/* Кнопка «Опубликовать» — главный призыв для авторов, поэтому залита акцентным цветом. */
 .publishButton {
   display: flex;
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background: var(--accent);
+  border: 1px solid var(--accent);
   border-radius: var(--radius-full);
   padding: 9px var(--space-4);
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--text-on-accent);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .publishButton:hover {
-  background: var(--bg-surface-hover);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 @media (max-width: 767px) {
@@ -302,13 +371,7 @@
    выбор уже есть в Sidebar, см. Sidebar.tsx; дублировать его там же в
    Topbar незачем — на десктопе Sidebar виден постоянно). */
 .langWrap {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .langWrap {
-    display: block;
-  }
+  display: block;
 }
 
 .langMenu {

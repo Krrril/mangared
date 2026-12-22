@@ -34,7 +34,10 @@
     "favorites": "お気に入り",
     "history": "履歴",
     "downloads": "ダウンロード",
-    "catalog": "カタログ"
+    "catalog": "カタログ",
+    "authors": "作者",
+    "titlesGroup": "作品",
+    "discoverGroup": "探す"
   },
   "topbar": {
     "searchPlaceholder": "マンガ、作者、ジャンルで検索...",
@@ -815,7 +818,8 @@
     "remove": "削除",
     "previousPage": "前のページ",
     "nextPage": "次のページ",
-    "viewDetails": "詳細を見る"
+    "viewDetails": "詳細を見る",
+    "mainNav": "メインメニュー"
   },
   "legal": {
     "terms": {
@@ -908,5 +912,38 @@
   "covers": {
     "retry": "再試行",
     "retryAria": "表紙を再読み込み:{{title}}"
+  },
+  "footer": {
+    "tagline": "マンガ、マンファ、コミックを読もう。自分の作品を無料で公開できます。",
+    "catalog": "カタログ",
+    "forAuthors": "作者の方へ",
+    "about": "サイトについて",
+    "rights": "© {{year}} MangaGreen"
+  },
+  "home": {
+    "authorsTitle": "MangaGreen の作者",
+    "authorsAll": "すべての作者",
+    "worksCount": "作品数:{{count}}",
+    "ctaTitle": "作者の方へ。無料で公開できます",
+    "ctaText": "マンガ、マンファ、コミックをアップロードして、権利はすべて自分のまま、作者プロフィールを持てます。",
+    "ctaPoint1": "無料・手数料なし",
+    "ctaPoint2": "権利はすべて作者に",
+    "ctaPoint3": "フォロワーと統計つきの作者プロフィール",
+    "popularOriginals": "作者の作品 人気ランキング",
+    "browseTitle": "カタログ",
+    "browse": {
+      "manga": "日本のコミック",
+      "manhwa": "韓国のコミック",
+      "manhua": "中国語のコミック",
+      "comic": "英語のコミック"
+    },
+    "blogTitle": "ブログ",
+    "blogAll": "すべての記事",
+    "genresNav": "ジャンル"
+  },
+  "authors": {
+    "title": "作者",
+    "intro": "MangaGreen に作品を公開しているすべての作者です。プロフィールから作品を読んだりフォローしたりできます。",
+    "empty": "作品を公開している作者はまだいません"
   }
 }

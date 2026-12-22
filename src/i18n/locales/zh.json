@@ -34,7 +34,10 @@
     "favorites": "收藏",
     "history": "历史记录",
     "downloads": "下载",
-    "catalog": "目录"
+    "catalog": "目录",
+    "authors": "作者",
+    "titlesGroup": "作品",
+    "discoverGroup": "发现"
   },
   "topbar": {
     "searchPlaceholder": "搜索漫画、作者或类型...",
@@ -815,7 +818,8 @@
     "remove": "移除",
     "previousPage": "上一页",
     "nextPage": "下一页",
-    "viewDetails": "查看详情"
+    "viewDetails": "查看详情",
+    "mainNav": "主菜单"
   },
   "legal": {
     "terms": {
@@ -908,5 +912,38 @@
   "covers": {
     "retry": "重试",
     "retryAria": "重新加载封面:{{title}}"
+  },
+  "footer": {
+    "tagline": "阅读漫画、韩漫和漫画书。免费发布你自己的作品。",
+    "catalog": "目录",
+    "forAuthors": "作者专区",
+    "about": "关于",
+    "rights": "© {{year}} MangaGreen"
+  },
+  "home": {
+    "authorsTitle": "MangaGreen 作者",
+    "authorsAll": "全部作者",
+    "worksCount": "作品数:{{count}}",
+    "ctaTitle": "你是作者吗?免费发布",
+    "ctaText": "上传你的漫画、韩漫或漫画书,保留全部权利,并获得自己的作者主页。",
+    "ctaPoint1": "免费,无佣金",
+    "ctaPoint2": "权利全部归你",
+    "ctaPoint3": "带粉丝和统计的作者主页",
+    "popularOriginals": "作者作品阅读榜",
+    "browseTitle": "目录",
+    "browse": {
+      "manga": "日本漫画",
+      "manhwa": "韩国漫画",
+      "manhua": "中文漫画",
+      "comic": "英文漫画"
+    },
+    "blogTitle": "博客",
+    "blogAll": "全部文章",
+    "genresNav": "类型"
+  },
+  "authors": {
+    "title": "作者",
+    "intro": "所有在 MangaGreen 发布作品的作者。打开作者主页即可阅读作品并关注。",
+    "empty": "暂时还没有发布作品的作者"
   }
 }

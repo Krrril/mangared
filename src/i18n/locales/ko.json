@@ -34,7 +34,10 @@
     "favorites": "즐겨찾기",
     "history": "기록",
     "downloads": "다운로드",
-    "catalog": "카탈로그"
+    "catalog": "카탈로그",
+    "authors": "작가",
+    "titlesGroup": "작품",
+    "discoverGroup": "둘러보기"
   },
   "topbar": {
     "searchPlaceholder": "만화, 작가 또는 장르 검색...",
@@ -815,7 +818,8 @@
     "remove": "제거",
     "previousPage": "이전 페이지",
     "nextPage": "다음 페이지",
-    "viewDetails": "자세히 보기"
+    "viewDetails": "자세히 보기",
+    "mainNav": "메인 메뉴"
   },
   "legal": {
     "terms": {
@@ -908,5 +912,38 @@
   "covers": {
     "retry": "다시 시도",
     "retryAria": "표지 다시 불러오기: {{title}}"
+  },
+  "footer": {
+    "tagline": "망가, 만화, 코믹스를 읽어 보세요. 내 작품은 무료로 게시할 수 있습니다.",
+    "catalog": "카탈로그",
+    "forAuthors": "작가용",
+    "about": "소개",
+    "rights": "© {{year}} MangaGreen"
+  },
+  "home": {
+    "authorsTitle": "MangaGreen 작가",
+    "authorsAll": "모든 작가",
+    "worksCount": "작품 수: {{count}}",
+    "ctaTitle": "작가이신가요? 무료로 게시하세요",
+    "ctaText": "망가, 만화 또는 코믹스를 올리고 모든 권리를 유지하며 나만의 작가 프로필을 만드세요.",
+    "ctaPoint1": "무료, 수수료 없음",
+    "ctaPoint2": "모든 권리는 작가에게",
+    "ctaPoint3": "팔로워와 통계가 있는 작가 프로필",
+    "popularOriginals": "작가들의 가장 많이 읽힌 작품",
+    "browseTitle": "카탈로그",
+    "browse": {
+      "manga": "일본 만화",
+      "manhwa": "한국 만화",
+      "manhua": "중국어 만화",
+      "comic": "영어 코믹스"
+    },
+    "blogTitle": "블로그",
+    "blogAll": "모든 글",
+    "genresNav": "장르"
+  },
+  "authors": {
+    "title": "작가",
+    "intro": "MangaGreen에 작품을 게시한 모든 작가입니다. 프로필을 열어 작품을 읽고 팔로우하세요.",
+    "empty": "게시된 작품이 있는 작가가 아직 없습니다"
   }
 }

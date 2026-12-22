@@ -34,7 +34,10 @@
     "favorites": "Favoriler",
     "history": "Geçmiş",
     "downloads": "İndirilenler",
-    "catalog": "Katalog"
+    "catalog": "Katalog",
+    "authors": "Yazarlar",
+    "titlesGroup": "Eserler",
+    "discoverGroup": "Keşfet"
   },
   "topbar": {
     "searchPlaceholder": "Manga, yazar veya tür ara...",
@@ -815,7 +818,8 @@
     "remove": "Kaldır",
     "previousPage": "Önceki sayfa",
     "nextPage": "Sonraki sayfa",
-    "viewDetails": "Ayrıntıları gör"
+    "viewDetails": "Ayrıntıları gör",
+    "mainNav": "Ana menü"
   },
   "legal": {
     "terms": {
@@ -908,5 +912,38 @@
   "covers": {
     "retry": "Tekrar dene",
     "retryAria": "Kapağı yeniden yükle: {{title}}"
+  },
+  "footer": {
+    "tagline": "Manga, manhwa ve çizgi roman okuyun. Kendi eserinizi ücretsiz yayınlayın.",
+    "catalog": "Katalog",
+    "forAuthors": "Yazarlar için",
+    "about": "Hakkında",
+    "rights": "© {{year}} MangaGreen"
+  },
+  "home": {
+    "authorsTitle": "MangaGreen yazarları",
+    "authorsAll": "Tüm yazarlar",
+    "worksCount": "Eser: {{count}}",
+    "ctaTitle": "Yazar mısınız? Ücretsiz yayınlayın",
+    "ctaText": "Manganızı, manhwanızı veya çizgi romanınızı yükleyin, tüm haklar sizde kalsın ve kendi yazar profilinizi alın.",
+    "ctaPoint1": "Ücretsiz, komisyon yok",
+    "ctaPoint2": "Tüm haklar sizde kalır",
+    "ctaPoint3": "Takipçi ve istatistikli yazar profili",
+    "popularOriginals": "Yazarlarımızın en çok okunan eserleri",
+    "browseTitle": "Katalog",
+    "browse": {
+      "manga": "Japonya’dan çizgi romanlar",
+      "manhwa": "Kore’den çizgi romanlar",
+      "manhua": "Çince çizgi romanlar",
+      "comic": "İngilizce çizgi romanlar"
+    },
+    "blogTitle": "Blogdan",
+    "blogAll": "Tüm yazılar",
+    "genresNav": "Türler"
+  },
+  "authors": {
+    "title": "Yazarlar",
+    "intro": "Eserlerini MangaGreen’de yayınlayan herkes. Eserlerini okumak ve takip etmek için profili açın.",
+    "empty": "Henüz yayınlanmış eseri olan yazar yok"
   }
 }

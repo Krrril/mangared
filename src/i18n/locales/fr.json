@@ -34,7 +34,10 @@
     "favorites": "Favoris",
     "history": "Historique",
     "downloads": "Téléchargements",
-    "catalog": "Catalogue"
+    "catalog": "Catalogue",
+    "authors": "Auteurs",
+    "titlesGroup": "Titres",
+    "discoverGroup": "Explorer"
   },
   "topbar": {
     "searchPlaceholder": "Rechercher un manga, auteur ou genre...",
@@ -815,7 +818,8 @@
     "remove": "Retirer",
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
-    "viewDetails": "Voir les détails"
+    "viewDetails": "Voir les détails",
+    "mainNav": "Menu principal"
   },
   "legal": {
     "terms": {
@@ -908,5 +912,38 @@
   "covers": {
     "retry": "Réessayer",
     "retryAria": "Réessayer de charger la couverture : {{title}}"
+  },
+  "footer": {
+    "tagline": "Lisez des mangas, manhwas et comics. Publiez vos œuvres gratuitement.",
+    "catalog": "Catalogue",
+    "forAuthors": "Pour les auteurs",
+    "about": "À propos",
+    "rights": "© {{year}} MangaGreen"
+  },
+  "home": {
+    "authorsTitle": "Auteurs de MangaGreen",
+    "authorsAll": "Tous les auteurs",
+    "worksCount": "Œuvres : {{count}}",
+    "ctaTitle": "Vous êtes auteur ? Publiez gratuitement",
+    "ctaText": "Mettez en ligne votre manga, manhwa ou comic, gardez tous les droits et obtenez votre profil d’auteur.",
+    "ctaPoint1": "Gratuit, sans commission",
+    "ctaPoint2": "Tous les droits restent à vous",
+    "ctaPoint3": "Profil d’auteur avec abonnés et statistiques",
+    "popularOriginals": "Œuvres les plus lues de nos auteurs",
+    "browseTitle": "Catalogue",
+    "browse": {
+      "manga": "Bandes dessinées du Japon",
+      "manhwa": "Bandes dessinées de Corée",
+      "manhua": "Bandes dessinées en chinois",
+      "comic": "Bandes dessinées en anglais"
+    },
+    "blogTitle": "Depuis le blog",
+    "blogAll": "Tous les articles",
+    "genresNav": "Genres"
+  },
+  "authors": {
+    "title": "Auteurs",
+    "intro": "Tous ceux qui ont publié leurs œuvres sur MangaGreen. Ouvrez un profil pour les lire et les suivre.",
+    "empty": "Aucun auteur avec des œuvres publiées pour le moment"
   }
 }

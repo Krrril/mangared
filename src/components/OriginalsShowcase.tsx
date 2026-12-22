@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { getPublicMangas } from '../services/originals/api'
-import type { PublicManga } from '../services/originals/types'
+import { useOriginals } from '../services/originals/useOriginals'
 import OriginalCard from './OriginalCard'
 import styles from './OriginalsShowcase.module.css'
 
@@ -16,14 +14,8 @@ const MIN_TITLES_TO_SHOW = 1
 /** Витрина недавно одобренных авторских тайтлов на главной — не рендерится, пока нет ни одной опубликованной работы. */
 export default function OriginalsShowcase() {
   const { t } = useTranslation()
-  const [mangas, setMangas] = useState<PublicManga[] | null>(null)
-
-  useEffect(() => {
-    // "new" — сортировка по дате публикации (updatedAt на бэкенде, см.
-    // routes/originals.ts), не по дате создания черновика: чтобы здесь
-    // сразу было видно то, что только что прошло модерацию.
-    getPublicMangas({ sort: 'new' }).then(setMangas)
-  }, [])
+  // Список «новые сверху» по дате публикации (updatedAt на бэкенде): сразу видно то, что только что прошло модерацию.
+  const mangas = useOriginals()
 
   if (!mangas || mangas.length < MIN_TITLES_TO_SHOW) return null
 

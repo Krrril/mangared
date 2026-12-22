@@ -81,6 +81,10 @@
       "premium": {
         "title": "MangaGreen Premium: Avatar Frames and Accent Colors",
         "description": "Stand out with a crown badge, an animated avatar frame and your own accent color. Premium is cosmetic only and does not change what you can read."
+      },
+      "authors": {
+        "title": "Authors on MangaGreen: Original Manga and Comics",
+        "description": "Meet the authors publishing original manga, manhwa and comics on MangaGreen. Open a profile to read their work and follow for new chapters."
       }
     }
   },
@@ -139,7 +143,10 @@
     "favorites": "Favorites",
     "history": "History",
     "downloads": "Downloads",
-    "catalog": "Catalog"
+    "catalog": "Catalog",
+    "authors": "Authors",
+    "titlesGroup": "Titles",
+    "discoverGroup": "Explore"
   },
   "topbar": {
     "searchPlaceholder": "Search manga, author or genre...",
@@ -875,7 +882,8 @@
     "remove": "Remove",
     "previousPage": "Previous page",
     "nextPage": "Next page",
-    "viewDetails": "View details"
+    "viewDetails": "View details",
+    "mainNav": "Main menu"
   },
   "legal": {
     "terms": {
@@ -968,5 +976,38 @@
   "covers": {
     "retry": "Retry",
     "retryAria": "Retry loading the cover: {{title}}"
+  },
+  "footer": {
+    "tagline": "Read manga, manhwa and comics. Publish your own work for free.",
+    "catalog": "Catalog",
+    "forAuthors": "For authors",
+    "about": "About",
+    "rights": "© {{year}} MangaGreen"
+  },
+  "home": {
+    "authorsTitle": "Authors on MangaGreen",
+    "authorsAll": "All authors",
+    "worksCount": "Works: {{count}}",
+    "ctaTitle": "Are you an author? Publish for free",
+    "ctaText": "Upload your manga, manhwa or comic, keep every right to it and get your own author profile.",
+    "ctaPoint1": "Free, no fees",
+    "ctaPoint2": "All rights stay with you",
+    "ctaPoint3": "Author profile with followers and stats",
+    "popularOriginals": "Most read works by our authors",
+    "browseTitle": "Catalog",
+    "browse": {
+      "manga": "Comics from Japan",
+      "manhwa": "Comics from Korea",
+      "manhua": "Comics in Chinese",
+      "comic": "Comics in English"
+    },
+    "blogTitle": "From the blog",
+    "blogAll": "All articles",
+    "genresNav": "Genres"
+  },
+  "authors": {
+    "title": "Authors",
+    "intro": "Everyone who has published their work on MangaGreen. Open a profile to read their work and follow them.",
+    "empty": "No authors with published works yet"
   }
 }

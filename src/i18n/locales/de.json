@@ -34,7 +34,10 @@
     "favorites": "Favoriten",
     "history": "Verlauf",
     "downloads": "Downloads",
-    "catalog": "Katalog"
+    "catalog": "Katalog",
+    "authors": "Autoren",
+    "titlesGroup": "Titel",
+    "discoverGroup": "Entdecken"
   },
   "topbar": {
     "searchPlaceholder": "Manga, Autor oder Genre suchen...",
@@ -815,7 +818,8 @@
     "remove": "Entfernen",
     "previousPage": "Vorherige Seite",
     "nextPage": "Nächste Seite",
-    "viewDetails": "Details ansehen"
+    "viewDetails": "Details ansehen",
+    "mainNav": "Hauptmenü"
   },
   "legal": {
     "terms": {
@@ -908,5 +912,38 @@
   "covers": {
     "retry": "Erneut",
     "retryAria": "Cover erneut laden: {{title}}"
+  },
+  "footer": {
+    "tagline": "Lies Manga, Manhwa und Comics. Veröffentliche deine eigenen Werke kostenlos.",
+    "catalog": "Katalog",
+    "forAuthors": "Für Autoren",
+    "about": "Über uns",
+    "rights": "© {{year}} MangaGreen"
+  },
+  "home": {
+    "authorsTitle": "Autoren auf MangaGreen",
+    "authorsAll": "Alle Autoren",
+    "worksCount": "Werke: {{count}}",
+    "ctaTitle": "Du bist Autor? Veröffentliche kostenlos",
+    "ctaText": "Lade deinen Manga, Manhwa oder Comic hoch, behalte alle Rechte und erhalte dein eigenes Autorenprofil.",
+    "ctaPoint1": "Kostenlos, ohne Gebühren",
+    "ctaPoint2": "Alle Rechte bleiben bei dir",
+    "ctaPoint3": "Autorenprofil mit Followern und Statistiken",
+    "popularOriginals": "Meistgelesene Werke unserer Autoren",
+    "browseTitle": "Katalog",
+    "browse": {
+      "manga": "Comics aus Japan",
+      "manhwa": "Comics aus Korea",
+      "manhua": "Comics auf Chinesisch",
+      "comic": "Comics auf Englisch"
+    },
+    "blogTitle": "Aus dem Blog",
+    "blogAll": "Alle Artikel",
+    "genresNav": "Genres"
+  },
+  "authors": {
+    "title": "Autoren",
+    "intro": "Alle, die ihre Werke auf MangaGreen veröffentlicht haben. Öffne ein Profil, um die Werke zu lesen und zu folgen.",
+    "empty": "Noch keine Autoren mit veröffentlichten Werken"
   }
 }

@@ -173,5 +173,5 @@ writeFileSync(
     jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'MangaGreen blog', url: `${SITE}/blog` },
   }),
 )
-writeFileSync(join(OUT, 'posts.json'), JSON.stringify(posts.map(({ meta }) => ({ slug: meta.slug, lang: meta.lang, date: meta.date, updated: meta.updated || meta.date }))))
+writeFileSync(join(OUT, 'posts.json'), JSON.stringify(posts.map(({ meta }) => ({ slug: meta.slug, lang: meta.lang, date: meta.date, updated: meta.updated || meta.date, title: meta.h1, lead: meta.lead || meta.description }))))
 console.log(`Блог: статей ${posts.length} → ${OUT}`)
