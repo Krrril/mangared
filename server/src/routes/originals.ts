@@ -141,6 +141,27 @@ async function languagesByManga(mangas: { id: string; primaryLanguage: string }[
   return new Map(mangas.map((m) => [m.id, orderLanguages(m.primaryLanguage, extra.get(m.id) ?? [])]))
 }
 
+/**
+ * Оценка работы для карточки: доля лайков среди всех реакций на тайтл целиком, в шкале 0..10
+ * (как на странице работы). Меньше трёх голосов оценку не показываем: одна реакция даёт 10.0 или 0.0 и вводит в заблуждение.
+ */
+const MIN_VOTES_FOR_RATING = 3
+async function ratingById(mangaIds: string[]): Promise<Map<string, { rating: number | null; votes: number }>> {
+  const out = new Map<string, { rating: number | null; votes: number }>(mangaIds.map((id) => [id, { rating: null, votes: 0 }]))
+  if (mangaIds.length === 0) return out
+  const rows = await prisma.reaction.groupBy({ by: ['mangaId', 'type'], where: { mangaId: { in: mangaIds }, chapterId: '' }, _count: { _all: true } })
+  const likes = new Map<string, number>()
+  const total = new Map<string, number>()
+  for (const r of rows) {
+    total.set(r.mangaId, (total.get(r.mangaId) ?? 0) + r._count._all)
+    if (r.type === 'like') likes.set(r.mangaId, r._count._all)
+  }
+  for (const [id, votes] of total) {
+    out.set(id, { rating: votes >= MIN_VOTES_FOR_RATING ? Math.round(((likes.get(id) ?? 0) / votes) * 100) / 10 : null, votes })
+  }
+  return out
+}
+
 // --- Каталог (публичный, только опубликованные) ---
 
 // genre/ageRating — списки через запятую (см. OriginalsCatalog.tsx/Search.tsx):
@@ -182,6 +203,7 @@ originalsRouter.get('/mangas', async (req, res) => {
   })
 
   const stats = await titleStatsById(mangas.map((m) => m.id))
+  const ratings = await ratingById(mangas.map((m) => m.id))
   const languages = await languagesByManga(mangas)
 
   res.json(
@@ -200,6 +222,7 @@ originalsRouter.get('/mangas', async (req, res) => {
       createdAt: m.createdAt,
       author: publicAuthor(m.author),
       ...stats.get(m.id),
+      ...ratings.get(m.id),
     })),
   )
 })

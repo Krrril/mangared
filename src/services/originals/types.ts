@@ -139,6 +139,9 @@ export interface TitleStatsFields {
 }
 
 export interface PublicManga extends TitleStatsFields {
+  /** Оценка 0..10 по лайкам и дизлайкам; null, пока голосов меньше трёх (или старый бэкенд не прислал). */
+  rating?: number | null
+  votes?: number
   id: string
   title: string
   description: string
