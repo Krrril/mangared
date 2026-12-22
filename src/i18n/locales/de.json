@@ -963,7 +963,8 @@
     "feedTitle": "Autoren-Feed",
     "prev": "Zurück",
     "next": "Weiter",
-    "recentComments": "Das sagen die Leser"
+    "recentComments": "Das sagen die Leser",
+    "readingNow": "Wird gerade gelesen"
   },
   "authors": {
     "title": "Autoren",

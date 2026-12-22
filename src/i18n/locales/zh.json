@@ -963,7 +963,8 @@
     "feedTitle": "作者动态",
     "prev": "上一个",
     "next": "下一个",
-    "recentComments": "读者说"
+    "recentComments": "读者说",
+    "readingNow": "正在阅读"
   },
   "authors": {
     "title": "作者",

@@ -963,7 +963,8 @@
     "feedTitle": "Novedades de autores",
     "prev": "Anterior",
     "next": "Siguiente",
-    "recentComments": "Lo que dicen los lectores"
+    "recentComments": "Lo que dicen los lectores",
+    "readingNow": "Leyendo ahora"
   },
   "authors": {
     "title": "Autores",

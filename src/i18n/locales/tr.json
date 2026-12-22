@@ -963,7 +963,8 @@
     "feedTitle": "Yazar akışı",
     "prev": "Önceki",
     "next": "Sonraki",
-    "recentComments": "Okuyucular ne diyor"
+    "recentComments": "Okuyucular ne diyor",
+    "readingNow": "Şu an okunanlar"
   },
   "authors": {
     "title": "Yazarlar",

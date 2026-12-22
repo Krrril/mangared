@@ -963,7 +963,8 @@
     "feedTitle": "Fil des auteurs",
     "prev": "Précédent",
     "next": "Suivant",
-    "recentComments": "Ce que disent les lecteurs"
+    "recentComments": "Ce que disent les lecteurs",
+    "readingNow": "Lu en ce moment"
   },
   "authors": {
     "title": "Auteurs",

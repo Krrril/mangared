@@ -963,7 +963,8 @@
     "feedTitle": "Авторлар таспасы",
     "prev": "Артқа",
     "next": "Алға",
-    "recentComments": "Оқырмандар не дейді"
+    "recentComments": "Оқырмандар не дейді",
+    "readingNow": "Қазір оқып жатыр"
   },
   "authors": {
     "title": "Авторлар",

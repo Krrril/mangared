@@ -227,6 +227,29 @@ originalsRouter.get('/mangas', async (req, res) => {
   )
 })
 
+/**
+ * «Сейчас читают»: какие работы авторов открывали за последние трое суток. Считается по сырым просмотрам глав
+ * (ChapterView), миграций не нужно. Публично, без личных данных: только id работы и число просмотров.
+ */
+const TRENDING_WINDOW_MS = 72 * 3600 * 1000
+originalsRouter.get('/trending', async (_req, res) => {
+  const since = new Date(Date.now() - TRENDING_WINDOW_MS)
+  const rows = await prisma.chapterView.groupBy({
+    by: ['mangaId'],
+    where: { createdAt: { gte: since } },
+    _count: { _all: true },
+    orderBy: { _count: { mangaId: 'desc' } },
+    take: 60,
+  })
+  const published = await prisma.userManga.findMany({
+    where: { id: { in: rows.map((r) => r.mangaId) }, status: 'published' },
+    select: { id: true },
+  })
+  const ok = new Set(published.map((m) => m.id))
+  res.set('Cache-Control', 'public, max-age=120')
+  res.json(rows.filter((r) => ok.has(r.mangaId)).slice(0, 20).map((r) => ({ mangaId: r.mangaId, views: r._count._all })))
+})
+
 /** Курируемый список жанров (см. constants/genres.ts) — для фильтра в /originals и /search (см. фронтенд). Статический, не зависит от того, что уже реально опубликовано, — так фильтр остаётся стабильным набором при пустом/малом каталоге. */
 originalsRouter.get('/genres', async (_req, res) => {
   res.json(CURATED_GENRE_SLUGS)

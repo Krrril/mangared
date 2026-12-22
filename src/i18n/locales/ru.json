@@ -963,7 +963,8 @@
     "feedTitle": "Лента авторов",
     "prev": "Назад",
     "next": "Вперёд",
-    "recentComments": "Что говорят читатели"
+    "recentComments": "Что говорят читатели",
+    "readingNow": "Сейчас читают"
   },
   "authors": {
     "title": "Авторы",

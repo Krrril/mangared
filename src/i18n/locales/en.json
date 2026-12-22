@@ -1027,7 +1027,8 @@
     "feedTitle": "Authors feed",
     "prev": "Previous",
     "next": "Next",
-    "recentComments": "What readers are saying"
+    "recentComments": "What readers are saying",
+    "readingNow": "Reading now"
   },
   "authors": {
     "title": "Authors",

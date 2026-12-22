@@ -11,6 +11,7 @@ import OriginalsShowcase from '../../components/OriginalsShowcase'
 import AuthorsStrip from '../../components/AuthorsStrip'
 import AuthorCtaBand from '../../components/AuthorCtaBand'
 import PopularOriginals from '../../components/PopularOriginals'
+import ReadingNow from '../../components/ReadingNow'
 import CatalogTiles from '../../components/CatalogTiles'
 import LatestArticles from '../../components/LatestArticles'
 import RecentComments from '../../components/RecentComments'
@@ -62,6 +63,10 @@ export default function Home() {
 
       <Reveal>
         <AuthorsStrip />
+      </Reveal>
+
+      <Reveal>
+        <ReadingNow />
       </Reveal>
 
       <Reveal>

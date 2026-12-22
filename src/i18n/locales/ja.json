@@ -963,7 +963,8 @@
     "feedTitle": "作者フィード",
     "prev": "前へ",
     "next": "次へ",
-    "recentComments": "読者の声"
+    "recentComments": "読者の声",
+    "readingNow": "今読まれている作品"
   },
   "authors": {
     "title": "作者",

@@ -219,3 +219,20 @@ export function getPublicChapter(mangaId: string, chapterId: string, language?: 
   const qs = language ? `?read=${encodeURIComponent(language)}` : ''
   return publicFetchWithOptionalAuth(`/originals/mangas/${mangaId}/chapters/${chapterId}${qs}`)
 }
+
+export interface TrendingEntry {
+  mangaId: string
+  views: number
+}
+
+/** «Сейчас читают»: id работ авторов и число просмотров глав за трое суток. Публично; при ошибке пусто. */
+export async function getTrending(): Promise<TrendingEntry[]> {
+  try {
+    const res = await fetch(`${API_BASE}/originals/trending`)
+    if (!res.ok) return []
+    const data: unknown = await res.json()
+    return Array.isArray(data) ? (data as TrendingEntry[]) : []
+  } catch {
+    return []
+  }
+}
