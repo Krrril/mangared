@@ -10,6 +10,7 @@ import GenreRatingFields from '../../components/GenreRatingFields'
 import AgeRatingBadge from '../../components/AgeRatingBadge'
 import TitleAside from '../../components/TitleAside'
 import CommentSection from '../../components/CommentSection'
+import ReviewSection from '../../components/ReviewSection'
 import LanguageBadge from '../../components/LanguageBadge'
 import { pickReadingLanguage, READ_PARAM, readingPath, storeReadingLanguage } from '../../services/readingLanguage'
 import { getPublicManga } from '../../services/originals/api'
@@ -37,7 +38,7 @@ export default function OriginalDetail() {
   const { user, token } = useAuth()
   const [manga, setManga] = useState<PublicMangaDetail | null>(null)
   const [notFound, setNotFound] = useState(false)
-  const [tab, setTab] = useState<'about' | 'chapters' | 'comments'>('chapters')
+  const [tab, setTab] = useState<'about' | 'chapters' | 'reviews' | 'comments'>('chapters')
   const [chapterQuery, setChapterQuery] = useState('')
   const [newestFirst, setNewestFirst] = useState(true)
   const [favorite, setFavorite] = useState(false)
@@ -342,6 +343,9 @@ export default function OriginalDetail() {
         <button type="button" role="tab" aria-selected={tab === 'chapters'} className={`${styles.tab} ${tab === 'chapters' ? styles.tabActive : ''}`} onClick={() => setTab('chapters')}>
           {t('creator.detail.chapters', { count: visibleChapters.length })}
         </button>
+        <button type="button" role="tab" aria-selected={tab === 'reviews'} className={`${styles.tab} ${tab === 'reviews' ? styles.tabActive : ''}`} onClick={() => setTab('reviews')}>
+          {t('reviews.tab')}
+        </button>
         <button type="button" role="tab" aria-selected={tab === 'comments'} className={`${styles.tab} ${tab === 'comments' ? styles.tabActive : ''}`} onClick={() => setTab('comments')}>
           {t('originals.tabComments')}
         </button>
@@ -398,6 +402,7 @@ export default function OriginalDetail() {
       </div>
       )}
 
+      {tab === 'reviews' && <ReviewSection mangaId={manga.id} isOwnWork={isOwnerView} />}
       {tab === 'comments' && <CommentSection mangaId={manga.id} />}
     </MainLayout>
   )

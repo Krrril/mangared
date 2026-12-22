@@ -964,7 +964,8 @@
     "prev": "Précédent",
     "next": "Suivant",
     "recentComments": "Ce que disent les lecteurs",
-    "readingNow": "Lu en ce moment"
+    "readingNow": "Lu en ce moment",
+    "recentReviews": "Derniers avis"
   },
   "authors": {
     "title": "Auteurs",
@@ -1021,5 +1022,21 @@
     "followers10Hint": "10 personnes suivent cet auteur",
     "followers100": "100 abonnés",
     "followers100Hint": "100 personnes suivent cet auteur"
+  },
+  "reviews": {
+    "tab": "Avis",
+    "heading": "Avis ({{count}})",
+    "average": "note moyenne {{score}}",
+    "yourScore": "Votre note",
+    "placeholder": "Dites ce qui vous a plu et ce qui ne vous a pas plu (au moins {{min}} caractères)",
+    "submit": "Publier l’avis",
+    "update": "Mettre à jour l’avis",
+    "empty": "Pas encore d’avis. Soyez le premier.",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer cet avis ?",
+    "loginToReview": "Connectez-vous pour laisser un avis",
+    "ownWork": "Les auteurs ne peuvent pas noter leur propre œuvre.",
+    "scoreOf": "{{score}} sur 10",
+    "genericError": "Impossible d’envoyer l’avis"
   }
 }

@@ -964,7 +964,8 @@
     "prev": "上一个",
     "next": "下一个",
     "recentComments": "读者说",
-    "readingNow": "正在阅读"
+    "readingNow": "正在阅读",
+    "recentReviews": "最新评价"
   },
   "authors": {
     "title": "作者",
@@ -1021,5 +1022,21 @@
     "followers10Hint": "10人关注",
     "followers100": "100位关注者",
     "followers100Hint": "100人关注"
+  },
+  "reviews": {
+    "tab": "评价",
+    "heading": "评价（{{count}}）",
+    "average": "平均分 {{score}}",
+    "yourScore": "你的评分",
+    "placeholder": "说说喜欢和不喜欢的地方（至少 {{min}} 个字符）",
+    "submit": "发布评价",
+    "update": "更新评价",
+    "empty": "还没有评价，来写第一条吧。",
+    "delete": "删除",
+    "deleteConfirm": "删除这条评价吗？",
+    "loginToReview": "登录后可以留下评价",
+    "ownWork": "作者不能给自己的作品打分。",
+    "scoreOf": "{{score}} 分（满分 10）",
+    "genericError": "评价发送失败"
   }
 }

@@ -964,7 +964,8 @@
     "prev": "Önceki",
     "next": "Sonraki",
     "recentComments": "Okuyucular ne diyor",
-    "readingNow": "Şu an okunanlar"
+    "readingNow": "Şu an okunanlar",
+    "recentReviews": "Son incelemeler"
   },
   "authors": {
     "title": "Yazarlar",
@@ -1021,5 +1022,21 @@
     "followers10Hint": "10 kişi takip ediyor",
     "followers100": "100 takipçi",
     "followers100Hint": "100 kişi takip ediyor"
+  },
+  "reviews": {
+    "tab": "İncelemeler",
+    "heading": "İncelemeler ({{count}})",
+    "average": "ortalama puan {{score}}",
+    "yourScore": "Puanınız",
+    "placeholder": "Neyi beğendiğinizi ve neyi beğenmediğinizi yazın (en az {{min}} karakter)",
+    "submit": "İnceleme yayınla",
+    "update": "İncelemeyi güncelle",
+    "empty": "Henüz inceleme yok. İlk siz olun.",
+    "delete": "Sil",
+    "deleteConfirm": "İnceleme silinsin mi?",
+    "loginToReview": "İnceleme yazmak için giriş yapın",
+    "ownWork": "Yazarlar kendi eserlerini puanlayamaz.",
+    "scoreOf": "10 üzerinden {{score}}",
+    "genericError": "İnceleme gönderilemedi"
   }
 }

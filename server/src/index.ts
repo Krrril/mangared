@@ -12,6 +12,7 @@ import { originalsRouter } from './routes/originals.js'
 import { statsRouter } from './routes/stats.js'
 import { notificationsRouter } from './routes/notifications.js'
 import { commentsRouter } from './routes/comments.js'
+import { reviewsRouter } from './routes/reviews.js'
 import { reactionsRouter } from './routes/reactions.js'
 import { premiumRouter } from './routes/premium.js'
 import { profileRouter } from './routes/profile.js'
@@ -99,6 +100,7 @@ app.use('/api/originals', originalsRouter)
 app.use('/api/stats', statsRouter)
 app.use('/api/notifications', notificationsRouter)
 app.use('/api/comments', commentsRouter)
+app.use('/api/reviews', reviewsRouter)
 app.use('/api/reactions', reactionsRouter)
 app.use('/api/premium', premiumRouter)
 app.use('/api/profile', profileRouter)

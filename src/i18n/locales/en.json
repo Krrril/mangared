@@ -1028,7 +1028,8 @@
     "prev": "Previous",
     "next": "Next",
     "recentComments": "What readers are saying",
-    "readingNow": "Reading now"
+    "readingNow": "Reading now",
+    "recentReviews": "Latest reviews"
   },
   "authors": {
     "title": "Authors",
@@ -1085,5 +1086,21 @@
     "followers10Hint": "10 people follow this author",
     "followers100": "100 followers",
     "followers100Hint": "100 people follow this author"
+  },
+  "reviews": {
+    "tab": "Reviews",
+    "heading": "Reviews ({{count}})",
+    "average": "average score {{score}}",
+    "yourScore": "Your score",
+    "placeholder": "Tell us what you liked and what you did not (at least {{min}} characters)",
+    "submit": "Post review",
+    "update": "Update review",
+    "empty": "No reviews yet. Be the first.",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this review?",
+    "loginToReview": "Sign in to leave a review",
+    "ownWork": "Authors cannot rate their own work.",
+    "scoreOf": "{{score}} out of 10",
+    "genericError": "Could not send the review"
   }
 }

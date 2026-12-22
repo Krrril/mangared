@@ -964,7 +964,8 @@
     "prev": "이전",
     "next": "다음",
     "recentComments": "독자들의 한마디",
-    "readingNow": "지금 읽는 작품"
+    "readingNow": "지금 읽는 작품",
+    "recentReviews": "최근 리뷰"
   },
   "authors": {
     "title": "작가",
@@ -1021,5 +1022,21 @@
     "followers10Hint": "10명이 팔로우해요",
     "followers100": "팔로워 100",
     "followers100Hint": "100명이 팔로우해요"
+  },
+  "reviews": {
+    "tab": "리뷰",
+    "heading": "리뷰 ({{count}})",
+    "average": "평균 {{score}}점",
+    "yourScore": "내 점수",
+    "placeholder": "좋았던 점과 아쉬운 점을 적어 주세요 ({{min}}자 이상)",
+    "submit": "리뷰 등록",
+    "update": "리뷰 수정",
+    "empty": "아직 리뷰가 없습니다. 첫 리뷰를 남겨 보세요.",
+    "delete": "삭제",
+    "deleteConfirm": "이 리뷰를 삭제할까요?",
+    "loginToReview": "리뷰를 남기려면 로그인하세요",
+    "ownWork": "작가는 자신의 작품을 평가할 수 없습니다.",
+    "scoreOf": "10점 중 {{score}}점",
+    "genericError": "리뷰를 보내지 못했습니다"
   }
 }

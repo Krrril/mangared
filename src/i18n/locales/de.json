@@ -964,7 +964,8 @@
     "prev": "Zurück",
     "next": "Weiter",
     "recentComments": "Das sagen die Leser",
-    "readingNow": "Wird gerade gelesen"
+    "readingNow": "Wird gerade gelesen",
+    "recentReviews": "Neueste Rezensionen"
   },
   "authors": {
     "title": "Autoren",
@@ -1021,5 +1022,21 @@
     "followers10Hint": "10 Personen folgen dem Autor",
     "followers100": "100 Follower",
     "followers100Hint": "100 Personen folgen dem Autor"
+  },
+  "reviews": {
+    "tab": "Rezensionen",
+    "heading": "Rezensionen ({{count}})",
+    "average": "Durchschnitt {{score}}",
+    "yourScore": "Deine Wertung",
+    "placeholder": "Schreib, was dir gefallen hat und was nicht (mindestens {{min}} Zeichen)",
+    "submit": "Rezension veröffentlichen",
+    "update": "Rezension aktualisieren",
+    "empty": "Noch keine Rezensionen. Sei der Erste.",
+    "delete": "Löschen",
+    "deleteConfirm": "Rezension löschen?",
+    "loginToReview": "Melde dich an, um eine Rezension zu schreiben",
+    "ownWork": "Autoren können ihr eigenes Werk nicht bewerten.",
+    "scoreOf": "{{score}} von 10",
+    "genericError": "Die Rezension konnte nicht gesendet werden"
   }
 }

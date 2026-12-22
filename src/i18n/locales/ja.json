@@ -964,7 +964,8 @@
     "prev": "前へ",
     "next": "次へ",
     "recentComments": "読者の声",
-    "readingNow": "今読まれている作品"
+    "readingNow": "今読まれている作品",
+    "recentReviews": "最新のレビュー"
   },
   "authors": {
     "title": "作者",
@@ -1021,5 +1022,21 @@
     "followers10Hint": "10人がフォローしています",
     "followers100": "フォロワー100人",
     "followers100Hint": "100人がフォローしています"
+  },
+  "reviews": {
+    "tab": "レビュー",
+    "heading": "レビュー（{{count}}）",
+    "average": "平均 {{score}} 点",
+    "yourScore": "あなたの評価",
+    "placeholder": "良かった点と気になった点を書いてください（{{min}} 文字以上）",
+    "submit": "レビューを投稿",
+    "update": "レビューを更新",
+    "empty": "まだレビューはありません。最初に書いてみましょう。",
+    "delete": "削除",
+    "deleteConfirm": "このレビューを削除しますか？",
+    "loginToReview": "レビューを書くにはログインしてください",
+    "ownWork": "作者は自分の作品を評価できません。",
+    "scoreOf": "10 点中 {{score}} 点",
+    "genericError": "レビューを送信できませんでした"
   }
 }

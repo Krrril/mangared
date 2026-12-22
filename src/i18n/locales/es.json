@@ -964,7 +964,8 @@
     "prev": "Anterior",
     "next": "Siguiente",
     "recentComments": "Lo que dicen los lectores",
-    "readingNow": "Leyendo ahora"
+    "readingNow": "Leyendo ahora",
+    "recentReviews": "Últimas reseñas"
   },
   "authors": {
     "title": "Autores",
@@ -1021,5 +1022,21 @@
     "followers10Hint": "10 personas lo siguen",
     "followers100": "100 seguidores",
     "followers100Hint": "100 personas lo siguen"
+  },
+  "reviews": {
+    "tab": "Reseñas",
+    "heading": "Reseñas ({{count}})",
+    "average": "nota media {{score}}",
+    "yourScore": "Tu nota",
+    "placeholder": "Cuenta qué te gustó y qué no (mínimo {{min}} caracteres)",
+    "submit": "Publicar reseña",
+    "update": "Actualizar reseña",
+    "empty": "Aún no hay reseñas. Sé el primero.",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar esta reseña?",
+    "loginToReview": "Inicia sesión para dejar una reseña",
+    "ownWork": "Los autores no pueden puntuar su propia obra.",
+    "scoreOf": "{{score}} de 10",
+    "genericError": "No se pudo enviar la reseña"
   }
 }
