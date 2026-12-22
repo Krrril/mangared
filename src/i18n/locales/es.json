@@ -941,7 +941,11 @@
     },
     "blogTitle": "Del blog",
     "blogAll": "Todos los artículos",
-    "genresNav": "Géneros"
+    "genresNav": "Géneros",
+    "featuredLabel": "Selección de autores",
+    "feedTitle": "Novedades de autores",
+    "prev": "Anterior",
+    "next": "Siguiente"
   },
   "authors": {
     "title": "Autores",

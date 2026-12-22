@@ -941,7 +941,11 @@
     },
     "blogTitle": "Блогтан",
     "blogAll": "Барлық мақалалар",
-    "genresNav": "Жанрлар"
+    "genresNav": "Жанрлар",
+    "featuredLabel": "Авторлар таңдауы",
+    "feedTitle": "Авторлар таспасы",
+    "prev": "Артқа",
+    "next": "Алға"
   },
   "authors": {
     "title": "Авторлар",

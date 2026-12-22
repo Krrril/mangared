@@ -1005,7 +1005,11 @@
     },
     "blogTitle": "From the blog",
     "blogAll": "All articles",
-    "genresNav": "Genres"
+    "genresNav": "Genres",
+    "featuredLabel": "Featured from authors",
+    "feedTitle": "Authors feed",
+    "prev": "Previous",
+    "next": "Next"
   },
   "authors": {
     "title": "Authors",

@@ -941,7 +941,11 @@
     },
     "blogTitle": "博客",
     "blogAll": "全部文章",
-    "genresNav": "类型"
+    "genresNav": "类型",
+    "featuredLabel": "作者精选",
+    "feedTitle": "作者动态",
+    "prev": "上一个",
+    "next": "下一个"
   },
   "authors": {
     "title": "作者",

@@ -941,7 +941,11 @@
     },
     "blogTitle": "ブログ",
     "blogAll": "すべての記事",
-    "genresNav": "ジャンル"
+    "genresNav": "ジャンル",
+    "featuredLabel": "作者のおすすめ",
+    "feedTitle": "作者フィード",
+    "prev": "前へ",
+    "next": "次へ"
   },
   "authors": {
     "title": "作者",

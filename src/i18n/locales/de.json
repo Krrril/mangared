@@ -941,7 +941,11 @@
     },
     "blogTitle": "Aus dem Blog",
     "blogAll": "Alle Artikel",
-    "genresNav": "Genres"
+    "genresNav": "Genres",
+    "featuredLabel": "Auswahl der Autoren",
+    "feedTitle": "Autoren-Feed",
+    "prev": "Zurück",
+    "next": "Weiter"
   },
   "authors": {
     "title": "Autoren",

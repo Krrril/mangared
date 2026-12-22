@@ -941,7 +941,11 @@
     },
     "blogTitle": "Из блога",
     "blogAll": "Все статьи",
-    "genresNav": "Жанры"
+    "genresNav": "Жанры",
+    "featuredLabel": "Подборка авторов",
+    "feedTitle": "Лента авторов",
+    "prev": "Назад",
+    "next": "Вперёд"
   },
   "authors": {
     "title": "Авторы",

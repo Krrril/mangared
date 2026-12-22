@@ -941,7 +941,11 @@
     },
     "blogTitle": "Blogdan",
     "blogAll": "Tüm yazılar",
-    "genresNav": "Türler"
+    "genresNav": "Türler",
+    "featuredLabel": "Yazarlardan seçmeler",
+    "feedTitle": "Yazar akışı",
+    "prev": "Önceki",
+    "next": "Sonraki"
   },
   "authors": {
     "title": "Yazarlar",

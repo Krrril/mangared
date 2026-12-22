@@ -941,7 +941,11 @@
     },
     "blogTitle": "블로그",
     "blogAll": "모든 글",
-    "genresNav": "장르"
+    "genresNav": "장르",
+    "featuredLabel": "작가 추천작",
+    "feedTitle": "작가 피드",
+    "prev": "이전",
+    "next": "다음"
   },
   "authors": {
     "title": "작가",

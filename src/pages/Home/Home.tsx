@@ -4,6 +4,9 @@ import { ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import SeoHead from '../../components/SeoHead'
+import FeaturedCarousel from '../../components/FeaturedCarousel'
+import AuthorsFeed from '../../components/AuthorsFeed'
+import Reveal from '../../components/Reveal'
 import OriginalsShowcase from '../../components/OriginalsShowcase'
 import AuthorsStrip from '../../components/AuthorsStrip'
 import AuthorCtaBand from '../../components/AuthorCtaBand'
@@ -44,13 +47,25 @@ export default function Home() {
         ))}
       </nav>
 
+      <FeaturedCarousel />
+
       <OriginalsShowcase />
 
-      <AuthorCtaBand />
+      <Reveal>
+        <AuthorCtaBand />
+      </Reveal>
 
-      <AuthorsStrip />
+      <Reveal>
+        <AuthorsFeed />
+      </Reveal>
 
-      <PopularOriginals />
+      <Reveal>
+        <AuthorsStrip />
+      </Reveal>
+
+      <Reveal>
+        <PopularOriginals />
+      </Reveal>
 
       {continueReading.length > 0 && (
         <section>
@@ -68,9 +83,13 @@ export default function Home() {
         </section>
       )}
 
-      <CatalogTiles />
+      <Reveal>
+        <CatalogTiles />
+      </Reveal>
 
-      <LatestArticles />
+      <Reveal>
+        <LatestArticles />
+      </Reveal>
 
       <TelegramCta placement="home" dismissible />
     </MainLayout>
