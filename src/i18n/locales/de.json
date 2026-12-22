@@ -1073,5 +1073,11 @@
     "deleteTopicConfirm": "Thema löschen?",
     "genericError": "Senden nicht möglich",
     "allTopics": "Alle Themen"
+  },
+  "guestNudge": {
+    "heading": "Konto erstellen",
+    "text": "Speichere Lesezeichen, lies auf jedem Gerät weiter und schreibe Kommentare.",
+    "button": "Anmelden oder registrieren",
+    "close": "Schließen"
   }
 }

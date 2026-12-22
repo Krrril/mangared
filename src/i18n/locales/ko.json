@@ -1073,5 +1073,11 @@
     "deleteTopicConfirm": "이 글을 삭제할까요?",
     "genericError": "보내지 못했습니다",
     "allTopics": "전체 글"
+  },
+  "guestNudge": {
+    "heading": "계정을 만들어 보세요",
+    "text": "북마크를 저장하고, 어느 기기에서든 이어서 읽고, 댓글을 남기세요.",
+    "button": "로그인 또는 가입",
+    "close": "닫기"
   }
 }

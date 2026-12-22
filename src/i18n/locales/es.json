@@ -1073,5 +1073,11 @@
     "deleteTopicConfirm": "¿Eliminar este tema?",
     "genericError": "No se pudo enviar",
     "allTopics": "Todos los temas"
+  },
+  "guestNudge": {
+    "heading": "Crea una cuenta",
+    "text": "Guarda marcadores, sigue leyendo en cualquier dispositivo y deja comentarios.",
+    "button": "Iniciar sesión o registrarse",
+    "close": "Cerrar"
   }
 }

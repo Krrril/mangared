@@ -1073,5 +1073,11 @@
     "deleteTopicConfirm": "このトピックを削除しますか？",
     "genericError": "送信できませんでした",
     "allTopics": "すべてのトピック"
+  },
+  "guestNudge": {
+    "heading": "アカウントを作成",
+    "text": "ブックマークを保存し、どの端末でも続きから読み、コメントを書けます。",
+    "button": "ログインまたは登録",
+    "close": "閉じる"
   }
 }

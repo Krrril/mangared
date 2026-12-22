@@ -1135,5 +1135,11 @@
     "deleteTopicConfirm": "Delete this topic?",
     "genericError": "Could not send",
     "allTopics": "All topics"
+  },
+  "guestNudge": {
+    "heading": "Create an account",
+    "text": "Save bookmarks, pick up reading on any device and leave comments.",
+    "button": "Sign in or register",
+    "close": "Close"
   }
 }

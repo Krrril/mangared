@@ -3,6 +3,7 @@ import Topbar from './Topbar'
 import SiteFooter from './SiteFooter'
 import MobileTabBar from '../components/MobileTabBar'
 import NicknamePrompt from '../components/NicknamePrompt'
+import GuestNudge from '../components/GuestNudge'
 import styles from './MainLayout.module.css'
 
 interface Props {
@@ -22,6 +23,7 @@ export default function MainLayout({ children }: Props) {
       </main>
       <SiteFooter />
       <MobileTabBar />
+      <GuestNudge />
     </div>
   )
 }

@@ -1073,5 +1073,11 @@
     "deleteTopicConfirm": "Supprimer ce sujet ?",
     "genericError": "Envoi impossible",
     "allTopics": "Tous les sujets"
+  },
+  "guestNudge": {
+    "heading": "Créez un compte",
+    "text": "Enregistrez vos favoris, reprenez la lecture sur n’importe quel appareil et laissez des commentaires.",
+    "button": "Se connecter ou s’inscrire",
+    "close": "Fermer"
   }
 }

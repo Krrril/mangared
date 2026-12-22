@@ -1073,5 +1073,11 @@
     "deleteTopicConfirm": "删除这个话题吗？",
     "genericError": "发送失败",
     "allTopics": "全部话题"
+  },
+  "guestNudge": {
+    "heading": "创建账号",
+    "text": "保存书签，在任何设备上继续阅读，并发表评论。",
+    "button": "登录或注册",
+    "close": "关闭"
   }
 }

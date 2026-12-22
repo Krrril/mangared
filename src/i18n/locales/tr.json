@@ -1073,5 +1073,11 @@
     "deleteTopicConfirm": "Konu silinsin mi?",
     "genericError": "Gönderilemedi",
     "allTopics": "Tüm konular"
+  },
+  "guestNudge": {
+    "heading": "Hesap oluşturun",
+    "text": "Yer imlerini kaydedin, okumaya her cihazda devam edin ve yorum yazın.",
+    "button": "Giriş yap veya kayıt ol",
+    "close": "Kapat"
   }
 }
