@@ -1,4 +1,5 @@
 import type { ReactNode, CSSProperties } from 'react'
+import { FrameLaurel, FrameFlame, FrameFrost, FrameNeon, FrameHearts, FrameThunder, FrameMoon, FrameLeaf } from './premiumFramesMore'
 
 /*
   MangaGreen Premium, этап 1 — реестр рамок аватара (см. задачу E1-E7).
@@ -13,7 +14,7 @@ import type { ReactNode, CSSProperties } from 'react'
   AvatarWithFrame.tsx.
 */
 
-export const PREMIUM_FRAME_IDS = ['sakura', 'cosmos', 'kitsune', 'wanderer'] as const
+export const PREMIUM_FRAME_IDS = ['sakura', 'cosmos', 'kitsune', 'wanderer', 'laurel', 'flame', 'frost', 'neon', 'hearts', 'thunder', 'moon', 'leaf'] as const
 export type PremiumFrameId = (typeof PREMIUM_FRAME_IDS)[number]
 
 export const PREMIUM_ACCENT_COLORS: Record<PremiumFrameId, string> = {
@@ -21,6 +22,14 @@ export const PREMIUM_ACCENT_COLORS: Record<PremiumFrameId, string> = {
   cosmos: '#a78bfa',
   kitsune: '#fb923c',
   wanderer: '#ca8a04',
+  laurel: '#eab308',
+  flame: '#ef4444',
+  frost: '#38bdf8',
+  neon: '#22d3ee',
+  hearts: '#fb7185',
+  thunder: '#facc15',
+  moon: '#818cf8',
+  leaf: '#4ade80',
 }
 
 export function isPremiumFrameId(v: unknown): v is PremiumFrameId {
@@ -122,6 +131,14 @@ export const FRAME_REGISTRY: Record<PremiumFrameId, (p: ArtProps) => ReactNode> 
   cosmos: FrameCosmos,
   kitsune: FrameKitsune,
   wanderer: FrameWanderer,
+  laurel: FrameLaurel,
+  flame: FrameFlame,
+  frost: FrameFrost,
+  neon: FrameNeon,
+  hearts: FrameHearts,
+  thunder: FrameThunder,
+  moon: FrameMoon,
+  leaf: FrameLeaf,
 }
 
 /** Инлайновый CSS для анимаций рамок — один <style>, подключается один раз в AvatarWithFrame (см. usePremiumStyles). prefers-reduced-motion сам глушит их глобально, плюс AvatarWithFrame не ставит className вовсе, когда reducedMotion. */
@@ -129,11 +146,15 @@ export const PREMIUM_ANIMATIONS_CSS = `
 @keyframes pg-sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes pg-twinkle { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
 @keyframes pg-orbit { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes pg-flicker { 0%,100% { transform: scale(1, 0.86); } 50% { transform: scale(1.06, 1.1); } }
+@keyframes pg-pulse { 0%,100% { transform: scale(0.88); } 50% { transform: scale(1.12); } }
 .pg-sway { animation: pg-sway 3.2s ease-in-out infinite; }
 .pg-twinkle { animation: pg-twinkle 2.4s ease-in-out infinite; }
 .pg-orbit { animation: pg-orbit 14s linear infinite; }
+.pg-flicker { animation: pg-flicker 1.1s ease-in-out infinite; }
+.pg-pulse { animation: pg-pulse 2.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .pg-sway, .pg-twinkle, .pg-orbit {
+  .pg-sway, .pg-twinkle, .pg-orbit, .pg-flicker, .pg-pulse {
     animation: none !important;
   }
 }

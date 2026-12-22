@@ -8,7 +8,7 @@
   все привилегии только вокруг профиля и комментариев.
 */
 
-export const PREMIUM_FRAMES = ['sakura', 'cosmos', 'kitsune', 'wanderer'] as const
+export const PREMIUM_FRAMES = ['sakura', 'cosmos', 'kitsune', 'wanderer', 'laurel', 'flame', 'frost', 'neon', 'hearts', 'thunder', 'moon', 'leaf'] as const
 export type PremiumFrame = (typeof PREMIUM_FRAMES)[number]
 
 /** Один акцентный цвет-пресет на рамку (см. задачу E6). */
@@ -17,6 +17,14 @@ export const PREMIUM_ACCENT_COLORS: Record<PremiumFrame, string> = {
   cosmos: '#a78bfa',
   kitsune: '#fb923c',
   wanderer: '#ca8a04',
+  laurel: '#eab308',
+  flame: '#ef4444',
+  frost: '#38bdf8',
+  neon: '#22d3ee',
+  hearts: '#fb7185',
+  thunder: '#facc15',
+  moon: '#818cf8',
+  leaf: '#4ade80',
 }
 
 export function isPremiumFrame(v: unknown): v is PremiumFrame {
