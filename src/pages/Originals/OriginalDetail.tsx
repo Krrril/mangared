@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Heart, Eye, Pencil, Trash2, X, Check } from 'lucide-react'
+import { Heart, Eye, BookOpen, Pencil, Trash2, X, Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import CoverPlaceholder from '../../components/CoverPlaceholder'
@@ -247,11 +247,23 @@ export default function OriginalDetail() {
                     {genreLabel(g, t)}
                   </span>
                 ))}
-                {manga.viewsCount > 0 && (
-                  <span className={styles.pill} title={t('stats.views') ?? ''}>
-                    <Eye size={13} /> {formatCount(manga.viewsCount)}
-                  </span>
-                )}
+              </div>
+              <div className={styles.statsRow}>
+                <div className={styles.statTile}>
+                  <Eye size={16} />
+                  <span className={styles.statValue}>{formatCount(manga.viewsCount)}</span>
+                  <span className={styles.statLabel}>{t('stats.views')}</span>
+                </div>
+                <div className={styles.statTile}>
+                  <Heart size={16} />
+                  <span className={styles.statValue}>{formatCount(manga.favoritesCount)}</span>
+                  <span className={styles.statLabel}>{t('stats.favorites')}</span>
+                </div>
+                <div className={styles.statTile}>
+                  <BookOpen size={16} />
+                  <span className={styles.statValue}>{manga.chapters.length}</span>
+                  <span className={styles.statLabel}>{t('stats.chapters')}</span>
+                </div>
               </div>
               <p className={styles.description}>{manga.description}</p>
             </>

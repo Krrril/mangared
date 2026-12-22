@@ -685,11 +685,13 @@
   },
   "profileMenu": {
     "authorProfile": "Yazar profilim",
-    "settings": "Profil ayarları"
+    "settings": "Profil ayarları",
+    "myWorks": "Eserlerim"
   },
   "stats": {
     "views": "Görüntülenme",
-    "favorites": "Favorilerde"
+    "favorites": "Favorilerde",
+    "chapters": "Bölümler"
   },
   "notifications": {
     "heading": "Bildirimler",

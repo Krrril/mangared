@@ -474,3 +474,10 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* Закладки в шапке: на телефоне они уже есть в нижней панели (Library). */
+@media (max-width: 767px) {
+  .bookmarksLink {
+    display: none;
+  }
+}

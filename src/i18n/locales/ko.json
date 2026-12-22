@@ -685,11 +685,13 @@
   },
   "profileMenu": {
     "authorProfile": "내 작가 프로필",
-    "settings": "프로필 설정"
+    "settings": "프로필 설정",
+    "myWorks": "내 작품"
   },
   "stats": {
     "views": "조회수",
-    "favorites": "즐겨찾기 수"
+    "favorites": "즐겨찾기 수",
+    "chapters": "챕터"
   },
   "notifications": {
     "heading": "알림",

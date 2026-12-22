@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, SquarePen, Lock, User, Heart, History, Languages, Check, Settings } from 'lucide-react'
+import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, SquarePen, Lock, User, Heart, History, Languages, Check, Settings, Bookmark, BookOpen } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { usePublishCta } from '../hooks/usePublishCta'
@@ -185,6 +185,12 @@ export default function Topbar() {
         </button>
 
         {token && (
+          <Link to="/favorites" className={`${styles.iconButton} ${styles.bookmarksLink}`} aria-label={t('nav.favorites') ?? ''} title={t('nav.favorites') ?? ''}>
+            <Bookmark size={18} />
+          </Link>
+        )}
+
+        {token && (
           <div className={styles.profileWrap}>
             <button type="button" className={styles.iconButton} aria-label={t('a11y.notifications') ?? ''} onClick={openNotifications}>
               <Sparkles size={18} />
@@ -233,6 +239,10 @@ export default function Topbar() {
                     {t('profileMenu.authorProfile')}
                   </Link>
                 )}
+                <Link to="/creator" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
+                  <BookOpen size={15} />
+                  {t('profileMenu.myWorks')}
+                </Link>
                 <Link to="/settings" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
                   <Settings size={15} />
                   {t('profileMenu.settings')}

@@ -740,11 +740,13 @@
   },
   "profileMenu": {
     "authorProfile": "Мой профиль автора",
-    "settings": "Настройки профиля"
+    "settings": "Настройки профиля",
+    "myWorks": "Мои работы"
   },
   "stats": {
     "views": "Просмотры",
-    "favorites": "В избранном"
+    "favorites": "В избранном",
+    "chapters": "Главы"
   },
   "ageRating": {
     "six_plus": "6+",

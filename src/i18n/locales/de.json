@@ -685,11 +685,13 @@
   },
   "profileMenu": {
     "authorProfile": "Mein Autorenprofil",
-    "settings": "Profileinstellungen"
+    "settings": "Profileinstellungen",
+    "myWorks": "Meine Werke"
   },
   "stats": {
     "views": "Aufrufe",
-    "favorites": "Favorisiert"
+    "favorites": "Favorisiert",
+    "chapters": "Kapitel"
   },
   "notifications": {
     "heading": "Benachrichtigungen",

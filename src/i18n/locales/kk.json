@@ -685,11 +685,13 @@
   },
   "profileMenu": {
     "authorProfile": "Автор профилім",
-    "settings": "Профиль баптаулары"
+    "settings": "Профиль баптаулары",
+    "myWorks": "Менің жұмыстарым"
   },
   "stats": {
     "views": "Қаралымдар",
-    "favorites": "Таңдаулыларда"
+    "favorites": "Таңдаулыларда",
+    "chapters": "Тараулар"
   },
   "notifications": {
     "heading": "Хабарландырулар",

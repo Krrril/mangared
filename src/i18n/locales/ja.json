@@ -685,11 +685,13 @@
   },
   "profileMenu": {
     "authorProfile": "作者プロフィール",
-    "settings": "プロフィール設定"
+    "settings": "プロフィール設定",
+    "myWorks": "マイ作品"
   },
   "stats": {
     "views": "閲覧数",
-    "favorites": "お気に入り数"
+    "favorites": "お気に入り数",
+    "chapters": "話数"
   },
   "notifications": {
     "heading": "通知",

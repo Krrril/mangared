@@ -804,11 +804,13 @@
   },
   "profileMenu": {
     "authorProfile": "My author profile",
-    "settings": "Profile settings"
+    "settings": "Profile settings",
+    "myWorks": "My works"
   },
   "stats": {
     "views": "Views",
-    "favorites": "Favorited"
+    "favorites": "Favorited",
+    "chapters": "Chapters"
   },
   "ageRating": {
     "six_plus": "6+",
