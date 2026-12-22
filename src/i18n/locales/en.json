@@ -1052,5 +1052,14 @@
       "collector_25": "Collector: 25 favorites",
       "critic_10": "Critic: 10 ratings"
     }
+  },
+  "publishMenu": {
+    "title": "Add content",
+    "newWork": "New work",
+    "newWorkHint": "Manga, manhwa, comic or other",
+    "newChapter": "New chapter",
+    "newChapterHint": "Pick a work and upload pages",
+    "profile": "Author profile",
+    "profileHint": "Links, bio, followers"
   }
 }

@@ -988,5 +988,14 @@
       "collector_25": "수집가: 즐겨찾기 25개",
       "critic_10": "비평가: 평가 10개"
     }
+  },
+  "publishMenu": {
+    "title": "콘텐츠 추가",
+    "newWork": "새 작품",
+    "newWorkHint": "만화, 만화(웹툰), 코믹스 등",
+    "newChapter": "새 챕터",
+    "newChapterHint": "작품을 선택하고 페이지를 업로드하세요",
+    "profile": "작가 프로필",
+    "profileHint": "링크, 소개, 팔로워"
   }
 }

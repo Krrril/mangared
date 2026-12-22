@@ -988,5 +988,14 @@
       "collector_25": "Coleccionista: 25 favoritos",
       "critic_10": "Crítico: 10 valoraciones"
     }
+  },
+  "publishMenu": {
+    "title": "Añadir contenido",
+    "newWork": "Nueva obra",
+    "newWorkHint": "Manga, manhwa, cómic u otro",
+    "newChapter": "Nuevo capítulo",
+    "newChapterHint": "Elige una obra y sube las páginas",
+    "profile": "Perfil de autor",
+    "profileHint": "Enlaces, biografía, seguidores"
   }
 }

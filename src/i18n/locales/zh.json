@@ -988,5 +988,14 @@
       "collector_25": "收藏家：25部",
       "critic_10": "评论家：10次评分"
     }
+  },
+  "publishMenu": {
+    "title": "添加内容",
+    "newWork": "新作品",
+    "newWorkHint": "漫画、条漫、美漫或其他",
+    "newChapter": "新章节",
+    "newChapterHint": "选择作品并上传页面",
+    "profile": "作者主页",
+    "profileHint": "链接、简介、关注者"
   }
 }

@@ -988,5 +988,14 @@
       "collector_25": "コレクター：お気に入り25件",
       "critic_10": "評論家：評価10件"
     }
+  },
+  "publishMenu": {
+    "title": "コンテンツを追加",
+    "newWork": "新しい作品",
+    "newWorkHint": "マンガ、マンファ、コミックなど",
+    "newChapter": "新しい話",
+    "newChapterHint": "作品を選んでページをアップロード",
+    "profile": "作者プロフィール",
+    "profileHint": "リンク、自己紹介、フォロワー"
   }
 }

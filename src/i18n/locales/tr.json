@@ -988,5 +988,14 @@
       "collector_25": "Koleksiyoncu: 25 favori",
       "critic_10": "Eleştirmen: 10 değerlendirme"
     }
+  },
+  "publishMenu": {
+    "title": "İçerik ekle",
+    "newWork": "Yeni eser",
+    "newWorkHint": "Manga, manhwa, çizgi roman veya diğer",
+    "newChapter": "Yeni bölüm",
+    "newChapterHint": "Bir eser seçip sayfaları yükleyin",
+    "profile": "Yazar profili",
+    "profileHint": "Bağlantılar, biyografi, takipçiler"
   }
 }

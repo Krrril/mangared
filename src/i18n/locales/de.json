@@ -988,5 +988,14 @@
       "collector_25": "Sammler: 25 Favoriten",
       "critic_10": "Kritiker: 10 Bewertungen"
     }
+  },
+  "publishMenu": {
+    "title": "Inhalt hinzufügen",
+    "newWork": "Neues Werk",
+    "newWorkHint": "Manga, Manhwa, Comic oder anderes",
+    "newChapter": "Neues Kapitel",
+    "newChapterHint": "Werk wählen und Seiten hochladen",
+    "profile": "Autorenprofil",
+    "profileHint": "Links, Bio, Follower"
   }
 }
