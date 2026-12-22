@@ -36,7 +36,8 @@ function parse(file, text) {
   return { meta, body: text.slice(m[0].length) }
 }
 
-const tokens = readFileSync('src/styles/tokens.css', 'utf8')
+// Комментарии CSS в статьи не нужны: они только раздувают страницу.
+const tokens = readFileSync('src/styles/tokens.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
 
 const css = `${tokens}
 *{box-sizing:border-box}

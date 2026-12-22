@@ -14,14 +14,7 @@
       name="keywords"
       content="manga in English, read manga online, manhwa, comics, читать мангу на английском языке, манга на английском, читать на английском комиксы манхвы"
     />
-    <!--
-      Первые панели PublishHero видны на всех вьюпортах при первой отрисовке
-      (мобильный — их и видно первыми в горизонтальном скролле, десктоп —
-      весь ряд сразу, см. PublishHero.module.css); это самый крупный
-      визуальный блок в первом экране и обычно LCP-кандидат. Без preload
-      браузер узнаёт про них поздно — это background-image, объявленный
-      инлайн-стилем из React уже после гидратации, а не <img> в разметке.
-    -->
+    <!-- Preload первых обложек на главной: они крупнее всего в первом экране и обычно определяют LCP. -->
     <link rel="preload" as="image" fetchpriority="high" href="/hero-authors/latent-of-hema.webp" />
     <link rel="preload" as="image" fetchpriority="high" href="/hero-authors/janet.webp" />
   </head>
