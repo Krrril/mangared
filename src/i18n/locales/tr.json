@@ -5,7 +5,7 @@
   "seo": {
     "home": {
       "title": "MangaGreen | Okumak ya da Yayınlamak için Manga ve Manhwa",
-      "description": "Manga ve manhwayı ücretsiz oku, ya da kendi eserini burada yayınevi ve gereksiz formaliteler olmadan yayınla. MangaGreen'de başka hiçbir yerde bulamayacağın özgün çizgi romanlar zaten var."
+      "description": "Manga ve manhwa okuyun, hepsi ücretsiz. Yazarlar burada kendi çizgi romanlarını yayıncısız yayınlıyor ve bu eserlerin bir kısmı başka hiçbir yerde yok."
     },
     "titlePage": {
       "titleTemplate": "{{name}} Ücretsiz Oku | MangaGreen",
@@ -13,7 +13,7 @@
     },
     "authorPage": {
       "titleTemplate": "{{name}} (@{{username}}): MangaGreen'de Yazar",
-      "descriptionTemplate": "{{name}} kişisinin özgün eserlerini MangaGreen'de ücretsiz okuyun, yeni bölümleri kaçırmamak için takip edin."
+      "descriptionTemplate": "{{name}} adlı yazarın MangaGreen’deki eserleri. Ücretsiz okuyun, yeni bölümleri görmek için takip edin."
     },
     "search": {
       "title": "Manga, Manhwa ve Çizgi Roman Ara | MangaGreen",
@@ -21,7 +21,7 @@
     },
     "catalog": {
       "title": "Manga, Manhwa ve Çizgi Roman Kataloğu | MangaGreen",
-      "description": "MangaGreen kataloğuna göz at: önce yazarlarımızın orijinal eserleri, ardından binlerce manga, manhwa ve çizgi roman. Popülerliğe, puana veya tarihe göre sırala, türe göre filtrele."
+      "description": "MangaGreen kataloğu: önce yazarlarımızın özgün eserleri, sonra binlerce manga, manhwa ve çizgi roman. Popülerliğe, puana veya tarihe göre sıralayın, türe göre filtreleyin."
     }
   },
   "nav": {
@@ -63,7 +63,7 @@
     "featureFrame": "Animasyonlu avatar çerçevesi",
     "featureAccent": "Adınız için vurgu rengi",
     "comingSoon": "Yakında",
-    "legalNote": "Premium yalnızca görsel bir özelliktir: profiliniz, yorumlarınız ve adınız. Manga kataloğunu etkilemez ve reklamları kaldırmaz.",
+    "legalNote": "Premium yalnızca profilinizin, yorumlarınızın ve adınızın görünümünü değiştirir. Manga kataloğunu etkilemez ve reklamları kaldırmaz.",
     "description": "Bir taç, avatar çerçevesi ve kendi renginizle öne çıkın.",
     "cta": "Daha fazla bilgi",
     "statusPermanent": "Premium: kalıcı (yönetici)",
@@ -724,41 +724,41 @@
       "description": "Manganı ya da manhwanı MangaGreen'de nasıl yayınlayacağını adım adım anlatıyoruz: kayıttan katalogdaki ilk bölümüne kadar, gereksiz formalite olmadan."
     },
     "heading": "MangaGreen'de mangan nasıl yayınlanır",
-    "intro": "Manga, manhwa veya çizgi romanını okuyucuların bulması için yüklemek mi istiyorsun? MangaGreen, bağımsız yayınlanan özgün eserlere ayrılmış bir bölümü olan ücretsiz bir manga okuma sitesidir. Herkes yayınlayabilir: yayınevi, portföy veya ücret gerekmeden.",
+    "intro": "Manganızı, manhwanızı veya çizgi romanınızı okunsun diye yayınlamak mı istiyorsunuz? MangaGreen’de bunun için Originals bölümü var. Herkes yayınlayabilir: yayıncıya ya da portfolyoya gerek yok, yayın için ücret de alınmaz.",
     "stepsHeading": "Dört adımda yayınlama",
     "step1Title": "1. Hesap oluştur",
-    "step1Text": "E-posta ve şifreyle veya Google ile kaydol, bir dakikadan az sürer.",
+    "step1Text": "E-posta ile şifre ya da Google ile giriş yeterli. Yaklaşık bir dakika sürer.",
     "step2Title": "2. Yazar stüdyonu aç",
-    "step2Text": "Yazar stüdyona git ve yeni bir eser oluştur: başlık, açıklama, türler ve bir kapak görseli.",
+    "step2Text": "Yazar stüdyosunu açın ve yeni bir eser oluşturun: başlık, açıklama, türler ve kapak.",
     "step3Title": "3. Bölümlerini yükle",
-    "step3Text": "Bölümleri sayfa sayfa ekle (JPEG, PNG veya WebP). Birden fazla bölümü aynı anda hazırlayabilir, yayınladıktan sonra bile istediğin zaman yenilerini ekleyebilirsin.",
-    "step4Title": "4. İncelemeye gönder, sonra yayında",
-    "step4Text": "Eserini hızlı bir moderasyon incelemesine gönder. Onaylandıktan sonra Originals kataloğunda tüm ziyaretçilerin okumasına açılır.",
+    "step3Text": "Sayfaları tek tek ya da toplu yükleyin (JPEG, PNG veya WebP). Bölümleri önceden hazırlayabilir, yayından sonra da yenilerini ekleyebilirsiniz.",
+    "step4Title": "4. İncelemeye gönderin",
+    "step4Text": "Bir moderatör eseri kontrol eder, bu hızlı olur. Onaylandığında eser Originals kataloğunda görünür ve tüm okuyucular görebilir.",
     "benefitsHeading": "Neden burada yayınlamalısın",
-    "benefit1": "Tamamen ücretsiz: ücret yok, ücretli yükleme yok.",
+    "benefit1": "Ücretsiz: yayınlamak için ücret alınmaz.",
     "benefit2": "Eserinin tüm haklarını sen elinde tutarsın. MangaGreen sadece okuyucular için barındırır.",
-    "benefit3": "Takipçi sayısı ve okunma istatistikleriyle herkese açık bir yazar profili.",
-    "benefit4": "Diğer sosyal medya ve bağış sayfalarına bağlantılar ekle.",
+    "benefit3": "Takipçi sayacı ve okunma istatistikleri olan herkese açık bir yazar profiliniz olur.",
+    "benefit4": "Profilinize sosyal medya hesaplarınızın ve bağış sayfalarınızın bağlantılarını ekleyebilirsiniz.",
     "ctaButton": "Eserini yayınla",
-    "ctaSecondary": "Önce büyük resmi mi görmek istersin? Burada yazar olmanın nasıl bir şey olduğunu oku."
+    "ctaSecondary": "MangaGreen’de yazar olmak hakkında daha fazlası"
   },
   "becomeAuthor": {
     "seo": {
       "title": "MangaGreen'de Yazar Ol. Manganı Ücretsiz Yayınla",
-      "description": "Yayınevi, portföy ya da deneyim gerekmiyor, manganı, manhwanı ya da çizgi romanını yükle ve okuyucu bulmaya başla. Burada başka hiçbir yerde bulamayacağın eserler şimdiden yayınlanıyor."
+      "description": "Yayıncıya, portfolyoya ya da deneyime gerek yok. Manganızı, manhwanızı veya çizgi romanınızı yükleyin, okuyucular sizi bulabilsin. Bu hikâyelerin bir kısmı yalnızca burada."
     },
-    "heading": "Manga veya manhwanı nereye yayınlayabilirsin, yayınevine gerek kalmadan",
-    "intro": "Manga, manhwa veya çizgi romanını yayınlayacak bir yer mi arıyorsun? MangaGreen'in Originals bölümü, bağımsız yazarların eserlerini doğrudan yükleyip gerçek okuyuculara ulaştığı ücretsiz bir platform, yayın sözleşmesi, ajan veya yıllarca deneyim gerekmeden.",
+    "heading": "Manganızı veya manhwanızı yayıncısız nerede yayınlayabilirsiniz",
+    "intro": "Manganızı, manhwanızı veya çizgi romanınızı nereye koyacağınızı bilmiyor musunuz? MangaGreen’in Originals bölümünde yazarlar eserlerini kendileri yayınlar ve okuyucu bulur. Yayın sözleşmesi, menajer ya da deneyim gerekmez.",
     "whoHeading": "Eğer şunlar seninse, burası tam sana göre...",
     "who1": "Bir manga, manhwa veya çizgi roman bitirdin (ya da üzerinde çalışıyorsun) ve yayınlayacak bir yerin yok.",
-    "who2": "Sadece bir dosya klasörü değil, gerçek okuyucular ve geri bildirim istiyorsun.",
+    "who2": "Diskinizde duran bir dosya klasörünü değil, okuyucuları ve geri bildirimi istiyorsunuz.",
     "who3": "Eserinin tüm haklarını bir yayınevine devretmek yerine kendinde tutmayı tercih ediyorsun.",
     "whatYouGetHeading": "Yazar olarak neler kazanırsın",
-    "get1": "Herkese açık bir yazar profili, takipçiler, toplam okunma sayısı ve tüm eserlerin tek yerde.",
-    "get2": "Eserinin her zaman tam sahipliği. MangaGreen yayınladığın şey üzerinde asla hak iddia etmez.",
+    "get1": "Takipçilerin, toplam okunmaların ve tüm eserlerinizin tek yerde göründüğü herkese açık bir profil.",
+    "get2": "Eserinizin tüm hakları sizde kalır. MangaGreen hiçbirini almaz.",
     "get3": "Sosyal medya ve bağış sayfalarına, doğrudan profilinde bağlantılar.",
-    "get4": "İlk bölümünden itibaren platform ve okuyucularıyla birlikte büyüme alanı.",
-    "communityNote": "MangaGreen'de zaten birkaç bağımsız yazarın özgün eserleri yayınlanıyor, sıfırdan değil, var olan ve büyüyen bir kataloğa katılmış olursun.",
+    "get4": "Eserleriniz MangaGreen ana sayfasında ve Originals kataloğunda gösterilir.",
+    "communityNote": "Burada zaten birkaç bağımsız yazar yayın yapıyor, yani boş bir siteyle başlamıyorsunuz.",
     "ctaHeading": "İlk bölümünü yayınlamaya hazır mısın?",
     "ctaButton": "Yayınlamaya başla",
     "ctaSecondary": "Önce adım adım bir rehber mi istersin? Yayınlamanın tam olarak nasıl işlediğini gör."
@@ -944,7 +944,7 @@
     "authorsAll": "Tüm yazarlar",
     "worksCount": "Eser: {{count}}",
     "ctaTitle": "Yazar mısınız? Ücretsiz yayınlayın",
-    "ctaText": "Manganızı, manhwanızı veya çizgi romanınızı yükleyin, tüm haklar sizde kalsın ve kendi yazar profilinizi alın.",
+    "ctaText": "Manganızı, manhwanızı veya çizgi romanınızı yükleyin. Haklar sizde kalır, yazar profiliniz hemen oluşturulur.",
     "ctaPoint1": "Ücretsiz, komisyon yok",
     "ctaPoint2": "Tüm haklar sizde kalır",
     "ctaPoint3": "Takipçi ve istatistikli yazar profili",
@@ -966,7 +966,7 @@
   },
   "authors": {
     "title": "Yazarlar",
-    "intro": "Eserlerini MangaGreen’de yayınlayan herkes. Eserlerini okumak ve takip etmek için profili açın.",
+    "intro": "Eserlerini MangaGreen’de yayınlayan herkes. Okumak ve takip etmek için bir profil açın.",
     "empty": "Henüz yayınlanmış eseri olan yazar yok"
   },
   "level": {

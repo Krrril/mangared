@@ -5,7 +5,7 @@
   "seo": {
     "home": {
       "title": "MangaGreen | Manga y Manhwa para Leer o Publicar",
-      "description": "Lee manga y manhwa gratis, o publica aquí tu propia obra sin editorial ni trámites de más. En MangaGreen ya hay cómics de autor que no vas a encontrar en ningún otro sitio."
+      "description": "Lee manga y manhwa gratis. Los autores publican aquí sus propios cómics sin editorial, y algunas de estas obras no están en ningún otro sitio."
     },
     "titlePage": {
       "titleTemplate": "Leer {{name}} Online Gratis | MangaGreen",
@@ -13,7 +13,7 @@
     },
     "authorPage": {
       "titleTemplate": "{{name}} (@{{username}}): Autor en MangaGreen",
-      "descriptionTemplate": "Lee las obras originales de {{name}} gratis en MangaGreen y síguelo para no perderte los nuevos capítulos."
+      "descriptionTemplate": "Obras de {{name}} en MangaGreen. Léelas gratis y sigue al autor para ver los capítulos nuevos."
     },
     "search": {
       "title": "Buscar Manga, Manhwa y Cómics | MangaGreen",
@@ -21,7 +21,7 @@
     },
     "catalog": {
       "title": "Catálogo de manga, manhwa y cómics | MangaGreen",
-      "description": "Explora todo el catálogo de MangaGreen: primero las obras originales de nuestros autores y después miles de manga, manhwa y cómics. Ordena por popularidad, valoración o fecha y filtra por género."
+      "description": "El catálogo de MangaGreen: primero las obras originales de nuestros autores, después miles de títulos de manga, manhwa y cómics. Ordena por popularidad, valoración o fecha y filtra por género."
     }
   },
   "nav": {
@@ -63,7 +63,7 @@
     "featureFrame": "Marco de avatar animado",
     "featureAccent": "Color de acento para tu nombre",
     "comingSoon": "Próximamente",
-    "legalNote": "Premium es solo estético: tu perfil, comentarios y nombre. No afecta al catálogo de manga ni elimina la publicidad.",
+    "legalNote": "Premium solo cambia el aspecto de tu perfil, tus comentarios y tu nombre. No afecta al catálogo de manga ni quita la publicidad.",
     "description": "Destaca con una corona, un marco de avatar y tu propio color.",
     "cta": "Saber más",
     "statusPermanent": "Premium: permanente (administrador)",
@@ -724,41 +724,41 @@
       "description": "Te contamos paso a paso cómo subir tu manga o manhwa a MangaGreen: desde crear tu cuenta hasta tu primer capítulo en el catálogo, sin trámites de más."
     },
     "heading": "Cómo publicar tu manga en MangaGreen",
-    "intro": "¿Quieres subir tu manga, manhwa o cómic para que los lectores lo encuentren? MangaGreen es un sitio gratuito para leer manga con una sección dedicada a obras originales publicadas de forma independiente. Cualquiera puede publicar, sin editorial, sin portafolio, sin coste.",
+    "intro": "¿Quieres publicar tu manga, manhwa o cómic para que la gente lo lea? MangaGreen tiene una sección Originals para eso. Puede publicar cualquiera: no hace falta editorial ni portafolio, y no se cobra nada.",
     "stepsHeading": "Publicar en cuatro pasos",
     "step1Title": "1. Crea una cuenta",
-    "step1Text": "Regístrate con un email y contraseña, o con Google, lleva menos de un minuto.",
+    "step1Text": "Sirve un correo con contraseña o entrar con Google. Lleva alrededor de un minuto.",
     "step2Title": "2. Abre tu estudio de autor",
-    "step2Text": "Ve a tu estudio de autor y crea una nueva obra: título, descripción, géneros y una portada.",
+    "step2Text": "Abre el estudio de autor y crea una obra nueva: título, descripción, géneros y portada.",
     "step3Title": "3. Sube tus capítulos",
-    "step3Text": "Añade capítulos página por página (JPEG, PNG o WebP). Puedes preparar varios capítulos a la vez y añadir más en cualquier momento, incluso después de publicar.",
-    "step4Title": "4. Envíalo a revisión y estará en línea",
-    "step4Text": "Envía tu obra a una revisión rápida de moderación. Una vez aprobada, aparecerá en el catálogo de Originals para que cualquier visitante la lea.",
+    "step3Text": "Sube las páginas una a una o en lote (JPEG, PNG o WebP). Puedes preparar los capítulos con antelación y añadir más después de publicar.",
+    "step4Title": "4. Envíala a revisión",
+    "step4Text": "Un moderador revisa la obra, y es rápido. Cuando se aprueba, aparece en el catálogo Originals y todos los lectores pueden verla.",
     "benefitsHeading": "Por qué publicar aquí",
-    "benefit1": "Totalmente gratis: sin cuotas, sin subidas de pago.",
+    "benefit1": "Gratis: publicar no cuesta nada.",
     "benefit2": "Conservas todos los derechos de tu obra. MangaGreen solo la aloja para los lectores.",
-    "benefit3": "Un perfil público de autor con número de seguidores y estadísticas de lectura.",
-    "benefit4": "Añade enlaces a tus otras redes sociales y páginas de donaciones.",
+    "benefit3": "Tendrás un perfil de autor público con contador de seguidores y estadísticas de lectura.",
+    "benefit4": "En tu perfil puedes poner enlaces a tus redes sociales y a tus páginas de donaciones.",
     "ctaButton": "Publica tu obra",
-    "ctaSecondary": "¿Quieres ver primero el panorama general? Lee cómo es ser autor aquí."
+    "ctaSecondary": "Más sobre cómo es ser autor en MangaGreen"
   },
   "becomeAuthor": {
     "seo": {
       "title": "Publica tu Manga Gratis. Conviértete en Autor de MangaGreen",
-      "description": "Sin editorial, sin portafolio, sin experiencia, solo sube tu manga, manhwa o cómic y empieza a conseguir lectores. Aquí ya se publican historias que no vas a encontrar en ningún otro lado."
+      "description": "No hace falta editorial, portafolio ni experiencia. Sube tu manga, manhwa o cómic y los lectores podrán encontrarlo. Algunas de estas historias solo están aquí."
     },
-    "heading": "Dónde publicar tu manga o manhwa, sin necesitar una editorial",
-    "intro": "¿Buscas dónde publicar tu manga, manhwa o cómic? La sección Originals de MangaGreen es una plataforma gratuita donde los autores independientes suben su obra directamente y llegan a lectores reales, sin contrato editorial, sin agente, sin años de experiencia necesarios.",
+    "heading": "Dónde publicar tu manga o manhwa sin editorial",
+    "intro": "¿No sabes dónde poner tu manga, manhwa o cómic? En la sección Originals de MangaGreen los autores publican su propio trabajo y consiguen lectores. No necesitas contrato editorial, agente ni experiencia.",
     "whoHeading": "Esto es para ti si...",
     "who1": "Has terminado (o estás trabajando en) un manga, manhwa o cómic y no tienes dónde publicarlo.",
-    "who2": "Quieres lectores reales y comentarios, no solo una carpeta de archivos.",
+    "who2": "Quieres lectores y opiniones, no una carpeta de archivos en tu disco.",
     "who3": "Prefieres mantener la propiedad total de tu obra en vez de cedérsela a una editorial.",
     "whatYouGetHeading": "Qué obtienes como autor",
-    "get1": "Un perfil público de autor, seguidores, lecturas totales y todas tus obras en un solo lugar.",
-    "get2": "Propiedad total de tu obra, siempre. MangaGreen nunca reclama derechos sobre lo que publicas.",
+    "get1": "Un perfil público con seguidores, lecturas totales y todas tus obras en un solo sitio.",
+    "get2": "Todos los derechos de tu obra siguen siendo tuyos. MangaGreen no se queda con ninguno.",
     "get3": "Enlaces a tus redes sociales y páginas de donaciones, directamente en tu perfil.",
-    "get4": "Espacio para crecer junto a la plataforma y sus lectores, desde tu primer capítulo.",
-    "communityNote": "MangaGreen ya cuenta con obras originales de varios autores independientes, te unirías a un catálogo existente y en crecimiento, no empezarías de cero.",
+    "get4": "Tus obras se muestran en la página principal de MangaGreen y en el catálogo Originals.",
+    "communityNote": "Aquí ya publican varios autores independientes, así que no empezarías en un sitio vacío.",
     "ctaHeading": "¿Listo para publicar tu primer capítulo?",
     "ctaButton": "Empieza a publicar",
     "ctaSecondary": "¿Prefieres ver antes una guía paso a paso? Mira exactamente cómo funciona la publicación."
@@ -944,7 +944,7 @@
     "authorsAll": "Todos los autores",
     "worksCount": "Obras: {{count}}",
     "ctaTitle": "¿Eres autor? Publica gratis",
-    "ctaText": "Sube tu manga, manhwa o cómic, conserva todos los derechos y consigue tu propio perfil de autor.",
+    "ctaText": "Sube tu manga, manhwa o cómic. Los derechos siguen siendo tuyos y tu perfil de autor se crea al instante.",
     "ctaPoint1": "Gratis, sin comisiones",
     "ctaPoint2": "Todos los derechos son tuyos",
     "ctaPoint3": "Perfil de autor con seguidores y estadísticas",
@@ -966,7 +966,7 @@
   },
   "authors": {
     "title": "Autores",
-    "intro": "Todos los que han publicado su obra en MangaGreen. Abre un perfil para leer sus obras y seguirlos.",
+    "intro": "Todos los que publican su trabajo en MangaGreen. Abre un perfil para leer y seguir.",
     "empty": "Aún no hay autores con obras publicadas"
   },
   "level": {
