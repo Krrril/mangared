@@ -962,7 +962,8 @@
     "featuredLabel": "Подборка авторов",
     "feedTitle": "Лента авторов",
     "prev": "Назад",
-    "next": "Вперёд"
+    "next": "Вперёд",
+    "recentComments": "Что говорят читатели"
   },
   "authors": {
     "title": "Авторы",

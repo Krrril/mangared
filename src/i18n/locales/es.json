@@ -962,7 +962,8 @@
     "featuredLabel": "Selección de autores",
     "feedTitle": "Novedades de autores",
     "prev": "Anterior",
-    "next": "Siguiente"
+    "next": "Siguiente",
+    "recentComments": "Lo que dicen los lectores"
   },
   "authors": {
     "title": "Autores",

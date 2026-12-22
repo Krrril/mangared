@@ -962,7 +962,8 @@
     "featuredLabel": "作者精选",
     "feedTitle": "作者动态",
     "prev": "上一个",
-    "next": "下一个"
+    "next": "下一个",
+    "recentComments": "读者说"
   },
   "authors": {
     "title": "作者",

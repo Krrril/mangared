@@ -13,6 +13,7 @@ import AuthorCtaBand from '../../components/AuthorCtaBand'
 import PopularOriginals from '../../components/PopularOriginals'
 import CatalogTiles from '../../components/CatalogTiles'
 import LatestArticles from '../../components/LatestArticles'
+import RecentComments from '../../components/RecentComments'
 import ContinueReadingRow from '../../components/ContinueReadingRow'
 import TelegramCta from '../../components/TelegramCta'
 import { getContinueReading } from '../../services/content'
@@ -85,6 +86,10 @@ export default function Home() {
 
       <Reveal>
         <CatalogTiles />
+      </Reveal>
+
+      <Reveal>
+        <RecentComments />
       </Reveal>
 
       <Reveal>

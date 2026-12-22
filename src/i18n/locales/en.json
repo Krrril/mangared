@@ -1026,7 +1026,8 @@
     "featuredLabel": "Featured from authors",
     "feedTitle": "Authors feed",
     "prev": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "recentComments": "What readers are saying"
   },
   "authors": {
     "title": "Authors",

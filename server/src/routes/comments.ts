@@ -109,6 +109,41 @@ commentsRouter.get('/', optionalAuth, async (req, res) => {
   )
 })
 
+/**
+ * Последние комментарии к работам наших авторов (блок на главной). Публично.
+ * Только живые комментарии к опубликованным Originals; текст обрезается, чтобы
+ * лента не превращалась в полотно. Без миграций: используются существующие таблицы.
+ */
+commentsRouter.get('/recent', async (_req, res) => {
+  const comments = await prisma.comment.findMany({
+    where: { deletedAt: null },
+    orderBy: { createdAt: 'desc' },
+    include: { user: { select: USER_SELECT } },
+    take: 60,
+  })
+  const ids = [...new Set(comments.map((c) => c.mangaId))]
+  const mangas = await prisma.userManga.findMany({
+    where: { id: { in: ids }, status: 'published' },
+    select: { id: true, title: true, coverUrl: true },
+  })
+  const byId = new Map(mangas.map((m) => [m.id, m]))
+  const out = comments
+    .filter((c) => byId.has(c.mangaId))
+    .slice(0, 8)
+    .map((c) => {
+      const m = byId.get(c.mangaId)!
+      return {
+        id: c.id,
+        text: c.text.length > 220 ? `${c.text.slice(0, 217)}...` : c.text,
+        createdAt: c.createdAt,
+        author: publicCommentAuthor(c.user),
+        manga: { id: m.id, title: m.title, coverUrl: m.coverUrl },
+      }
+    })
+  res.set('Cache-Control', 'public, max-age=60')
+  res.json(out)
+})
+
 const createCommentSchema = z.object({
   mangaId: z.string().min(1),
   chapterId: z.string().min(1).optional(),

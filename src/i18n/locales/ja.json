@@ -962,7 +962,8 @@
     "featuredLabel": "作者のおすすめ",
     "feedTitle": "作者フィード",
     "prev": "前へ",
-    "next": "次へ"
+    "next": "次へ",
+    "recentComments": "読者の声"
   },
   "authors": {
     "title": "作者",

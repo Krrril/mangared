@@ -962,7 +962,8 @@
     "featuredLabel": "Авторлар таңдауы",
     "feedTitle": "Авторлар таспасы",
     "prev": "Артқа",
-    "next": "Алға"
+    "next": "Алға",
+    "recentComments": "Оқырмандар не дейді"
   },
   "authors": {
     "title": "Авторлар",
