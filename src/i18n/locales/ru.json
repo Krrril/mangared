@@ -508,7 +508,8 @@
     "filterAllRatings": "Любой рейтинг",
     "adminPreviewBanner": "Админ-превью — этот тайтл имеет статус «{{status}}» и не виден обычным читателям.",
     "deleteMangaConfirm": "Удалить тайтл «{{title}}» целиком, со всеми главами ({{count}})? Это необратимо.",
-    "deleteChapterConfirm": "Удалить главу {{number}}? Это необратимо."
+    "deleteChapterConfirm": "Удалить главу {{number}}? Это необратимо.",
+    "tabComments": "Комментарии"
   },
   "admin": {
     "menuItem": "Админ-панель",

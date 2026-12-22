@@ -453,7 +453,8 @@
     "filterAllRatings": "Tüm yaş sınırları",
     "adminPreviewBanner": "Yönetici önizlemesi — bu eserin durumu “{{status}}” ve normal okuyucular tarafından görünmüyor.",
     "deleteMangaConfirm": "“{{title}}” eseri tüm {{count}} bölümüyle birlikte silinsin mi? Bu işlem geri alınamaz.",
-    "deleteChapterConfirm": "{{number}}. bölüm silinsin mi? Bu işlem geri alınamaz."
+    "deleteChapterConfirm": "{{number}}. bölüm silinsin mi? Bu işlem geri alınamaz.",
+    "tabComments": "Yorumlar"
   },
   "admin": {
     "menuItem": "Yönetici paneli",

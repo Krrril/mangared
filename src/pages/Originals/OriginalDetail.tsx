@@ -36,6 +36,7 @@ export default function OriginalDetail() {
   const { user, token } = useAuth()
   const [manga, setManga] = useState<PublicMangaDetail | null>(null)
   const [notFound, setNotFound] = useState(false)
+  const [tab, setTab] = useState<'chapters' | 'comments'>('chapters')
   const [favorite, setFavorite] = useState(false)
 
   const [editing, setEditing] = useState(false)
@@ -327,8 +328,16 @@ export default function OriginalDetail() {
         </div>
       </div>
 
-      <h2 className={styles.sectionHeading}>{t('creator.detail.chapters', { count: visibleChapters.length })}</h2>
+      <div className={styles.tabs} role="tablist">
+        <button type="button" role="tab" aria-selected={tab === 'chapters'} className={`${styles.tab} ${tab === 'chapters' ? styles.tabActive : ''}`} onClick={() => setTab('chapters')}>
+          {t('creator.detail.chapters', { count: visibleChapters.length })}
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'comments'} className={`${styles.tab} ${tab === 'comments' ? styles.tabActive : ''}`} onClick={() => setTab('comments')}>
+          {t('originals.tabComments')}
+        </button>
+      </div>
 
+      {tab === 'chapters' && (
       <div className={styles.chapterList}>
         {visibleChapters.map((c) => (
           <div key={c.id} className={styles.chapterRowWrap}>
@@ -350,8 +359,9 @@ export default function OriginalDetail() {
           </div>
         ))}
       </div>
+      )}
 
-      <CommentSection mangaId={manga.id} />
+      {tab === 'comments' && <CommentSection mangaId={manga.id} />}
     </MainLayout>
   )
 }

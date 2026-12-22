@@ -453,7 +453,8 @@
     "filterAllRatings": "所有分级",
     "adminPreviewBanner": "管理员预览 — 这部作品当前状态为“{{status}}”，普通读者看不到。",
     "deleteMangaConfirm": "确定删除“{{title}}”及其全部 {{count}} 话吗？此操作无法撤销。",
-    "deleteChapterConfirm": "确定删除第{{number}}话吗？此操作无法撤销。"
+    "deleteChapterConfirm": "确定删除第{{number}}话吗？此操作无法撤销。",
+    "tabComments": "评论"
   },
   "admin": {
     "menuItem": "管理面板",

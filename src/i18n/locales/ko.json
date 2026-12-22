@@ -453,7 +453,8 @@
     "filterAllRatings": "전체 연령 등급",
     "adminPreviewBanner": "관리자 미리보기 — 이 작품은 “{{status}}” 상태라 일반 독자에게는 보이지 않아요.",
     "deleteMangaConfirm": "“{{title}}” 작품을 {{count}}개 화와 함께 삭제할까요? 되돌릴 수 없어요.",
-    "deleteChapterConfirm": "{{number}}화를 삭제할까요? 되돌릴 수 없어요."
+    "deleteChapterConfirm": "{{number}}화를 삭제할까요? 되돌릴 수 없어요.",
+    "tabComments": "댓글"
   },
   "admin": {
     "menuItem": "관리자 패널",

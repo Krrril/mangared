@@ -453,7 +453,8 @@
     "filterAllRatings": "Toutes les classifications",
     "adminPreviewBanner": "Aperçu administrateur : cette œuvre a le statut « {{status}} » et n'est pas visible par les lecteurs.",
     "deleteMangaConfirm": "Supprimer « {{title}} » avec ses {{count}} chapitres ? Cette action est irréversible.",
-    "deleteChapterConfirm": "Supprimer le chapitre {{number}} ? Cette action est irréversible."
+    "deleteChapterConfirm": "Supprimer le chapitre {{number}} ? Cette action est irréversible.",
+    "tabComments": "Commentaires"
   },
   "admin": {
     "menuItem": "Panneau d'administration",

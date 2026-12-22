@@ -453,7 +453,8 @@
     "filterAllRatings": "Cualquier clasificación",
     "adminPreviewBanner": "Vista previa de administrador: esta obra tiene el estado “{{status}}” y los lectores normales no pueden verla.",
     "deleteMangaConfirm": "¿Eliminar “{{title}}” junto con sus {{count}} capítulos? Esta acción no se puede deshacer.",
-    "deleteChapterConfirm": "¿Eliminar el capítulo {{number}}? Esta acción no se puede deshacer."
+    "deleteChapterConfirm": "¿Eliminar el capítulo {{number}}? Esta acción no se puede deshacer.",
+    "tabComments": "Comentarios"
   },
   "admin": {
     "menuItem": "Panel de administración",

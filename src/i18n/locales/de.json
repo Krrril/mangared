@@ -453,7 +453,8 @@
     "filterAllRatings": "Alle Altersfreigaben",
     "adminPreviewBanner": "Admin-Vorschau – dieser Titel hat den Status „{{status}}“ und ist für normale Leser nicht sichtbar.",
     "deleteMangaConfirm": "„{{title}}“ samt allen {{count}} Kapiteln löschen? Das kann nicht rückgängig gemacht werden.",
-    "deleteChapterConfirm": "Kapitel {{number}} löschen? Das kann nicht rückgängig gemacht werden."
+    "deleteChapterConfirm": "Kapitel {{number}} löschen? Das kann nicht rückgängig gemacht werden.",
+    "tabComments": "Kommentare"
   },
   "admin": {
     "menuItem": "Admin-Bereich",

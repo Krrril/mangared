@@ -572,7 +572,8 @@
     "filterAllRatings": "Any rating",
     "adminPreviewBanner": "Admin preview — this title has the status “{{status}}” and isn't visible to regular readers.",
     "deleteMangaConfirm": "Delete “{{title}}” together with all {{count}} chapters? This can't be undone.",
-    "deleteChapterConfirm": "Delete chapter {{number}}? This can't be undone."
+    "deleteChapterConfirm": "Delete chapter {{number}}? This can't be undone.",
+    "tabComments": "Comments"
   },
   "admin": {
     "menuItem": "Admin panel",

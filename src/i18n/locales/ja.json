@@ -453,7 +453,8 @@
     "filterAllRatings": "すべての年齢制限",
     "adminPreviewBanner": "管理者プレビュー — この作品のステータスは「{{status}}」で、一般の読者には表示されません。",
     "deleteMangaConfirm": "「{{title}}」を全{{count}}話ごと削除しますか？この操作は取り消せません。",
-    "deleteChapterConfirm": "第{{number}}話を削除しますか？この操作は取り消せません。"
+    "deleteChapterConfirm": "第{{number}}話を削除しますか？この操作は取り消せません。",
+    "tabComments": "コメント"
   },
   "admin": {
     "menuItem": "管理パネル",
