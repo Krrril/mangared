@@ -437,7 +437,8 @@
     "followingStat": "팔로잉",
     "followersHeading": "팔로워",
     "followingHeading": "팔로잉",
-    "followListEmpty": "아직 아무도 없습니다"
+    "followListEmpty": "아직 아무도 없습니다",
+    "updatesTab": "업데이트"
   },
   "originals": {
     "badge": "오리지널",

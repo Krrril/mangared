@@ -556,7 +556,8 @@
     "recentChaptersHeading": "Recent Chapters",
     "viewAvatar": "View profile photo",
     "worksHeading": "Works ({{count}})",
-    "noWorks": "This author hasn't published anything yet"
+    "noWorks": "This author hasn't published anything yet",
+    "updatesTab": "Updates"
   },
   "originals": {
     "badge": "Original",

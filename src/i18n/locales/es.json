@@ -437,7 +437,8 @@
     "followingStat": "siguiendo",
     "followersHeading": "Seguidores",
     "followingHeading": "Siguiendo",
-    "followListEmpty": "Todavía no hay nadie aquí"
+    "followListEmpty": "Todavía no hay nadie aquí",
+    "updatesTab": "Novedades"
   },
   "originals": {
     "badge": "Original",

@@ -437,7 +437,8 @@
     "followingStat": "folgt",
     "followersHeading": "Follower",
     "followingHeading": "Folgt",
-    "followListEmpty": "Hier ist noch niemand"
+    "followListEmpty": "Hier ist noch niemand",
+    "updatesTab": "Neuigkeiten"
   },
   "originals": {
     "badge": "Original",

@@ -437,7 +437,8 @@
     "followingStat": "关注",
     "followersHeading": "粉丝",
     "followingHeading": "关注",
-    "followListEmpty": "暂时还没有人"
+    "followListEmpty": "暂时还没有人",
+    "updatesTab": "更新"
   },
   "originals": {
     "badge": "原创",

@@ -492,7 +492,8 @@
     "recentChaptersHeading": "Последние главы",
     "viewAvatar": "Просмотреть аватар",
     "worksHeading": "Работы ({{count}})",
-    "noWorks": "Этот автор пока ничего не опубликовал"
+    "noWorks": "Этот автор пока ничего не опубликовал",
+    "updatesTab": "Обновления"
   },
   "originals": {
     "badge": "Ориджинал",

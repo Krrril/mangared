@@ -43,6 +43,7 @@ export default function AuthorProfile() {
   const [premiumSaving, setPremiumSaving] = useState(false)
   const [notFound, setNotFound] = useState(false)
   const [followBusy, setFollowBusy] = useState(false)
+  const [tab, setTab] = useState<'works' | 'updates'>('works')
   const [followListMode, setFollowListMode] = useState<'followers' | 'following' | null>(null)
 
   const [editing, setEditing] = useState(false)
@@ -333,13 +334,22 @@ export default function AuthorProfile() {
         />
       )}
 
-      <AuthorRecentChapters chapters={profile.recentChapters} />
+      <div className={styles.tabs} role="tablist">
+        <button type="button" role="tab" aria-selected={tab === 'works'} className={`${styles.tab} ${tab === 'works' ? styles.tabActive : ''}`} onClick={() => setTab('works')}>
+          {t('author.worksHeading', { count: profile.mangas.length })}
+        </button>
+        {profile.recentChapters.length > 0 && (
+          <button type="button" role="tab" aria-selected={tab === 'updates'} className={`${styles.tab} ${tab === 'updates' ? styles.tabActive : ''}`} onClick={() => setTab('updates')}>
+            {t('author.updatesTab')}
+          </button>
+        )}
+      </div>
 
-      <h2 className={styles.sectionHeading}>{t('author.worksHeading', { count: profile.mangas.length })}</h2>
+      {tab === 'updates' && <AuthorRecentChapters chapters={profile.recentChapters} />}
 
-      {profile.mangas.length === 0 ? (
+      {tab === 'works' && profile.mangas.length === 0 ? (
         <p className={styles.hint}>{t('author.noWorks')}</p>
-      ) : (
+      ) : tab === 'works' ? (
         <div className={styles.worksGrid}>
           {profile.mangas.map((m) => (
             <Link key={m.id} to={`/originals/${m.id}`} className={styles.workCard}>
@@ -362,7 +372,7 @@ export default function AuthorProfile() {
             </Link>
           ))}
         </div>
-      )}
+      ) : null}
 
       {followListMode && username && (
         <FollowListModal username={username} mode={followListMode} onClose={() => setFollowListMode(null)} />

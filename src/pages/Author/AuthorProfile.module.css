@@ -12,6 +12,87 @@
   margin: 0 auto var(--space-7);
 }
 
+/* Широкий экран: карточка автора в ряд (аватар слева, данные справа), как на крупных сайтах. */
+@media (min-width: 900px) {
+  .header {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    grid-template-areas:
+      'avatar name'
+      'avatar username'
+      'avatar info';
+    column-gap: var(--space-6);
+    align-items: start;
+    justify-items: start;
+    text-align: left;
+    max-width: none;
+    padding: var(--space-5);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  .header > .avatarButton {
+    grid-area: avatar;
+  }
+
+  .header > .name {
+    grid-area: name;
+  }
+
+  .header > .username {
+    grid-area: username;
+  }
+
+  .header > .headerInfo {
+    grid-area: info;
+    align-items: flex-start;
+  }
+
+  .statsRow {
+    justify-content: flex-start;
+  }
+
+  .headerFramed {
+    padding-top: var(--space-5);
+  }
+
+  .headerFramed .avatarButton {
+    margin-bottom: 0;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--text-primary);
+}
+
+.tabActive {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
+}
+
 /* С Premium-рамкой: декор выходит за круг аватара на ~20% размера (26px при
    128px, см. FRAME_SCALE в AvatarWithFrame.tsx) — оставляем под него место
    сверху/снизу, иначе рамку перекрывает шапка сайта и она налезает на ник. */

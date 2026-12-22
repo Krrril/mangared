@@ -437,7 +437,8 @@
     "followingStat": "フォロー中",
     "followersHeading": "フォロワー",
     "followingHeading": "フォロー中",
-    "followListEmpty": "まだ誰もいません"
+    "followListEmpty": "まだ誰もいません",
+    "updatesTab": "更新"
   },
   "originals": {
     "badge": "オリジナル",

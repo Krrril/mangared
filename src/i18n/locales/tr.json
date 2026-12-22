@@ -437,7 +437,8 @@
     "followingStat": "takip",
     "followersHeading": "Takipçiler",
     "followingHeading": "Takip edilenler",
-    "followListEmpty": "Henüz kimse yok"
+    "followListEmpty": "Henüz kimse yok",
+    "updatesTab": "Güncellemeler"
   },
   "originals": {
     "badge": "Orijinal",

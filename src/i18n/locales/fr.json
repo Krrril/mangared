@@ -437,7 +437,8 @@
     "followingStat": "abonnements",
     "followersHeading": "Abonnés",
     "followingHeading": "Abonnements",
-    "followListEmpty": "Personne ici pour l'instant"
+    "followListEmpty": "Personne ici pour l'instant",
+    "updatesTab": "Nouveautés"
   },
   "originals": {
     "badge": "Original",
