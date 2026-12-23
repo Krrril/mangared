@@ -4,6 +4,7 @@ import { ChevronRight, MessageSquare } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getRecentForumTopics, type ForumTopicCard } from '../services/forum/api'
 import { timeAgo } from '../utils/timeAgo'
+import PremiumName from './PremiumName'
 import styles from './ForumRecent.module.css'
 
 /** «Последние темы форума» на главной (как у InkStory). Нет тем: блок не показывается. */
@@ -30,7 +31,7 @@ export default function ForumRecent() {
             <Link to={`/forum/${topic.id}`} className={styles.row}>
               <span className={styles.rowTitle}>{topic.title}</span>
               <span className={styles.meta}>
-                {topic.author.name} · {timeAgo(topic.lastPostAt, lang)}
+                <PremiumName name={topic.author.name} author={topic.author} /> · {timeAgo(topic.lastPostAt, lang)}
               </span>
               <span className={styles.replies}>
                 <MessageSquare size={13} /> {topic.repliesCount}

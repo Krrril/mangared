@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import SeoHead from '../../components/SeoHead'
 import AvatarWithFrame from '../../components/AvatarWithFrame'
+import PremiumName from '../../components/PremiumName'
 import { useAuth } from '../../services/auth/AuthContext'
 import { createForumTopic, getForumTopics, type ForumTopicList } from '../../services/forum/api'
 import { timeAgo } from '../../utils/timeAgo'
@@ -112,7 +113,7 @@ export default function Forum() {
                   <span className={styles.rowTitle}>{topic.title}</span>
                   <span className={styles.rowPreview}>{topic.preview}</span>
                   <span className={styles.rowMeta}>
-                    {topic.author.name} · {timeAgo(topic.lastPostAt, lang)}
+                    <PremiumName name={topic.author.name} author={topic.author} /> · {timeAgo(topic.lastPostAt, lang)}
                   </span>
                 </div>
                 <span className={styles.replies} title={t('forum.replies') ?? ''}>

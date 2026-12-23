@@ -4,6 +4,7 @@ import { Star } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getRecentReviews, type RecentReview } from '../services/reviews/api'
 import AvatarWithFrame from './AvatarWithFrame'
+import PremiumName from './PremiumName'
 import styles from './RecentComments.module.css'
 
 /** «Последние отзывы»: свежие отзывы с оценкой к работам авторов (как у InkStory). Нет отзывов: блок не показывается. */
@@ -24,7 +25,9 @@ export default function RecentReviews() {
             <div className={styles.head}>
               <AvatarWithFrame avatarUrl={r.author.avatarUrl} name={r.author.name} size={32} frame={r.author.avatarFrame} />
               <div className={styles.who}>
-                <span className={styles.name}>{r.author.name}</span>
+                <span className={styles.nameRow}>
+                  <PremiumName name={r.author.name} author={r.author} className={styles.name} />
+                </span>
                 <span className={styles.ago}>
                   <Star size={11} fill="currentColor" /> {t('reviews.scoreOf', { score: r.score })}
                 </span>

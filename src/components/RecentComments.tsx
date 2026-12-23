@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getRecentComments, type RecentComment } from '../services/comments/api'
 import AvatarWithFrame from './AvatarWithFrame'
+import PremiumName from './PremiumName'
 import styles from './RecentComments.module.css'
 
 function timeAgo(iso: string, lang: string): string {
@@ -34,7 +35,9 @@ export default function RecentComments() {
             <div className={styles.head}>
               <AvatarWithFrame avatarUrl={c.author.avatarUrl} name={c.author.name} size={32} frame={c.author.avatarFrame} />
               <div className={styles.who}>
-                <span className={styles.name}>{c.author.name}</span>
+                <span className={styles.nameRow}>
+                  <PremiumName name={c.author.name} author={c.author} className={styles.name} />
+                </span>
                 <span className={styles.ago}>{timeAgo(c.createdAt, lang)}</span>
               </div>
             </div>
