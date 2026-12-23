@@ -749,7 +749,13 @@
       "cronTitle": "Cron(cron-job.org)",
       "cronText": "{{url}} に POST、ヘッダー X-Cron-Secret = CRON_SECRET の値、1日1回、タイムアウトは60秒以上。その2〜3分前に /health へ GET を送ります(サーバーを起こします)。"
     },
-    "colContact": "連絡先"
+    "colContact": "連絡先",
+    "subForumReports": "フォーラム通報",
+    "noForumReports": "保留中のフォーラム通報はありません。",
+    "forumKindTopic": "フォーラムのトピック",
+    "forumKindPost": "フォーラムの返信",
+    "deleteForumItem": "削除",
+    "deleteForumConfirm": "このフォーラム投稿を削除しますか?"
   },
   "profileMenu": {
     "authorProfile": "作者プロフィール",
@@ -1118,7 +1124,9 @@
     "deleteTopic": "トピックを削除",
     "deleteTopicConfirm": "このトピックを削除しますか？",
     "genericError": "送信できませんでした",
-    "allTopics": "すべてのトピック"
+    "allTopics": "すべてのトピック",
+    "report": "通報",
+    "reported": "通報済み"
   },
   "guestNudge": {
     "heading": "アカウントを作成",

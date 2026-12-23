@@ -749,7 +749,13 @@
       "cronTitle": "Cron(cron-job.org)",
       "cronText": "向 {{url}} 发送 POST,请求头 X-Cron-Secret = CRON_SECRET 的值,每天一次,超时不少于 60 秒。在此之前 2-3 分钟向 /health 发送 GET(唤醒服务器)。"
     },
-    "colContact": "联系方式"
+    "colContact": "联系方式",
+    "subForumReports": "论坛举报",
+    "noForumReports": "暂无论坛举报。",
+    "forumKindTopic": "论坛主题",
+    "forumKindPost": "论坛回复",
+    "deleteForumItem": "删除",
+    "deleteForumConfirm": "要删除这条论坛内容吗?"
   },
   "profileMenu": {
     "authorProfile": "我的作者主页",
@@ -1118,7 +1124,9 @@
     "deleteTopic": "删除话题",
     "deleteTopicConfirm": "删除这个话题吗？",
     "genericError": "发送失败",
-    "allTopics": "全部话题"
+    "allTopics": "全部话题",
+    "report": "举报",
+    "reported": "已举报"
   },
   "guestNudge": {
     "heading": "创建账号",

@@ -804,7 +804,13 @@
       "cronTitle": "Cron (cron-job.org)",
       "cronText": "POST {{url}} с заголовком X-Cron-Secret = значение CRON_SECRET, раз в сутки, таймаут не меньше 60 секунд. За 2-3 минуты до него. GET на /health (будит сервер)."
     },
-    "colContact": "Контакт"
+    "colContact": "Контакт",
+    "subForumReports": "Жалобы на форум",
+    "noForumReports": "Нет жалоб на форум.",
+    "forumKindTopic": "Тема форума",
+    "forumKindPost": "Ответ на форуме",
+    "deleteForumItem": "Удалить",
+    "deleteForumConfirm": "Удалить эту запись форума?"
   },
   "profileMenu": {
     "authorProfile": "Мой профиль автора",
@@ -1118,7 +1124,9 @@
     "deleteTopic": "Удалить тему",
     "deleteTopicConfirm": "Удалить тему?",
     "genericError": "Не удалось отправить",
-    "allTopics": "Все темы"
+    "allTopics": "Все темы",
+    "report": "Пожаловаться",
+    "reported": "Жалоба отправлена"
   },
   "guestNudge": {
     "heading": "Создайте аккаунт",

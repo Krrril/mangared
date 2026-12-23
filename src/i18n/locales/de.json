@@ -749,7 +749,13 @@
       "cronTitle": "Cron (cron-job.org)",
       "cronText": "POST {{url}} mit dem Header X-Cron-Secret = Wert von CRON_SECRET, einmal täglich, Timeout mindestens 60 Sekunden. 2-3 Minuten davor ein GET auf /health (weckt den Server)."
     },
-    "colContact": "Kontakt"
+    "colContact": "Kontakt",
+    "subForumReports": "Forum-Meldungen",
+    "noForumReports": "Keine Forum-Meldungen.",
+    "forumKindTopic": "Forumsthema",
+    "forumKindPost": "Forumsantwort",
+    "deleteForumItem": "Löschen",
+    "deleteForumConfirm": "Diesen Forumsbeitrag löschen?"
   },
   "profileMenu": {
     "authorProfile": "Mein Autorenprofil",
@@ -1118,7 +1124,9 @@
     "deleteTopic": "Thema löschen",
     "deleteTopicConfirm": "Thema löschen?",
     "genericError": "Senden nicht möglich",
-    "allTopics": "Alle Themen"
+    "allTopics": "Alle Themen",
+    "report": "Melden",
+    "reported": "Gemeldet"
   },
   "guestNudge": {
     "heading": "Konto erstellen",

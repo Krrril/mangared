@@ -183,6 +183,30 @@ forumRouter.post('/topics/:id/posts', requireAuth, postLimiter, async (req, res)
   res.status(201).json({ id: post.id, text: post.text, createdAt: post.createdAt, author: publicUser(post.user), mine: true })
 })
 
+const reportLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false, message: { error: 'Слишком много жалоб, подождите немного' } })
+
+/** Жалоба на тему. Повтор от того же человека не считается ошибкой. */
+forumRouter.post('/topics/:id/report', requireAuth, reportLimiter, async (req, res) => {
+  const topic = await prisma.forumTopic.findUnique({ where: { id: req.params.id }, select: { id: true, deletedAt: true } })
+  if (!topic || topic.deletedAt) {
+    res.status(404).json({ error: 'Тема не найдена' })
+    return
+  }
+  await prisma.forumReport.create({ data: { kind: 'topic', targetId: topic.id, topicId: topic.id, userId: req.userId! } }).catch(() => null)
+  res.status(201).json({ ok: true })
+})
+
+/** Жалоба на ответ. */
+forumRouter.post('/posts/:id/report', requireAuth, reportLimiter, async (req, res) => {
+  const post = await prisma.forumPost.findUnique({ where: { id: req.params.id }, select: { id: true, topicId: true, deletedAt: true } })
+  if (!post || post.deletedAt) {
+    res.status(404).json({ error: 'Ответ не найден' })
+    return
+  }
+  await prisma.forumReport.create({ data: { kind: 'post', targetId: post.id, topicId: post.topicId, userId: req.userId! } }).catch(() => null)
+  res.status(201).json({ ok: true })
+})
+
 async function canModerate(userId: string, ownerId: string): Promise<boolean> {
   if (userId === ownerId) return true
   const me = await prisma.user.findUnique({ where: { id: userId }, select: { isAdmin: true } })

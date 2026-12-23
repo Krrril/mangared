@@ -749,7 +749,13 @@
       "cronTitle": "Cron(cron-job.org)",
       "cronText": "{{url}}로 POST, 헤더 X-Cron-Secret = CRON_SECRET 값, 하루 한 번, 타임아웃 최소 60초. 그보다 2~3분 전에 /health로 GET을 보내세요(서버를 깨웁니다)."
     },
-    "colContact": "연락처"
+    "colContact": "연락처",
+    "subForumReports": "포럼 신고",
+    "noForumReports": "대기 중인 포럼 신고가 없습니다.",
+    "forumKindTopic": "포럼 주제",
+    "forumKindPost": "포럼 답글",
+    "deleteForumItem": "삭제",
+    "deleteForumConfirm": "이 포럼 글을 삭제할까요?"
   },
   "profileMenu": {
     "authorProfile": "내 작가 프로필",
@@ -1118,7 +1124,9 @@
     "deleteTopic": "글 삭제",
     "deleteTopicConfirm": "이 글을 삭제할까요?",
     "genericError": "보내지 못했습니다",
-    "allTopics": "전체 글"
+    "allTopics": "전체 글",
+    "report": "신고",
+    "reported": "신고됨"
   },
   "guestNudge": {
     "heading": "계정을 만들어 보세요",

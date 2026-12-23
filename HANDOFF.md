@@ -83,6 +83,27 @@ ALTER TABLE "users" ADD COLUMN     "profile_theme" TEXT;
 **Premium 2.0 (23.12.2026, без миграции):** 14 новых объёмных анимированных рамок (`src/constants/premiumFramesPro.tsx`: огонь, лёд, сакура, листва, молния, цепи, кошачьи ушки, кицунэ, космос, неон, луна, сердца, лавр, катаны); старый id `wanderer` (соломенная шляпа, слишком похожа на чужую франшизу) остался только как «наследный»: рисуется как катаны, выбрать его нельзя. Ник в комментариях, отзывах, форуме, поиске и профиле теперь оформлен под рамку (цвет и линия под ником, `src/styles/premium-names.css`, класс `pn pn-<рамка>`; файл сгенерирован, правится генератором, а не руками). 10 больших нарисованных фонов профиля (`public/premium/bg/*.svg`, 12 до 66 КБ каждый, подложка-«шторка» цвета карточки слева, чтобы читался текст в обеих темах). Списки допустимых значений на сервере обновлены (`server/src/constants/premium.ts`). Фоны нарисованы с нуля в аниме-настроении; кадры и персонажей One Piece, JJK и других франшиз НЕ использованы намеренно (чужие авторские права, сайт с публичным контентом). Проверено: типы и сборка; API: новые рамки и фоны сохраняются, неверные дают 400; страница-пример со всеми рамками и фонами открывалась в браузере в тёмной теме. НЕ проверено: на живом сайте (профиль, комментарии), светлая тема глазами, телефон 320 px, нагрузка от анимаций при десятках комментариев с рамками.
 
 **Вход через VK и новая страница входа (23.12.2026):** на странице входа Google стоит первым, ниже VK, ниже Яндекс, затем форма по почте («или по почте»). Кнопки VK и Яндекс показываются только если на сервере заданы ключи: страница спрашивает `GET /api/auth/providers`. VK: код авторизации + PKCE без client_secret (`/api/auth/vk/start`, `/api/auth/vk/callback`, `server/src/routes/auth.ts`), аккаунт VK не сливается с обычным по email (как и Яндекс). QR-код для входа показывает сама страница VK ID (на ней есть вход по QR), отдельного QR-экрана на нашем сайте нет. Кнопку «Apple (скоро)» убрал: отключённая кнопка только путала.
+
+**Жалобы на форум (23.12.2026, ветка `work/redesign`):** у каждой чужой темы и чужого ответа есть кнопка «Пожаловаться» (только для вошедших; свои записи пожаловаться нельзя). Жалобы попадают в админку: Модерация, вкладка «Жалобы на форум». Несколько жалоб на одну запись сворачиваются в одну карточку; кнопки «Оставить» (закрывает жалобу) и «Удалить» (скрывает запись и закрывает жалобы). Повторная жалоба от того же человека не дублируется. Код: `server/src/routes/forum.ts` (`POST /forum/topics/:id/report`, `POST /forum/posts/:id/report`), `server/src/routes/admin.ts` (`/admin/forum-reports`), `src/pages/Admin/ForumReportsAdmin.tsx`. Миграция `20261223140000_forum_reports` (аддитивная, одна новая таблица):
+
+```sql
+CREATE TABLE "forum_reports" (
+    "id" TEXT NOT NULL,
+    "kind" TEXT NOT NULL,
+    "target_id" TEXT NOT NULL,
+    "topic_id" TEXT NOT NULL,
+    "user_id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "resolved_at" TIMESTAMP(3),
+    CONSTRAINT "forum_reports_pkey" PRIMARY KEY ("id")
+);
+CREATE UNIQUE INDEX "forum_reports_kind_target_id_user_id_key" ON "forum_reports"("kind", "target_id", "user_id");
+CREATE INDEX "forum_reports_resolved_at_idx" ON "forum_reports"("resolved_at");
+ALTER TABLE "forum_reports" ADD CONSTRAINT "forum_reports_topic_id_fkey" FOREIGN KEY ("topic_id") REFERENCES "forum_topics"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "forum_reports" ADD CONSTRAINT "forum_reports_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+```
+
+Откат: `DROP TABLE "forum_reports";`. Перед слиянием бэкап базы делает владелец. Проверено на локальной базе: 401 без входа, 403 для обычного пользователя в админском списке, 201 на жалобу, повтор не дублирует, 404 на несуществующую запись, «Оставить» и «Удалить» работают, счётчик ответов в теме уменьшается; кнопка и вкладка видны в браузере (узкое окно). Не проверено: светлая тема, 320 px, настоящая база Render.
 - **Миграция (аддитивная), SQL:** `ALTER TABLE "users" ADD COLUMN "vk_id" TEXT; CREATE UNIQUE INDEX "users_vk_id_key" ON "users"("vk_id");` Откат: `DROP INDEX "users_vk_id_key"; ALTER TABLE "users" DROP COLUMN "vk_id";` Перед слиянием ветки нужен бэкап базы (делает владелец).
 - **Что нужно сделать владельцу:** создать приложение в кабинете VK ID (id.vk.com, раздел для бизнеса/разработчиков), платформа Web, базовый домен `www.mangagreen.com`, доверенный Redirect URL `https://mangared-api.onrender.com/api/auth/vk/callback`. В Render задать `VK_CLIENT_ID` (ID приложения) и `VK_REDIRECT_URI` (тот же адрес). Секрет приложения не нужен. Если VK потребует другой домен (id.vk.ru), задать `VK_ID_BASE`. Для Яндекса переменные те же, что были (`YANDEX_CLIENT_ID`, `YANDEX_CLIENT_SECRET`, `YANDEX_REDIRECT_URI`).
 - **Проверено:** весь поток на локальной заглушке VK (адрес входа, PKCE сходится, device_id передаётся, секрет не уходит, аккаунт создаётся, повторный вход даёт того же пользователя, чужой state, отсутствие device_id и отказ пользователя уводят на `/auth?error=vk_*`); /providers; страница входа в браузере. **НЕ проверено:** с настоящим VK (нужен VK_CLIENT_ID), названия полей ответа VK по документации сверены только по сторонним описаниям, поэтому первый реальный вход нужно проверить глазами; светлая тема страницы входа и 320 px.

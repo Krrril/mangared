@@ -78,3 +78,11 @@ export function deleteForumTopic(token: string, id: string): Promise<{ ok: true 
 export function deleteForumPost(token: string, id: string): Promise<{ ok: true }> {
   return authorizedFetch(`/forum/posts/${id}`, token, { method: 'DELETE' })
 }
+
+export function reportForumTopic(token: string, id: string): Promise<{ ok: true }> {
+  return authorizedFetch(`/forum/topics/${id}/report`, token, { method: 'POST' })
+}
+
+export function reportForumPost(token: string, id: string): Promise<{ ok: true }> {
+  return authorizedFetch(`/forum/posts/${id}/report`, token, { method: 'POST' })
+}

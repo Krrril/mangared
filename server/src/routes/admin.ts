@@ -579,6 +579,80 @@ adminRouter.post('/comment-reports/:commentId/resolve', async (req, res) => {
   res.json({ ok: true })
 })
 
+/*
+  Жалобы на форум (тема или ответ). Как и у комментариев, несколько жалоб на
+  одну запись сворачиваются в одну карточку.
+*/
+adminRouter.get('/forum-reports', async (_req, res) => {
+  const reports = await prisma.forumReport.findMany({ where: { resolvedAt: null }, orderBy: { createdAt: 'asc' } })
+  const groups = new Map<string, { kind: string; targetId: string; topicId: string; count: number; first: Date }>()
+  for (const r of reports) {
+    const key = `${r.kind}:${r.targetId}`
+    const g = groups.get(key)
+    if (g) g.count += 1
+    else groups.set(key, { kind: r.kind, targetId: r.targetId, topicId: r.topicId, count: 1, first: r.createdAt })
+  }
+  const list = [...groups.values()]
+  const topicIds = list.filter((g) => g.kind === 'topic').map((g) => g.targetId)
+  const postIds = list.filter((g) => g.kind === 'post').map((g) => g.targetId)
+  const [topics, posts] = await Promise.all([
+    topicIds.length ? prisma.forumTopic.findMany({ where: { id: { in: topicIds } }, include: { user: { select: { name: true, authorProfile: { select: { displayName: true } } } } } }) : [],
+    postIds.length ? prisma.forumPost.findMany({ where: { id: { in: postIds } }, include: { user: { select: { name: true, authorProfile: { select: { displayName: true } } } } } }) : [],
+  ])
+  const topicById = new Map(topics.map((t) => [t.id, t]))
+  const postById = new Map(posts.map((p) => [p.id, p]))
+  const out = list.flatMap((g) => {
+    const rec = g.kind === 'topic' ? topicById.get(g.targetId) : postById.get(g.targetId)
+    // Запись уже удалена: тихо закрываем в следующем resolve, в очереди не показываем.
+    if (!rec || rec.deletedAt) return []
+    const text = 'title' in rec ? `${rec.title}\n${rec.body}` : rec.text
+    return [{ kind: g.kind, targetId: g.targetId, topicId: g.topicId, text: text.slice(0, 600), author: rec.user.authorProfile?.displayName ?? rec.user.name, reportCount: g.count, firstReportedAt: g.first }]
+  })
+  res.json(out)
+})
+
+adminRouter.post('/forum-reports/:kind/:targetId/resolve', async (req, res) => {
+  const { count } = await prisma.forumReport.updateMany({ where: { kind: req.params.kind, targetId: req.params.targetId, resolvedAt: null }, data: { resolvedAt: new Date() } })
+  if (count === 0) {
+    res.status(404).json({ error: 'Открытых жалоб на эту запись не найдено' })
+    return
+  }
+  res.json({ ok: true })
+})
+
+/** Удаляет тему или ответ форума (soft delete) и закрывает жалобы на них. */
+adminRouter.delete('/forum-reports/:kind/:targetId', async (req, res) => {
+  const { kind, targetId } = req.params
+  if (kind === 'topic') {
+    const t = await prisma.forumTopic.findUnique({ where: { id: targetId } })
+    if (!t || t.deletedAt) {
+      res.status(404).json({ error: 'Тема не найдена' })
+      return
+    }
+    await prisma.$transaction([
+      prisma.forumTopic.update({ where: { id: t.id }, data: { deletedAt: new Date() } }),
+      prisma.forumReport.updateMany({ where: { kind: 'topic', targetId, resolvedAt: null }, data: { resolvedAt: new Date() } }),
+    ])
+    await logAction(req.userId!, 'forum.topic.delete', 'forum_topic', t.id, t.title.slice(0, 100))
+  } else if (kind === 'post') {
+    const p = await prisma.forumPost.findUnique({ where: { id: targetId } })
+    if (!p || p.deletedAt) {
+      res.status(404).json({ error: 'Ответ не найден' })
+      return
+    }
+    await prisma.$transaction([
+      prisma.forumPost.update({ where: { id: p.id }, data: { deletedAt: new Date() } }),
+      prisma.forumTopic.update({ where: { id: p.topicId }, data: { repliesCount: { decrement: 1 } } }),
+      prisma.forumReport.updateMany({ where: { kind: 'post', targetId, resolvedAt: null }, data: { resolvedAt: new Date() } }),
+    ])
+    await logAction(req.userId!, 'forum.post.delete', 'forum_post', p.id, p.text.slice(0, 100))
+  } else {
+    res.status(400).json({ error: 'Неизвестный тип записи' })
+    return
+  }
+  res.json({ ok: true })
+})
+
 /** Удаляет комментарий (soft delete) и заодно закрывает все жалобы на него — сам факт удаления снимает вопрос. */
 adminRouter.delete('/comments/:id', async (req, res) => {
   const comment = await prisma.comment.findUnique({ where: { id: req.params.id } })

@@ -85,6 +85,7 @@ model User {
   forumTopics    ForumTopic[]
   forumPosts     ForumPost[]
   commentReports CommentReport[]
+  forumReports   ForumReport[]
   reactions      Reaction[]
 
   // Раньше уникальность email обеспечивал constraint базы (@unique) —
@@ -666,8 +667,9 @@ model ForumTopic {
   repliesCount Int       @default(0) @map("replies_count")
   deletedAt    DateTime? @map("deleted_at")
 
-  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  posts ForumPost[]
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  posts   ForumPost[]
+  reports ForumReport[]
 
   @@index([lastPostAt])
   @@map("forum_topics")
@@ -686,6 +688,25 @@ model ForumPost {
 
   @@index([topicId, createdAt])
   @@map("forum_posts")
+}
+
+// Жалоба на тему или ответ форума. kind = 'topic' | 'post', targetId = id темы или ответа
+// (без внешнего ключа: цель бывает двух видов). topicId нужен для ссылки из очереди модерации.
+model ForumReport {
+  id         String    @id @default(uuid())
+  kind       String
+  targetId   String    @map("target_id")
+  topicId    String    @map("topic_id")
+  userId     String    @map("user_id")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  resolvedAt DateTime? @map("resolved_at")
+
+  topic ForumTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([kind, targetId, userId])
+  @@index([resolvedAt])
+  @@map("forum_reports")
 }
 
 // Жалоба на комментарий ("Пожаловаться", см. задачу) — попадает в очередь /admin → Moderation → Comment reports.

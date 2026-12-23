@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Trash2 } from 'lucide-react'
+import { ArrowLeft, Flag, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import SeoHead from '../../components/SeoHead'
@@ -9,7 +9,7 @@ import AvatarWithFrame from '../../components/AvatarWithFrame'
 import PremiumBadge from '../../components/PremiumBadge'
 import { premiumNameClass, accentVars } from '../../constants/premium'
 import { useAuth } from '../../services/auth/AuthContext'
-import { createForumPost, deleteForumPost, deleteForumTopic, getForumTopic, type ForumTopicFull } from '../../services/forum/api'
+import { createForumPost, deleteForumPost, deleteForumTopic, getForumTopic, reportForumPost, reportForumTopic, type ForumTopicFull } from '../../services/forum/api'
 import type { CommentAuthor } from '../../services/comments/api'
 import { timeAgo } from '../../utils/timeAgo'
 import styles from './Forum.module.css'
@@ -37,6 +37,7 @@ export default function ForumTopic() {
   const [text, setText] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [reported, setReported] = useState<Set<string>>(new Set())
   const lang = i18n.resolvedLanguage ?? i18n.language
 
   const load = () => getForumTopic(topicId, token).then(setData)
@@ -73,6 +74,18 @@ export default function ForumTopic() {
     navigate('/forum')
   }
 
+  async function report(key: string, send: () => Promise<unknown>) {
+    if (!token) return
+    await send().catch(() => {})
+    setReported((prev) => new Set(prev).add(key))
+  }
+
+  const reportButton = (key: string, send: () => Promise<unknown>) => (
+    <button type="button" className={styles.linkButton} disabled={reported.has(key)} onClick={() => report(key, send)}>
+      <Flag size={13} /> {reported.has(key) ? t('forum.reported') : t('forum.report')}
+    </button>
+  )
+
   const title = data ? data.topic.title : t('forum.title')
   return (
     <MainLayout>
@@ -92,6 +105,7 @@ export default function ForumTopic() {
             <h1 className={styles.title}>{data.topic.title}</h1>
             <Who author={data.topic.author} when={data.topic.createdAt} lang={lang} />
             <p className={styles.body}>{data.topic.body}</p>
+            {token && !data.topic.mine && reportButton('t', () => reportForumTopic(token, topicId))}
             {(data.topic.mine || user?.isAdmin) && (
               <button type="button" className={styles.linkButton} onClick={removeTopic}>
                 <Trash2 size={13} /> {t('forum.deleteTopic')}
@@ -105,6 +119,7 @@ export default function ForumTopic() {
               <li key={p.id} className={styles.card}>
                 <Who author={p.author} when={p.createdAt} lang={lang} />
                 <p className={styles.body}>{p.text}</p>
+                {token && !p.mine && reportButton(p.id, () => reportForumPost(token, p.id))}
                 {(p.mine || user?.isAdmin) && (
                   <button type="button" className={styles.linkButton} onClick={() => removePost(p.id)}>
                     <Trash2 size={13} /> {t('forum.delete')}
