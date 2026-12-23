@@ -5,7 +5,7 @@ slug: where-to-post-webcomic-online
 lang: en
 alternate: where-to-post-webcomic-online-ru
 h1: Where to Post Your Webcomic Online: Platforms Compared
-lead: For authors who have pages ready and are choosing a site. What each platform asks for, what it pays, and why one of them is not worth starting on right now.
+lead: For authors who have pages ready and are choosing a site. What each platform asks for and pays, and why Tapas is a poor place to start now.
 date: 2026-12-23
 updated:
 cover:
@@ -24,7 +24,7 @@ Post where you keep your rights, can upload without paying and can reach readers
 | WEBTOON Canvas | No upload fee mentioned in the terms | Non-exclusive license to WEBTOON while you publish there | 50% of net ad revenue for approved series, 70% of Super Like revenue |
 | Tapas | Creators page says publishing is free | Read its terms; not checked here | Closing on 31 March 2027 |
 
-The terms change, so read the current version on each site before you upload.
+Terms change, so read the current version on each site before you upload.
 
 ## MangaGreen
 
@@ -65,4 +65,4 @@ A site of your own gives you full control over layout, updates and rights. You a
 - You want paid readers and donations: GlobalComix.
 - You have a Tapas series: back up your files now and pick a new home before March.
 
-Whatever you choose, read the license section first and keep your original pages. The [guide to publishing your manga online](/blog/how-to-publish-manga-online) covers the checks to make before you upload, and the [author page](/become-author) shows what publishing on MangaGreen is like.
+Read the license section first and keep your original pages. The [guide to publishing your manga online](/blog/how-to-publish-manga-online) lists the checks to make before you upload, and the [author page](/become-author) shows what publishing on MangaGreen is like.
