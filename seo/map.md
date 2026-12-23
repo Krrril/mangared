@@ -22,6 +22,7 @@
 | 5 | Разделы типов | `/catalog/manga`, `/manhwa`, `/manhua`, `/comic` | category_or_listing | read manga online и т.д. | открыть список и выбрать | — | сделано (ветка work/seo) |
 | 6 | Подборка «Лучшие завершённые манхва» | `/blog/best-completed-manhwa` | category_or_listing | best completed manhwa | выбрать то, что можно прочитать до конца | P2 | гипотеза: нужна своя выборка, не пересказ чужих списков |
 | 7 | Подборка по жанрам (романтика, исекай, фэнтези) | `/blog/...` | category_or_listing | best romance / isekai / fantasy manhwa | выбрать по жанру | P2 | гипотеза: вернёмся после №2–4 |
+| 8 | Статья «Где выложить веб-комикс: сравнение площадок» | `/blog/where-to-post-webcomic-online` | comparison / guide (child, раздел «Для авторов») | where to post your comic online | автор выбирает площадку по стоимости, правам и выплатам | P1 | написано 23.12.2026 (en + ru), условия чужих площадок проверены по первоисточникам, пересматривать раз в квартал и при закрытии Tapas 31.03.2027 |
 
 ## Состояние перелинковки (22.12.2026)
 
@@ -47,6 +48,8 @@
 | №3 | №4 | в конце: «where to start reading manga» |
 | №4 | `/catalog/manga`, `/catalog/manhwa` | после списка вариантов: «browse the manga catalog» |
 | №4 | №3 | при первом упоминании манхвы и маньхуа: «manga, manhwa and manhua» |
+| №2 (публикация) | №8 | в разделе «How to choose where to publish»: «where to post your webcomic online» (сделано 23.12.2026) |
+| №8 | №2, `/become-author`, `/publishing-rules`, `/originals`, `/terms` | в тексте статьи (сделано) |
 | №2 (публикация) | `/become-author`, `/publish-guide`, `/publishing-rules` | где говорится о правилах и о том, как начать |
 | №2 | `/originals` | «original works already published on MangaGreen» |
 | `/become-author` | №2 | блок «как это работает» (добавить в тексты страницы позже) |

@@ -6,7 +6,7 @@ lang: en
 h1: How to Publish Your Manga or Webcomic Online for Free
 lead: For artists with finished pages who want readers. What to prepare, what to check before you upload, and how publishing works on MangaGreen.
 date: 2026-12-20
-updated:
+updated: 2026-12-23
 cover:
 coverAlt:
 ---
@@ -44,7 +44,7 @@ Free to upload is the easy part. Before you pick a platform, read its terms and 
 6. Control. Can you edit and delete your work afterwards?
 7. Money. Does the site pay creators, or is it exposure only?
 
-Unless a platform's terms say otherwise, nothing stops you from publishing in more than one place. Read the terms first, because some sites ask for exclusivity.
+Unless a platform's terms say otherwise, nothing stops you from publishing in more than one place. Read the terms first, because some sites ask for exclusivity. [Where to post your webcomic online](/blog/where-to-post-webcomic-online) compares several platforms by cost, rights and payouts.
 
 ## How to publish on MangaGreen
 
