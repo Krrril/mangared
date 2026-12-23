@@ -22,7 +22,7 @@ Post where you keep your rights, can upload without paying and can reach readers
 | MangaGreen | Free | Not transferred to the site | No payouts; you can link your donation page in your profile |
 | GlobalComix | Free for unlimited series and books | You keep full rights | Gold subscription share, donations, PDF sales; payouts from $30 |
 | WEBTOON Canvas | No upload fee mentioned in the terms | Non-exclusive license to WEBTOON while you publish there | 50% of net ad revenue for approved series, 70% of Super Like revenue |
-| Tapas | Creators page says publishing is free | Check the terms | Closing on 31 March 2027 |
+| Tapas | Creators page says publishing is free | Read its terms; not checked here | Closing on 31 March 2027 |
 
 The terms change, so read the current version on each site before you upload.
 
@@ -56,7 +56,7 @@ Tapas's own creator page still says publishing is free, so the site has not stop
 
 ## Your own website
 
-A site of your own gives you full control over layout, updates and rights. You also handle hosting, updates and promotion yourself, and nobody finds you by browsing. Many authors use it next to a platform, not instead of one. Nothing in the terms above stops you from posting in more than one place, but read the license before you do.
+A site of your own gives you full control over layout, updates and rights. You also handle hosting and promotion yourself, and readers will not stumble on you while browsing a catalog. GlobalComix says you may post the same comic elsewhere too. Read each license before you put one comic in two places.
 
 ## How to choose
 
