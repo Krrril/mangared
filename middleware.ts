@@ -67,6 +67,7 @@ const SIMPLE_PAGES: Record<string, string> = {
   '/publishing-rules': 'publishingRules',
   '/premium': 'premium',
   '/authors': 'authors',
+  '/forum': 'forum',
 }
 
 /** Типы каталога с отдельными адресами: /catalog/<тип> (см. src/pages/Catalog/Catalog.tsx). */

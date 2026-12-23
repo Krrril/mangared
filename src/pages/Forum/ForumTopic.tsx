@@ -4,6 +4,7 @@ import { ArrowLeft, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import SeoHead from '../../components/SeoHead'
+import { SeoNoIndex } from '../../components/SeoNoIndex'
 import AvatarWithFrame from '../../components/AvatarWithFrame'
 import PremiumBadge from '../../components/PremiumBadge'
 import { ACCENT_TEXT_CLASS, accentVars } from '../../constants/premium'
@@ -75,6 +76,8 @@ export default function ForumTopic() {
   const title = data ? data.topic.title : t('forum.title')
   return (
     <MainLayout>
+      {/* Темы пишут посторонние люди: пока нет модерации, в поиск их не отдаём (список /forum индексируется). */}
+      <SeoNoIndex />
       <SeoHead title={`${title} | ${t('forum.title')}`} description={data ? data.topic.body.slice(0, 150) : t('seo.pages.forum.description')} />
       <Link to="/forum" className={styles.back}>
         <ArrowLeft size={16} /> {t('forum.backToList')}
