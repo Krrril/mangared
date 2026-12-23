@@ -117,10 +117,17 @@
   background-repeat: no-repeat;
   /* первый слой: «шторка» под текст (на всю карточку), второй: большая картинка фона */
   background-size: 100% 100%, cover;
-  background-position: 0 0, right center;
+  background-position: 0 0, 76% center;
   border-radius: var(--radius-lg);
   min-height: 190px;
   padding: 32px var(--space-4) var(--space-5);
+}
+
+/* На телефоне текст лежит поверх всей картинки: общая подложка цвета карточки (тёмная и светлая тема считаются сами). */
+@media (max-width: 640px) {
+  .headerThemed {
+    box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--bg-surface) 52%, transparent);
+  }
 }
 
 .presetRow {
@@ -208,7 +215,7 @@
 }
 
 .username {
-  margin: 2px 0 var(--space-3);
+  margin: 10px 0 var(--space-3);
   font-size: 13px;
   color: var(--text-tertiary);
 }

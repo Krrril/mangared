@@ -291,7 +291,11 @@
     "usernamePlaceholder": "username",
     "usernameHint": "영문자, 숫자, 밑줄 3-20자, 이걸로 사람들이 당신을 찾습니다 (@username). 나중에 프로필 설정에서 바꿀 수 있습니다",
     "continueWithYandex": "Yandex로 계속하기",
-    "yandexError": "Yandex 로그인에 실패했습니다, 다시 시도해 주세요."
+    "yandexError": "Yandex 로그인에 실패했습니다, 다시 시도해 주세요.",
+    "continueWithVk": "VK로 계속하기",
+    "vkQrHint": "비밀번호 또는 VK QR 코드",
+    "orEmail": "또는 이메일로",
+    "vkError": "VK로 로그인하지 못했습니다. 다시 시도해 주세요."
   },
   "forgotPassword": {
     "title": "비밀번호 재설정",

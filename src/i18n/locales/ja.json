@@ -291,7 +291,11 @@
     "usernamePlaceholder": "username",
     "usernameHint": "英数字とアンダースコア(3〜20文字)、これであなたを見つけられます(@username)。後からプロフィール設定で変更できます",
     "continueWithYandex": "Yandexで続ける",
-    "yandexError": "Yandexでのログインに失敗しました。もう一度お試しください。"
+    "yandexError": "Yandexでのログインに失敗しました。もう一度お試しください。",
+    "continueWithVk": "VK で続行",
+    "vkQrHint": "パスワードまたは VK の QR コード",
+    "orEmail": "またはメールで",
+    "vkError": "VK でログインできませんでした。もう一度お試しください。"
   },
   "forgotPassword": {
     "title": "パスワード再設定",

@@ -291,7 +291,11 @@
     "usernamePlaceholder": "pseudo",
     "usernameHint": "Lettres, chiffres, tiret bas, 3 à 20 caractères, c’est ainsi qu’on vous trouve (@pseudo). Vous pourrez le modifier dans les paramètres du profil",
     "continueWithYandex": "Continuer avec Yandex",
-    "yandexError": "Impossible de se connecter avec Yandex, veuillez réessayer."
+    "yandexError": "Impossible de se connecter avec Yandex, veuillez réessayer.",
+    "continueWithVk": "Continuer avec VK",
+    "vkQrHint": "par mot de passe ou code QR VK",
+    "orEmail": "ou par e-mail",
+    "vkError": "Connexion avec VK impossible, réessayez."
   },
   "forgotPassword": {
     "title": "Réinitialiser le mot de passe",

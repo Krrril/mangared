@@ -232,6 +232,39 @@
   font-weight: 600;
 }
 
+.vkButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 8px 10px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vkButton:hover {
+  background: var(--bg-surface-hover);
+  border-color: #0077ff;
+}
+
+.providerText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.providerText small {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
 .yandexButton:hover {
   background: var(--bg-surface-hover);
   border-color: #fc3f1d;

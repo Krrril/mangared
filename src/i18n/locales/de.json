@@ -291,7 +291,11 @@
     "usernamePlaceholder": "username",
     "usernameHint": "Buchstaben, Zahlen, Unterstrich, 3-20 Zeichen, so findet man dich (@username). Du kannst ihn später in den Profileinstellungen ändern",
     "continueWithYandex": "Mit Yandex fortfahren",
-    "yandexError": "Anmeldung mit Yandex fehlgeschlagen, bitte versuche es erneut."
+    "yandexError": "Anmeldung mit Yandex fehlgeschlagen, bitte versuche es erneut.",
+    "continueWithVk": "Weiter mit VK",
+    "vkQrHint": "per Passwort oder VK-QR-Code",
+    "orEmail": "oder per E-Mail",
+    "vkError": "Anmeldung mit VK fehlgeschlagen, bitte erneut versuchen."
   },
   "forgotPassword": {
     "title": "Passwort zurücksetzen",

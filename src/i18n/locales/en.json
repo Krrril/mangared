@@ -408,7 +408,11 @@
     "appleSoonHint": "Requires a paid Apple Developer account, coming later",
     "soon": "soon",
     "wakingUp": "Server is waking up, this can take up to a minute…",
-    "forgotPassword": "Forgot password?"
+    "forgotPassword": "Forgot password?",
+    "continueWithVk": "Continue with VK",
+    "vkQrHint": "by password or VK QR code",
+    "orEmail": "or with email",
+    "vkError": "Could not sign in with VK, please try again."
   },
   "forgotPassword": {
     "title": "Reset your password",

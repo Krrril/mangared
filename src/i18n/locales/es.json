@@ -291,7 +291,11 @@
     "usernamePlaceholder": "usuario",
     "usernameHint": "Letras, números y guion bajo, de 3 a 20 caracteres, así es como te encuentran (@usuario). Luego puedes cambiarlo en los ajustes del perfil",
     "continueWithYandex": "Continuar con Yandex",
-    "yandexError": "No se pudo iniciar sesión con Yandex, inténtalo de nuevo."
+    "yandexError": "No se pudo iniciar sesión con Yandex, inténtalo de nuevo.",
+    "continueWithVk": "Continuar con VK",
+    "vkQrHint": "con contraseña o código QR de VK",
+    "orEmail": "o con correo",
+    "vkError": "No se pudo iniciar sesión con VK, inténtelo de nuevo."
   },
   "forgotPassword": {
     "title": "Restablecer contraseña",

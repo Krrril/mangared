@@ -291,7 +291,11 @@
     "usernamePlaceholder": "kullaniciadi",
     "usernameHint": "Harfler, rakamlar, alt çizgi, 3-20 karakter, sizi böyle bulurlar (@kullaniciadi). Daha sonra profil ayarlarından değiştirebilirsiniz",
     "continueWithYandex": "Yandex ile devam et",
-    "yandexError": "Yandex ile giriş yapılamadı, lütfen tekrar deneyin."
+    "yandexError": "Yandex ile giriş yapılamadı, lütfen tekrar deneyin.",
+    "continueWithVk": "VK ile devam et",
+    "vkQrHint": "parola veya VK QR kodu ile",
+    "orEmail": "veya e-posta ile",
+    "vkError": "VK ile giriş yapılamadı, lütfen tekrar deneyin."
   },
   "forgotPassword": {
     "title": "Şifreyi sıfırla",

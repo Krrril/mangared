@@ -346,7 +346,11 @@
     "appleSoonHint": "Нужен платный аккаунт Apple Developer, подключим позже",
     "soon": "скоро",
     "wakingUp": "Сервер просыпается: это может занять до минуты…",
-    "forgotPassword": "Забыли пароль?"
+    "forgotPassword": "Забыли пароль?",
+    "continueWithVk": "Войти через VK",
+    "vkQrHint": "по паролю или QR-коду VK",
+    "orEmail": "или по почте",
+    "vkError": "Не удалось войти через VK, попробуйте ещё раз."
   },
   "forgotPassword": {
     "title": "Восстановление пароля",
