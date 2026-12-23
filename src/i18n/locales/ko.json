@@ -27,6 +27,42 @@
       "forum": {
         "title": "MangaGreen 포럼: 만화와 오리지널 작품 이야기",
         "description": "만화, 웹툰, MangaGreen 작가들의 작품에 대해 이야기하고 질문하고 발견한 것을 나눠 보세요."
+      },
+      "originals": {
+        "title": "오리지널 만화, 웹툰, 코믹스 | MangaGreen",
+        "description": "MangaGreen의 독립 작가들이 올린 오리지널 만화, 웹툰, 코믹스를 읽어 보세요. 작가를 팔로우하고 새 회차 알림을 받으세요."
+      },
+      "top": {
+        "title": "인기 만화, 웹툰, 코믹스 순위 | MangaGreen",
+        "description": "지금 MangaGreen에서 가장 인기 있는 만화, 웹툰, 코믹스입니다. 독자들이 가장 많이 보는 작품을 확인하고 다음에 읽을 작품을 고르세요."
+      },
+      "updates": {
+        "title": "만화·웹툰 최신 회차 | MangaGreen",
+        "description": "만화, 웹툰, 코믹스의 새 회차를 나오는 대로 확인하고 바로 읽어 보세요."
+      },
+      "categories": {
+        "title": "장르별 만화와 웹툰 | MangaGreen",
+        "description": "로맨스, 액션, 판타지, 드라마, 이세계, 공포 등 장르별로 만화, 웹툰, 코믹스를 찾아보세요. 장르를 고르고 바로 읽어 보세요."
+      },
+      "terms": {
+        "title": "이용약관 | MangaGreen",
+        "description": "MangaGreen 이용약관: 게시한 콘텐츠의 권리, 게시물 삭제와 수정, 개인정보, 사이트의 일반 규칙을 안내합니다."
+      },
+      "privacy": {
+        "title": "개인정보 처리방침 | MangaGreen",
+        "description": "MangaGreen이 저장하는 정보: 계정과 열람 데이터, 쿠키와 로컬 저장소, 외부 서비스, 이용자가 선택할 수 있는 사항을 안내합니다."
+      },
+      "publishingRules": {
+        "title": "작가를 위한 게시 규칙 | MangaGreen",
+        "description": "MangaGreen 게시 규칙: 작가 콘텐츠, 연령 제한, 금지 콘텐츠, 권리와 책임, 검수에 대해 안내합니다."
+      },
+      "premium": {
+        "title": "MangaGreen Premium: 아바타 프레임과 강조 색상",
+        "description": "왕관, 움직이는 아바타 프레임, 닉네임 아래 효과, 넓은 프로필 배경으로 돋보이세요. Premium은 꾸미기 전용입니다."
+      },
+      "authors": {
+        "title": "MangaGreen 작가: 오리지널 만화와 코믹스",
+        "description": "MangaGreen에서 오리지널 만화, 웹툰, 코믹스를 올리는 작가들을 만나 보세요. 프로필을 열어 작품을 읽고 팔로우하세요."
       }
     }
   },

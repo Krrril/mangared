@@ -27,6 +27,42 @@
       "forum": {
         "title": "MangaGreen 论坛：漫画与原创作品讨论",
         "description": "讨论漫画、条漫和 MangaGreen 作者的作品，提问并分享你的发现。"
+      },
+      "originals": {
+        "title": "原创漫画、条漫与美漫 | MangaGreen",
+        "description": "阅读 MangaGreen 独立作者发布的原创漫画、条漫和美漫。关注作者，新章节上线时收到通知。"
+      },
+      "top": {
+        "title": "热门漫画、条漫与美漫 | MangaGreen",
+        "description": "MangaGreen 当前最受欢迎的漫画、条漫和美漫。看看读者最关注哪些作品，挑选下一部要读的。"
+      },
+      "updates": {
+        "title": "漫画与条漫最新章节 | MangaGreen",
+        "description": "漫画、条漫和美漫的新章节一更新就能看到，点开即可阅读。"
+      },
+      "categories": {
+        "title": "按类型浏览漫画与条漫 | MangaGreen",
+        "description": "按类型浏览漫画、条漫和美漫：爱情、动作、奇幻、剧情、异世界、恐怖等。选一个类型，马上开始阅读。"
+      },
+      "terms": {
+        "title": "服务条款 | MangaGreen",
+        "description": "MangaGreen 使用条款：已发布内容的权利、删除或编辑作品、个人数据以及网站的一般规则。"
+      },
+      "privacy": {
+        "title": "隐私政策 | MangaGreen",
+        "description": "MangaGreen 会保存哪些关于你的信息：账号与阅读数据、Cookie 和本地存储、第三方服务，以及你可以做的选择。"
+      },
+      "publishingRules": {
+        "title": "作者发布规则 | MangaGreen",
+        "description": "MangaGreen 发布规则：作者内容、年龄限制、禁止内容、权利与责任以及审核。"
+      },
+      "premium": {
+        "title": "MangaGreen Premium：头像框与强调色",
+        "description": "用皇冠、动态头像框、昵称下的特效和大幅资料页背景让自己与众不同。Premium 仅是外观功能。"
+      },
+      "authors": {
+        "title": "MangaGreen 作者：原创漫画与美漫",
+        "description": "认识在 MangaGreen 发布原创漫画、条漫和美漫的作者。打开资料页阅读作品并关注他们。"
       }
     }
   },

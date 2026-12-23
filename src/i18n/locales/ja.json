@@ -27,6 +27,42 @@
       "forum": {
         "title": "MangaGreen フォーラム：マンガとオリジナル作品の話題",
         "description": "マンガ、マンファ、MangaGreen の作者の作品について話し、質問し、見つけたものを共有しましょう。"
+      },
+      "originals": {
+        "title": "オリジナルのマンガ・マンファ・コミック | MangaGreen",
+        "description": "MangaGreen の独立した作者によるオリジナルのマンガ、マンファ、コミックを読めます。作者をフォローして新しい話の通知を受け取れます。"
+      },
+      "top": {
+        "title": "人気のマンガ・マンファ・コミック | MangaGreen",
+        "description": "MangaGreen で今いちばん人気のマンガ、マンファ、コミックです。読者に多く追われている作品を見て、次に読む作品を選べます。"
+      },
+      "updates": {
+        "title": "マンガ・マンファの最新話 | MangaGreen",
+        "description": "マンガ、マンファ、コミックの新しい話を公開されしだいチェックして、そのまま読めます。"
+      },
+      "categories": {
+        "title": "ジャンル別マンガ・マンファ | MangaGreen",
+        "description": "恋愛、アクション、ファンタジー、ドラマ、異世界、ホラーなど、ジャンル別にマンガ、マンファ、コミックを探せます。ジャンルを選んで読み始めましょう。"
+      },
+      "terms": {
+        "title": "利用規約 | MangaGreen",
+        "description": "MangaGreen の利用規約：公開コンテンツの権利、投稿の削除と編集、個人データ、サイトの一般的なルールについて。"
+      },
+      "privacy": {
+        "title": "プライバシーポリシー | MangaGreen",
+        "description": "MangaGreen が保存する情報：アカウントと閲覧のデータ、Cookie とローカルストレージ、外部サービス、利用者が選べることについて。"
+      },
+      "publishingRules": {
+        "title": "作者向け公開ルール | MangaGreen",
+        "description": "MangaGreen での公開ルール：作者のコンテンツ、年齢制限、禁止コンテンツ、権利と責任、モデレーションについて。"
+      },
+      "premium": {
+        "title": "MangaGreen Premium：アバターフレームとアクセントカラー",
+        "description": "王冠、動くアバターフレーム、ニックネーム下のエフェクト、大きなプロフィール背景で目立てます。Premium は見た目のみの機能です。"
+      },
+      "authors": {
+        "title": "MangaGreen の作者：オリジナルのマンガとコミック",
+        "description": "MangaGreen でオリジナルのマンガ、マンファ、コミックを公開している作者に会えます。プロフィールを開いて作品を読み、フォローしましょう。"
       }
     }
   },

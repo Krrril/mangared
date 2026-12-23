@@ -27,6 +27,42 @@
       "forum": {
         "title": "MangaGreen Forum: manga ve özgün eserler",
         "description": "Manga, manhwa ve MangaGreen yazarlarının eserleri hakkında konuşun, soru sorun, bulduklarınızı paylaşın."
+      },
+      "originals": {
+        "title": "Orijinal Manga, Manhwa ve Çizgi Romanlar | MangaGreen",
+        "description": "MangaGreen'de bağımsız yazarların orijinal manga, manhwa ve çizgi romanlarını okuyun. Yazarları takip edin, yeni bölümlerden haberdar olun."
+      },
+      "top": {
+        "title": "En İyi Manga, Manhwa ve Çizgi Romanlar | MangaGreen",
+        "description": "MangaGreen'de şu anda en popüler manga, manhwa ve çizgi romanlar. Okurların en çok neyi takip ettiğini görün ve sıradaki okumanızı seçin."
+      },
+      "updates": {
+        "title": "Son Manga ve Manhwa Bölümleri | MangaGreen",
+        "description": "Manga, manhwa ve çizgi roman bölümleri çıkar çıkmaz burada. Açın ve hemen okumaya başlayın."
+      },
+      "categories": {
+        "title": "Türe Göre Manga ve Manhwa | MangaGreen",
+        "description": "Manga, manhwa ve çizgi romanlara türe göre göz atın: romantik, aksiyon, fantastik, dram, isekai, korku ve daha fazlası. Bir tür seçin ve okumaya başlayın."
+      },
+      "terms": {
+        "title": "Kullanım Koşulları | MangaGreen",
+        "description": "MangaGreen kullanım koşulları: yayımlanan içeriğin hakları, bir yayını silme veya düzenleme, kişisel veriler ve sitenin genel kuralları."
+      },
+      "privacy": {
+        "title": "Gizlilik Politikası | MangaGreen",
+        "description": "MangaGreen hakkınızda neleri saklar: hesap ve okuma verileri, çerezler ve yerel depolama, üçüncü taraf hizmetleri ve seçenekleriniz."
+      },
+      "publishingRules": {
+        "title": "Yazarlar İçin Yayın Kuralları | MangaGreen",
+        "description": "MangaGreen'de yayın kuralları: yazar içeriği, yaş sınırları, yasaklı içerik, haklar ve sorumluluk, moderasyon."
+      },
+      "premium": {
+        "title": "MangaGreen Premium: Avatar Çerçeveleri ve Renkler",
+        "description": "Taç, hareketli avatar çerçevesi, takma adın altında bir efekt ve geniş bir profil arka planıyla öne çıkın. Premium yalnızca görseldir."
+      },
+      "authors": {
+        "title": "MangaGreen Yazarları: Orijinal Manga ve Çizgi Roman",
+        "description": "MangaGreen'de orijinal manga, manhwa ve çizgi roman yayımlayan yazarlarla tanışın. Bir profil açın, eserlerini okuyun ve takip edin."
       }
     }
   },

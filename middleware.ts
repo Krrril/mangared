@@ -249,6 +249,7 @@ export const config = {
     '/publishing-rules',
     '/premium',
     '/authors',
+    '/forum',
     '/publish-guide',
     '/become-author',
     '/title/:id',

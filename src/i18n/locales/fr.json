@@ -27,6 +27,42 @@
       "forum": {
         "title": "Forum MangaGreen : mangas et œuvres originales",
         "description": "Parlez de mangas, de manhwas et des œuvres des auteurs de MangaGreen, posez vos questions et partagez vos trouvailles."
+      },
+      "originals": {
+        "title": "Manga, manhwa et BD originaux | MangaGreen",
+        "description": "Lisez des manga, manhwa et BD originaux d'auteurs indépendants sur MangaGreen. Suivez les auteurs et soyez prévenu des nouveaux chapitres."
+      },
+      "top": {
+        "title": "Top manga, manhwa et BD | MangaGreen",
+        "description": "Les manga, manhwa et BD les plus populaires de MangaGreen en ce moment. Voyez ce que les lecteurs suivent le plus et choisissez votre prochaine lecture."
+      },
+      "updates": {
+        "title": "Derniers chapitres de manga et manhwa | MangaGreen",
+        "description": "Les nouveaux chapitres de manga, manhwa et BD dès leur sortie. Ouvrez-les et lisez tout de suite."
+      },
+      "categories": {
+        "title": "Manga et manhwa par genre | MangaGreen",
+        "description": "Parcourez les manga, manhwa et BD par genre : romance, action, fantasy, drame, isekai, horreur et plus. Choisissez un genre et lisez."
+      },
+      "terms": {
+        "title": "Conditions d'utilisation | MangaGreen",
+        "description": "Les conditions d'utilisation de MangaGreen : droits sur le contenu publié, suppression ou modification d'une publication, données personnelles, règles du site."
+      },
+      "privacy": {
+        "title": "Politique de confidentialité | MangaGreen",
+        "description": "Ce que MangaGreen conserve sur vous : données de compte et de lecture, cookies et stockage local, services tiers et vos choix."
+      },
+      "publishingRules": {
+        "title": "Règles de publication pour les auteurs | MangaGreen",
+        "description": "Règles de publication sur MangaGreen : contenu d'auteur, restrictions d'âge, contenu interdit, droits et responsabilité, modération."
+      },
+      "premium": {
+        "title": "MangaGreen Premium : cadres d'avatar et couleurs",
+        "description": "Démarquez-vous avec une couronne, un cadre d'avatar animé, un effet sous votre pseudo et un grand fond de profil. Premium est purement esthétique."
+      },
+      "authors": {
+        "title": "Auteurs MangaGreen : manga et BD originaux",
+        "description": "Découvrez les auteurs qui publient des manga, manhwa et BD originaux sur MangaGreen. Ouvrez un profil, lisez leurs œuvres et suivez-les."
       }
     }
   },

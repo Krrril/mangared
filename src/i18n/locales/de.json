@@ -27,6 +27,42 @@
       "forum": {
         "title": "MangaGreen-Forum: Manga und Originalwerke",
         "description": "Sprich über Manga, Manhwa und die Werke der MangaGreen-Autoren, stell Fragen und teile deine Funde."
+      },
+      "originals": {
+        "title": "Original-Manga, Manhwa und Comics | MangaGreen",
+        "description": "Lies Original-Manga, Manhwa und Comics unabhängiger Autoren auf MangaGreen. Folge den Autoren und erfahre von neuen Kapiteln."
+      },
+      "top": {
+        "title": "Top Manga, Manhwa und Comics | MangaGreen",
+        "description": "Die beliebtesten Manga, Manhwa und Comics auf MangaGreen im Moment. Sieh, was Leser am häufigsten verfolgen, und finde deine nächste Lektüre."
+      },
+      "updates": {
+        "title": "Neueste Manga- und Manhwa-Kapitel | MangaGreen",
+        "description": "Neue Kapitel von Manga, Manhwa und Comics, sobald sie erscheinen. Öffne sie und lies sofort los."
+      },
+      "categories": {
+        "title": "Manga und Manhwa nach Genre | MangaGreen",
+        "description": "Stöbere nach Genre in Manga, Manhwa und Comics: Romance, Action, Fantasy, Drama, Isekai, Horror und mehr. Genre wählen und loslesen."
+      },
+      "terms": {
+        "title": "Nutzungsbedingungen | MangaGreen",
+        "description": "Die Nutzungsbedingungen von MangaGreen: Rechte an veröffentlichten Inhalten, Löschen oder Bearbeiten von Beiträgen, persönliche Daten und Regeln der Seite."
+      },
+      "privacy": {
+        "title": "Datenschutzerklärung | MangaGreen",
+        "description": "Was MangaGreen über dich speichert: Konto- und Lesedaten, Cookies und lokaler Speicher, Dienste Dritter und deine Wahlmöglichkeiten."
+      },
+      "publishingRules": {
+        "title": "Veröffentlichungsregeln für Autoren | MangaGreen",
+        "description": "Regeln für Veröffentlichungen auf MangaGreen: Inhalte von Autoren, Altersbeschränkungen, verbotene Inhalte, Rechte und Verantwortung sowie Moderation."
+      },
+      "premium": {
+        "title": "MangaGreen Premium: Avatarrahmen und Akzentfarben",
+        "description": "Falle auf mit Krone, animiertem Avatarrahmen, Effekt unter dem Nickname und großem Profilhintergrund. Premium ist rein kosmetisch."
+      },
+      "authors": {
+        "title": "MangaGreen-Autoren: Original-Manga und Comics",
+        "description": "Lerne die Autoren kennen, die auf MangaGreen Original-Manga, Manhwa und Comics veröffentlichen. Öffne ein Profil, lies ihre Werke und folge ihnen."
       }
     }
   },
