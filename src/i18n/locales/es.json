@@ -64,6 +64,32 @@
         "title": "Autores de MangaGreen: manga y cómics originales",
         "description": "Conoce a los autores que publican manga, manhwa y cómics originales en MangaGreen. Abre un perfil, lee su obra y síguelos."
       }
+    },
+    "catalogType": {
+      "manga": {
+        "title": "Catálogo de manga: lee manga online | MangaGreen",
+        "description": "Manga en MangaGreen: primero obras originales de nuestros autores, luego miles de títulos. Ordena por popularidad, valoración o fecha y filtra por género.",
+        "h1": "Manga",
+        "intro": "El manga son cómics de Japón que tradicionalmente se leen de derecha a izquierda. Esta página muestra primero el manga original de los autores de MangaGreen y después los títulos del catálogo general. Ordena por popularidad, valoración o novedad y filtra por género: romance, acción, fantasía y más. En las obras originales también puedes filtrar por clasificación de edad, de 6+ a 16+. Abre cualquier título para ver sus capítulos y empezar a leer."
+      },
+      "manhwa": {
+        "title": "Catálogo de manhwa: lee manhwa online | MangaGreen",
+        "description": "Manhwa en MangaGreen: primero obras originales de nuestros autores, luego miles de títulos. Ordena por popularidad, valoración o fecha y filtra por género.",
+        "h1": "Manhwa",
+        "intro": "El manhwa son cómics de Corea. Muchos están hechos para hacer scroll: tiras verticales largas, a menudo a todo color. Esta página muestra primero el manhwa original de los autores de MangaGreen y después los títulos del catálogo general. Ordena por popularidad, valoración o novedad y filtra por género para encontrar fantasía, romance, thrillers y más. Las obras originales también se filtran por clasificación de edad, de 6+ a 16+. Abre un título para ver sus capítulos."
+      },
+      "manhua": {
+        "title": "Catálogo de manhua: lee manhua online | MangaGreen",
+        "description": "Manhua en MangaGreen: cómics publicados originalmente en chino. Ordena por popularidad, valoración o fecha y filtra por género para elegir tu próxima lectura.",
+        "h1": "Manhua",
+        "intro": "El manhua son cómics publicados originalmente en chino, de China continental, Hong Kong y Taiwán. Muchos son a todo color y se leen como tiras verticales. Ordena la lista por popularidad, valoración o novedad y filtra por género, por ejemplo artes marciales, fantasía o romance. Las obras originales de los autores de MangaGreen también se filtran por clasificación de edad, de 6+ a 16+. Abre un título para ver sus capítulos."
+      },
+      "comic": {
+        "title": "Catálogo de cómics: lee cómics online | MangaGreen",
+        "description": "Cómics en MangaGreen: obras publicadas originalmente en inglés, incluidos los webcómics. Ordena por popularidad, valoración o fecha y filtra por género.",
+        "h1": "Cómics",
+        "intro": "Aquí cómics son las obras publicadas originalmente en inglés, desde webcómics hasta novelas gráficas. Esta página muestra primero los cómics originales de los autores de MangaGreen y después los títulos del catálogo general. Ordena por popularidad, valoración o novedad y filtra por género para encontrar lo que quieres leer. Los cómics originales también se filtran por clasificación de edad, de 6+ a 16+. Abre un título para ver sus capítulos y empezar a leer."
+      }
     }
   },
   "nav": {

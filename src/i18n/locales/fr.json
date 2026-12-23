@@ -64,6 +64,32 @@
         "title": "Auteurs MangaGreen : manga et BD originaux",
         "description": "Découvrez les auteurs qui publient des manga, manhwa et BD originaux sur MangaGreen. Ouvrez un profil, lisez leurs œuvres et suivez-les."
       }
+    },
+    "catalogType": {
+      "manga": {
+        "title": "Catalogue de manga : lire des manga en ligne | MangaGreen",
+        "description": "Catalogue de manga MangaGreen : d'abord les œuvres originales de nos auteurs, puis des milliers de titres. Tri par popularité, note ou date, filtre par genre.",
+        "h1": "Manga",
+        "intro": "Le manga désigne les bandes dessinées japonaises, traditionnellement lues de droite à gauche. Cette page présente d'abord les manga originaux des auteurs de MangaGreen, puis les titres du catalogue général. Triez par popularité, note ou nouveauté et filtrez par genre : romance, action, fantasy et plus. Pour les œuvres originales, vous pouvez aussi filtrer par classification d'âge, de 6+ à 16+. Ouvrez un titre pour voir ses chapitres et commencer à lire."
+      },
+      "manhwa": {
+        "title": "Catalogue de manhwa : lire des manhwa en ligne | MangaGreen",
+        "description": "Catalogue de manhwa MangaGreen : d'abord les œuvres originales de nos auteurs, puis des milliers de titres. Tri par popularité, note ou date, filtre par genre.",
+        "h1": "Manhwa",
+        "intro": "Le manhwa désigne les bandes dessinées coréennes. Beaucoup sont conçues pour le défilement : de longues bandes verticales, souvent en couleur. Cette page présente d'abord les manhwa originaux des auteurs de MangaGreen, puis les titres du catalogue général. Triez par popularité, note ou nouveauté et filtrez par genre pour trouver fantasy, romance, thrillers et plus. Les œuvres originales se filtrent aussi par classification d'âge, de 6+ à 16+. Ouvrez un titre pour voir ses chapitres."
+      },
+      "manhua": {
+        "title": "Catalogue de manhua : lire des manhua en ligne | MangaGreen",
+        "description": "Manhua sur MangaGreen : bandes dessinées parues à l'origine en chinois. Tri par popularité, note ou date et filtre par genre pour choisir la prochaine lecture.",
+        "h1": "Manhua",
+        "intro": "Le manhua désigne les bandes dessinées publiées à l'origine en chinois, en Chine continentale, à Hong Kong et à Taïwan. Beaucoup sont en couleur et se lisent en bandes verticales. Triez la liste par popularité, note ou nouveauté et filtrez par genre, par exemple arts martiaux, fantasy ou romance. Les œuvres originales des auteurs de MangaGreen se filtrent aussi par classification d'âge, de 6+ à 16+. Ouvrez un titre pour voir ses chapitres."
+      },
+      "comic": {
+        "title": "Catalogue de comics : lire des comics en ligne | MangaGreen",
+        "description": "Comics sur MangaGreen : œuvres publiées à l'origine en anglais, webcomics compris. Tri par popularité, note ou date, filtre par genre.",
+        "h1": "Comics",
+        "intro": "Ici, comics désigne les œuvres publiées à l'origine en anglais, des webcomics aux romans graphiques. Cette page présente d'abord les comics originaux des auteurs de MangaGreen, puis les titres du catalogue général. Triez par popularité, note ou nouveauté et filtrez par genre pour trouver ce que vous voulez lire. Les comics originaux se filtrent aussi par classification d'âge, de 6+ à 16+. Ouvrez un titre pour voir ses chapitres et commencer à lire."
+      }
     }
   },
   "nav": {

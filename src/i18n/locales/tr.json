@@ -64,6 +64,32 @@
         "title": "MangaGreen Yazarları: Orijinal Manga ve Çizgi Roman",
         "description": "MangaGreen'de orijinal manga, manhwa ve çizgi roman yayımlayan yazarlarla tanışın. Bir profil açın, eserlerini okuyun ve takip edin."
       }
+    },
+    "catalogType": {
+      "manga": {
+        "title": "Manga Kataloğu: Manga Online Oku | MangaGreen",
+        "description": "MangaGreen manga kataloğu: önce yazarlarımızın orijinal eserleri, sonra binlerce başlık. Popülerliğe, puana veya tarihe göre sıralayın, türe göre filtreleyin.",
+        "h1": "Manga",
+        "intro": "Manga, Japonya'dan gelen ve geleneksel olarak sağdan sola okunan çizgi romanlardır. Bu sayfada önce MangaGreen yazarlarının orijinal mangaları, ardından genel katalogdaki başlıklar yer alır. Popülerliğe, puana veya yeniliğe göre sıralayın, listeyi türe göre daraltın: romantik, aksiyon, fantastik ve daha fazlası. Orijinal eserlerde yaş derecelendirmesine göre de filtreleyebilirsiniz, 6+ ile 16+ arası. Bölümleri görmek ve okumaya başlamak için bir başlık açın."
+      },
+      "manhwa": {
+        "title": "Manhwa Kataloğu: Manhwa Online Oku | MangaGreen",
+        "description": "MangaGreen manhwa kataloğu: önce yazarlarımızın orijinal eserleri, sonra binlerce başlık. Popülerliğe, puana veya tarihe göre sıralayın, türe göre filtreleyin.",
+        "h1": "Manhwa",
+        "intro": "Manhwa, Kore'den gelen çizgi romanlardır. Çoğu kaydırarak okumak için yapılır: uzun dikey şeritler, çoğu zaman tam renkli. Bu sayfada önce MangaGreen yazarlarının orijinal manhwaları, ardından genel katalogdaki başlıklar yer alır. Popülerliğe, puana veya yeniliğe göre sıralayın, türe göre filtreleyip fantastik, romantik, gerilim ve daha fazlasını bulun. Orijinal eserler yaş derecelendirmesine göre de filtrelenebilir, 6+ ile 16+ arası. Bölümleri görmek için bir başlık açın."
+      },
+      "manhua": {
+        "title": "Manhua Kataloğu: Manhua Online Oku | MangaGreen",
+        "description": "MangaGreen'de manhua: aslen Çince yayımlanan çizgi romanlar. Popülerliğe, puana veya tarihe göre sıralayın, türe göre filtreleyip sıradaki okumanızı bulun.",
+        "h1": "Manhua",
+        "intro": "Manhua, aslen Çince yayımlanan çizgi romanlardır: Çin anakarası, Hong Kong ve Tayvan'dan. Çoğu tam renklidir ve dikey şerit olarak okunur. Listeyi popülerliğe, puana veya yeniliğe göre sıralayın ve türe göre daraltın, örneğin dövüş sanatları, fantastik veya romantik. MangaGreen yazarlarının orijinal eserleri yaş derecelendirmesine göre de filtrelenebilir, 6+ ile 16+ arası. Bölümleri görmek için bir başlık açın."
+      },
+      "comic": {
+        "title": "Çizgi Roman Kataloğu: Online Oku | MangaGreen",
+        "description": "MangaGreen'de çizgi romanlar: aslen İngilizce yayımlanan eserler, web çizgi romanlar dahil. Popülerliğe, puana veya tarihe göre sıralayın ve türe göre süzün.",
+        "h1": "Çizgi romanlar",
+        "intro": "Burada çizgi roman, aslen İngilizce yayımlanan eserler demektir: web çizgi romanlardan grafik romanlara kadar. Bu sayfada önce MangaGreen yazarlarının orijinal çizgi romanları, ardından genel katalogdaki başlıklar yer alır. Popülerliğe, puana veya yeniliğe göre sıralayın ve okumak istediğinizi bulmak için türe göre filtreleyin. Orijinal çizgi romanlar yaş derecelendirmesine göre de filtrelenebilir, 6+ ile 16+ arası. Bölümleri görmek ve okumaya başlamak için bir başlık açın."
+      }
     }
   },
   "nav": {
