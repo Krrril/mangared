@@ -42,6 +42,7 @@ export default function Home() {
   return (
     <MainLayout>
       <SeoHead title={t('seo.home.title')} description={t('seo.home.description')} />
+      <h1 className={styles.srOnly}>{t('seo.home.title')}</h1>
 
       <nav className={styles.chips} aria-label={t('home.genresNav') ?? ''}>
         {CURATED_GENRES.slice(0, GENRE_CHIPS).map((genre) => (

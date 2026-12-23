@@ -73,11 +73,65 @@ const SIMPLE_PAGES: Record<string, string> = {
 /** Типы каталога с отдельными адресами: /catalog/<тип> (см. src/pages/Catalog/Catalog.tsx). */
 const CATALOG_TYPES = ['manga', 'manhwa', 'manhua', 'comic'] as const
 
+interface PageBody {
+  h1: string
+  paragraphs: string[]
+  links?: { path: string; label: string }[]
+}
+
+/** Ключ из локали вида 'authors.title'; нет перевода — берём английский. */
+function text(lang: Lang, path: string): string {
+  const read = (dict: any) => path.split('.').reduce((node, key) => node?.[key], dict)
+  return read(LOCALES[lang]) ?? read(LOCALES[DEFAULT_LANG]) ?? ''
+}
+
+/** Заголовок и вступление статичных страниц — те же ключи, что показывает React. */
+const PAGE_BODIES: Record<string, [h1: string, intro: string]> = {
+  '/': ['seo.home.title', 'seo.home.description'],
+  '/catalog': ['catalog.title', 'seo.catalog.description'],
+  '/originals': ['originals.catalogTitle', 'seo.pages.originals.description'],
+  '/authors': ['authors.title', 'authors.intro'],
+  '/forum': ['forum.title', 'forum.intro'],
+  '/premium': ['premium.title', 'premium.pageIntro'],
+  '/categories': ['sections.categories', 'seo.pages.categories.description'],
+  '/top': ['nav.top', 'seo.pages.top.description'],
+  '/updates': ['nav.updates', 'seo.pages.updates.description'],
+  '/terms': ['legal.terms.title', 'seo.pages.terms.description'],
+  '/privacy': ['legal.privacy.title', 'seo.pages.privacy.description'],
+  '/publishing-rules': ['legal.rules.title', 'seo.pages.publishingRules.description'],
+  '/publish-guide': ['publishGuide.heading', 'publishGuide.intro'],
+  '/become-author': ['becomeAuthor.heading', 'becomeAuthor.intro'],
+}
+
+/** Ссылки на работы и авторов для страниц-списков. API молчит — страница остаётся без них. */
+async function listLinks(kind: '/originals' | '/authors'): Promise<PageBody['links']> {
+  const res = await fetchWithTimeout(`${API_ORIGIN}/api/originals/mangas?sort=new&limit=100`, 2500)
+  const json: any = res ? await res.json().catch(() => null) : null
+  if (!Array.isArray(json)) return []
+  if (kind === '/originals') return json.map((m) => ({ path: `/originals/${m.id}`, label: m.title }))
+  const authors = new Map<string, string>()
+  for (const m of json) if (m.author?.username) authors.set(m.author.username, m.author.displayName || m.author.username)
+  return [...authors].map(([username, label]) => ({ path: `/author/${username}`, label }))
+}
+
+function renderBody(body: PageBody, lang: Lang): string {
+  const query = lang === DEFAULT_LANG ? '' : `?lang=${lang}`
+  const paragraphs = body.paragraphs
+    .flatMap((p) => p.split(/\n+/))
+    .filter((p) => p.trim())
+    .map((p) => `<p>${escapeHtml(p.trim())}</p>`)
+    .join('')
+  const links = body.links?.length
+    ? `<ul>${body.links.map((l) => `<li><a href="${escapeHtml(encodeURI(l.path) + query)}" style="color:inherit">${escapeHtml(l.label)}</a></li>`).join('')}</ul>`
+    : ''
+  return `<div style="max-width:720px;margin:0 auto;padding:88px 16px;line-height:1.6"><h1>${escapeHtml(body.h1)}</h1>${paragraphs}${links}</div>`
+}
+
 interface PageMeta {
   title: string
   description: string
-  /** Видимый заголовок и вступление страницы — вставляются прямо в HTML, чтобы поисковик видел их без JavaScript. */
-  heading?: { h1: string; intro: string }
+  /** Видимое содержимое страницы: вставляется прямо в HTML, чтобы поисковик видел его без JavaScript. */
+  body?: PageBody
   /** Если задан — вместо страницы отдаём 301 на этот путь (например, смена ника автора). */
   redirectTo?: string
 }
@@ -89,6 +143,14 @@ function localizedTagName(tag: any, lang: Lang): string {
 }
 
 async function resolvePageMeta(pathname: string, lang: Lang): Promise<PageMeta> {
+  const meta = await resolveHeadMeta(pathname, lang)
+  const keys = PAGE_BODIES[pathname || '/']
+  if (!keys) return meta
+  const links = pathname === '/originals' || pathname === '/authors' ? await listLinks(pathname) : undefined
+  return { ...meta, body: { h1: text(lang, keys[0]), paragraphs: [text(lang, keys[1])], links } }
+}
+
+async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> {
   const t = LOCALES[lang]
   const tEn = LOCALES[DEFAULT_LANG]
 
@@ -117,7 +179,7 @@ async function resolvePageMeta(pathname: string, lang: Lang): Promise<PageMeta> 
   if ((match = pathname.match(/^\/catalog\/(manga|manhwa|manhua|comic)$/))) {
     const k = match[1]
     const pick = (field: string): string => t?.seo?.catalogType?.[k]?.[field] ?? tEn.seo.catalogType[k][field]
-    return { title: pick('title'), description: pick('description'), heading: { h1: pick('h1'), intro: pick('intro') } }
+    return { title: pick('title'), description: pick('description'), body: { h1: pick('h1'), paragraphs: [pick('intro')] } }
   }
 
   if (SIMPLE_PAGES[pathname]) {
@@ -167,9 +229,15 @@ async function resolvePageMeta(pathname: string, lang: Lang): Promise<PageMeta> 
     if (res) {
       const json: any = await res.json().catch(() => null)
       if (json?.title) {
+        const author = json.author?.username
         return {
           title: interpolate(titleTitleTemplate, { name: json.title }),
           description: interpolate(titleDescTemplate, { name: json.title, genre: json.genres?.[0] ?? '' }),
+          body: {
+            h1: json.title,
+            paragraphs: [json.description ?? ''],
+            links: author ? [{ path: `/author/${author}`, label: json.author.displayName || author }] : [],
+          },
         }
       }
     }
@@ -204,6 +272,11 @@ async function resolvePageMeta(pathname: string, lang: Lang): Promise<PageMeta> 
         return {
           title: interpolate(authorTitleTemplate, { name: json.displayName, username: json.username ?? username }),
           description: interpolate(authorDescTemplate, { name: json.displayName }),
+          body: {
+            h1: json.displayName,
+            paragraphs: [json.bio ?? ''],
+            links: (json.mangas ?? []).map((m: any) => ({ path: `/originals/${m.id}`, label: m.title })),
+          },
         }
       }
     }
@@ -309,10 +382,11 @@ export default async function middleware(request: Request): Promise<Response | u
   html = html.replace(/<title>[\s\S]*?<\/title>/, '')
   html = html.replace(/<meta\s+name="description"[\s\S]*?\/>/, '')
   html = html.replace(/<meta\s+name="keywords"[\s\S]*?\/>/, '')
-  html = html.replace('</head>', `    ${headExtra}\n  </head>`)
-  // H1 и вступление в самом HTML: React при запуске заменяет содержимое #root своим (тот же текст).
-  if (meta.heading) {
-    html = html.replace('<div id="root"></div>', `<div id="root"><h1>${escapeHtml(meta.heading.h1)}</h1><p>${escapeHtml(meta.heading.intro)}</p></div>`)
+  html = html.replace('</head>', () => `    ${headExtra}\n  </head>`)
+  // Содержимое в самом HTML: React при запуске заменяет содержимое #root своим.
+  if (meta.body) {
+    const shell = renderBody(meta.body, lang)
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${shell}</div>`)
   }
 
   return new Response(html, {

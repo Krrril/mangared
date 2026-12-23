@@ -56,3 +56,13 @@
   flex-direction: column;
   gap: var(--space-3);
 }
+
+/* Заголовок для поиска и экранных дикторов, на экране не показывается. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
