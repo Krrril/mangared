@@ -360,9 +360,13 @@ export default async function middleware(request: Request): Promise<Response | u
 
   const lang = langFromRequest(url)
 
-  const originResponse = await fetch(new URL('/index.html', url), { headers: { accept: 'text/html' } })
+  // Cookie нужна на превью с защитой Vercel: без неё этот запрос получает страницу входа.
+  const cookie = request.headers.get('cookie')
+  const originResponse = await fetch(new URL('/index.html', url), { headers: { accept: 'text/html', ...(cookie ? { cookie } : {}) } })
   if (!originResponse.ok) return undefined
   let html = await originResponse.text()
+  // Пришло не наше приложение (страница входа, ошибка хостинга): не трогаем, Vercel отдаст страницу сам.
+  if (!html.includes('<div id="root">')) return undefined
 
   const meta = await resolvePageMeta(url.pathname, lang)
   if (meta.redirectTo) {
