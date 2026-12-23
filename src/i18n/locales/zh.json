@@ -448,6 +448,12 @@
         "ai": "AI 助手",
         "other": "其他"
       }
+    },
+    "contact": {
+      "label": "联系方式",
+      "placeholder": "Telegram（@用户名）或其他邮箱",
+      "hint": "只有您和网站团队可以看到。用于就作品和结算事宜联系您，不会显示在作者主页上。",
+      "required": "请填写联系方式：Telegram 或邮箱"
     }
   },
   "author": {
@@ -725,7 +731,8 @@
       "channelStep4": "在浏览器中打开 https://api.telegram.org/bot<令牌>/getUpdates(令牌只在你自己这边填写),在 channel_post 中找到 \"chat\":{\"id\":-100…}，这就是 ID。请勿把此页面给任何人看。",
       "cronTitle": "Cron(cron-job.org)",
       "cronText": "向 {{url}} 发送 POST,请求头 X-Cron-Secret = CRON_SECRET 的值,每天一次,超时不少于 60 秒。在此之前 2-3 分钟向 /health 发送 GET(唤醒服务器)。"
-    }
+    },
+    "colContact": "联系方式"
   },
   "profileMenu": {
     "authorProfile": "我的作者主页",

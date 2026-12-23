@@ -20,7 +20,7 @@ import { isHttpUrl } from '../../utils/safeUrl'
 import { AVATAR_PRESET_IDS, avatarPresetUrl } from '../../constants/avatarPresets'
 import { ACCENT_TEXT_CLASS, accentVars, isPremiumActive, profileThemeBackground } from '../../constants/premium'
 import { useAuth } from '../../services/auth/AuthContext'
-import { getAuthorProfile, toggleFollowAuthor, updateMyAuthorProfile } from '../../services/originals/api'
+import { getAuthorProfile, getMyAuthorProfile, toggleFollowAuthor, updateMyAuthorProfile } from '../../services/originals/api'
 import { customizePremium } from '../../services/premium/api'
 import type { PublicAuthorProfile, SocialLink } from '../../services/originals/types'
 import type { PremiumSelectionValue } from '../../components/PremiumPicker'
@@ -52,6 +52,7 @@ export default function AuthorProfile() {
   const [editing, setEditing] = useState(false)
   const [profileAvatarUrl, setProfileAvatarUrl] = useState<string | null>(null)
   const [profileLinks, setProfileLinks] = useState<LinkRow[]>([])
+  const [profileContact, setProfileContact] = useState('')
   const [profileSaving, setProfileSaving] = useState(false)
   const [profileError, setProfileError] = useState<string | null>(null)
   const [avatarLightboxOpen, setAvatarLightboxOpen] = useState(false)
@@ -87,7 +88,10 @@ export default function AuthorProfile() {
     setProfileAvatarUrl(profile.avatarUrl)
     setProfileLinks(profile.socialLinks.map((l) => ({ id: crypto.randomUUID(), ...l })))
     setProfileError(null)
+    setProfileContact('')
     setEditing(true)
+    // Контакт приватный и в публичном профиле его нет: подгружаем из «моего» профиля.
+    if (token) getMyAuthorProfile(token).then((me) => setProfileContact(me.contact ?? '')).catch(() => {})
   }
 
   function addLinkRow() {
@@ -109,7 +113,7 @@ export default function AuthorProfile() {
     setProfileSaving(true)
     setProfileError(null)
     try {
-      const updated = await updateMyAuthorProfile(token, { avatarUrl: profileAvatarUrl ?? '', socialLinks })
+      const updated = await updateMyAuthorProfile(token, { avatarUrl: profileAvatarUrl ?? '', socialLinks, contact: profileContact.trim() })
       setProfile((p) => (p ? { ...p, avatarUrl: updated.avatarUrl, socialLinks: updated.socialLinks } : p))
       setEditing(false)
       refreshUser()
@@ -278,6 +282,18 @@ export default function AuthorProfile() {
                   + {t('creator.profile.addLink')}
                 </button>
               )}
+
+              <label className={styles.label} htmlFor="author-contact">{t('creator.contact.label')}</label>
+              <input
+                id="author-contact"
+                type="text"
+                className={styles.linkInput}
+                placeholder={t('creator.contact.placeholder') ?? ''}
+                value={profileContact}
+                maxLength={200}
+                onChange={(e) => setProfileContact(e.target.value)}
+              />
+              <p className={styles.contactHint}>{t('creator.contact.hint')}</p>
 
               {profileError && <p className={styles.formError}>{profileError}</p>}
 

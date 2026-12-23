@@ -448,6 +448,12 @@
         "ai": "Yapay zekâ asistanı",
         "other": "Diğer"
       }
+    },
+    "contact": {
+      "label": "Size nasıl ulaşalım",
+      "placeholder": "Telegram (@kullanıcı) veya başka bir e-posta",
+      "hint": "Yalnızca siz ve site ekibi görür. Eserleriniz ve ödemeler konusunda size ulaşmak için gerekir. Yazar sayfanızda gösterilmez.",
+      "required": "Lütfen ulaşım yolu belirtin: Telegram veya e-posta"
     }
   },
   "author": {
@@ -725,7 +731,8 @@
       "channelStep4": "Tarayıcıda https://api.telegram.org/bot<BELİRTEÇ>/getUpdates adresini açın (belirteci yalnızca kendi tarafınızda yazın) ve channel_post içinde \"chat\":{\"id\":-100…} satırını bulun, kimlik budur. Bu sayfayı kimseye göstermeyin.",
       "cronTitle": "Cron (cron-job.org)",
       "cronText": "POST {{url}}: X-Cron-Secret başlığı = CRON_SECRET değeri, günde bir kez, zaman aşımı en az 60 saniye. Bundan 2-3 dakika önce /health adresine GET gönderin (sunucuyu uyandırır)."
-    }
+    },
+    "colContact": "İletişim"
   },
   "profileMenu": {
     "authorProfile": "Yazar profilim",

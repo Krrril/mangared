@@ -15,6 +15,8 @@ export interface AdminUser {
   premiumUntil: string | null
   /** Ответ автора на «Как вы о нас узнали?» (id из constants/heardFrom.ts), если был. */
   heardFrom?: string | null
+  /** Контакт для связи, который оставил автор (видят только админы). */
+  contact?: string | null
   /** Текущий @ник и имя, то, что видят другие (старый бэкенд может не присылать). */
   username?: string | null
   displayName?: string | null

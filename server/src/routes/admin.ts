@@ -80,7 +80,7 @@ adminRouter.get('/users', async (req, res) => {
       premiumUntil: true,
       usernameChangedAt: true,
       nameChangedAt: true,
-      authorProfile: { select: { heardFrom: true, username: true, displayName: true } },
+      authorProfile: { select: { heardFrom: true, username: true, displayName: true, contact: true } },
     },
   })
 
@@ -97,6 +97,7 @@ adminRouter.get('/users', async (req, res) => {
       premiumForever: isPremiumForever(u.premiumUntil),
       premiumUntil: u.premiumUntil,
       heardFrom: u.authorProfile?.heardFrom ?? null,
+      contact: u.authorProfile?.contact ?? null,
       username: u.authorProfile?.username ?? null,
       displayName: u.authorProfile?.displayName ?? u.name,
       usernameChangedAt: u.usernameChangedAt,

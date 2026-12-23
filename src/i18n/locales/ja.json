@@ -448,6 +448,12 @@
         "ai": "AIアシスタント",
         "other": "その他"
       }
+    },
+    "contact": {
+      "label": "連絡先",
+      "placeholder": "Telegram（@ユーザー名）または別のメールアドレス",
+      "hint": "本人とサイト運営だけが見られます。作品や支払いについてご連絡するために使い、作者ページには表示されません。",
+      "required": "連絡先を入力してください：Telegram またはメール"
     }
   },
   "author": {
@@ -725,7 +731,8 @@
       "channelStep4": "ブラウザで https://api.telegram.org/bot<トークン>/getUpdates を開き(トークンは自分の側だけで入力)、channel_post の中の \"chat\":{\"id\":-100…} を探します。それが ID です。このページは誰にも見せないでください。",
       "cronTitle": "Cron(cron-job.org)",
       "cronText": "{{url}} に POST、ヘッダー X-Cron-Secret = CRON_SECRET の値、1日1回、タイムアウトは60秒以上。その2〜3分前に /health へ GET を送ります(サーバーを起こします)。"
-    }
+    },
+    "colContact": "連絡先"
   },
   "profileMenu": {
     "authorProfile": "作者プロフィール",

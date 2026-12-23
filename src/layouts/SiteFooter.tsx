@@ -34,6 +34,7 @@ export default function SiteFooter() {
               {t(`creator.contentType.${type}`)}
             </Link>
           ))}
+          <Link to="/categories">{t('nav.categories')}</Link>
           <Link to="/top">{t('nav.top')}</Link>
           <Link to="/updates">{t('nav.updates')}</Link>
         </nav>

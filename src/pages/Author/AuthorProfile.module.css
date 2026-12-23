@@ -344,6 +344,12 @@ button.statItem:hover strong {
   align-items: center;
 }
 
+.contactHint {
+  margin: var(--space-1) 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
 .linkInput {
   width: 100%;
   background: var(--bg-input);

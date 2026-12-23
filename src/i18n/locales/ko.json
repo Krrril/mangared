@@ -448,6 +448,12 @@
         "ai": "AI 어시스턴트",
         "other": "기타"
       }
+    },
+    "contact": {
+      "label": "연락 방법",
+      "placeholder": "Telegram(@아이디) 또는 다른 이메일",
+      "hint": "본인과 사이트 운영팀만 볼 수 있습니다. 작품과 정산 관련 연락에 사용하며 작가 페이지에는 표시되지 않습니다.",
+      "required": "연락 방법을 입력해 주세요: Telegram 또는 이메일"
     }
   },
   "author": {
@@ -725,7 +731,8 @@
       "channelStep4": "브라우저에서 https://api.telegram.org/bot<토큰>/getUpdates를 열고(토큰은 본인 쪽에서만 입력) channel_post 안의 \"chat\":{\"id\":-100…}를 찾으세요. 그것이 ID입니다. 이 페이지는 아무에게도 보여주지 마세요.",
       "cronTitle": "Cron(cron-job.org)",
       "cronText": "{{url}}로 POST, 헤더 X-Cron-Secret = CRON_SECRET 값, 하루 한 번, 타임아웃 최소 60초. 그보다 2~3분 전에 /health로 GET을 보내세요(서버를 깨웁니다)."
-    }
+    },
+    "colContact": "연락처"
   },
   "profileMenu": {
     "authorProfile": "내 작가 프로필",

@@ -448,6 +448,12 @@
         "ai": "Assistant IA",
         "other": "Autre"
       }
+    },
+    "contact": {
+      "label": "Comment vous contacter",
+      "placeholder": "Telegram (@pseudo) ou une autre adresse e-mail",
+      "hint": "Seuls vous et l’équipe du site pouvez le voir. Cela sert à vous écrire à propos de vos œuvres et paiements. Ce n’est pas affiché sur votre page d’auteur.",
+      "required": "Indiquez un moyen de vous contacter : Telegram ou e-mail"
     }
   },
   "author": {
@@ -725,7 +731,8 @@
       "channelStep4": "Ouvrez https://api.telegram.org/bot<JETON>/getUpdates dans un navigateur (saisissez le jeton uniquement chez vous) et repérez \"chat\":{\"id\":-100…} dans channel_post : c’est l’ID. Ne montrez cette page à personne.",
       "cronTitle": "Cron (cron-job.org)",
       "cronText": "POST {{url}} avec l’en-tête X-Cron-Secret = la valeur de CRON_SECRET, une fois par jour, délai d’attente d’au moins 60 secondes. 2 à 3 minutes avant, un GET sur /health (réveille le serveur)."
-    }
+    },
+    "colContact": "Contact"
   },
   "profileMenu": {
     "authorProfile": "Mon profil d'auteur",

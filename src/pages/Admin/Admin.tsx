@@ -1151,6 +1151,7 @@ export default function Admin() {
                     <tr>
                       <th>{t('admin.colName')}</th>
                       <th>{t('admin.colEmail')}</th>
+                      <th>{t('admin.colContact')}</th>
                       <th>{t('admin.colRegistered')}</th>
                       <th>{t('admin.colLoginMethod')}</th>
                       <th>{t('admin.colPremium')}</th>
@@ -1171,6 +1172,7 @@ export default function Admin() {
                           )}
                         </td>
                         <td data-label={t('admin.colEmail')}>{u.email}</td>
+                        <td data-label={t('admin.colContact')}>{u.contact ?? ''}</td>
                         <td data-label={t('admin.colRegistered')}>{new Date(u.createdAt).toLocaleDateString()}</td>
                         <td data-label={t('admin.colLoginMethod')}>
                           <span className={styles.badge}>{u.loginMethod}</span>

@@ -126,6 +126,8 @@ export interface CreateMangaInput {
   agreedToRules: true
   /** Необязательный ответ на «Как вы о нас узнали?» (только при первой публикации). */
   heardFrom?: string
+  /** Приватный контакт для связи с автором (только при первой публикации; видят автор и админы). */
+  contact?: string
 }
 
 export interface CreateChapterInput {

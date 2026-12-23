@@ -565,6 +565,12 @@
         "ai": "AI assistant",
         "other": "Other"
       }
+    },
+    "contact": {
+      "label": "How to contact you",
+      "placeholder": "Telegram (@handle) or another email",
+      "hint": "Only you and the site team can see this. We use it to reach you about your works and payouts. It is not shown on your author page.",
+      "required": "Please add a way to contact you: Telegram or email"
     }
   },
   "author": {
@@ -842,7 +848,8 @@
       "channelStep4": "Open https://api.telegram.org/bot<TOKEN>/getUpdates in a browser (put the token in only on your side) and find \"chat\":{\"id\":-100…} inside channel_post, that is the ID. Do not show this page to anyone.",
       "cronTitle": "Cron (cron-job.org)",
       "cronText": "POST {{url}} with the header X-Cron-Secret = the CRON_SECRET value, once a day, timeout of at least 60 seconds. 2-3 minutes before it, send a GET to /health (wakes the server)."
-    }
+    },
+    "colContact": "Contact"
   },
   "profileMenu": {
     "authorProfile": "My author profile",

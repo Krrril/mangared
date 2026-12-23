@@ -12,6 +12,7 @@ import { APP_LANGUAGES } from '../i18n/languages'
 import { BLOG_ENABLED } from '../config/blog'
 import CatalogMenu from './CatalogMenu'
 import PublishMenu from './PublishMenu'
+import MobileMenu from './MobileMenu'
 import styles from './Topbar.module.css'
 
 export default function Topbar() {
@@ -105,6 +106,9 @@ export default function Topbar() {
 
       <nav className={styles.nav} aria-label={t('a11y.mainNav') ?? ''}>
         <CatalogMenu />
+        <Link to="/categories" className={styles.navLink}>
+          {t('nav.categories')}
+        </Link>
         <Link to="/top" className={styles.navLink}>
           {t('nav.top')}
         </Link>
@@ -142,6 +146,7 @@ export default function Topbar() {
       </form>
 
       <div className={styles.actions}>
+        <MobileMenu />
         <PublishMenu />
 
         <div className={`${styles.langWrap} ${styles.profileWrap}`}>

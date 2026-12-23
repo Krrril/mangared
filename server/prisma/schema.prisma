@@ -233,6 +233,11 @@ model AuthorProfile {
   // спрашивали. Пишется один раз, повторными ответами не перезаписывается.
   heardFrom      String?   @map("heard_from")
   heardFromAt    DateTime? @map("heard_from_at")
+  // Как с автором связаться (Telegram, другая почта, форма). ПРИВАТНОЕ поле:
+  // видно только самому автору и админам, в публичные ответы не попадает
+  // (publicAuthor в routes/originals.ts собирает ответ по белому списку).
+  contact        String?
+
 
   user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   mangas    UserManga[]

@@ -96,7 +96,8 @@ export function deleteChapterTranslation(token: string, mangaId: string, chapter
   return authorizedFetch(`/originals/mine/${mangaId}/chapters/${chapterId}/languages/${language}`, token, { method: 'DELETE' })
 }
 
-export function getMyAuthorProfile(token: string): Promise<AuthorSummary> {
+/** Профиль владельца: единственный ответ, где есть приватный контакт для связи. */
+export function getMyAuthorProfile(token: string): Promise<AuthorSummary & { contact: string | null }> {
   return authorizedFetch('/originals/authors/me', token)
 }
 
@@ -105,6 +106,8 @@ export interface UpdateAuthorProfileInput {
   bio?: string
   avatarUrl?: string
   socialLinks?: SocialLink[]
+  /** Приватный контакт; пустая строка стирает. */
+  contact?: string
 }
 
 export function updateMyAuthorProfile(token: string, patch: UpdateAuthorProfileInput): Promise<AuthorSummary> {

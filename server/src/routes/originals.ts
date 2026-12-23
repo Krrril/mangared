@@ -346,6 +346,9 @@ originalsRouter.get('/mangas/:id/chapters/:chapterId', optionalAuth, async (req,
 
 // --- Авторская студия (свои тайтлы, любой статус) ---
 
+// Как связаться с автором: Telegram (@ник), почта и т.п. Не ссылка, поэтому без проверки схемы.
+const contactField = z.string().trim().min(3, 'Укажите контакт: Telegram или почту').max(200)
+
 const createMangaSchema = z.object({
   title: z.string().trim().min(2).max(200),
   description: z.string().trim().min(10).max(5000),
@@ -366,6 +369,8 @@ const createMangaSchema = z.object({
   // Необязательный вопрос "Как вы о нас узнали?" — пишется в профиль автора
   // один раз (см. ниже), к самому тайтлу не относится.
   heardFrom: z.enum(HEARD_FROM_OPTIONS).optional(),
+  // Контакт для связи (приватный, см. AuthorProfile.contact): сохраняется в профиль, если там ещё пусто.
+  contact: contactField.optional(),
 })
 
 originalsRouter.post('/mangas', requireAuth, async (req, res) => {
@@ -376,7 +381,10 @@ originalsRouter.post('/mangas', requireAuth, async (req, res) => {
   }
 
   const author = await getOrCreateAuthorProfile(req.userId!)
-  const { agreedToRules: _agreedToRules, heardFrom, ...data } = parsed.data
+  const { agreedToRules: _agreedToRules, heardFrom, contact, ...data } = parsed.data
+  if (contact && !author.contact) {
+    await prisma.authorProfile.update({ where: { id: author.id }, data: { contact } })
+  }
 
   // Ответ записываем только если автор ещё не отвечал — повторная
   // публикация с другим ответом не перезаписывает первый.
@@ -786,11 +794,14 @@ const updateAuthorProfileSchema = z.object({
   // До 6 ссылок — профиль не должен превращаться в простыню (см. форму
   // редактирования в CreatorHome.tsx).
   socialLinks: z.array(socialLinkSchema).max(6).optional(),
+  // Приватный контакт для связи; пустая строка стирает значение.
+  contact: contactField.or(z.literal('')).optional(),
 })
 
 originalsRouter.get('/authors/me', requireAuth, async (req, res) => {
   const author = await getOrCreateAuthorProfile(req.userId!)
-  res.json(publicAuthor(author))
+  // Единственное место, где контакт отдаётся: владельцу профиля.
+  res.json({ ...publicAuthor(author), contact: author.contact })
 })
 
 originalsRouter.patch('/authors/me', requireAuth, async (req, res) => {
@@ -801,7 +812,7 @@ originalsRouter.patch('/authors/me', requireAuth, async (req, res) => {
   }
 
   const author = await getOrCreateAuthorProfile(req.userId!)
-  const { boostyUrl, avatarUrl, displayName, ...rest } = parsed.data
+  const { boostyUrl, avatarUrl, displayName, contact, ...rest } = parsed.data
 
   // Имя автора — то же самое поле, что и имя пользователя (User.name):
   // меняется по тем же правилам (2–30 символов, без ссылок, не чаще раза в
@@ -828,9 +839,10 @@ originalsRouter.patch('/authors/me', requireAuth, async (req, res) => {
       ...rest,
       ...(boostyUrl !== undefined ? { boostyUrl: boostyUrl || null } : {}),
       ...(avatarUrl !== undefined ? { avatarUrl: avatarUrl || null } : {}),
+      ...(contact !== undefined ? { contact: contact || null } : {}),
     },
   })
-  res.json(publicAuthor(updated))
+  res.json({ ...publicAuthor(updated), contact: updated.contact })
 })
 
 // Регистрируется ДО /authors/:username — иначе "search" сам попал бы туда
