@@ -549,7 +549,8 @@
       "linkUrlPlaceholder": "Link",
       "addLink": "Add link",
       "save": "Save",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "presetAvatars": "Or pick a ready-made avatar"
     },
     "heardFrom": {
       "title": "How did you hear about us?",

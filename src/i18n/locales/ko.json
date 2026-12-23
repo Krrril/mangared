@@ -432,7 +432,8 @@
       "linkUrlPlaceholder": "링크",
       "addLink": "링크 추가",
       "save": "저장",
-      "cancel": "취소"
+      "cancel": "취소",
+      "presetAvatars": "또는 준비된 아바타를 선택하세요"
     },
     "heardFrom": {
       "title": "저희를 어떻게 알게 되셨나요?",

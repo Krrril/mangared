@@ -16,6 +16,8 @@ import AgeRatingBadge from '../../components/AgeRatingBadge'
 import AvatarWithFrame from '../../components/AvatarWithFrame'
 import PremiumBadge from '../../components/PremiumBadge'
 import PremiumPicker from '../../components/PremiumPicker'
+import { isHttpUrl } from '../../utils/safeUrl'
+import { AVATAR_PRESET_IDS, avatarPresetUrl } from '../../constants/avatarPresets'
 import { ACCENT_TEXT_CLASS, accentVars, isPremiumActive, profileThemeBackground } from '../../constants/premium'
 import { useAuth } from '../../services/auth/AuthContext'
 import { getAuthorProfile, toggleFollowAuthor, updateMyAuthorProfile } from '../../services/originals/api'
@@ -221,6 +223,25 @@ export default function AuthorProfile() {
               <label className={styles.label}>{t('creator.profile.avatar')}</label>
               <CoverDropzone value={profileAvatarUrl} onChange={setProfileAvatarUrl} folder="avatars" />
 
+              <label className={styles.label}>{t('creator.profile.presetAvatars')}</label>
+              <div className={styles.presetRow}>
+                {AVATAR_PRESET_IDS.map((id, i) => {
+                  const url = avatarPresetUrl(id)
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      className={`${styles.presetBtn} ${profileAvatarUrl === url ? styles.presetBtnActive : ''}`}
+                      onClick={() => setProfileAvatarUrl(url)}
+                      aria-label={`${t('creator.profile.presetAvatars')} ${i + 1}`}
+                      aria-pressed={profileAvatarUrl === url}
+                    >
+                      <img src={url} alt="" width={44} height={44} loading="lazy" />
+                    </button>
+                  )
+                })}
+              </div>
+
               <label className={styles.label}>{t('creator.profile.links')}</label>
               <div className={styles.linkRows}>
                 {profileLinks.map((link) => (
@@ -274,7 +295,7 @@ export default function AuthorProfile() {
             <>
               {profile.socialLinks.length > 0 && (
                 <div className={styles.socialLinks}>
-                  {profile.socialLinks.map((link, i) => (
+                  {profile.socialLinks.filter((link) => isHttpUrl(link.url)).map((link, i) => (
                     <a key={i} href={link.url} target="_blank" rel="noopener noreferrer" className={styles.socialLinkPill}>
                       <ExternalLink size={13} />
                       {link.label}
@@ -318,7 +339,7 @@ export default function AuthorProfile() {
                     {profile.isFollowing ? t('author.following') : t('author.follow')}
                   </button>
                 )}
-                {profile.boostyUrl && (
+                {isHttpUrl(profile.boostyUrl) && (
                   <a href={profile.boostyUrl} target="_blank" rel="noopener noreferrer" className={styles.supportButton}>
                     <ExternalLink size={15} />
                     {t('author.support')}

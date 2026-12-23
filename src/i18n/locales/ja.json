@@ -432,7 +432,8 @@
       "linkUrlPlaceholder": "リンク",
       "addLink": "リンクを追加",
       "save": "保存",
-      "cancel": "キャンセル"
+      "cancel": "キャンセル",
+      "presetAvatars": "または用意されたアバターを選ぶ"
     },
     "heardFrom": {
       "title": "当サイトをどこで知りましたか?",

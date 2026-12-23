@@ -13,6 +13,7 @@ import { deleteFile } from '../services/storage.js'
 import { getCategoryImages } from '../services/categoryImages.js'
 import { APP_LANGUAGE_CODES, orderLanguages } from '../constants/languages.js'
 import { isPremiumActive } from '../constants/premium.js'
+import { isAvatarPresetPath } from '../constants/avatarPresets.js'
 
 /** req.userId уже проверен (см. optionalAuth) — просто смотрим isAdmin в базе, без 401/403 (используется на публичных роутах для превью админом). */
 async function isRequesterAdmin(userId: string | undefined): Promise<boolean> {
@@ -760,16 +761,28 @@ originalsRouter.delete('/mine/:id/chapters/:chapterId/languages/:language', requ
 
 // --- Профиль автора: редактирование своего + публичный просмотр чужого ---
 
+// Ссылки от пользователей выводятся в <a href> и <img src>: пропускаем только http(s),
+// иначе zod .url() принимает и javascript:, и data:.
+const httpUrl = z
+  .string()
+  .trim()
+  .url()
+  .refine((u) => /^https?:\/\//i.test(u), 'Ссылка должна начинаться с http:// или https://')
+
 const socialLinkSchema = z.object({
   label: z.string().trim().min(1).max(30),
-  url: z.string().trim().url(),
+  url: httpUrl,
 })
 
 const updateAuthorProfileSchema = z.object({
   displayName: z.string().trim().min(2).max(60).optional(),
   bio: z.string().trim().max(1000).optional(),
-  avatarUrl: z.string().url().optional().or(z.literal('')),
-  boostyUrl: z.string().url().optional().or(z.literal('')),
+  // Своя картинка (полный адрес) или готовый аватар сайта (путь из списка AVATAR_PRESET_IDS).
+  avatarUrl: httpUrl
+    .optional()
+    .or(z.literal(''))
+    .or(z.string().refine(isAvatarPresetPath, 'Некорректный аватар')),
+  boostyUrl: httpUrl.optional().or(z.literal('')),
   // До 6 ссылок — профиль не должен превращаться в простыню (см. форму
   // редактирования в CreatorHome.tsx).
   socialLinks: z.array(socialLinkSchema).max(6).optional(),

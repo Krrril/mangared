@@ -487,7 +487,8 @@
       "linkUrlPlaceholder": "Ссылка",
       "addLink": "Добавить ссылку",
       "save": "Сохранить",
-      "cancel": "Отмена"
+      "cancel": "Отмена",
+      "presetAvatars": "Или выберите готовый аватар"
     },
     "heardFrom": {
       "title": "Как вы о нас узнали?",

@@ -432,7 +432,8 @@
       "linkUrlPlaceholder": "Bağlantı",
       "addLink": "Bağlantı ekle",
       "save": "Kaydet",
-      "cancel": "İptal"
+      "cancel": "İptal",
+      "presetAvatars": "Ya da hazır bir avatar seç"
     },
     "heardFrom": {
       "title": "Bizi nereden duydunuz?",

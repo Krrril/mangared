@@ -432,7 +432,8 @@
       "linkUrlPlaceholder": "链接",
       "addLink": "添加链接",
       "save": "保存",
-      "cancel": "取消"
+      "cancel": "取消",
+      "presetAvatars": "或选择现成头像"
     },
     "heardFrom": {
       "title": "您是怎么知道我们的?",

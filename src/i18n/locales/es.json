@@ -432,7 +432,8 @@
       "linkUrlPlaceholder": "Enlace",
       "addLink": "Añadir enlace",
       "save": "Guardar",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "presetAvatars": "O elige un avatar ya hecho"
     },
     "heardFrom": {
       "title": "¿Cómo nos conociste?",
