@@ -775,7 +775,9 @@
     "newLike": "{{name}} «{{title}}» ұнатты",
     "newComment": "{{name}} «{{title}}» пікір қалдырды",
     "empty": "Әзірге хабарландырулар жоқ",
-    "markAllRead": "Барлығын оқылды деп белгілеу"
+    "markAllRead": "Барлығын оқылды деп белгілеу",
+    "newForumReply": "{{name}} «{{title}}» тақырыбыңызға жауап берді",
+    "yourTopic": "сіздің тақырыбыңыз"
   },
   "publishGuide": {
     "seo": {

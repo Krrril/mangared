@@ -775,7 +775,9 @@
     "newLike": "{{name}} gefällt „{{title}}“",
     "newComment": "{{name}} hat „{{title}}“ kommentiert",
     "empty": "Noch keine Benachrichtigungen",
-    "markAllRead": "Alle als gelesen markieren"
+    "markAllRead": "Alle als gelesen markieren",
+    "newForumReply": "{{name}} hat in deinem Thema „{{title}}“ geantwortet",
+    "yourTopic": "dein Thema"
   },
   "publishGuide": {
     "seo": {

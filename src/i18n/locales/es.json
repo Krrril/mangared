@@ -775,7 +775,9 @@
     "newLike": "A {{name}} le gustó «{{title}}»",
     "newComment": "{{name}} comentó «{{title}}»",
     "empty": "Todavía no hay notificaciones",
-    "markAllRead": "Marcar todo como leído"
+    "markAllRead": "Marcar todo como leído",
+    "newForumReply": "{{name}} respondió en tu tema «{{title}}»",
+    "yourTopic": "tu tema"
   },
   "publishGuide": {
     "seo": {

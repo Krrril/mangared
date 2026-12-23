@@ -775,7 +775,9 @@
     "newLike": "{{name}} 喜欢了《{{title}}》",
     "newComment": "{{name}} 评论了《{{title}}》",
     "empty": "暂无通知",
-    "markAllRead": "全部标记为已读"
+    "markAllRead": "全部标记为已读",
+    "newForumReply": "{{name}} 回复了你的主题“{{title}}”",
+    "yourTopic": "你的主题"
   },
   "publishGuide": {
     "seo": {

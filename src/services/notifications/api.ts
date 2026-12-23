@@ -1,6 +1,6 @@
 import { authorizedFetch } from '../auth/api'
 
-export type NotificationType = 'follow' | 'like' | 'comment'
+export type NotificationType = 'follow' | 'like' | 'comment' | 'forum_reply'
 
 export interface NotificationActor {
   name: string
@@ -20,6 +20,8 @@ export interface NotificationEntry {
   createdAt: string
   actor: NotificationActor | null
   manga: NotificationManga | null
+  /** Только для type='forum_reply': тема форума (null, если её уже удалили). */
+  topic: { id: string; title: string } | null
   /** Только для type='comment' под конкретной главой — null, если комментарий был под тайтлом целиком. */
   chapterId: string | null
 }

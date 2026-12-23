@@ -775,7 +775,9 @@
     "newLike": "{{name}} \"{{title}}\" eserini beğendi",
     "newComment": "{{name}} \"{{title}}\" eserine yorum yaptı",
     "empty": "Henüz bildirim yok",
-    "markAllRead": "Tümünü okundu olarak işaretle"
+    "markAllRead": "Tümünü okundu olarak işaretle",
+    "newForumReply": "{{name}} «{{title}}» konunuza yanıt verdi",
+    "yourTopic": "konunuz"
   },
   "publishGuide": {
     "seo": {

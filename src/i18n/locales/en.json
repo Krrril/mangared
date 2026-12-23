@@ -236,7 +236,9 @@
     "newLike": "{{name}} liked \"{{title}}\"",
     "newComment": "{{name}} commented on \"{{title}}\"",
     "empty": "No notifications yet",
-    "markAllRead": "Mark all as read"
+    "markAllRead": "Mark all as read",
+    "newForumReply": "{{name}} replied in your topic \"{{title}}\"",
+    "yourTopic": "your topic"
   },
   "common": {
     "chapter": "Chapter {{number}}",

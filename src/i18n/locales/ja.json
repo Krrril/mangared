@@ -775,7 +775,9 @@
     "newLike": "{{name}}さんが「{{title}}」に「いいね」しました",
     "newComment": "{{name}}さんが「{{title}}」にコメントしました",
     "empty": "まだ通知はありません",
-    "markAllRead": "すべて既読にする"
+    "markAllRead": "すべて既読にする",
+    "newForumReply": "{{name}}さんがあなたのトピック「{{title}}」に返信しました",
+    "yourTopic": "あなたのトピック"
   },
   "publishGuide": {
     "seo": {

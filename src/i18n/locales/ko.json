@@ -775,7 +775,9 @@
     "newLike": "{{name}}님이 «{{title}}»을(를) 좋아합니다",
     "newComment": "{{name}}님이 «{{title}}»에 댓글을 남겼습니다",
     "empty": "아직 알림이 없습니다",
-    "markAllRead": "모두 읽음으로 표시"
+    "markAllRead": "모두 읽음으로 표시",
+    "newForumReply": "{{name}}님이 내 주제 \"{{title}}\"에 답글을 남겼습니다",
+    "yourTopic": "내 주제"
   },
   "publishGuide": {
     "seo": {

@@ -171,7 +171,7 @@ forumRouter.post('/topics/:id/posts', requireAuth, postLimiter, async (req, res)
     res.status(400).json({ error: 'Текст содержит недопустимые слова' })
     return
   }
-  const topic = await prisma.forumTopic.findUnique({ where: { id: req.params.id }, select: { id: true, deletedAt: true } })
+  const topic = await prisma.forumTopic.findUnique({ where: { id: req.params.id }, select: { id: true, userId: true, deletedAt: true } })
   if (!topic || topic.deletedAt) {
     res.status(404).json({ error: 'Тема не найдена' })
     return
@@ -180,6 +180,14 @@ forumRouter.post('/topics/:id/posts', requireAuth, postLimiter, async (req, res)
     prisma.forumPost.create({ data: { topicId: topic.id, userId: req.userId!, text: parsed.data.text }, include: { user: { select: USER_SELECT } } }),
     prisma.forumTopic.update({ where: { id: topic.id }, data: { repliesCount: { increment: 1 }, lastPostAt: new Date() } }),
   ])
+  // Автору темы: "в вашей теме ответили". Своим ответам не шлём, а пока прошлое
+  // такое уведомление не прочитано, новое не создаём (иначе 20 ответов подряд = 20 строк).
+  if (topic.userId !== req.userId) {
+    const already = await prisma.notification.findFirst({ where: { userId: topic.userId, type: 'forum_reply', topicId: topic.id, read: false }, select: { id: true } })
+    if (!already) {
+      await prisma.notification.create({ data: { userId: topic.userId, type: 'forum_reply', actorId: req.userId!, topicId: topic.id } }).catch(() => null)
+    }
+  }
   res.status(201).json({ id: post.id, text: post.text, createdAt: post.createdAt, author: publicUser(post.user), mine: true })
 })
 

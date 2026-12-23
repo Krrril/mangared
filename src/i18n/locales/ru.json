@@ -174,7 +174,9 @@
     "newLike": "{{name}} лайкнул(а) «{{title}}»",
     "newComment": "{{name}} прокомментировал(а) «{{title}}»",
     "empty": "Пока нет уведомлений",
-    "markAllRead": "Отметить всё прочитанным"
+    "markAllRead": "Отметить всё прочитанным",
+    "newForumReply": "{{name}} ответил(а) в вашей теме «{{title}}»",
+    "yourTopic": "ваша тема"
   },
   "common": {
     "chapter": "Глава {{number}}",
