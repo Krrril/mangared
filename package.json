@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/build-blog.mjs",
+    "build": "tsc -b && vite build && node scripts/build-blog.mjs && node scripts/post-build.mjs",
     "smoke": "node scripts/smoke.mjs",
     "preview": "vite preview"
   },

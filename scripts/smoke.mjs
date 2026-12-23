@@ -79,7 +79,12 @@ if (WITH_NEW) {
   record('В sitemap есть /forum', sm.text.includes('/forum'), '', { required: true })
 }
 await check('/blog открывается', `${BASE}/blog`, (r) => ({ ok: r.status === 200 }), { required: false })
-await check('Несуществующий адрес не даёт 5xx', `${BASE}/__smoke_not_found__`, (r) => ({ ok: r.status < 500 }))
+// Старый сайт отдавал 200 на любой адрес («мягкая 404»). Новый (work/redesign) обязан отдавать 404.
+await check(
+  WITH_NEW ? 'Несуществующий адрес даёт настоящий 404' : 'Несуществующий адрес не даёт 5xx',
+  `${BASE}/__smoke_not_found__`,
+  (r) => ({ ok: WITH_NEW ? r.status === 404 : r.status < 500 }),
+)
 
 // --- API ---
 await check('API жив (/health)', `${API}/health`, (r) => {
@@ -105,6 +110,8 @@ if (WITH_NEW) {
     return { ok: r.status === 200 && ok }
   })
   await check('Нов.: свежие отзывы (/api/reviews/recent)', `${API}/api/reviews/recent`, (r) => ({ ok: r.status === 200 }))
+  await check('Нов.: страница статьи блога открывается', `${BASE}/blog/how-to-publish-manga-online`, (r) => ({ ok: r.status === 200 && /<h1/i.test(r.text) }))
+  await check('Нов.: настоящий адрес с параметром открывается (200)', `${BASE}/author/__smoke__`, (r) => ({ ok: r.status === 200 }))
   await check('Нов.: страница /forum открывается', `${BASE}/forum`, (r) => ({ ok: r.status === 200 && r.text.includes('id="root"') }))
 }
 
