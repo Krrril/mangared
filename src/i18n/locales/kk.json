@@ -83,7 +83,20 @@
     "cta": "Толығырақ",
     "statusPermanent": "Premium: тұрақты (әкімші)",
     "statusForever": "Premium: мәңгі",
-    "statusUntil": "Premium {{date}} дейін"
+    "statusUntil": "Premium {{date}} дейін",
+    "profileTheme": "Профиль фоны",
+    "themesHeading": "Профиль фондары",
+    "featureTheme": "Профиль тақырыбының түрлі-түсті фоны",
+    "themes": {
+      "dawn": "Таң",
+      "ocean": "Мұхит",
+      "forest": "Орман",
+      "aurora": "Аврора",
+      "ember": "Шоқ",
+      "midnight": "Түн ортасы",
+      "sakura": "Күлтелер",
+      "graphite": "Графит"
+    }
   },
   "sections": {
     "popularToday": "Бүгін танымал",

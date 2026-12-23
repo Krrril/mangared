@@ -83,7 +83,20 @@
     "cta": "Daha fazla bilgi",
     "statusPermanent": "Premium: kalıcı (yönetici)",
     "statusForever": "Premium: süresiz",
-    "statusUntil": "Premium bitiş: {{date}}"
+    "statusUntil": "Premium bitiş: {{date}}",
+    "profileTheme": "Profil arka planı",
+    "themesHeading": "Profil arka planları",
+    "featureTheme": "Profil başlığında renkli arka plan",
+    "themes": {
+      "dawn": "Şafak",
+      "ocean": "Okyanus",
+      "forest": "Orman",
+      "aurora": "Aurora",
+      "ember": "Kor",
+      "midnight": "Gece yarısı",
+      "sakura": "Taç yaprakları",
+      "graphite": "Grafit"
+    }
   },
   "sections": {
     "popularToday": "Bugün Popüler",

@@ -2,12 +2,19 @@ import { Crown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import AvatarWithFrame from './AvatarWithFrame'
-import { PREMIUM_FRAME_IDS, PREMIUM_ACCENT_COLORS, type PremiumFrameId } from '../constants/premium'
+import {
+  PREMIUM_FRAME_IDS,
+  PREMIUM_ACCENT_COLORS,
+  PREMIUM_PROFILE_THEME_IDS,
+  profileThemeSwatch,
+  type PremiumFrameId,
+} from '../constants/premium'
 import styles from './PremiumPicker.module.css'
 
 export interface PremiumSelectionValue {
   avatarFrame: string | null
   accentColor: string | null
+  profileTheme: string | null
 }
 
 interface Props {
@@ -89,6 +96,32 @@ export default function PremiumPicker({ avatarUrl, name, current, isPremium, sav
               onClick={() => onCustomize({ accentColor: PREMIUM_ACCENT_COLORS[id] })}
               title={frameLabel(t, id) ?? ''}
               aria-label={frameLabel(t, id) ?? ''}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.section}>
+        <p className={styles.label}>{t('premium.profileTheme')}</p>
+        <div className={styles.optionRow}>
+          <button
+            type="button"
+            className={`${styles.colorSwatch} ${styles.colorSwatchNone} ${!current.profileTheme ? styles.optionSwatchActive : ''}`}
+            disabled={saving}
+            onClick={() => onCustomize({ profileTheme: null })}
+            title={t('premium.none') ?? ''}
+            aria-label={t('premium.none') ?? ''}
+          />
+          {PREMIUM_PROFILE_THEME_IDS.map((id) => (
+            <button
+              key={id}
+              type="button"
+              className={`${styles.themeSwatch} ${current.profileTheme === id ? styles.optionSwatchActive : ''}`}
+              style={{ background: profileThemeSwatch(id) }}
+              disabled={saving}
+              onClick={() => onCustomize({ profileTheme: id })}
+              title={t(`premium.themes.${id}`) ?? ''}
+              aria-label={t(`premium.themes.${id}`) ?? ''}
             />
           ))}
         </div>

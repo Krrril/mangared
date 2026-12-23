@@ -190,7 +190,20 @@
     "cta": "Learn more",
     "statusPermanent": "Premium: permanent (administrator)",
     "statusForever": "Premium: forever",
-    "statusUntil": "Premium until {{date}}"
+    "statusUntil": "Premium until {{date}}",
+    "profileTheme": "Profile background",
+    "themesHeading": "Profile backgrounds",
+    "featureTheme": "Colored profile header background",
+    "themes": {
+      "dawn": "Dawn",
+      "ocean": "Ocean",
+      "forest": "Forest",
+      "aurora": "Aurora",
+      "ember": "Ember",
+      "midnight": "Midnight",
+      "sakura": "Petals",
+      "graphite": "Graphite"
+    }
   },
   "sections": {
     "popularToday": "Popular Today",

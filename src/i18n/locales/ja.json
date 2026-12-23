@@ -83,7 +83,20 @@
     "cta": "詳しく見る",
     "statusPermanent": "プレミアム：恒久（管理者）",
     "statusForever": "プレミアム：無期限",
-    "statusUntil": "プレミアム：{{date}}まで"
+    "statusUntil": "プレミアム：{{date}}まで",
+    "profileTheme": "プロフィール背景",
+    "themesHeading": "プロフィール背景",
+    "featureTheme": "プロフィール上部のカラー背景",
+    "themes": {
+      "dawn": "夜明け",
+      "ocean": "海",
+      "forest": "森",
+      "aurora": "オーロラ",
+      "ember": "燠火",
+      "midnight": "真夜中",
+      "sakura": "花びら",
+      "graphite": "グラファイト"
+    }
   },
   "sections": {
     "popularToday": "今日の人気作品",

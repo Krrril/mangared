@@ -83,6 +83,7 @@ function publicUser(
     premiumUntil?: Date | null
     avatarFrame?: string | null
     accentColor?: string | null
+    profileTheme?: string | null
     googleId?: string | null
     yandexId?: string | null
     usernameChangedAt?: Date | null
@@ -105,6 +106,7 @@ function publicUser(
     premiumPermanent: isPremiumPermanent(user),
     avatarFrame: user.avatarFrame ?? null,
     accentColor: user.accentColor ?? null,
+    profileTheme: user.profileTheme ?? null,
     // Нужны для мягкой подсказки "Выберите свой @ник" (см. NicknamePrompt
     // на фронтенде): вошёл через Google/Яндекс и ник ещё ни разу не менял.
     usernameChangedAt: user.usernameChangedAt ? user.usernameChangedAt.toISOString() : null,

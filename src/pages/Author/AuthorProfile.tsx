@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Heart, ExternalLink, Pencil, X, Check } from 'lucide-react'
@@ -16,7 +16,7 @@ import AgeRatingBadge from '../../components/AgeRatingBadge'
 import AvatarWithFrame from '../../components/AvatarWithFrame'
 import PremiumBadge from '../../components/PremiumBadge'
 import PremiumPicker from '../../components/PremiumPicker'
-import { ACCENT_TEXT_CLASS, accentVars, isPremiumActive } from '../../constants/premium'
+import { ACCENT_TEXT_CLASS, accentVars, isPremiumActive, profileThemeBackground } from '../../constants/premium'
 import { useAuth } from '../../services/auth/AuthContext'
 import { getAuthorProfile, toggleFollowAuthor, updateMyAuthorProfile } from '../../services/originals/api'
 import { customizePremium } from '../../services/premium/api'
@@ -126,6 +126,7 @@ export default function AuthorProfile() {
   const premiumCurrent: PremiumSelectionValue = premiumPreview ?? {
     avatarFrame: authUser?.avatarFrame ?? null,
     accentColor: authUser?.accentColor ?? null,
+    profileTheme: authUser?.profileTheme ?? null,
   }
 
   async function handleCustomizePremium(patch: Partial<PremiumSelectionValue>) {
@@ -154,7 +155,13 @@ export default function AuthorProfile() {
   const applied: PremiumSelectionValue =
     profile?.isOwnProfile && premiumPreview
       ? premiumPreview
-      : { avatarFrame: profile?.avatarFrame ?? null, accentColor: profile?.accentColor ?? null }
+      : {
+          avatarFrame: profile?.avatarFrame ?? null,
+          accentColor: profile?.accentColor ?? null,
+          profileTheme: profile?.profileTheme ?? null,
+        }
+
+  const themeBg = profileThemeBackground(applied.profileTheme)
 
   if (notFound) {
     return (
@@ -179,8 +186,12 @@ export default function AuthorProfile() {
         description={t('seo.authorPage.descriptionTemplate', { name: profile.displayName })}
       />
       <div
-        className={`${styles.header} ${applied.avatarFrame ? styles.headerFramed : ''} ${applied.accentColor ? styles.headerAccent : ''}`}
-        style={applied.accentColor ? { borderColor: applied.accentColor } : undefined}
+        className={`${styles.header} ${applied.avatarFrame ? styles.headerFramed : ''} ${applied.accentColor ? styles.headerAccent : ''} ${themeBg ? styles.headerThemed : ''}`}
+        style={
+          applied.accentColor || themeBg
+            ? ({ ...(applied.accentColor ? { borderColor: applied.accentColor } : null), ...(themeBg ? { '--pt-bg': themeBg } : null) } as CSSProperties)
+            : undefined
+        }
       >
         {(() => {
           const avatarUrl = editing ? profileAvatarUrl : profile.avatarUrl

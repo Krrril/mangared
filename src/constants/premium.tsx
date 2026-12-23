@@ -36,6 +36,42 @@ export function isPremiumFrameId(v: unknown): v is PremiumFrameId {
   return typeof v === 'string' && (PREMIUM_FRAME_IDS as readonly string[]).includes(v)
 }
 
+/*
+  Фон шапки профиля автора (только Premium, косметика). Ничего не грузится:
+  фон рисуется обычным CSS-градиентом из двух цветов, поэтому не тормозит
+  страницу и одинаково работает в обеих темах (в шапке цвет полупрозрачный).
+*/
+export const PREMIUM_PROFILE_THEME_IDS = ['dawn', 'ocean', 'forest', 'aurora', 'ember', 'midnight', 'sakura', 'graphite'] as const
+export type PremiumProfileThemeId = (typeof PREMIUM_PROFILE_THEME_IDS)[number]
+
+const PROFILE_THEME_COLORS: Record<PremiumProfileThemeId, [string, string]> = {
+  dawn: ['251,146,60', '244,114,182'],
+  ocean: ['56,189,248', '37,99,235'],
+  forest: ['74,222,128', '21,128,61'],
+  aurora: ['45,212,191', '139,92,246'],
+  ember: ['239,68,68', '245,158,11'],
+  midnight: ['99,102,241', '30,41,59'],
+  sakura: ['244,114,182', '253,164,175'],
+  graphite: ['148,163,184', '51,65,85'],
+}
+
+export function isPremiumProfileThemeId(v: unknown): v is PremiumProfileThemeId {
+  return typeof v === 'string' && (PREMIUM_PROFILE_THEME_IDS as readonly string[]).includes(v)
+}
+
+/** Фон шапки: диагональный градиент, который к низу карточки гаснет до прозрачного. */
+export function profileThemeBackground(id?: string | null): string | undefined {
+  if (!isPremiumProfileThemeId(id)) return undefined
+  const [a, b] = PROFILE_THEME_COLORS[id]
+  return `linear-gradient(160deg, rgba(${a},0.42) 0%, rgba(${b},0.26) 58%, rgba(${b},0) 100%)`
+}
+
+/** Плотный градиент для кружка выбора и карточки на странице /premium. */
+export function profileThemeSwatch(id: PremiumProfileThemeId): string {
+  const [a, b] = PROFILE_THEME_COLORS[id]
+  return `linear-gradient(135deg, rgb(${a}), rgb(${b}))`
+}
+
 interface ArtProps {
   /** false — статично (prefers-reduced-motion или мелкий размер), см. AvatarWithFrame. */
   animated: boolean

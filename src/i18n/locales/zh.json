@@ -83,7 +83,20 @@
     "cta": "了解更多",
     "statusPermanent": "Premium：永久（管理员）",
     "statusForever": "Premium：无限期",
-    "statusUntil": "Premium 至 {{date}}"
+    "statusUntil": "Premium 至 {{date}}",
+    "profileTheme": "资料背景",
+    "themesHeading": "资料背景",
+    "featureTheme": "彩色资料页头部背景",
+    "themes": {
+      "dawn": "黎明",
+      "ocean": "海洋",
+      "forest": "森林",
+      "aurora": "极光",
+      "ember": "余烬",
+      "midnight": "午夜",
+      "sakura": "花瓣",
+      "graphite": "石墨"
+    }
   },
   "sections": {
     "popularToday": "今日热门",

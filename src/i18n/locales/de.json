@@ -83,7 +83,20 @@
     "cta": "Mehr erfahren",
     "statusPermanent": "Premium: dauerhaft (Administrator)",
     "statusForever": "Premium: für immer",
-    "statusUntil": "Premium bis {{date}}"
+    "statusUntil": "Premium bis {{date}}",
+    "profileTheme": "Profilhintergrund",
+    "themesHeading": "Profilhintergründe",
+    "featureTheme": "Farbiger Hintergrund im Profilkopf",
+    "themes": {
+      "dawn": "Morgenrot",
+      "ocean": "Ozean",
+      "forest": "Wald",
+      "aurora": "Polarlicht",
+      "ember": "Glut",
+      "midnight": "Mitternacht",
+      "sakura": "Blüten",
+      "graphite": "Graphit"
+    }
   },
   "sections": {
     "popularToday": "Heute beliebt",

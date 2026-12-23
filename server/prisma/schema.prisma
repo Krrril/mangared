@@ -50,6 +50,9 @@ model User {
   // фронтенду не пришлось резолвить цвет отдельным справочником ради
   // одной строки в inline-style.
   accentColor  String?   @map("accent_color")
+  // id фона шапки профиля (см. PREMIUM_PROFILE_THEMES в constants/premium.ts).
+  // Как и рамка, хранится безусловно и применяется только пока Premium активен.
+  profileTheme String?   @map("profile_theme")
 
   premiumGrantsReceived PremiumGrant[]
 

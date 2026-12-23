@@ -83,7 +83,20 @@
     "cta": "자세히 보기",
     "statusPermanent": "프리미엄: 영구 (관리자)",
     "statusForever": "프리미엄: 무기한",
-    "statusUntil": "프리미엄 {{date}}까지"
+    "statusUntil": "프리미엄 {{date}}까지",
+    "profileTheme": "프로필 배경",
+    "themesHeading": "프로필 배경",
+    "featureTheme": "프로필 상단 컬러 배경",
+    "themes": {
+      "dawn": "새벽",
+      "ocean": "바다",
+      "forest": "숲",
+      "aurora": "오로라",
+      "ember": "불씨",
+      "midnight": "한밤",
+      "sakura": "꽃잎",
+      "graphite": "흑연"
+    }
   },
   "sections": {
     "popularToday": "오늘의 인기",

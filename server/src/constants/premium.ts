@@ -27,6 +27,13 @@ export const PREMIUM_ACCENT_COLORS: Record<PremiumFrame, string> = {
   leaf: '#4ade80',
 }
 
+/** Фон шапки профиля автора (только Premium). Сами градиенты — на фронтенде (src/constants/premium.tsx). */
+export const PREMIUM_PROFILE_THEMES = ['dawn', 'ocean', 'forest', 'aurora', 'ember', 'midnight', 'sakura', 'graphite'] as const
+export type PremiumProfileTheme = (typeof PREMIUM_PROFILE_THEMES)[number]
+export function isPremiumProfileTheme(v: unknown): v is PremiumProfileTheme {
+  return typeof v === 'string' && (PREMIUM_PROFILE_THEMES as readonly string[]).includes(v)
+}
+
 export function isPremiumFrame(v: unknown): v is PremiumFrame {
   return typeof v === 'string' && (PREMIUM_FRAMES as readonly string[]).includes(v)
 }

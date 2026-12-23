@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Crown, Frame, Palette } from 'lucide-react'
+import { Crown, Frame, Palette, Image as ImageIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../services/auth/AuthContext'
 import { getMyPremium } from '../../services/premium/api'
@@ -8,7 +8,14 @@ import MainLayout from '../../layouts/MainLayout'
 import SeoHead from '../../components/SeoHead'
 import AvatarWithFrame from '../../components/AvatarWithFrame'
 import PremiumBadge from '../../components/PremiumBadge'
-import { PREMIUM_FRAME_IDS, PREMIUM_ACCENT_COLORS, ACCENT_TEXT_CLASS, accentVars } from '../../constants/premium'
+import {
+  PREMIUM_FRAME_IDS,
+  PREMIUM_ACCENT_COLORS,
+  PREMIUM_PROFILE_THEME_IDS,
+  ACCENT_TEXT_CLASS,
+  accentVars,
+  profileThemeSwatch,
+} from '../../constants/premium'
 import styles from './Premium.module.css'
 
 /**
@@ -65,6 +72,10 @@ export default function Premium() {
           <Palette size={20} />
           <span>{t('premium.featureAccent')}</span>
         </div>
+        <div className={styles.feature}>
+          <ImageIcon size={20} />
+          <span>{t('premium.featureTheme')}</span>
+        </div>
       </div>
 
       <h2 className={styles.sectionHeading}>{t('premium.framesHeading')}</h2>
@@ -76,6 +87,16 @@ export default function Premium() {
               {t(`premium.frames.${id}`)}
               <PremiumBadge size={12} />
             </p>
+          </div>
+        ))}
+      </div>
+
+      <h2 className={styles.sectionHeading}>{t('premium.themesHeading')}</h2>
+      <div className={styles.frameGrid}>
+        {PREMIUM_PROFILE_THEME_IDS.map((id) => (
+          <div key={id} className={styles.frameCard}>
+            <div className={styles.themePreview} style={{ background: profileThemeSwatch(id) }} />
+            <p className={styles.frameName}>{t(`premium.themes.${id}`)}</p>
           </div>
         ))}
       </div>

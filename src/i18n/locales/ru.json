@@ -128,7 +128,20 @@
     "cta": "Подробнее",
     "statusPermanent": "Premium: постоянный (администратор)",
     "statusForever": "Premium: навсегда",
-    "statusUntil": "Premium до {{date}}"
+    "statusUntil": "Premium до {{date}}",
+    "profileTheme": "Фон профиля",
+    "themesHeading": "Фоны профиля",
+    "featureTheme": "Цветной фон шапки профиля",
+    "themes": {
+      "dawn": "Рассвет",
+      "ocean": "Океан",
+      "forest": "Лес",
+      "aurora": "Сияние",
+      "ember": "Угли",
+      "midnight": "Полночь",
+      "sakura": "Лепестки",
+      "graphite": "Графит"
+    }
   },
   "sections": {
     "popularToday": "Популярное сегодня",

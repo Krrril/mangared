@@ -24,6 +24,8 @@ export interface AuthorSummary {
   isPremium: boolean
   avatarFrame: string | null
   accentColor: string | null
+  /** Фон шапки профиля (Premium). Старый бэкенд поля не присылает. */
+  profileTheme?: string | null
 }
 
 export interface AuthorWorkSummary {

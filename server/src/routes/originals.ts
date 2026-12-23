@@ -65,6 +65,7 @@ export const PREMIUM_USER_SELECT = {
   premiumUntil: true,
   avatarFrame: true,
   accentColor: true,
+  profileTheme: true,
 } as const
 
 function publicAuthor(a: {
@@ -76,7 +77,7 @@ function publicAuthor(a: {
   boostyUrl: string | null
   socialLinks: unknown
   followersCount: number
-  user?: { isAdmin: boolean; premiumUntil: Date | null; avatarFrame: string | null; accentColor: string | null } | null
+  user?: { isAdmin: boolean; premiumUntil: Date | null; avatarFrame: string | null; accentColor: string | null; profileTheme?: string | null } | null
 }) {
   return {
     id: a.id,
@@ -101,13 +102,14 @@ function publicAuthor(a: {
  * неактивными, чтобы владелец видел, что сохранено.
  */
 function publicPremiumFields(
-  user?: { isAdmin: boolean; premiumUntil: Date | null; avatarFrame: string | null; accentColor: string | null } | null,
+  user?: { isAdmin: boolean; premiumUntil: Date | null; avatarFrame: string | null; accentColor: string | null; profileTheme?: string | null } | null,
 ) {
   const isPremium = isPremiumActive(user)
   return {
     isPremium,
     avatarFrame: isPremium ? (user?.avatarFrame ?? null) : null,
     accentColor: isPremium ? (user?.accentColor ?? null) : null,
+    profileTheme: isPremium ? (user?.profileTheme ?? null) : null,
   }
 }
 

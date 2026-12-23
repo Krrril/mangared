@@ -56,6 +56,14 @@
   border-color: var(--accent);
 }
 
+/* Кружок фона профиля чуть крупнее цветового: на нём виден градиент из двух цветов. */
+.themeSwatch {
+  width: 40px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+}
+
 .colorSwatch {
   width: 32px;
   height: 32px;

@@ -111,6 +111,14 @@
   padding: 32px var(--space-4) var(--space-5);
 }
 
+/* Фон шапки Premium-автора: градиент приходит из inline-переменной --pt-bg (см. profileThemeBackground). */
+.headerThemed {
+  background-image: var(--pt-bg);
+  background-repeat: no-repeat;
+  border-radius: var(--radius-lg);
+  padding: 32px var(--space-4) var(--space-5);
+}
+
 .avatarButton {
   /* overflow НЕ hidden: Premium-рамка (см. AvatarWithFrame.tsx) рисует
      декор (уши/шляпу/хвост) за пределами круга самого аватара — обрезать

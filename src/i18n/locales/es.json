@@ -83,7 +83,20 @@
     "cta": "Saber más",
     "statusPermanent": "Premium: permanente (administrador)",
     "statusForever": "Premium: para siempre",
-    "statusUntil": "Premium hasta {{date}}"
+    "statusUntil": "Premium hasta {{date}}",
+    "profileTheme": "Fondo del perfil",
+    "themesHeading": "Fondos de perfil",
+    "featureTheme": "Fondo de color en la cabecera del perfil",
+    "themes": {
+      "dawn": "Amanecer",
+      "ocean": "Océano",
+      "forest": "Bosque",
+      "aurora": "Aurora",
+      "ember": "Brasas",
+      "midnight": "Medianoche",
+      "sakura": "Pétalos",
+      "graphite": "Grafito"
+    }
   },
   "sections": {
     "popularToday": "Popular hoy",
