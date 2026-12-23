@@ -18,7 +18,7 @@ import PremiumBadge from '../../components/PremiumBadge'
 import PremiumPicker from '../../components/PremiumPicker'
 import { isHttpUrl } from '../../utils/safeUrl'
 import { AVATAR_PRESET_IDS, avatarPresetUrl } from '../../constants/avatarPresets'
-import { ACCENT_TEXT_CLASS, accentVars, isPremiumActive, profileThemeBackground } from '../../constants/premium'
+import { premiumNameClass, accentVars, isPremiumActive, profileThemeBackground } from '../../constants/premium'
 import { useAuth } from '../../services/auth/AuthContext'
 import { getAuthorProfile, getMyAuthorProfile, toggleFollowAuthor, updateMyAuthorProfile } from '../../services/originals/api'
 import { customizePremium } from '../../services/premium/api'
@@ -215,7 +215,7 @@ export default function AuthorProfile() {
           )
         })()}
 
-        <h1 className={`${styles.name} ${applied.accentColor ? ACCENT_TEXT_CLASS : ''}`} style={accentVars(applied.accentColor)}>
+        <h1 className={`${styles.name} ${premiumNameClass(applied.avatarFrame, applied.accentColor)}`} style={accentVars(applied.accentColor)}>
           {profile.displayName}
           {profile.isPremium && <PremiumBadge size={18} className={styles.nameBadge} />}
         </h1>

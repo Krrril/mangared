@@ -69,7 +69,10 @@
       "hearts": "Жүректер",
       "thunder": "Найзағай",
       "moon": "Ай",
-      "leaf": "Жапырақ"
+      "leaf": "Жапырақ",
+      "chains": "Шынжырлар",
+      "catears": "Мысық құлақтары",
+      "blade": "Катаналар"
     },
     "framesHeading": "Жақтаулар",
     "title": "MangaGreen Premium",
@@ -95,7 +98,17 @@
       "ember": "Шоқ",
       "midnight": "Түн ортасы",
       "sakura": "Күлтелер",
-      "graphite": "Графит"
+      "graphite": "Графит",
+      "sakuraTree": "Ай мен сакура",
+      "katanaMoon": "Катаналар мен ай",
+      "torii": "Тории қақпасы",
+      "seaStorm": "Теңіздегі дауыл",
+      "darkEnergy": "Қараңғы энергия",
+      "snowBamboo": "Қарлы бамбук",
+      "neonCity": "Неон қала",
+      "skyDragon": "Аспан айдаһары",
+      "lanternLake": "Судағы шамдар",
+      "spiderLily": "Қызыл лилиялар"
     }
   },
   "sections": {

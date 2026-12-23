@@ -69,7 +69,10 @@
       "hearts": "Corazones",
       "thunder": "Trueno",
       "moon": "Luna",
-      "leaf": "Hojas"
+      "leaf": "Hojas",
+      "chains": "Cadenas",
+      "catears": "Orejas de gato",
+      "blade": "Katanas"
     },
     "framesHeading": "Marcos",
     "title": "MangaGreen Premium",
@@ -95,7 +98,17 @@
       "ember": "Brasas",
       "midnight": "Medianoche",
       "sakura": "Pétalos",
-      "graphite": "Grafito"
+      "graphite": "Grafito",
+      "sakuraTree": "Sakura y luna",
+      "katanaMoon": "Katanas y luna",
+      "torii": "Puerta torii",
+      "seaStorm": "Tormenta en el mar",
+      "darkEnergy": "Energía oscura",
+      "snowBamboo": "Bambú nevado",
+      "neonCity": "Ciudad de neón",
+      "skyDragon": "Dragón del cielo",
+      "lanternLake": "Faroles en el agua",
+      "spiderLily": "Lirios rojos"
     }
   },
   "sections": {

@@ -176,7 +176,10 @@
       "hearts": "Hearts",
       "thunder": "Thunder",
       "moon": "Moon",
-      "leaf": "Leaf"
+      "leaf": "Leaf",
+      "chains": "Chains",
+      "catears": "Cat ears",
+      "blade": "Katanas"
     },
     "framesHeading": "Frames",
     "title": "MangaGreen Premium",
@@ -202,7 +205,17 @@
       "ember": "Ember",
       "midnight": "Midnight",
       "sakura": "Petals",
-      "graphite": "Graphite"
+      "graphite": "Graphite",
+      "sakuraTree": "Sakura moon",
+      "katanaMoon": "Katanas and moon",
+      "torii": "Torii gate",
+      "seaStorm": "Sea storm",
+      "darkEnergy": "Dark energy",
+      "snowBamboo": "Snowy bamboo",
+      "neonCity": "Neon city",
+      "skyDragon": "Sky dragon",
+      "lanternLake": "Lanterns on water",
+      "spiderLily": "Red spider lilies"
     }
   },
   "sections": {

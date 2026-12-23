@@ -69,7 +69,10 @@
       "hearts": "爱心",
       "thunder": "雷电",
       "moon": "月亮",
-      "leaf": "绿叶"
+      "leaf": "绿叶",
+      "chains": "锁链",
+      "catears": "猫耳",
+      "blade": "武士刀"
     },
     "framesHeading": "边框",
     "title": "MangaGreen Premium",
@@ -95,7 +98,17 @@
       "ember": "余烬",
       "midnight": "午夜",
       "sakura": "花瓣",
-      "graphite": "石墨"
+      "graphite": "石墨",
+      "sakuraTree": "樱花与月",
+      "katanaMoon": "武士刀与月",
+      "torii": "鸟居",
+      "seaStorm": "海上风暴",
+      "darkEnergy": "暗黑能量",
+      "snowBamboo": "雪中竹林",
+      "neonCity": "霓虹都市",
+      "skyDragon": "天空之龙",
+      "lanternLake": "水上灯笼",
+      "spiderLily": "红色彼岸花"
     }
   },
   "sections": {

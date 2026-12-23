@@ -7,7 +7,7 @@ import SeoHead from '../../components/SeoHead'
 import { SeoNoIndex } from '../../components/SeoNoIndex'
 import AvatarWithFrame from '../../components/AvatarWithFrame'
 import PremiumBadge from '../../components/PremiumBadge'
-import { ACCENT_TEXT_CLASS, accentVars } from '../../constants/premium'
+import { premiumNameClass, accentVars } from '../../constants/premium'
 import { useAuth } from '../../services/auth/AuthContext'
 import { createForumPost, deleteForumPost, deleteForumTopic, getForumTopic, type ForumTopicFull } from '../../services/forum/api'
 import type { CommentAuthor } from '../../services/comments/api'
@@ -18,7 +18,7 @@ function Who({ author, when, lang }: { author: CommentAuthor; when: string; lang
   return (
     <div className={styles.who}>
       <AvatarWithFrame avatarUrl={author.avatarUrl} name={author.name} size={36} frame={author.avatarFrame} />
-      <span className={`${styles.whoName} ${author.accentColor ? ACCENT_TEXT_CLASS : ''}`} style={accentVars(author.accentColor)}>
+      <span className={`${styles.whoName} ${premiumNameClass(author.avatarFrame, author.accentColor)}`} style={accentVars(author.accentColor)}>
         {author.name}
       </span>
       {author.isPremium && <PremiumBadge size={13} />}

@@ -69,7 +69,10 @@
       "hearts": "Kalpler",
       "thunder": "Fırtına",
       "moon": "Ay",
-      "leaf": "Yaprak"
+      "leaf": "Yaprak",
+      "chains": "Zincirler",
+      "catears": "Kedi kulakları",
+      "blade": "Katanalar"
     },
     "framesHeading": "Çerçeveler",
     "title": "MangaGreen Premium",
@@ -95,7 +98,17 @@
       "ember": "Kor",
       "midnight": "Gece yarısı",
       "sakura": "Taç yaprakları",
-      "graphite": "Grafit"
+      "graphite": "Grafit",
+      "sakuraTree": "Sakura ve ay",
+      "katanaMoon": "Katanalar ve ay",
+      "torii": "Torii kapısı",
+      "seaStorm": "Denizde fırtına",
+      "darkEnergy": "Karanlık enerji",
+      "snowBamboo": "Karlı bambu",
+      "neonCity": "Neon şehir",
+      "skyDragon": "Gök ejderhası",
+      "lanternLake": "Sudaki fenerler",
+      "spiderLily": "Kırmızı zambaklar"
     }
   },
   "sections": {

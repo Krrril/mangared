@@ -1,9 +1,9 @@
 import PremiumBadge from './PremiumBadge'
-import { ACCENT_TEXT_CLASS, accentVars } from '../constants/premium'
+import { premiumNameClass, accentVars } from '../constants/premium'
 
 interface Props {
   name: string
-  author: { isPremium?: boolean; accentColor?: string | null }
+  author: { isPremium?: boolean; accentColor?: string | null; avatarFrame?: string | null }
   badgeSize?: number
   className?: string
 }
@@ -17,7 +17,7 @@ export default function PremiumName({ name, author, badgeSize = 12, className }:
   const accent = author.isPremium ? author.accentColor : null
   return (
     <>
-      <span className={`${className ?? ''} ${accent ? ACCENT_TEXT_CLASS : ''}`} style={accentVars(accent)}>
+      <span className={`${className ?? ''} ${author.isPremium ? premiumNameClass(author.avatarFrame, accent) : ''}`} style={accentVars(accent)}>
         {name}
       </span>
       {author.isPremium && <PremiumBadge size={badgeSize} />}

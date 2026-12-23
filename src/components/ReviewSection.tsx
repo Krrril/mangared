@@ -4,7 +4,7 @@ import { Star, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import AvatarWithFrame from './AvatarWithFrame'
 import PremiumBadge from './PremiumBadge'
-import { ACCENT_TEXT_CLASS, accentVars } from '../constants/premium'
+import { premiumNameClass, accentVars } from '../constants/premium'
 import { useAuth } from '../services/auth/AuthContext'
 import { deleteReview, getReviews, postReview, type ReviewList } from '../services/reviews/api'
 import styles from './CommentSection.module.css'
@@ -113,7 +113,7 @@ export default function ReviewSection({ mangaId, isOwnWork }: { mangaId: string;
             <li key={r.id} className={styles.item}>
               <div className={styles.itemHeader}>
                 <AvatarWithFrame avatarUrl={r.author.avatarUrl} name={r.author.name} size={32} frame={r.author.avatarFrame} className={styles.avatar} />
-                <span className={`${styles.authorName} ${r.author.accentColor ? ACCENT_TEXT_CLASS : ''}`} style={accentVars(r.author.accentColor)}>
+                <span className={`${styles.authorName} ${premiumNameClass(r.author.avatarFrame, r.author.accentColor)}`} style={accentVars(r.author.accentColor)}>
                   {r.author.name}
                 </span>
                 {r.author.isPremium && <PremiumBadge size={13} />}

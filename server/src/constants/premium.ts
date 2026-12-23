@@ -8,27 +8,34 @@
   все привилегии только вокруг профиля и комментариев.
 */
 
-export const PREMIUM_FRAMES = ['sakura', 'cosmos', 'kitsune', 'wanderer', 'laurel', 'flame', 'frost', 'neon', 'hearts', 'thunder', 'moon', 'leaf'] as const
+// 'wanderer' остался только для уже сохранённых значений (на сайте рисуется как 'blade'), выбрать его нельзя.
+export const PREMIUM_FRAMES = ['flame', 'frost', 'sakura', 'leaf', 'thunder', 'chains', 'catears', 'kitsune', 'cosmos', 'neon', 'moon', 'hearts', 'laurel', 'blade', 'wanderer'] as const
 export type PremiumFrame = (typeof PREMIUM_FRAMES)[number]
 
 /** Один акцентный цвет-пресет на рамку (см. задачу E6). */
 export const PREMIUM_ACCENT_COLORS: Record<PremiumFrame, string> = {
-  sakura: '#f472b6',
-  cosmos: '#a78bfa',
-  kitsune: '#fb923c',
-  wanderer: '#ca8a04',
-  laurel: '#eab308',
   flame: '#ef4444',
   frost: '#38bdf8',
-  neon: '#22d3ee',
-  hearts: '#fb7185',
-  thunder: '#facc15',
-  moon: '#818cf8',
+  sakura: '#f472b6',
   leaf: '#4ade80',
+  thunder: '#facc15',
+  chains: '#94a3b8',
+  catears: '#fb923c',
+  kitsune: '#f97316',
+  cosmos: '#a78bfa',
+  neon: '#22d3ee',
+  moon: '#818cf8',
+  hearts: '#fb7185',
+  laurel: '#eab308',
+  blade: '#ef4444',
+  wanderer: '#ca8a04',
 }
 
-/** Фон шапки профиля автора (только Premium). Сами градиенты — на фронтенде (src/constants/premium.tsx). */
-export const PREMIUM_PROFILE_THEMES = ['dawn', 'ocean', 'forest', 'aurora', 'ember', 'midnight', 'sakura', 'graphite'] as const
+/** Фон шапки профиля автора (только Premium). Градиенты и большие картинки лежат на фронтенде (src/constants/premium.tsx, public/premium/bg). */
+export const PREMIUM_PROFILE_THEMES = [
+  'sakuraTree', 'katanaMoon', 'torii', 'seaStorm', 'darkEnergy', 'snowBamboo', 'neonCity', 'skyDragon', 'lanternLake', 'spiderLily',
+  'dawn', 'ocean', 'forest', 'aurora', 'ember', 'midnight', 'sakura', 'graphite',
+] as const
 export type PremiumProfileTheme = (typeof PREMIUM_PROFILE_THEMES)[number]
 export function isPremiumProfileTheme(v: unknown): v is PremiumProfileTheme {
   return typeof v === 'string' && (PREMIUM_PROFILE_THEMES as readonly string[]).includes(v)

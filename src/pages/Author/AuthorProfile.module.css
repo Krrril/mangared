@@ -115,7 +115,11 @@
 .headerThemed {
   background-image: var(--pt-bg);
   background-repeat: no-repeat;
+  /* первый слой: «шторка» под текст (на всю карточку), второй: большая картинка фона */
+  background-size: 100% 100%, cover;
+  background-position: 0 0, right center;
   border-radius: var(--radius-lg);
+  min-height: 190px;
   padding: 32px var(--space-4) var(--space-5);
 }
 

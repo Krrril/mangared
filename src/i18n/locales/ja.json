@@ -69,7 +69,10 @@
       "hearts": "ハート",
       "thunder": "雷",
       "moon": "月",
-      "leaf": "木の葉"
+      "leaf": "木の葉",
+      "chains": "鎖",
+      "catears": "猫耳",
+      "blade": "刀"
     },
     "framesHeading": "フレーム",
     "title": "MangaGreen プレミアム",
@@ -95,7 +98,17 @@
       "ember": "燠火",
       "midnight": "真夜中",
       "sakura": "花びら",
-      "graphite": "グラファイト"
+      "graphite": "グラファイト",
+      "sakuraTree": "月と桜",
+      "katanaMoon": "刀と月",
+      "torii": "鳥居",
+      "seaStorm": "海の嵐",
+      "darkEnergy": "闇のエネルギー",
+      "snowBamboo": "雪の竹林",
+      "neonCity": "ネオンの街",
+      "skyDragon": "空の龍",
+      "lanternLake": "水上の灯籠",
+      "spiderLily": "彼岸花"
     }
   },
   "sections": {

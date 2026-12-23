@@ -69,7 +69,10 @@
       "hearts": "하트",
       "thunder": "번개",
       "moon": "달",
-      "leaf": "나뭇잎"
+      "leaf": "나뭇잎",
+      "chains": "사슬",
+      "catears": "고양이 귀",
+      "blade": "카타나"
     },
     "framesHeading": "프레임",
     "title": "MangaGreen 프리미엄",
@@ -95,7 +98,17 @@
       "ember": "불씨",
       "midnight": "한밤",
       "sakura": "꽃잎",
-      "graphite": "흑연"
+      "graphite": "흑연",
+      "sakuraTree": "달밤의 벚꽃",
+      "katanaMoon": "카타나와 달",
+      "torii": "도리이 문",
+      "seaStorm": "바다의 폭풍",
+      "darkEnergy": "어둠의 에너지",
+      "snowBamboo": "눈 덮인 대나무",
+      "neonCity": "네온 도시",
+      "skyDragon": "하늘의 용",
+      "lanternLake": "물 위의 등불",
+      "spiderLily": "붉은 꽃무릇"
     }
   },
   "sections": {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Crown, Mail, Send } from 'lucide-react'
+import { Crown, Send } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { BLOG_ENABLED } from '../config/blog'
 import { CONTACTS } from '../config/contacts'
@@ -53,17 +53,12 @@ export default function SiteFooter() {
           {/* Блог — отдельные готовые HTML-страницы, не часть SPA: обычная ссылка, не Link. */}
           {BLOG_ENABLED && <a href="/blog">{t('common.blog')}</a>}
           <Link to="/terms">{t('common.terms')}</Link>
-          <Link to="/privacy">{t('common.privacy')}</Link>
           {CONTACTS.telegram && (
             <a href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" className={styles.iconLink}>
               <Send size={15} />
               Telegram
             </a>
           )}
-          <a href={`mailto:${CONTACTS.email}`} className={styles.iconLink}>
-            <Mail size={15} />
-            {CONTACTS.email}
-          </a>
         </nav>
       </div>
       <div className={styles.bottom}>
