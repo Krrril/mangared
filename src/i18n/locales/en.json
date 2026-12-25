@@ -898,8 +898,7 @@
   "stats": {
     "views": "Views",
     "favorites": "Favorited",
-    "chapters": "Chapters",
-    "fresh": "New"
+    "chapters": "Chapters"
   },
   "ageRating": {
     "six_plus": "6+",

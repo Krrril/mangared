@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Heart, Star } from 'lucide-react'
+import { Eye, Heart, Star } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { Title } from '../services/content/types'
 import type { PublicManga } from '../services/originals/types'
@@ -9,7 +9,6 @@ import LanguageBadge from './LanguageBadge'
 import { readingPath } from '../services/readingLanguage'
 import { getWorkingLanguages } from '../api/mangadex/workingLanguages'
 import styles from './CatalogCard.module.css'
-import { showLikes } from '../utils/publicStats'
 
 export type CatalogItem = { kind: 'original'; manga: PublicManga } | { kind: 'mangadex'; title: Title }
 
@@ -34,12 +33,16 @@ export default function CatalogCard({ item }: { item: CatalogItem }) {
             name={manga.title}
             imageUrl={manga.coverUrl ?? undefined}
           />
-          {showLikes(manga.favoritesCount) && (
-            <span className={styles.badge}>
-              <Heart size={12} fill="currentColor" />
-              {formatCount(manga.favoritesCount)}
-            </span>
-          )}
+          <span className={styles.badge}>
+            <Eye size={12} />
+            {formatCount(manga.viewsCount)}
+            {manga.favoritesCount > 0 && (
+              <>
+                <Heart size={12} fill="currentColor" />
+                {formatCount(manga.favoritesCount)}
+              </>
+            )}
+          </span>
           <div className={styles.bottomRow}>
             <span className={styles.originalTag}>{t('originals.badge')}</span>
             <LanguageBadge

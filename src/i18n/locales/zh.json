@@ -841,8 +841,7 @@
   "stats": {
     "views": "阅读量",
     "favorites": "收藏数",
-    "chapters": "章节",
-    "fresh": "新作"
+    "chapters": "章节"
   },
   "notifications": {
     "heading": "通知",

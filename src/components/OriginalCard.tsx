@@ -8,7 +8,6 @@ import AgeRatingBadge from './AgeRatingBadge'
 import LanguageBadge from './LanguageBadge'
 import { readingPath } from '../services/readingLanguage'
 import styles from './OriginalCard.module.css'
-import { isFresh, showLikes, showViews } from '../utils/publicStats'
 
 /** Карточка авторского тайтла — используется в витрине на главной, в /originals и на профиле автора. */
 export default function OriginalCard({ manga }: { manga: PublicManga }) {
@@ -45,22 +44,16 @@ export default function OriginalCard({ manga }: { manga: PublicManga }) {
         {manga.author.displayName}
       </Link>
       <p className={styles.subtitle}>{t('common.chapter', { number: manga.chaptersCount })}</p>
-      {showViews(manga.viewsCount) || showLikes(manga.favoritesCount) ? (
-        <p className={styles.statsRow}>
-          {showViews(manga.viewsCount) && (
-            <span className={styles.statsItem} title={t('stats.views') ?? ''}>
-              <Eye size={12} /> {formatCount(manga.viewsCount)}
-            </span>
-          )}
-          {showLikes(manga.favoritesCount) && (
-            <span className={styles.statsItem} title={t('stats.favorites') ?? ''}>
-              <Heart size={12} /> {formatCount(manga.favoritesCount)}
-            </span>
-          )}
-        </p>
-      ) : (
-        isFresh(manga.createdAt) && <p className={styles.statsRow}>{t('stats.fresh')}</p>
-      )}
+      <p className={styles.statsRow}>
+        <span className={styles.statsItem} title={t('stats.views') ?? ''}>
+          <Eye size={12} /> {formatCount(manga.viewsCount)}
+        </span>
+        {manga.favoritesCount > 0 && (
+          <span className={styles.statsItem} title={t('stats.favorites') ?? ''}>
+            <Heart size={12} /> {formatCount(manga.favoritesCount)}
+          </span>
+        )}
+      </p>
     </div>
   )
 }

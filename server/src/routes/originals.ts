@@ -890,6 +890,7 @@ originalsRouter.get('/authors/:username', async (req, res) => {
 
   const mangaIds = author.mangas.map((m) => m.id)
   const worksLanguages = await languagesByManga(author.mangas)
+  const worksStats = await titleStatsById(mangaIds)
 
   // "Суммарные прочтения" — сумма viewsCount по всем главам всех
   // опубликованных тайтлов автора. Простой счётчик, не аналитика с
@@ -971,6 +972,7 @@ originalsRouter.get('/authors/:username', async (req, res) => {
       chaptersCount: m._count.chapters,
       primaryLanguage: m.primaryLanguage,
       languages: worksLanguages.get(m.id),
+      viewsCount: worksStats.get(m.id)?.viewsCount ?? 0,
     })),
   })
 })

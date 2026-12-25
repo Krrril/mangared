@@ -524,3 +524,11 @@ button.statItem:hover strong {
     grid-template-columns: 1fr;
   }
 }
+
+.workViews {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: var(--space-2);
+  vertical-align: middle;
+}

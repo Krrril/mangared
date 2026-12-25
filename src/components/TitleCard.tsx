@@ -10,7 +10,6 @@ import LanguageBadge from './LanguageBadge'
 import { readingPath } from '../services/readingLanguage'
 import { getWorkingLanguages } from '../api/mangadex/workingLanguages'
 import styles from './TitleCard.module.css'
-import { showLikes, showViews } from '../utils/publicStats'
 
 interface Props {
   title: Title
@@ -51,18 +50,14 @@ export default function TitleCard({ title, subtitle, stats, size = 'default' }: 
       <p className={styles.subtitle}>
         {subtitle ?? t('common.chapter', { number: title.chaptersCount })}
       </p>
-      {stats && (showViews(stats.views) || showLikes(stats.favorites)) && (
+      {stats && (stats.views > 0 || stats.favorites > 0) && (
         <p className={styles.statsRow}>
-          {showViews(stats.views) && (
-            <span className={styles.statsItem} title={t('stats.views') ?? ''}>
-              <Eye size={12} /> {formatCount(stats.views)}
-            </span>
-          )}
-          {showLikes(stats.favorites) && (
-            <span className={styles.statsItem} title={t('stats.favorites') ?? ''}>
-              <Heart size={12} /> {formatCount(stats.favorites)}
-            </span>
-          )}
+          <span className={styles.statsItem} title={t('stats.views') ?? ''}>
+            <Eye size={12} /> {formatCount(stats.views)}
+          </span>
+          <span className={styles.statsItem} title={t('stats.favorites') ?? ''}>
+            <Heart size={12} /> {formatCount(stats.favorites)}
+          </span>
         </p>
       )}
     </Link>

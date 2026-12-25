@@ -24,7 +24,6 @@ import { CURATED_GENRES } from '../../constants/genres'
 import { APP_LANGUAGES } from '../../i18n/languages'
 import type { SelectableAgeRating } from '../../constants/ageRating'
 import styles from './Originals.module.css'
-import { showLikes, showViews } from '../../utils/publicStats'
 
 function genreLabel(slug: string, t: (key: string) => string): string {
   const genre = CURATED_GENRES.find((g) => g.slug === slug)
@@ -259,20 +258,16 @@ export default function OriginalDetail() {
                 ))}
               </div>
               <div className={styles.statsRow}>
-                {(isOwnerView || isAdminView || showViews(manga.viewsCount)) && (
-                  <div className={styles.statTile}>
-                    <Eye size={16} />
-                    <span className={styles.statValue}>{formatCount(manga.viewsCount)}</span>
-                    <span className={styles.statLabel}>{t('stats.views')}</span>
-                  </div>
-                )}
-                {(isOwnerView || isAdminView || showLikes(manga.favoritesCount)) && (
-                  <div className={styles.statTile}>
-                    <Heart size={16} />
-                    <span className={styles.statValue}>{formatCount(manga.favoritesCount)}</span>
-                    <span className={styles.statLabel}>{t('stats.favorites')}</span>
-                  </div>
-                )}
+                <div className={styles.statTile}>
+                  <Eye size={16} />
+                  <span className={styles.statValue}>{formatCount(manga.viewsCount)}</span>
+                  <span className={styles.statLabel}>{t('stats.views')}</span>
+                </div>
+                <div className={styles.statTile}>
+                  <Heart size={16} />
+                  <span className={styles.statValue}>{formatCount(manga.favoritesCount)}</span>
+                  <span className={styles.statLabel}>{t('stats.favorites')}</span>
+                </div>
                 <div className={styles.statTile}>
                   <BookOpen size={16} />
                   <span className={styles.statValue}>{manga.chapters.length}</span>
@@ -319,7 +314,7 @@ export default function OriginalDetail() {
                 >
                   <Heart size={20} fill={favorite ? 'currentColor' : 'none'} />
                 </button>
-                {showLikes(manga.favoritesCount) && (
+                {manga.favoritesCount > 0 && (
                   <span className={styles.favoriteCount} title={t('stats.favorites') ?? ''}>
                     {formatCount(manga.favoritesCount)}
                   </span>

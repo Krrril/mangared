@@ -38,6 +38,8 @@ export interface AuthorWorkSummary {
   /** Основной язык + языки, которые есть у глав (см. ChapterTranslation на бэкенде) */
   primaryLanguage: string
   languages: string[]
+  /** Нет, пока сервер старой версии. */
+  viewsCount?: number
 }
 
 /** Запись в ленте "Последние главы" на публичном профиле автора — см. AuthorRecentChapters.tsx. */

@@ -841,8 +841,7 @@
   "stats": {
     "views": "閲覧数",
     "favorites": "お気に入り数",
-    "chapters": "話数",
-    "fresh": "新作"
+    "chapters": "話数"
   },
   "notifications": {
     "heading": "通知",

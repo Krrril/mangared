@@ -1,7 +1,8 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Heart, ExternalLink, Pencil, X, Check } from 'lucide-react'
+import { Eye, Heart, ExternalLink, Pencil, X, Check } from 'lucide-react'
+import { formatCount } from '../../utils/formatCount'
 import MainLayout from '../../layouts/MainLayout'
 import CoverPlaceholder from '../../components/CoverPlaceholder'
 import LanguageBadge from '../../components/LanguageBadge'
@@ -25,7 +26,6 @@ import { customizePremium } from '../../services/premium/api'
 import type { PublicAuthorProfile, SocialLink } from '../../services/originals/types'
 import type { PremiumSelectionValue } from '../../components/PremiumPicker'
 import styles from './AuthorProfile.module.css'
-import { showLikes, showViews } from '../../utils/publicStats'
 
 interface LinkRow extends SocialLink {
   id: string
@@ -326,18 +326,14 @@ export default function AuthorProfile() {
               <AuthorBadges profile={profile} />
 
               <div className={styles.statsRow}>
-                {(profile.isOwnProfile || showViews(profile.totalReads)) && (
-                  <span className={styles.statItem}>
-                    <strong>{profile.totalReads}</strong>
-                    <span>{t('author.reads')}</span>
-                  </span>
-                )}
-                {(profile.isOwnProfile || showLikes(profile.totalLikes)) && (
-                  <span className={styles.statItem}>
-                    <strong>{profile.totalLikes}</strong>
-                    <span>{t('author.likes')}</span>
-                  </span>
-                )}
+                <span className={styles.statItem}>
+                  <strong>{profile.totalReads}</strong>
+                  <span>{t('author.reads')}</span>
+                </span>
+                <span className={styles.statItem}>
+                  <strong>{profile.totalLikes}</strong>
+                  <span>{t('author.likes')}</span>
+                </span>
                 <button type="button" className={styles.statItem} onClick={() => setFollowListMode('followers')}>
                   <strong>{profile.followersCount}</strong>
                   <span>{t('author.followers')}</span>
@@ -424,7 +420,14 @@ export default function AuthorProfile() {
                 />
               </div>
               <p className={styles.workTitle}>{m.title}</p>
-              <span className={styles.workMeta}>{t('common.chapter', { number: m.chaptersCount })}</span>
+              <span className={styles.workMeta}>
+                {t('common.chapter', { number: m.chaptersCount })}
+                {m.viewsCount !== undefined && (
+                  <span className={styles.workViews} title={t('stats.views') ?? ''}>
+                    <Eye size={12} /> {formatCount(m.viewsCount)}
+                  </span>
+                )}
+              </span>
             </Link>
           ))}
         </div>
