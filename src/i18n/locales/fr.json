@@ -1303,7 +1303,9 @@
       "card_queue_full": "Attendez la vérification de vos cartes précédentes",
       "card_gone": "Cette carte n’est pas en vente",
       "card_own": "C’est votre propre carte",
-      "card_sold_out": "Tous les exemplaires sont vendus"
+      "card_sold_out": "Tous les exemplaires sont vendus",
+      "card_image_taken": "Cette image est déjà utilisée dans la carte d’une autre personne",
+      "bad_request": "Vérifiez que tout est bien rempli"
     },
     "sparks": "Étincelles",
     "sparksHint": "Les étincelles sont offertes à chaque visite quotidienne. Elles ouvrent des paquets de cartes.",
@@ -1360,6 +1362,10 @@
     "queueEmpty": "La file est vide.",
     "view": "Ouvrir le dessin",
     "needImage": "Ajoutez votre dessin",
-    "earnings": "Cartes : {{sales}} vendues, votre part {{earned}} pièces."
+    "earnings": "Cartes : {{sales}} vendues, votre part {{earned}} pièces.",
+    "takedown": "Retirer du site",
+    "takedownAsk": "Motif. Les acheteurs récupèrent leurs pièces.",
+    "rules": "Sont refusés : les personnages d’autrui (fan art compris), les dessins d’autres personnes et le contenu 18+. En cas d’infraction, la carte est retirée et les acheteurs sont remboursés en pièces.",
+    "all": "Toutes les cartes"
   }
 }

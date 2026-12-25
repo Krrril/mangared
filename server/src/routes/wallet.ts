@@ -186,7 +186,7 @@ walletRouter.get(
       ? await prisma.chapterUnlock.aggregate({ where: { authorId: author.id }, _sum: { authorShare: true }, _count: true })
       : null
     const cards = author
-      ? await prisma.artCardOwner.aggregate({ where: { card: { authorId: author.id } }, _sum: { authorShare: true }, _count: true })
+      ? await prisma.artCardOwner.aggregate({ where: { card: { authorId: author.id, status: { not: 'rejected' } } }, _sum: { authorShare: true }, _count: true })
       : null
     res.json({
       sales: totals?._count ?? 0,

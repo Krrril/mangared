@@ -69,6 +69,7 @@ export default function ArtCardForm({ rules, onDone, onCancel }: Props) {
           <input type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} required />
           {t('artcards.rights')}
         </label>
+        <p className={styles.note}>{t('artcards.rules')}</p>
         {!admin && <p className={styles.note}>{t('artcards.feeNote', { fee: rules.fee, percent: rules.sharePercent })}</p>}
         {error && (
           <p className={styles.error} role="alert">

@@ -1303,7 +1303,9 @@
       "card_queue_full": "请等待之前的卡牌审核完成",
       "card_gone": "该卡牌未在出售",
       "card_own": "这是你自己的卡牌",
-      "card_sold_out": "已全部售出"
+      "card_sold_out": "已全部售出",
+      "card_image_taken": "这张图片已用于他人的卡牌",
+      "bad_request": "请检查填写内容是否正确"
     },
     "sparks": "火花",
     "sparksHint": "每天访问即可免费获得火花，用来开卡包。",
@@ -1360,6 +1362,10 @@
     "queueEmpty": "没有待审核内容。",
     "view": "查看画作",
     "needImage": "请添加画作",
-    "earnings": "卡牌：售出 {{sales}} 张，你的收入 {{earned}} 金币。"
+    "earnings": "卡牌：售出 {{sales}} 张，你的收入 {{earned}} 金币。",
+    "takedown": "从网站下架",
+    "takedownAsk": "原因。买家会收回金币。",
+    "rules": "不接受他人的角色（含同人图）、他人的画作以及 18+ 内容。违规卡牌将下架，并退还买家金币。",
+    "all": "全部卡牌"
   }
 }

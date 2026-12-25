@@ -1303,7 +1303,9 @@
       "card_queue_full": "Espera a que revisen tus cartas anteriores",
       "card_gone": "Esta carta no está a la venta",
       "card_own": "Es tu propia carta",
-      "card_sold_out": "No quedan copias"
+      "card_sold_out": "No quedan copias",
+      "card_image_taken": "Esta imagen ya se usa en la carta de otra persona",
+      "bad_request": "Comprueba que todo esté bien rellenado"
     },
     "sparks": "Chispas",
     "sparksHint": "Las chispas son gratis por entrar cada día. Sirven para abrir sobres de cartas.",
@@ -1360,6 +1362,10 @@
     "queueEmpty": "La cola está vacía.",
     "view": "Abrir el dibujo",
     "needImage": "Añade tu dibujo",
-    "earnings": "Cartas: {{sales}} vendidas, tu parte {{earned}} monedas."
+    "earnings": "Cartas: {{sales}} vendidas, tu parte {{earned}} monedas.",
+    "takedown": "Retirar del sitio",
+    "takedownAsk": "Motivo. Los compradores recuperan sus monedas.",
+    "rules": "No se aceptan personajes ajenos (tampoco fan art), dibujos de otros ni contenido +18. Si se incumple, la carta se retira y los compradores recuperan sus monedas.",
+    "all": "Todas las cartas"
   }
 }

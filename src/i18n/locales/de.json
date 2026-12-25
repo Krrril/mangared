@@ -1303,7 +1303,9 @@
       "card_queue_full": "Warte auf die Prüfung deiner früheren Karten",
       "card_gone": "Diese Karte wird nicht verkauft",
       "card_own": "Das ist deine eigene Karte",
-      "card_sold_out": "Alle Exemplare sind verkauft"
+      "card_sold_out": "Alle Exemplare sind verkauft",
+      "card_image_taken": "Dieses Bild wird bereits in einer fremden Karte verwendet",
+      "bad_request": "Prüfe, ob alles richtig ausgefüllt ist"
     },
     "sparks": "Funken",
     "sparksHint": "Funken gibt es gratis für jeden täglichen Besuch. Damit öffnest du Kartenpakete.",
@@ -1360,6 +1362,10 @@
     "queueEmpty": "Die Warteschlange ist leer.",
     "view": "Zeichnung öffnen",
     "needImage": "Füge deine Zeichnung hinzu",
-    "earnings": "Karten: {{sales}} verkauft, dein Anteil {{earned}} Münzen."
+    "earnings": "Karten: {{sales}} verkauft, dein Anteil {{earned}} Münzen.",
+    "takedown": "Von der Seite nehmen",
+    "takedownAsk": "Grund. Käufer bekommen ihre Münzen zurück.",
+    "rules": "Nicht erlaubt: fremde Figuren (auch Fanart), fremde Zeichnungen und 18+. Bei Verstoß wird die Karte entfernt und Käufer erhalten ihre Münzen zurück.",
+    "all": "Alle Karten"
   }
 }

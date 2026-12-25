@@ -9,6 +9,7 @@ import AuthorsFeed from '../../components/AuthorsFeed'
 import Reveal from '../../components/Reveal'
 import OriginalsShowcase from '../../components/OriginalsShowcase'
 import ExclusiveRow from '../../components/ExclusiveRow'
+import LatestCardsRow from '../../components/LatestCardsRow'
 import AuthorsStrip from '../../components/AuthorsStrip'
 import AuthorCtaBand from '../../components/AuthorCtaBand'
 import PopularOriginals from '../../components/PopularOriginals'
@@ -58,6 +59,7 @@ export default function Home() {
       <OriginalsShowcase />
 
       <ExclusiveRow />
+      <LatestCardsRow />
 
       <Reveal>
         <AuthorCtaBand />

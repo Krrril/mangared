@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ArtCard from './ArtCard'
+import AvatarLightbox from './AvatarLightbox'
 import CardArt from './CardArt'
 import { getUserCards, useWalletEnabled } from '../services/wallet/api'
 import type { ArtCardData, CardRarity } from '../services/wallet/api'
@@ -11,6 +12,8 @@ export default function CardShowcase({ username }: { username: string }) {
   const { t } = useTranslation()
   const enabled = useWalletEnabled()
   const [data, setData] = useState<{ username: string; total: number; cards: { id: string; rarity: CardRarity }[]; art: ArtCardData[] } | null>(null)
+
+  const [open, setOpen] = useState<ArtCardData | null>(null)
 
   useEffect(() => {
     if (!enabled) return
@@ -33,7 +36,7 @@ export default function CardShowcase({ username }: { username: string }) {
       {data.art.length > 0 && (
         <div className={styles.art}>
           {data.art.map((c) => (
-            <ArtCard key={c.id} card={c} onOpen={() => window.open(c.imageUrl, '_blank', 'noopener,noreferrer')} />
+            <ArtCard key={c.id} card={c} onOpen={() => setOpen(c)} />
           ))}
         </div>
       )}
@@ -44,6 +47,7 @@ export default function CardShowcase({ username }: { username: string }) {
           </div>
         ))}
       </div>
+      {open && <AvatarLightbox src={open.imageUrl} alt={open.title} onClose={() => setOpen(null)} />}
     </section>
   )
 }

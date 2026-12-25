@@ -1303,7 +1303,9 @@
       "card_queue_full": "Wait until your earlier cards are reviewed",
       "card_gone": "This card is not on sale",
       "card_own": "This is your own card",
-      "card_sold_out": "All copies are sold"
+      "card_sold_out": "All copies are sold",
+      "card_image_taken": "This image is already used in someone else’s card",
+      "bad_request": "Check that everything is filled in correctly"
     },
     "sparks": "Sparks",
     "sparksHint": "Sparks are free for visiting every day. Use them to open card packs.",
@@ -1360,6 +1362,10 @@
     "queueEmpty": "The queue is empty.",
     "view": "Open the art",
     "needImage": "Add your art",
-    "earnings": "Cards: {{sales}} sold, your share {{earned}} coins."
+    "earnings": "Cards: {{sales}} sold, your share {{earned}} coins.",
+    "takedown": "Remove from site",
+    "takedownAsk": "Reason. Buyers get their coins back.",
+    "rules": "Not accepted: characters that belong to others (fan art included), other people’s drawings and 18+. A card that breaks this is removed and buyers get their coins back.",
+    "all": "All cards"
   }
 }

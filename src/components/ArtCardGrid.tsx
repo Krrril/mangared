@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import ArtCard from './ArtCard'
 import AvatarLightbox from './AvatarLightbox'
 import { useAuth } from '../services/auth/AuthContext'
-import { WalletError, buyArtCard, updateArtCard } from '../services/wallet/api'
+import { WalletError, buyArtCard, reviewArtCard, updateArtCard } from '../services/wallet/api'
 import type { ArtCardData } from '../services/wallet/api'
 import styles from './ArtCardGrid.module.css'
 
@@ -43,6 +43,13 @@ export default function ArtCardGrid({ cards, own, onChanged }: Props) {
   function changePrice(card: ArtCardData) {
     const value = window.prompt(t('artcards.price') ?? '', String(card.price))
     if (value) run(() => updateArtCard(card.id, { price: Number(value) }))
+  }
+
+  /** Администратор убирает карту с сайта; купившим возвращаются монеты. */
+  function takedown(card: ArtCardData) {
+    const reason = window.prompt(t('artcards.takedownAsk') ?? '')
+    if (reason === null) return
+    run(() => reviewArtCard(card.id, false, reason))
   }
 
   return (
@@ -87,6 +94,11 @@ export default function ArtCardGrid({ cards, own, onChanged }: Props) {
                 aria-label={t('wallet.buyFor', { price: t('wallet.coins', { count: card.price }) }) ?? ''}
               >
                 <Coins size={14} /> {card.price}
+              </button>
+            )}
+            {user?.isAdmin && (card.status ?? 'approved') !== 'pending' && card.status !== 'rejected' && (
+              <button type="button" className={styles.ghost} disabled={busy} onClick={() => takedown(card)}>
+                {t('artcards.takedown')}
               </button>
             )}
           </ArtCard>

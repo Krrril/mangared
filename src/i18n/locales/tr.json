@@ -1303,7 +1303,9 @@
       "card_queue_full": "Önceki kartlarınızın incelenmesini bekleyin",
       "card_gone": "Bu kart satışta değil",
       "card_own": "Bu sizin kartınız",
-      "card_sold_out": "Tüm kopyalar satıldı"
+      "card_sold_out": "Tüm kopyalar satıldı",
+      "card_image_taken": "Bu görsel başkasının kartında zaten kullanılıyor",
+      "bad_request": "Her şeyin doğru doldurulduğunu kontrol edin"
     },
     "sparks": "Kıvılcım",
     "sparksHint": "Kıvılcımlar her gün giriş yapınca ücretsiz verilir. Kart paketi açmak için kullanılır.",
@@ -1360,6 +1362,10 @@
     "queueEmpty": "Sıra boş.",
     "view": "Çizimi aç",
     "needImage": "Çiziminizi ekleyin",
-    "earnings": "Kartlar: {{sales}} satıldı, payınız {{earned}} jeton."
+    "earnings": "Kartlar: {{sales}} satıldı, payınız {{earned}} jeton.",
+    "takedown": "Siteden kaldır",
+    "takedownAsk": "Neden. Alıcılara jetonları iade edilir.",
+    "rules": "Kabul edilmez: başkasına ait karakterler (hayran çizimi dahil), başkasının çizimleri ve 18+. Kurala uymayan kart kaldırılır, alıcılara jetonları iade edilir.",
+    "all": "Tüm kartlar"
   }
 }

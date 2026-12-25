@@ -22,6 +22,9 @@ export async function createArtCard(userId: string, input: NewArtCard) {
   ])
   if (!user || !author) throw new WalletError(403, 'card_author_only', 'Карты создают авторы')
   const official = user.isAdmin
+  // Адрес картинки виден всем: без этой проверки чужой рисунок можно было бы выпустить своей картой.
+  const taken = await prisma.artCard.findFirst({ where: { imageUrl: input.imageUrl, authorId: { not: author.id } }, select: { id: true } })
+  if (taken) throw new WalletError(409, 'card_image_taken', 'Эта картинка уже используется в чужой карте')
   if (!official && author._count.mangas === 0) throw new WalletError(403, 'card_author_only', 'Сначала опубликуйте свою работу')
 
   return prisma.$transaction(async (tx) => {
@@ -90,10 +93,18 @@ export async function reviewArtCard(admin: { id: string; name: string }, cardId:
     if (!approve && before.status === 'pending' && before.feePaid > 0) {
       await credit(tx, before.author.userId, before.feePaid, 'artcard_refund', { note: before.title })
     }
+    // Сайт убрал уже проданную карту: покупателям возвращаем монеты, автору эти продажи не засчитываются.
+    let refunded = 0
+    if (!approve && before.status !== 'pending') {
+      const owners = await tx.artCardOwner.findMany({ where: { cardId } })
+      for (const o of owners) await credit(tx, o.userId, o.pricePaid, 'artcard_refund', { note: before.title })
+      await tx.artCardOwner.updateMany({ where: { cardId }, data: { authorShare: 0 } })
+      refunded = owners.length
+    }
     await tx.adminActionLog.create({
       data: { adminId: admin.id, adminName: admin.name, action: approve ? 'artcard.approve' : 'artcard.reject', targetType: 'artcard', targetId: cardId, details: before.title },
     })
-    return { status: approve ? 'approved' : 'rejected' }
+    return { status: approve ? 'approved' : 'rejected', refunded }
   })
 }
 
