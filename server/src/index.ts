@@ -1,4 +1,5 @@
 import 'dotenv/config'
+import './utils/asyncErrors.js'
 import express from 'express'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
@@ -45,6 +46,14 @@ const allowedOrigins = (process.env.CORS_ORIGIN ?? 'http://localhost:5173')
 // тихо игнорирует. Работает только с explicit origin-списком (не "*"),
 // он у нас и так уже такой — см. allowedOrigins выше.
 app.use(cors({ origin: allowedOrigins, credentials: true }))
+// Нулевой байт в адресе база принять не может: отвечаем сразу, не доходя до запросов.
+app.use((req, res, next) => {
+  if (req.originalUrl.includes('%00')) {
+    res.status(400).json({ error: 'Некорректный запрос' })
+    return
+  }
+  next()
+})
 app.use(express.json())
 app.use(cookieParser())
 
@@ -105,8 +114,15 @@ app.use('/api/profile', profileRouter)
 app.use('/api/internal', internalRouter)
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+app.use((err: Error & { status?: number }, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+  // Битый JSON или слишком большое тело — ошибка клиента, а не сервера.
+  if (err.status && err.status >= 400 && err.status < 500) {
+    res.status(err.status).json({ error: 'Некорректный запрос' })
+    return
+  }
   console.error(err)
+  // Ответ уже начали отправлять: дописать статус нельзя, Express сам оборвёт соединение.
+  if (res.headersSent) return next(err)
   res.status(500).json({ error: 'Внутренняя ошибка сервера' })
 })
 
