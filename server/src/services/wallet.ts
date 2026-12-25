@@ -2,7 +2,7 @@ import { randomInt } from 'node:crypto'
 import { Prisma } from '@prisma/client'
 import { prisma } from '../db.js'
 import { isPremiumActive, isPremiumForever } from '../constants/premium.js'
-import { CARDS, CARD_PRICES, DAILY_REWARDS, PACK_ODDS, PACK_PRICE, PREMIUM_PLANS, SPARK_PACK_ODDS, SPARK_PACK_PRICE, authorSharePercent } from '../constants/wallet.js'
+import { CARDS, CARD_PRICES, DAILY_REWARDS, FRAME_PRICE, PACK_ODDS, PACK_PRICE, PREMIUM_PLANS, SPARK_PACK_ODDS, SPARK_PACK_PRICE, authorSharePercent } from '../constants/wallet.js'
 import type { CardRarity } from '../constants/wallet.js'
 
 /*
@@ -125,6 +125,18 @@ export function pickCard(owned: ReadonlySet<string>, odds: Record<CardRarity, nu
   let point = roll(pools.reduce((sum, p) => sum + p.weight, 0))
   const pool = pools.find((p) => (point -= p.weight) < 0) ?? pools[pools.length - 1]
   return pool.cards[roll(pool.cards.length)].id
+}
+
+export async function buyFrame(userId: string, frame: string) {
+  return prisma.$transaction(async (tx) => {
+    // Условие «ещё не куплена» стоит в самом UPDATE: два нажатия подряд не спишут дважды.
+    const added = await tx.user.updateMany({
+      where: { id: userId, NOT: { ownedFrames: { has: frame } } },
+      data: { ownedFrames: { push: frame }, avatarFrame: frame },
+    })
+    if (added.count === 0) throw new WalletError(409, 'frame_owned', 'Эта рамка у вас уже есть')
+    return { balance: await spend(tx, userId, FRAME_PRICE, 'frame', frame) }
+  })
 }
 
 export async function openPack(userId: string, currency: 'coins' | 'sparks' = 'coins') {

@@ -76,6 +76,13 @@ export function isPremiumPermanent(user: PremiumSubject | null | undefined): boo
 
 export const PREMIUM_GRANT_DURATIONS = [7, 30, 90, 365] as const
 
+/** Рамку видно, пока активен Premium, или если она куплена за монеты. */
+export function visibleFrame(user: (PremiumSubject & { avatarFrame?: string | null; ownedFrames?: string[] | null }) | null | undefined): string | null {
+  const frame = user?.avatarFrame
+  if (!frame) return null
+  return isPremiumActive(user) || user.ownedFrames?.includes(frame) ? frame : null
+}
+
 /** "Навсегда" — условная дата в БД (колонка nullable DateTime, отдельного флага нет, миграция не нужна). */
 export const PREMIUM_FOREVER_DATE = new Date('2099-12-31T23:59:59.000Z')
 export function isPremiumForever(premiumUntil: Date | null | undefined): boolean {

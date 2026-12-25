@@ -15,6 +15,7 @@ import AuthorBadges from '../../components/AuthorBadges'
 import SeoHead from '../../components/SeoHead'
 import AgeRatingBadge from '../../components/AgeRatingBadge'
 import AvatarWithFrame from '../../components/AvatarWithFrame'
+import CardShowcase from '../../components/CardShowcase'
 import PremiumBadge from '../../components/PremiumBadge'
 import PremiumPicker from '../../components/PremiumPicker'
 import { isHttpUrl } from '../../utils/safeUrl'
@@ -385,6 +386,8 @@ export default function AuthorProfile() {
           onCustomize={handleCustomizePremium}
         />
       )}
+
+      <CardShowcase username={username!} />
 
       <div className={styles.tabs} role="tablist">
         <button type="button" role="tab" aria-selected={tab === 'works'} className={`${styles.tab} ${tab === 'works' ? styles.tabActive : ''}`} onClick={() => setTab('works')}>

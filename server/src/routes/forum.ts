@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit'
 import { prisma } from '../db.js'
 import { requireAuth, optionalAuth } from '../middleware/auth.js'
 import { containsProfanity } from '../constants/profanity.js'
-import { isPremiumActive } from '../constants/premium.js'
+import { isPremiumActive, visibleFrame } from '../constants/premium.js'
 
 export const forumRouter = Router()
 
@@ -33,6 +33,7 @@ const USER_SELECT = {
   isAdmin: true,
   premiumUntil: true,
   avatarFrame: true,
+  ownedFrames: true,
   accentColor: true,
 } as const
 
@@ -43,6 +44,7 @@ type ForumUser = {
   isAdmin: boolean
   premiumUntil: Date | null
   avatarFrame: string | null
+  ownedFrames: string[]
   accentColor: string | null
 }
 
@@ -54,7 +56,7 @@ function publicUser(u: ForumUser) {
     avatarUrl: u.authorProfile?.avatarUrl ?? null,
     username: u.authorProfile?.username ?? null,
     isPremium: premium,
-    avatarFrame: premium ? u.avatarFrame : null,
+    avatarFrame: visibleFrame(u),
     accentColor: premium ? u.accentColor : null,
   }
 }

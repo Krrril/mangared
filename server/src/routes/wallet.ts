@@ -4,9 +4,9 @@ import { z } from 'zod'
 import { prisma } from '../db.js'
 import { requireAuth } from '../middleware/auth.js'
 import { requireAdmin } from '../middleware/admin.js'
-import { isPremiumActive } from '../constants/premium.js'
-import { CARDS, CARD_PRICES, DAILY_REWARDS, MAX_CHAPTER_PRICE, PACK_ODDS, PACK_PRICE, PREMIUM_PLANS, SPARK_PACK_ODDS, SPARK_PACK_PRICE, TOPUP_PACKS, authorSharePercent, walletEnabled } from '../constants/wallet.js'
-import { WalletError, buyCard, buyPremium, claimDaily, credit, dailyState, openPack, spend, unlockChapter } from '../services/wallet.js'
+import { PREMIUM_FRAMES, isPremiumActive } from '../constants/premium.js'
+import { CARDS, CARD_PRICES, DAILY_REWARDS, FRAME_PRICE, MAX_CHAPTER_PRICE, PACK_ODDS, PACK_PRICE, PREMIUM_PLANS, SPARK_PACK_ODDS, SPARK_PACK_PRICE, TOPUP_PACKS, authorSharePercent, walletEnabled } from '../constants/wallet.js'
+import { WalletError, buyCard, buyFrame, buyPremium, claimDaily, credit, dailyState, openPack, spend, unlockChapter } from '../services/wallet.js'
 
 export const walletRouter = Router()
 
@@ -56,6 +56,7 @@ walletRouter.get('/catalog', (_req, res) => {
     sparkPackOdds: SPARK_PACK_ODDS,
     dailyRewards: DAILY_REWARDS,
     maxChapterPrice: MAX_CHAPTER_PRICE,
+    framePrice: FRAME_PRICE,
   })
 })
 
@@ -63,7 +64,7 @@ walletRouter.get(
   '/me',
   requireAuth,
   handle(async (req, res) => {
-    const user = await prisma.user.findUnique({ where: { id: req.userId! }, select: { coinBalance: true, sparks: true, dailyStreak: true, lastDailyAt: true, isAdmin: true, premiumUntil: true } })
+    const user = await prisma.user.findUnique({ where: { id: req.userId! }, select: { coinBalance: true, sparks: true, dailyStreak: true, lastDailyAt: true, isAdmin: true, premiumUntil: true, avatarFrame: true, ownedFrames: true } })
     if (!user) throw new WalletError(404, 'not_found', 'Пользователь не найден')
     const [transactions, cards] = await Promise.all([
       prisma.coinTransaction.findMany({
@@ -80,6 +81,8 @@ walletRouter.get(
       daily: (({ available, streak }) => ({ available, streak }))(dailyState(user.lastDailyAt, user.dailyStreak)),
       isPremium: isPremiumActive(user),
       premiumUntil: user.premiumUntil,
+      avatarFrame: user.avatarFrame,
+      ownedFrames: user.ownedFrames ?? [],
       transactions,
       cards: cards.map((c) => c.cardId),
     })
@@ -229,5 +232,46 @@ walletRouter.post(
       return next
     })
     res.json({ balance, name: target.name })
+  }),
+)
+
+// 'wanderer' оставлен в списке рамок только ради старых записей, его не продаём.
+const frameSchema = z.enum(PREMIUM_FRAMES).refine((id) => id !== 'wanderer')
+
+walletRouter.post(
+  '/frames/buy',
+  requireAuth,
+  handle(async (req, res) => {
+    const { frame } = parse(z.object({ frame: frameSchema }), req.body)
+    res.json(await buyFrame(req.userId!, frame))
+  }),
+)
+
+/** Надеть купленную (с Premium любую) или снять (frame: null). */
+walletRouter.post(
+  '/frames/equip',
+  requireAuth,
+  handle(async (req, res) => {
+    const { frame } = parse(z.object({ frame: frameSchema.nullable() }), req.body)
+    if (frame) {
+      const user = await prisma.user.findUnique({ where: { id: req.userId! }, select: { isAdmin: true, premiumUntil: true, ownedFrames: true } })
+      if (!isPremiumActive(user) && !user?.ownedFrames?.includes(frame)) throw new WalletError(403, 'frame_locked', 'Сначала купите эту рамку')
+    }
+    await prisma.user.update({ where: { id: req.userId! }, data: { avatarFrame: frame } })
+    res.json({ avatarFrame: frame })
+  }),
+)
+
+/** Витрина в профиле: какие карточки собрал человек. */
+walletRouter.get(
+  '/users/:username/cards',
+  handle(async (req, res) => {
+    const profile = await prisma.authorProfile.findUnique({ where: { username: String(req.params.username) }, select: { userId: true } })
+    if (!profile) throw new WalletError(404, 'user_not_found', 'Пользователь не найден')
+    const owned = await prisma.userCard.findMany({ where: { userId: profile.userId }, select: { cardId: true } })
+    const ids = new Set(owned.map((c) => c.cardId))
+    const rank = { legendary: 0, rare: 1, common: 2 }
+    const cards = CARDS.filter((c) => ids.has(c.id)).sort((a, b) => rank[a.rarity] - rank[b.rarity])
+    res.json({ total: CARDS.length, cards })
   }),
 )

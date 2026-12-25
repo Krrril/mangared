@@ -1279,7 +1279,8 @@
       "premium": "Premium",
       "chapter": "Capítulo",
       "card": "Carta",
-      "pack": "Sobre de cartas"
+      "pack": "Sobre de cartas",
+      "frame": "Marco"
     },
     "errors": {
       "insufficient": "No tienes suficientes monedas",
@@ -1292,7 +1293,9 @@
       "user_not_found": "Usuario no encontrado",
       "generic": "Algo salió mal. Inténtalo de nuevo.",
       "claimed": "Ya recogiste la recompensa de hoy",
-      "no_sparks": "No tienes suficientes chispas"
+      "no_sparks": "No tienes suficientes chispas",
+      "frame_owned": "Ya tienes este marco",
+      "frame_locked": "Primero compra este marco"
     },
     "sparks": "Chispas",
     "sparksHint": "Las chispas son gratis por entrar cada día. Sirven para abrir sobres de cartas.",
@@ -1304,6 +1307,10 @@
     "bulkHeading": "Obra exclusiva: un precio para todos los capítulos",
     "bulkFree": "Primeros gratis",
     "bulkApply": "Aplicar",
-    "bulkDone": "Listo. Capítulos de pago: {{number}}"
+    "bulkDone": "Listo. Capítulos de pago: {{number}}",
+    "framesHeading": "Marcos de perfil",
+    "framesHint": "El marco comprado es tuyo para siempre y cambia el aspecto de tu nombre en los comentarios. Premium incluye todos.",
+    "frameWear": "Usar",
+    "frameRemove": "Quitar"
   }
 }

@@ -1279,7 +1279,8 @@
       "premium": "Premium",
       "chapter": "Chapitre",
       "card": "Carte",
-      "pack": "Paquet de cartes"
+      "pack": "Paquet de cartes",
+      "frame": "Cadre"
     },
     "errors": {
       "insufficient": "Pas assez de pièces",
@@ -1292,7 +1293,9 @@
       "user_not_found": "Utilisateur introuvable",
       "generic": "Une erreur est survenue. Réessayez.",
       "claimed": "Récompense du jour déjà récupérée",
-      "no_sparks": "Pas assez d’étincelles"
+      "no_sparks": "Pas assez d’étincelles",
+      "frame_owned": "Vous avez déjà ce cadre",
+      "frame_locked": "Achetez d’abord ce cadre"
     },
     "sparks": "Étincelles",
     "sparksHint": "Les étincelles sont offertes à chaque visite quotidienne. Elles ouvrent des paquets de cartes.",
@@ -1304,6 +1307,10 @@
     "bulkHeading": "Œuvre exclusive : un prix pour tous les chapitres",
     "bulkFree": "Premiers chapitres gratuits",
     "bulkApply": "Appliquer",
-    "bulkDone": "Terminé. Chapitres payants : {{number}}"
+    "bulkDone": "Terminé. Chapitres payants : {{number}}",
+    "framesHeading": "Cadres de profil",
+    "framesHint": "Un cadre acheté reste à vous pour toujours et change l’apparence de votre nom dans les commentaires. Premium les inclut tous.",
+    "frameWear": "Porter",
+    "frameRemove": "Retirer"
   }
 }

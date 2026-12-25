@@ -1279,7 +1279,8 @@
       "premium": "Premium",
       "chapter": "Chapter",
       "card": "Card",
-      "pack": "Card pack"
+      "pack": "Card pack",
+      "frame": "Frame"
     },
     "errors": {
       "insufficient": "Not enough coins",
@@ -1292,7 +1293,9 @@
       "user_not_found": "User not found",
       "generic": "Something went wrong. Please try again.",
       "claimed": "Today’s reward is already claimed",
-      "no_sparks": "Not enough sparks"
+      "no_sparks": "Not enough sparks",
+      "frame_owned": "You already have this frame",
+      "frame_locked": "Buy this frame first"
     },
     "sparks": "Sparks",
     "sparksHint": "Sparks are free for visiting every day. Use them to open card packs.",
@@ -1304,6 +1307,10 @@
     "bulkHeading": "Make it exclusive: one price for all chapters",
     "bulkFree": "Free first chapters",
     "bulkApply": "Apply",
-    "bulkDone": "Done. Paid chapters: {{number}}"
+    "bulkDone": "Done. Paid chapters: {{number}}",
+    "framesHeading": "Profile frames",
+    "framesHint": "A bought frame is yours forever and changes how your name looks in comments. Premium includes all of them.",
+    "frameWear": "Wear",
+    "frameRemove": "Take off"
   }
 }

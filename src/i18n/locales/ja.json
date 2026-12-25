@@ -1279,7 +1279,8 @@
       "premium": "Premium",
       "chapter": "エピソード",
       "card": "カード",
-      "pack": "カードパック"
+      "pack": "カードパック",
+      "frame": "フレーム"
     },
     "errors": {
       "insufficient": "コインが足りません",
@@ -1292,7 +1293,9 @@
       "user_not_found": "ユーザーが見つかりません",
       "generic": "エラーが発生しました。もう一度お試しください。",
       "claimed": "今日の報酬は受け取り済みです",
-      "no_sparks": "スパークが足りません"
+      "no_sparks": "スパークが足りません",
+      "frame_owned": "このフレームは持っています",
+      "frame_locked": "先にこのフレームを購入してください"
     },
     "sparks": "スパーク",
     "sparksHint": "スパークは毎日の訪問で無料で受け取れます。カードパックを開けるのに使います。",
@@ -1304,6 +1307,10 @@
     "bulkHeading": "限定作品にする：全話に一括で価格設定",
     "bulkFree": "最初の無料話数",
     "bulkApply": "適用",
-    "bulkDone": "完了。有料話：{{number}}"
+    "bulkDone": "完了。有料話：{{number}}",
+    "framesHeading": "プロフィールフレーム",
+    "framesHint": "購入したフレームはずっと使え、コメントの名前の見た目も変わります。Premium なら全部使えます。",
+    "frameWear": "付ける",
+    "frameRemove": "外す"
   }
 }

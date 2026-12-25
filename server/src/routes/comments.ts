@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit'
 import { prisma } from '../db.js'
 import { requireAuth, optionalAuth } from '../middleware/auth.js'
 import { containsProfanity } from '../constants/profanity.js'
-import { isPremiumActive } from '../constants/premium.js'
+import { isPremiumActive, visibleFrame } from '../constants/premium.js'
 
 export const commentsRouter = Router()
 
@@ -45,6 +45,7 @@ function publicCommentAuthor(u: {
   isAdmin: boolean
   premiumUntil: Date | null
   avatarFrame: string | null
+  ownedFrames: string[]
   accentColor: string | null
 }) {
   const premium = isPremiumActive(u)
@@ -57,7 +58,7 @@ function publicCommentAuthor(u: {
     // при истечении выбор не стирается в БД (см. schema.prisma), но посторонним
     // больше не показывается (та же логика, что publicAuthor в originals.ts).
     isPremium: premium,
-    avatarFrame: premium ? u.avatarFrame : null,
+    avatarFrame: visibleFrame(u),
     accentColor: premium ? u.accentColor : null,
   }
 }
@@ -69,6 +70,7 @@ const USER_SELECT = {
   isAdmin: true,
   premiumUntil: true,
   avatarFrame: true,
+  ownedFrames: true,
   accentColor: true,
 } as const
 

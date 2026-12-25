@@ -5,6 +5,7 @@ import { Coins, Send, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import CardArt from '../../components/CardArt'
+import FrameShop from '../../components/FrameShop'
 import { useAuth } from '../../services/auth/AuthContext'
 import { buyCard, buyPremium, claimDaily, getWallet, getWalletCatalog, grantCoins, openPack, useWalletEnabled, WalletError } from '../../services/wallet/api'
 import type { WalletCatalog, WalletMe } from '../../services/wallet/api'
@@ -42,6 +43,19 @@ export default function Wallet() {
   /** Любая трата: спросить, выполнить, перечитать баланс. */
   async function pay(price: number, action: () => Promise<unknown>) {
     if (!window.confirm(t('wallet.confirm', { price: coins(price) }))) return
+    setBusy(true)
+    setMessage(null)
+    try {
+      await action()
+    } catch (err) {
+      setMessage(errorText(err))
+    }
+    await reload()
+    setBusy(false)
+  }
+
+  /** Действие без траты монет (или бесплатное): выполнить и перечитать. */
+  async function run(action: () => Promise<unknown>) {
     setBusy(true)
     setMessage(null)
     try {
@@ -185,6 +199,12 @@ export default function Wallet() {
                   </div>
                 ))}
               </div>
+            </section>
+
+            <section className={styles.section}>
+              <h2>{t('wallet.framesHeading')}</h2>
+              <p className={styles.note}>{t('wallet.framesHint')}</p>
+              <FrameShop me={me} name={user?.name ?? 'MangaGreen'} avatarUrl={user?.avatarUrl ?? null} price={catalog.framePrice} busy={busy} pay={pay} run={run} />
             </section>
 
             <section className={styles.section}>

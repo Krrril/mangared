@@ -11,7 +11,7 @@ export default function AuthorTile({ item }: { item: AuthorWithWorks }) {
   const { author, worksCount } = item
   return (
     <Link to={`/author/${author.username}`} className={styles.tile}>
-      <AvatarWithFrame avatarUrl={author.avatarUrl} name={author.displayName} size={64} frame={author.isPremium ? author.avatarFrame : null} />
+      <AvatarWithFrame avatarUrl={author.avatarUrl} name={author.displayName} size={64} frame={author.avatarFrame} />
       <span className={styles.nameRow}>
         <PremiumName name={author.displayName} author={author} className={styles.name} badgeSize={13} />
       </span>

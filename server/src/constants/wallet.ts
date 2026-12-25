@@ -34,6 +34,9 @@ export function authorSharePercent(): number {
   return Number.isFinite(raw) && raw >= 0 && raw <= 100 ? raw : 70
 }
 
+/** Рамка за монеты остаётся навсегда. С Premium все рамки доступны и так. */
+export const FRAME_PRICE = 120
+
 export type CardRarity = 'common' | 'rare' | 'legendary'
 
 export const CARD_PRICES: Record<CardRarity, number> = { common: 40, rare: 90, legendary: 200 }

@@ -166,7 +166,7 @@ export default function Search() {
               style={author.isPremium && author.accentColor ? { borderColor: author.accentColor } : undefined}
             >
               <AvatarWithFrame avatarUrl={author.avatarUrl} name={author.displayName} size={56} frame={author.avatarFrame} />
-              <span className={`${styles.personName} ${author.isPremium ? premiumNameClass(author.avatarFrame, author.accentColor) : ''}`} style={author.isPremium ? accentVars(author.accentColor) : undefined}>
+              <span className={`${styles.personName} ${premiumNameClass(author.avatarFrame, author.isPremium ? author.accentColor : null)}`} style={author.isPremium ? accentVars(author.accentColor) : undefined}>
                 <span className={styles.personNameText}>{author.displayName}</span>
                 {author.isPremium && <PremiumBadge size={11} />}
               </span>

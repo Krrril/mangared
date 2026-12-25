@@ -47,6 +47,8 @@ model User {
   // id рамки — из реестра на бэкенде (см. constants/premium.ts) и на
   // фронтенде (src/constants/premium.tsx, там же сама SVG-графика).
   avatarFrame  String?   @map("avatar_frame")
+  // Рамки, купленные за монеты: видны и без Premium.
+  ownedFrames  String[]  @default([]) @map("owned_frames")
   // Hex одного из 4 пресетов (см. PREMIUM_ACCENT_COLORS) — не id, чтобы
   // фронтенду не пришлось резолвить цвет отдельным справочником ради
   // одной строки в inline-style.

@@ -1279,7 +1279,8 @@
       "premium": "Premium",
       "chapter": "Bölüm",
       "card": "Kart",
-      "pack": "Kart paketi"
+      "pack": "Kart paketi",
+      "frame": "Çerçeve"
     },
     "errors": {
       "insufficient": "Yeterli jeton yok",
@@ -1292,7 +1293,9 @@
       "user_not_found": "Kullanıcı bulunamadı",
       "generic": "Bir sorun oluştu. Tekrar deneyin.",
       "claimed": "Bugünkü ödül zaten alındı",
-      "no_sparks": "Yeterli kıvılcım yok"
+      "no_sparks": "Yeterli kıvılcım yok",
+      "frame_owned": "Bu çerçeve sizde zaten var",
+      "frame_locked": "Önce bu çerçeveyi satın alın"
     },
     "sparks": "Kıvılcım",
     "sparksHint": "Kıvılcımlar her gün giriş yapınca ücretsiz verilir. Kart paketi açmak için kullanılır.",
@@ -1304,6 +1307,10 @@
     "bulkHeading": "Özel eser: tüm bölümlere tek fiyat",
     "bulkFree": "İlk ücretsiz bölüm",
     "bulkApply": "Uygula",
-    "bulkDone": "Tamam. Ücretli bölüm: {{number}}"
+    "bulkDone": "Tamam. Ücretli bölüm: {{number}}",
+    "framesHeading": "Profil çerçeveleri",
+    "framesHint": "Satın alınan çerçeve sonsuza kadar sizindir ve yorumlardaki adınızın görünümünü değiştirir. Premium hepsini içerir.",
+    "frameWear": "Tak",
+    "frameRemove": "Çıkar"
   }
 }

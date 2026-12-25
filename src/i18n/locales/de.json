@@ -1279,7 +1279,8 @@
       "premium": "Premium",
       "chapter": "Kapitel",
       "card": "Karte",
-      "pack": "Kartenpaket"
+      "pack": "Kartenpaket",
+      "frame": "Rahmen"
     },
     "errors": {
       "insufficient": "Nicht genug Münzen",
@@ -1292,7 +1293,9 @@
       "user_not_found": "Nutzer nicht gefunden",
       "generic": "Etwas ist schiefgelaufen. Versuche es erneut.",
       "claimed": "Die heutige Belohnung ist schon abgeholt",
-      "no_sparks": "Nicht genug Funken"
+      "no_sparks": "Nicht genug Funken",
+      "frame_owned": "Diesen Rahmen hast du schon",
+      "frame_locked": "Kaufe zuerst diesen Rahmen"
     },
     "sparks": "Funken",
     "sparksHint": "Funken gibt es gratis für jeden täglichen Besuch. Damit öffnest du Kartenpakete.",
@@ -1304,6 +1307,10 @@
     "bulkHeading": "Exklusives Werk: ein Preis für alle Kapitel",
     "bulkFree": "Erste Kapitel gratis",
     "bulkApply": "Übernehmen",
-    "bulkDone": "Fertig. Bezahlkapitel: {{number}}"
+    "bulkDone": "Fertig. Bezahlkapitel: {{number}}",
+    "framesHeading": "Profilrahmen",
+    "framesHint": "Ein gekaufter Rahmen gehört dir für immer und verändert deinen Namen in den Kommentaren. Premium enthält alle.",
+    "frameWear": "Anlegen",
+    "frameRemove": "Ablegen"
   }
 }

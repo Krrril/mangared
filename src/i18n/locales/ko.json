@@ -1279,7 +1279,8 @@
       "premium": "Premium",
       "chapter": "화",
       "card": "카드",
-      "pack": "카드 팩"
+      "pack": "카드 팩",
+      "frame": "테두리"
     },
     "errors": {
       "insufficient": "코인이 부족합니다",
@@ -1292,7 +1293,9 @@
       "user_not_found": "사용자를 찾을 수 없습니다",
       "generic": "문제가 생겼습니다. 다시 시도하세요.",
       "claimed": "오늘 보상은 이미 받았습니다",
-      "no_sparks": "스파크가 부족합니다"
+      "no_sparks": "스파크가 부족합니다",
+      "frame_owned": "이미 가진 테두리입니다",
+      "frame_locked": "먼저 이 테두리를 구매하세요"
     },
     "sparks": "스파크",
     "sparksHint": "스파크는 매일 방문하면 무료로 받습니다. 카드 팩을 여는 데 사용합니다.",
@@ -1304,6 +1307,10 @@
     "bulkHeading": "독점작으로 만들기: 모든 화에 한 번에 가격 설정",
     "bulkFree": "처음 무료 화 수",
     "bulkApply": "적용",
-    "bulkDone": "완료. 유료 화: {{number}}"
+    "bulkDone": "완료. 유료 화: {{number}}",
+    "framesHeading": "프로필 테두리",
+    "framesHint": "구매한 테두리는 영구 소장이며 댓글의 닉네임 모양도 바뀝니다. Premium은 모든 테두리를 포함합니다.",
+    "frameWear": "착용",
+    "frameRemove": "해제"
   }
 }

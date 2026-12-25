@@ -1279,7 +1279,8 @@
       "premium": "Premium",
       "chapter": "章节",
       "card": "卡牌",
-      "pack": "卡包"
+      "pack": "卡包",
+      "frame": "头像框"
     },
     "errors": {
       "insufficient": "金币不足",
@@ -1292,7 +1293,9 @@
       "user_not_found": "未找到用户",
       "generic": "出错了，请重试。",
       "claimed": "今日奖励已领取",
-      "no_sparks": "火花不足"
+      "no_sparks": "火花不足",
+      "frame_owned": "你已经拥有这个头像框",
+      "frame_locked": "请先购买这个头像框"
     },
     "sparks": "火花",
     "sparksHint": "每天访问即可免费获得火花，用来开卡包。",
@@ -1304,6 +1307,10 @@
     "bulkHeading": "设为独家：一次给所有章节定价",
     "bulkFree": "前几章免费",
     "bulkApply": "应用",
-    "bulkDone": "完成。付费章节：{{number}}"
+    "bulkDone": "完成。付费章节：{{number}}",
+    "framesHeading": "头像框",
+    "framesHint": "购买的头像框永久拥有，并会改变评论中昵称的样式。Premium 包含全部头像框。",
+    "frameWear": "佩戴",
+    "frameRemove": "取下"
   }
 }

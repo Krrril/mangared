@@ -15,6 +15,7 @@ export interface WalletCatalog {
   sparkPackOdds: Record<CardRarity, number>
   dailyRewards: number[]
   maxChapterPrice: number
+  framePrice: number
 }
 
 export interface WalletMe {
@@ -25,6 +26,9 @@ export interface WalletMe {
   daily: { available: boolean; streak: number }
   isPremium: boolean
   premiumUntil: string | null
+  avatarFrame: string | null
+  /** Рамки, купленные за монеты. */
+  ownedFrames: string[]
   transactions: { id: string; amount: number; kind: string; createdAt: string }[]
   cards: string[]
 }
@@ -69,6 +73,10 @@ export const buyPremium = (planId: string) => request<{ balance: number }>('/pre
 export const unlockChapter = (chapterId: string, price: number) => request<{ balance: number }>('/unlock', 'POST', { chapterId, price })
 export const buyCard = (cardId: string) => request<{ cardId: string; balance: number }>('/cards/buy', 'POST', { cardId })
 export const openPack = (currency: 'coins' | 'sparks' = 'coins') => request<{ cardId: string }>('/cards/pack', 'POST', { currency })
+export const buyFrame = (frame: string) => request<{ balance: number }>('/frames/buy', 'POST', { frame })
+export const equipFrame = (frame: string | null) => request<{ avatarFrame: string | null }>('/frames/equip', 'POST', { frame })
+export const getUserCards = (username: string) =>
+  request<{ total: number; cards: { id: string; rarity: CardRarity }[] }>(`/users/${encodeURIComponent(username)}/cards`)
 export const claimDaily = () => request<{ reward: number; streak: number }>('/daily', 'POST', {})
 export const setWorkPrice = (mangaId: string, price: number, freeFirst: number) =>
   request<{ paid: number }>(`/mangas/${mangaId}/price`, 'PUT', { price, freeFirst })
