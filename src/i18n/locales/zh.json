@@ -853,7 +853,11 @@
     "empty": "暂无通知",
     "markAllRead": "全部标记为已读",
     "newForumReply": "{{name}} 回复了你的主题“{{title}}”",
-    "yourTopic": "你的主题"
+    "yourTopic": "你的主题",
+    "cardApproved": "你的卡牌《{{title}}》已通过审核并开始出售",
+    "cardRejected": "你的卡牌《{{title}}》未通过审核",
+    "cardSold": "{{name}} 购买了你的卡牌《{{title}}》",
+    "cardRefunded": "卡牌《{{title}}》已下架，金币已退还给你"
   },
   "publishGuide": {
     "seo": {

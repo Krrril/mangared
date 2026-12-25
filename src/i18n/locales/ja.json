@@ -853,7 +853,11 @@
     "empty": "まだ通知はありません",
     "markAllRead": "すべて既読にする",
     "newForumReply": "{{name}}さんがあなたのトピック「{{title}}」に返信しました",
-    "yourTopic": "あなたのトピック"
+    "yourTopic": "あなたのトピック",
+    "cardApproved": "カード「{{title}}」が承認され、販売中です",
+    "cardRejected": "カード「{{title}}」は却下されました",
+    "cardSold": "{{name}} さんがカード「{{title}}」を購入しました",
+    "cardRefunded": "カード「{{title}}」は削除され、コインが返されました"
   },
   "publishGuide": {
     "seo": {

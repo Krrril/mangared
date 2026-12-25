@@ -118,6 +118,11 @@ enum NotificationType {
   comment
   // Ответ в теме форума: уведомление автору темы (см. POST /forum/topics/:id/posts).
   forum_reply
+  // Авторские карты: одобрена, отклонена, куплена; покупателю: снята, монеты возвращены.
+  card_approved
+  card_rejected
+  card_sold
+  card_refunded
 }
 
 // actorId/mangaId — намеренно НЕ foreign key (по той же причине, что и
@@ -136,6 +141,8 @@ model Notification {
   chapterId String?          @map("chapter_id")
   // Только для type='forum_reply': тема форума (без внешнего ключа, как mangaId выше).
   topicId   String?          @map("topic_id")
+  // Для уведомлений про авторские карты (без внешнего ключа, как mangaId).
+  cardId    String?          @map("card_id")
   read      Boolean          @default(false)
   createdAt DateTime         @default(now()) @map("created_at")
 

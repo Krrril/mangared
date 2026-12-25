@@ -238,7 +238,11 @@
     "empty": "No notifications yet",
     "markAllRead": "Mark all as read",
     "newForumReply": "{{name}} replied in your topic \"{{title}}\"",
-    "yourTopic": "your topic"
+    "yourTopic": "your topic",
+    "cardApproved": "Your card \"{{title}}\" was approved and is on sale",
+    "cardRejected": "Your card \"{{title}}\" was rejected",
+    "cardSold": "{{name}} bought your card \"{{title}}\"",
+    "cardRefunded": "The card \"{{title}}\" was removed, your coins are back"
   },
   "common": {
     "chapter": "Chapter {{number}}",

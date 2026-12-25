@@ -853,7 +853,11 @@
     "empty": "Noch keine Benachrichtigungen",
     "markAllRead": "Alle als gelesen markieren",
     "newForumReply": "{{name}} hat in deinem Thema „{{title}}“ geantwortet",
-    "yourTopic": "dein Thema"
+    "yourTopic": "dein Thema",
+    "cardApproved": "Deine Karte „{{title}}“ ist freigegeben und im Verkauf",
+    "cardRejected": "Deine Karte „{{title}}“ wurde abgelehnt",
+    "cardSold": "{{name}} hat deine Karte „{{title}}“ gekauft",
+    "cardRefunded": "Die Karte „{{title}}“ wurde entfernt, deine Münzen sind zurück"
   },
   "publishGuide": {
     "seo": {

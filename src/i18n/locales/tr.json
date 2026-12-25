@@ -853,7 +853,11 @@
     "empty": "Henüz bildirim yok",
     "markAllRead": "Tümünü okundu olarak işaretle",
     "newForumReply": "{{name}} «{{title}}» konunuza yanıt verdi",
-    "yourTopic": "konunuz"
+    "yourTopic": "konunuz",
+    "cardApproved": "“{{title}}” kartınız onaylandı ve satışta",
+    "cardRejected": "“{{title}}” kartınız reddedildi",
+    "cardSold": "{{name}}, “{{title}}” kartınızı satın aldı",
+    "cardRefunded": "“{{title}}” kartı kaldırıldı, jetonlarınız iade edildi"
   },
   "publishGuide": {
     "seo": {

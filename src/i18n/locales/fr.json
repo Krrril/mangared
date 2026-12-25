@@ -853,7 +853,11 @@
     "empty": "Aucune notification pour le moment",
     "markAllRead": "Tout marquer comme lu",
     "newForumReply": "{{name}} a répondu dans votre sujet « {{title}} »",
-    "yourTopic": "votre sujet"
+    "yourTopic": "votre sujet",
+    "cardApproved": "Votre carte « {{title}} » est acceptée et en vente",
+    "cardRejected": "Votre carte « {{title}} » est refusée",
+    "cardSold": "{{name}} a acheté votre carte « {{title}} »",
+    "cardRefunded": "La carte « {{title}} » a été retirée, vos pièces sont revenues"
   },
   "publishGuide": {
     "seo": {

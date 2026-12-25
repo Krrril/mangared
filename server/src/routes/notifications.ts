@@ -24,7 +24,9 @@ notificationsRouter.get('/', async (req, res) => {
 
   const topicIds = [...new Set(notifications.map((n) => n.topicId).filter((id): id is string => !!id))]
 
-  const [actors, mangas, topics] = await Promise.all([
+  const cardIds = [...new Set(notifications.map((n) => n.cardId).filter((id): id is string => !!id))]
+
+  const [actors, mangas, topics, cards] = await Promise.all([
     actorIds.length
       ? prisma.user.findMany({
           where: { id: { in: actorIds } },
@@ -33,6 +35,7 @@ notificationsRouter.get('/', async (req, res) => {
       : Promise.resolve([]),
     mangaIds.length ? prisma.userManga.findMany({ where: { id: { in: mangaIds } }, select: { id: true, title: true } }) : Promise.resolve([]),
     topicIds.length ? prisma.forumTopic.findMany({ where: { id: { in: topicIds }, deletedAt: null }, select: { id: true, title: true } }) : Promise.resolve([]),
+    cardIds.length ? prisma.artCard.findMany({ where: { id: { in: cardIds } }, select: { id: true, title: true, author: { select: { username: true } } } }) : Promise.resolve([]),
   ])
 
   const actorById = new Map(
@@ -44,6 +47,8 @@ notificationsRouter.get('/', async (req, res) => {
   const mangaById = new Map(mangas.map((m) => [m.id, { id: m.id, title: m.title }]))
   const topicById = new Map(topics.map((t) => [t.id, { id: t.id, title: t.title }]))
 
+  const cardById = new Map(cards.map((c) => [c.id, { id: c.id, title: c.title, username: c.author.username }]))
+
   res.json(
     notifications.map((n) => ({
       id: n.id,
@@ -53,6 +58,7 @@ notificationsRouter.get('/', async (req, res) => {
       actor: n.actorId ? actorById.get(n.actorId) ?? null : null,
       manga: n.mangaId ? mangaById.get(n.mangaId) ?? null : null,
       topic: n.topicId ? topicById.get(n.topicId) ?? null : null,
+      card: n.cardId ? cardById.get(n.cardId) ?? null : null,
       // Только для type='comment' под конкретной главой (см. schema.prisma) —
       // фронт ведёт по клику сразу в главу, а не на страницу тайтла.
       chapterId: n.chapterId,

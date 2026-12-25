@@ -1,7 +1,13 @@
 import { Prisma } from '@prisma/client'
+import type { NotificationType } from '@prisma/client'
 import { prisma } from '../db.js'
 import { ART_CARD_FEE, ART_CARD_MAX_PENDING, authorSharePercent } from '../constants/wallet.js'
 import { WalletError, credit, spend } from './wallet.js'
+
+/** Уведомление не должно ломать саму покупку или проверку, поэтому ошибки глотаем. */
+async function notify(userId: string, type: NotificationType, cardId: string, actorId?: string) {
+  await prisma.notification.create({ data: { userId, type, cardId, actorId } }).catch((err) => console.error('card notification failed', err))
+}
 
 export interface NewArtCard {
   title: string
@@ -58,7 +64,7 @@ export async function buyArtCard(userId: string, cardId: string, expectedPrice: 
   if (card.price !== expectedPrice) throw new WalletError(409, 'price_changed', 'Цена изменилась, обновите страницу')
 
   try {
-    return await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx) => {
       // Счётчик растёт одним UPDATE с условием на тираж: лишний экземпляр не появится даже при одновременных покупках.
       const taken = await tx.artCard.updateMany({
         where: { id: cardId, status: 'approved', price: expectedPrice, OR: [{ supply: null }, { sold: { lt: tx.artCard.fields.supply } }] },
@@ -71,6 +77,8 @@ export async function buyArtCard(userId: string, cardId: string, expectedPrice: 
       const balance = await spend(tx, userId, expectedPrice, 'artcard', cardId)
       return { serial: sold, balance }
     })
+    await notify(card.author.userId, 'card_sold', cardId, userId)
+    return result
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
       throw new WalletError(409, 'owned', 'Эта карточка у вас уже есть')
@@ -81,7 +89,7 @@ export async function buyArtCard(userId: string, cardId: string, expectedPrice: 
 
 /** Решение администратора. Отклонённой на проверке карте возвращаем сбор. Снять можно и уже одобренную. */
 export async function reviewArtCard(admin: { id: string; name: string }, cardId: string, approve: boolean, reason?: string) {
-  return prisma.$transaction(async (tx) => {
+  const done = await prisma.$transaction(async (tx) => {
     const before = await tx.artCard.findUnique({ where: { id: cardId }, include: { author: { select: { userId: true } } } })
     if (!before) throw new WalletError(404, 'card_gone', 'Карта не найдена')
     const from = approve ? ['pending'] : ['pending', 'approved', 'hidden']
@@ -94,18 +102,22 @@ export async function reviewArtCard(admin: { id: string; name: string }, cardId:
       await credit(tx, before.author.userId, before.feePaid, 'artcard_refund', { note: before.title })
     }
     // Сайт убрал уже проданную карту: покупателям возвращаем монеты, автору эти продажи не засчитываются.
-    let refunded = 0
+    let buyers: string[] = []
     if (!approve && before.status !== 'pending') {
       const owners = await tx.artCardOwner.findMany({ where: { cardId } })
       for (const o of owners) await credit(tx, o.userId, o.pricePaid, 'artcard_refund', { note: before.title })
       await tx.artCardOwner.updateMany({ where: { cardId }, data: { authorShare: 0 } })
-      refunded = owners.length
+      buyers = owners.map((o) => o.userId)
     }
     await tx.adminActionLog.create({
       data: { adminId: admin.id, adminName: admin.name, action: approve ? 'artcard.approve' : 'artcard.reject', targetType: 'artcard', targetId: cardId, details: before.title },
     })
-    return { status: approve ? 'approved' : 'rejected', refunded }
+    return { authorUserId: before.author.userId, buyers }
   })
+  // Свои официальные карты администратору напоминать незачем.
+  if (done.authorUserId !== admin.id) await notify(done.authorUserId, approve ? 'card_approved' : 'card_rejected', cardId)
+  for (const buyer of done.buyers) await notify(buyer, 'card_refunded', cardId)
+  return { status: approve ? 'approved' : 'rejected', refunded: done.buyers.length }
 }
 
 type CardRow = Prisma.ArtCardGetPayload<{ include: { author: { select: { username: true; displayName: true } } } }>

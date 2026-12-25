@@ -238,7 +238,11 @@
     "empty": "Пока нет уведомлений",
     "markAllRead": "Отметить всё прочитанным",
     "newForumReply": "{{name}} ответил(а) в вашей теме «{{title}}»",
-    "yourTopic": "ваша тема"
+    "yourTopic": "ваша тема",
+    "cardApproved": "Карта «{{title}}» одобрена и уже продаётся",
+    "cardRejected": "Карта «{{title}}» отклонена",
+    "cardSold": "{{name}} покупает вашу карту «{{title}}»",
+    "cardRefunded": "Карта «{{title}}» снята с сайта, монеты вернулись вам"
   },
   "common": {
     "chapter": "Глава {{number}}",

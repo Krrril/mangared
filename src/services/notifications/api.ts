@@ -1,6 +1,6 @@
 import { authorizedFetch } from '../auth/api'
 
-export type NotificationType = 'follow' | 'like' | 'comment' | 'forum_reply'
+export type NotificationType = 'follow' | 'like' | 'comment' | 'forum_reply' | 'card_approved' | 'card_rejected' | 'card_sold' | 'card_refunded'
 
 export interface NotificationActor {
   name: string
@@ -22,6 +22,8 @@ export interface NotificationEntry {
   manga: NotificationManga | null
   /** Только для type='forum_reply': тема форума (null, если её уже удалили). */
   topic: { id: string; title: string } | null
+  /** Только для уведомлений про авторские карты. */
+  card?: { id: string; title: string; username: string } | null
   /** Только для type='comment' под конкретной главой — null, если комментарий был под тайтлом целиком. */
   chapterId: string | null
 }

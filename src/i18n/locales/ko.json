@@ -853,7 +853,11 @@
     "empty": "아직 알림이 없습니다",
     "markAllRead": "모두 읽음으로 표시",
     "newForumReply": "{{name}}님이 내 주제 \"{{title}}\"에 답글을 남겼습니다",
-    "yourTopic": "내 주제"
+    "yourTopic": "내 주제",
+    "cardApproved": "카드 \"{{title}}\"이(가) 승인되어 판매 중입니다",
+    "cardRejected": "카드 \"{{title}}\"이(가) 반려되었습니다",
+    "cardSold": "{{name}}님이 카드 \"{{title}}\"을(를) 구매했습니다",
+    "cardRefunded": "카드 \"{{title}}\"이(가) 내려갔고 코인이 환불되었습니다"
   },
   "publishGuide": {
     "seo": {
