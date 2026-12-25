@@ -57,6 +57,12 @@ model User {
 
   premiumGrantsReceived PremiumGrant[]
 
+  // Монеты (см. routes/wallet.ts). Баланс меняется только через services/wallet.ts.
+  coinBalance      Int               @default(0) @map("coin_balance")
+  coinTransactions CoinTransaction[]
+  chapterUnlocks   ChapterUnlock[]
+  cards            UserCard[]
+
   // --- Ник и имя (work/nickname) ---
   // Сам юзернейм живёт на AuthorProfile.username (URL /author/:username).
   // null — юзернейм ещё ни разу не менялся (выдан при регистрации,
@@ -349,6 +355,8 @@ model Chapter {
   // страница тайтла) берётся из UserManga.coverUrl и этим полем не
   // затрагивается — см. задачу.
   feedThumbnailUrl String? @map("feed_thumbnail_url")
+  // Цена главы в монетах, 0 = бесплатная.
+  priceCoins Int @default(0) @map("price_coins")
 
   manga UserManga @relation(fields: [mangaId], references: [id], onDelete: Cascade)
   // Дополнительные языковые версии ЭТОЙ ЖЕ главы (одна запись главы, один
@@ -754,4 +762,53 @@ model Reaction {
   @@unique([userId, mangaId, chapterId])
   @@index([mangaId, chapterId])
   @@map("reactions")
+}
+
+// Журнал всех движений монет.
+model CoinTransaction {
+  id           String   @id @default(uuid())
+  userId       String   @map("user_id")
+  amount       Int
+  balanceAfter Int      @map("balance_after")
+  kind         String
+  refId        String?  @map("ref_id")
+  note         String?
+  // Номер платежа у платёжного сервиса: не даёт зачислить одну оплату дважды.
+  externalId   String?  @unique @map("external_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("coin_transactions")
+}
+
+// Купленная глава. Связи с главой и автором намеренно нет: учёт продаж должен пережить удаление главы.
+model ChapterUnlock {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  chapterId   String   @map("chapter_id")
+  authorId    String   @map("author_id")
+  priceCoins  Int      @map("price_coins")
+  authorShare Int      @map("author_share")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, chapterId])
+  @@index([authorId])
+  @@map("chapter_unlocks")
+}
+
+model UserCard {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  cardId    String   @map("card_id")
+  source    String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, cardId])
+  @@map("user_cards")
 }

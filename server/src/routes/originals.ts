@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { z } from 'zod'
 import type { AgeRating } from '@prisma/client'
 import { prisma } from '../db.js'
+import { canReadChapter } from '../services/wallet.js'
 import { requireAuth, optionalAuth } from '../middleware/auth.js'
 import { verifyToken } from '../utils/jwt.js'
 import { AGE_RATINGS } from '../constants/ageRating.js'
@@ -272,7 +273,7 @@ originalsRouter.get('/mangas/:id', optionalAuth, async (req, res) => {
     where: { id: req.params.id },
     include: {
       author: { include: { user: { select: PREMIUM_USER_SELECT } } },
-      chapters: { orderBy: { number: 'asc' }, select: { id: true, number: true, title: true, publishedAt: true, translations: { select: { language: true } } } },
+      chapters: { orderBy: { number: 'asc' }, select: { id: true, number: true, title: true, publishedAt: true, priceCoins: true, translations: { select: { language: true } } } },
     },
   })
 
@@ -282,6 +283,12 @@ originalsRouter.get('/mangas/:id', optionalAuth, async (req, res) => {
   }
 
   const stats = (await titleStatsById([manga.id])).get(manga.id)!
+  const paidIds = manga.chapters.filter((c) => c.priceCoins > 0).map((c) => c.id)
+  const unlockedIds = new Set(
+    req.userId && paidIds.length
+      ? (await prisma.chapterUnlock.findMany({ where: { userId: req.userId, chapterId: { in: paidIds } }, select: { chapterId: true } })).map((u) => u.chapterId)
+      : [],
+  )
 
   res.json({
     id: manga.id,
@@ -306,6 +313,7 @@ originalsRouter.get('/mangas/:id', optionalAuth, async (req, res) => {
     ),
     chapters: manga.chapters.map(({ translations, ...c }) => ({
       ...c,
+      unlocked: unlockedIds.has(c.id),
       languages: orderLanguages(manga.primaryLanguage, translations.map((t) => t.language)),
     })),
     ...stats,
@@ -332,12 +340,18 @@ originalsRouter.get('/mangas/:id/chapters/:chapterId', optionalAuth, async (req,
   const wanted = typeof req.query.read === 'string' ? req.query.read : chapter.manga.primaryLanguage
   const translation = wanted !== chapter.manga.primaryLanguage ? chapter.translations.find((t) => t.language === wanted) : undefined
 
+  // Платная глава без покупки: всё, кроме страниц.
+  const locked = !(await canReadChapter(req.userId, chapter))
+  if (chapter.priceCoins > 0) res.set('Cache-Control', 'private, no-store')
+
   res.json({
     id: chapter.id,
     mangaId: chapter.mangaId,
     number: chapter.number,
     title: chapter.title,
-    pages: translation ? translation.pages : chapter.pages,
+    pages: locked ? [] : translation ? translation.pages : chapter.pages,
+    priceCoins: chapter.priceCoins,
+    locked,
     language: translation ? translation.language : chapter.manga.primaryLanguage,
     languages: orderLanguages(chapter.manga.primaryLanguage, chapter.translations.map((t) => t.language)),
     contentType: chapter.manga.contentType,
@@ -915,7 +929,7 @@ originalsRouter.get('/authors/:username', async (req, res) => {
         where: { mangaId: { in: mangaIds } },
         orderBy: { publishedAt: 'desc' },
         take: 20,
-        select: { id: true, number: true, pages: true, feedThumbnailUrl: true, publishedAt: true, mangaId: true },
+        select: { id: true, number: true, pages: true, feedThumbnailUrl: true, publishedAt: true, mangaId: true, priceCoins: true },
       })
     : []
   const mangaTitleById = new Map(author.mangas.map((m) => [m.id, m.title]))
@@ -960,7 +974,7 @@ originalsRouter.get('/authors/:username', async (req, res) => {
       number: c.number,
       // null == автор не задавал свою миниатюру для ленты — используем
       // первую страницу главы (см. feedThumbnailUrl в schema.prisma).
-      thumbnailUrl: c.feedThumbnailUrl ?? c.pages[0] ?? null,
+      thumbnailUrl: c.feedThumbnailUrl ?? (c.priceCoins > 0 ? null : (c.pages[0] ?? null)),
       publishedAt: c.publishedAt.toISOString(),
     })),
     mangas: author.mangas.map((m) => ({
