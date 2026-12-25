@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-5);
+  gap: var(--space-3);
   /* Содержимое выровнено по центру страницы (контейнер 1320px), фон шапки — на всю ширину. */
   padding: var(--space-3) max(var(--space-6), calc((100% - 1320px) / 2));
   position: sticky;
@@ -47,10 +47,11 @@
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-2);
   border-radius: var(--radius-full);
   color: var(--text-primary);
   font-size: 15px;
+  white-space: nowrap;
   font-weight: 600;
 }
 
@@ -64,7 +65,8 @@
   }
 }
 
-@media (max-width: 900px) {
+/* Ниже этой ширины разделы уезжают в бургер (MobileMenu), иначе поиску не остаётся места. */
+@media (max-width: 1150px) {
   .nav {
     display: none;
   }
@@ -149,7 +151,7 @@
 }
 
 /* На средних ширинах поиску и так тесно: подсказку про горячую клавишу прячем. */
-@media (max-width: 1099px) {
+@media (max-width: 1499px) {
   .shortcut {
     display: none;
   }
@@ -169,7 +171,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   flex-shrink: 0;
 }
 
@@ -268,20 +270,12 @@
   cursor: pointer;
 }
 
+/* Имя не показываем: шапка не шире 1320px, и оно съедало место у поиска. Имя есть в подсказке аватара. */
 .profileEmail {
-  max-width: 140px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: none;
 }
 
 @media (max-width: 767px) {
-  /* Имя занимает слишком много места на узком экране — профиль виден
-     через MobileTabBar внизу, здесь достаточно аватара */
-  .profileEmail {
-    display: none;
-  }
-
   .profile {
     padding: 5px;
   }

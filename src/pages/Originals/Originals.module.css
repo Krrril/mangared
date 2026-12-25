@@ -387,8 +387,10 @@
 }
 
 @media (max-width: 767px) {
+  /* nowrap обязателен: колонка с переносом считает ширину по самой длинной строке, и текст вылезает за экран. */
   .detailHeader {
     flex-direction: column;
+    flex-wrap: nowrap;
   }
 
   .detailCoverWrap {

@@ -36,7 +36,7 @@ export default function PublishMenu() {
 
   if (!user) {
     return (
-      <button type="button" className={styles.button} onClick={goToPublish}>
+      <button type="button" className={styles.button} aria-label={t('publish.topbarCta') ?? ''} onClick={goToPublish}>
         <SquarePen size={16} />
         <span className={styles.label}>{t('publish.topbarCta')}</span>
       </button>
@@ -45,7 +45,7 @@ export default function PublishMenu() {
 
   return (
     <div className={styles.wrap} ref={wrapRef}>
-      <button type="button" className={styles.button} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((v) => !v)}>
+      <button type="button" className={styles.button} aria-label={t('publish.topbarCta') ?? ''} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((v) => !v)}>
         <SquarePen size={16} />
         <span className={styles.label}>{t('publish.topbarCta')}</span>
         <ChevronDown size={14} className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`} />

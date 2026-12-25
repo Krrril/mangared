@@ -228,7 +228,7 @@ export default function Topbar() {
 
         {user ? (
           <div className={styles.profileWrap}>
-            <button type="button" className={styles.profile} onClick={() => setMenuOpen((v) => !v)}>
+            <button type="button" className={styles.profile} title={user.name} aria-label={user.name} onClick={() => setMenuOpen((v) => !v)}>
               <span className={styles.avatar}>
                 {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" /> : user.name.charAt(0).toUpperCase()}
               </span>
