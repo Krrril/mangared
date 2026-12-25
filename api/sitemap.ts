@@ -39,8 +39,6 @@ interface OriginalManga {
 }
 
 export default async function handler(): Promise<Response> {
-  const today = new Date().toISOString().slice(0, 10)
-
   const staticPaths = ['/', '/search', '/catalog', '/catalog/manga', '/catalog/manhwa', '/catalog/manhua', '/catalog/comic', '/originals', '/authors', '/forum', '/premium', '/categories', '/publish-guide', '/become-author', '/terms', '/privacy', '/publishing-rules']
 
   let mangas: OriginalManga[] = []
@@ -64,7 +62,7 @@ export default async function handler(): Promise<Response> {
   const authorUsernames = [...new Set(mangas.map((m) => m.author?.username).filter(Boolean))]
 
   const entries = [
-    ...staticPaths.map((p) => urlEntry(p, today)),
+    ...staticPaths.map((p) => urlEntry(p)),
     ...mangas.map((m) => urlEntry(`/originals/${m.id}`)),
     ...authorUsernames.map((u) => urlEntry(`/author/${u}`)),
     ...(posts.length ? [plainEntry('/blog', posts[0].updated), ...posts.map((p) => plainEntry(`/blog/${p.slug}`, p.updated))] : []),

@@ -42,7 +42,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/catalog/:type",
+      "source": "/catalog/:type(manga|manhwa|manhua|comic)",
       "destination": "/index.html"
     },
     {

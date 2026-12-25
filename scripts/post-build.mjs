@@ -19,7 +19,8 @@ const appPaths = new Set([...appSrc.matchAll(/path="([^"]+)"/g)].map((m) => m[1]
 
 const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'))
 const spaPaths = new Set(
-  (vercel.rewrites ?? []).filter((r) => r.destination === '/index.html').map((r) => r.source),
+  // Список допустимых значений в скобках — ограничение Vercel, в App.tsx его нет.
+  (vercel.rewrites ?? []).filter((r) => r.destination === '/index.html').map((r) => r.source.replace(/\([^)]*\)/g, '')),
 )
 
 const missingInVercel = [...appPaths].filter((p) => !spaPaths.has(p))

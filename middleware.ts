@@ -43,16 +43,40 @@ function langFromRequest(url: URL): Lang {
   return (LANGS as readonly string[]).includes(q ?? '') ? (q as Lang) : DEFAULT_LANG
 }
 
-async function fetchWithTimeout(url: string, ms: number): Promise<Response | null> {
+/** Ответ внешнего API: данные, «такого нет» или «сервер не ответил» (это разные вещи). */
+type Fetched = { json: any } | 'missing' | 'down'
+
+async function fetchData(url: string, ms: number): Promise<Fetched> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), ms)
   try {
     const res = await fetch(url, { signal: controller.signal })
-    return res.ok ? res : null
+    if (res.status === 404 || res.status === 400) return 'missing'
+    if (!res.ok) return 'down'
+    return { json: await res.json() }
   } catch {
-    return null
+    return 'down'
   } finally {
     clearTimeout(timer)
+  }
+}
+
+/** Ссылка на страницу на выбранном языке: у английского (основного) без ?lang=. */
+function pageUrl(path: string, lang: string): string {
+  return lang === DEFAULT_LANG ? `${SITE_ORIGIN}${path}` : `${SITE_ORIGIN}${path}?lang=${lang}`
+}
+
+/** Хлебные крошки для поисковика: главная, раздел, сама страница. */
+function breadcrumbs(lang: Lang, items: [name: string, path: string][]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [['MangaGreen', '/'] as [string, string], ...items].map(([name, path], index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: pageUrl(path, lang),
+    })),
   }
 }
 
@@ -104,10 +128,10 @@ const PAGE_BODIES: Record<string, [h1: string, intro: string]> = {
 }
 
 /** Ссылки на работы и авторов для страниц-списков. API молчит — страница остаётся без них. */
-async function listLinks(kind: '/originals' | '/authors'): Promise<PageBody['links']> {
-  const res = await fetchWithTimeout(`${API_ORIGIN}/api/originals/mangas?sort=new&limit=100`, 2500)
-  const json: any = res ? await res.json().catch(() => null) : null
-  if (!Array.isArray(json)) return []
+async function listLinks(kind: '/originals' | '/authors'): Promise<PageBody['links'] | null> {
+  const res = await fetchData(`${API_ORIGIN}/api/originals/mangas?sort=new`, 2500)
+  if (typeof res === 'string' || !Array.isArray(res.json)) return null
+  const json: any[] = res.json
   if (kind === '/originals') return json.map((m) => ({ path: `/originals/${m.id}`, label: m.title }))
   const authors = new Map<string, string>()
   for (const m of json) if (m.author?.username) authors.set(m.author.username, m.author.displayName || m.author.username)
@@ -134,6 +158,12 @@ interface PageMeta {
   body?: PageBody
   /** Если задан — вместо страницы отдаём 301 на этот путь (например, смена ника автора). */
   redirectTo?: string
+  /** 'missing' — такой страницы нет (отдаём 404), 'down' — сервер не ответил (почти не кэшируем). */
+  state?: 'missing' | 'down'
+  /** Картинка для превью ссылки в мессенджерах и соцсетях. */
+  image?: string
+  /** Разметка schema.org. */
+  jsonLd?: unknown[]
 }
 
 /** Жанр из MangaDex-тега — переведённое имя на нужном языке, иначе английское, иначе любое. */
@@ -147,7 +177,11 @@ async function resolvePageMeta(pathname: string, lang: Lang): Promise<PageMeta> 
   const keys = PAGE_BODIES[pathname || '/']
   if (!keys) return meta
   const links = pathname === '/originals' || pathname === '/authors' ? await listLinks(pathname) : undefined
-  return { ...meta, body: { h1: text(lang, keys[0]), paragraphs: [text(lang, keys[1])], links } }
+  return {
+    ...meta,
+    state: links === null ? 'down' : meta.state,
+    body: { h1: text(lang, keys[0]), paragraphs: [text(lang, keys[1])], links: links ?? undefined },
+  }
 }
 
 async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> {
@@ -161,8 +195,29 @@ async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> 
 
   let match: RegExpMatchArray | null
 
+  const homeMeta: PageMeta = { title: t?.seo?.home?.title ?? tEn.seo.home.title, description: t?.seo?.home?.description ?? tEn.seo.home.description }
+  const missing: PageMeta = {
+    title: `${text(lang, 'comingSoon.notFound')} | MangaGreen`,
+    description: homeMeta.description,
+    body: { h1: text(lang, 'comingSoon.notFound'), paragraphs: [] },
+    state: 'missing',
+  }
+  const down: PageMeta = { ...homeMeta, state: 'down' }
+
   if (pathname === '/' || pathname === '') {
-    return { title: t?.seo?.home?.title ?? tEn.seo.home.title, description: t?.seo?.home?.description ?? tEn.seo.home.description }
+    return {
+      ...homeMeta,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'MangaGreen',
+          url: pageUrl('/', lang),
+          potentialAction: { '@type': 'SearchAction', target: `${SITE_ORIGIN}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
+        },
+        { '@context': 'https://schema.org', '@type': 'Organization', name: 'MangaGreen', url: SITE_ORIGIN, logo: `${SITE_ORIGIN}/favicon.svg` },
+      ],
+    }
   }
 
   if (pathname === '/search') {
@@ -179,7 +234,12 @@ async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> 
   if ((match = pathname.match(/^\/catalog\/(manga|manhwa|manhua|comic)$/))) {
     const k = match[1]
     const pick = (field: string): string => t?.seo?.catalogType?.[k]?.[field] ?? tEn.seo.catalogType[k][field]
-    return { title: pick('title'), description: pick('description'), body: { h1: pick('h1'), paragraphs: [pick('intro')] } }
+    return {
+      title: pick('title'),
+      description: pick('description'),
+      body: { h1: pick('h1'), paragraphs: [pick('intro')] },
+      jsonLd: [breadcrumbs(lang, [[text(lang, 'catalog.title'), '/catalog'], [pick('h1'), `/catalog/${k}`]])],
+    }
   }
 
   if (SIMPLE_PAGES[pathname]) {
@@ -206,42 +266,54 @@ async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> 
 
   if ((match = pathname.match(/^\/title\/([^/]+)$/))) {
     const id = match[1]
-    const res = await fetchWithTimeout(
-      `https://api.mangadex.org/manga/${id}?includes[]=cover_art`,
-      2500,
-    )
-    if (res) {
-      const json: any = await res.json().catch(() => null)
-      const titleMap = json?.data?.attributes?.title ?? {}
-      const name = titleMap[lang] ?? titleMap[DEFAULT_LANG] ?? Object.values(titleMap)[0] ?? ''
-      const tags = (json?.data?.attributes?.tags ?? []).filter((tag: any) => tag?.attributes?.group === 'genre')
-      const genre = tags[0] ? localizedTagName(tags[0], lang) : ''
-      if (name) {
-        return { title: interpolate(titleTitleTemplate, { name }), description: interpolate(titleDescTemplate, { name, genre }) }
-      }
+    const res = await fetchData(`https://api.mangadex.org/manga/${id}?includes[]=cover_art`, 2500)
+    if (res === 'missing') return missing
+    if (res === 'down') return down
+    const titleMap = res.json?.data?.attributes?.title ?? {}
+    const name = titleMap[lang] ?? titleMap[DEFAULT_LANG] ?? Object.values(titleMap)[0] ?? ''
+    if (!name) return down
+    const tags = (res.json?.data?.attributes?.tags ?? []).filter((tag: any) => tag?.attributes?.group === 'genre')
+    const genre = tags[0] ? localizedTagName(tags[0], lang) : ''
+    const cover = res.json?.data?.relationships?.find((r: any) => r.type === 'cover_art')?.attributes?.fileName
+    return {
+      title: interpolate(titleTitleTemplate, { name }),
+      description: interpolate(titleDescTemplate, { name, genre }),
+      image: cover ? `${SITE_ORIGIN}/covers/${id}/${cover}.512.jpg` : undefined,
     }
-    return { title: t?.seo?.home?.title ?? tEn.seo.home.title, description: t?.seo?.home?.description ?? tEn.seo.home.description }
   }
 
   if ((match = pathname.match(/^\/originals\/([^/]+)$/))) {
     const id = match[1]
-    const res = await fetchWithTimeout(`${API_ORIGIN}/api/originals/mangas/${id}`, 3000)
-    if (res) {
-      const json: any = await res.json().catch(() => null)
-      if (json?.title) {
-        const author = json.author?.username
-        return {
-          title: interpolate(titleTitleTemplate, { name: json.title }),
-          description: interpolate(titleDescTemplate, { name: json.title, genre: json.genres?.[0] ?? '' }),
-          body: {
-            h1: json.title,
-            paragraphs: [json.description ?? ''],
-            links: author ? [{ path: `/author/${author}`, label: json.author.displayName || author }] : [],
-          },
-        }
-      }
+    const res = await fetchData(`${API_ORIGIN}/api/originals/mangas/${id}`, 3000)
+    if (res === 'missing') return missing
+    if (res === 'down' || !res.json?.title) return down
+    const json = res.json
+    const author = json.author?.username
+    const authorName = json.author?.displayName || author
+    return {
+      title: interpolate(titleTitleTemplate, { name: json.title }),
+      description: interpolate(titleDescTemplate, { name: json.title, genre: json.genres?.[0] ?? '' }),
+      image: json.coverUrl ?? undefined,
+      body: {
+        h1: json.title,
+        paragraphs: [json.description ?? ''],
+        links: author ? [{ path: `/author/${author}`, label: authorName }] : [],
+      },
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ComicSeries',
+          name: json.title,
+          url: pageUrl(pathname, lang),
+          description: json.description || undefined,
+          image: json.coverUrl ?? undefined,
+          genre: json.genres?.length ? json.genres : undefined,
+          inLanguage: json.primaryLanguage,
+          author: author ? { '@type': 'Person', name: authorName, url: pageUrl(`/author/${author}`, lang) } : undefined,
+        },
+        breadcrumbs(lang, [[text(lang, 'originals.catalogTitle'), '/originals'], [json.title, pathname]]),
+      ],
     }
-    return { title: t?.seo?.home?.title ?? tEn.seo.home.title, description: t?.seo?.home?.description ?? tEn.seo.home.description }
   }
 
   if ((match = pathname.match(/^\/author\/([^/]+)$/))) {
@@ -266,21 +338,29 @@ async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> 
         return { title: '', description: '', redirectTo: `/author/${target}` }
       }
     }
-    if (res && res.ok) {
-      const json: any = await res.json().catch(() => null)
-      if (json?.displayName) {
-        return {
-          title: interpolate(authorTitleTemplate, { name: json.displayName, username: json.username ?? username }),
-          description: interpolate(authorDescTemplate, { name: json.displayName }),
-          body: {
-            h1: json.displayName,
-            paragraphs: [json.bio ?? ''],
-            links: (json.mangas ?? []).map((m: any) => ({ path: `/originals/${m.id}`, label: m.title })),
-          },
-        }
-      }
+    if (res?.status === 404) return missing
+    const json: any = res && res.ok ? await res.json().catch(() => null) : null
+    if (!json?.displayName) return down
+    const description = interpolate(authorDescTemplate, { name: json.displayName })
+    return {
+      title: interpolate(authorTitleTemplate, { name: json.displayName, username: json.username ?? username }),
+      description,
+      image: json.avatarUrl ?? undefined,
+      body: {
+        h1: json.displayName,
+        paragraphs: [json.bio ?? ''],
+        links: (json.mangas ?? []).map((m: any) => ({ path: `/originals/${m.id}`, label: m.title })),
+      },
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          url: pageUrl(pathname, lang),
+          mainEntity: { '@type': 'Person', name: json.displayName, description: json.bio || undefined, image: json.avatarUrl ?? undefined, url: pageUrl(pathname, lang) },
+        },
+        breadcrumbs(lang, [[text(lang, 'authors.title'), '/authors'], [json.displayName, pathname]]),
+      ],
     }
-    return { title: t?.seo?.home?.title ?? tEn.seo.home.title, description: t?.seo?.home?.description ?? tEn.seo.home.description }
   }
 
   // Остальные маршруты (reader, admin, creator studio и т.д.) — SEO не
@@ -291,13 +371,30 @@ async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> 
 
 function buildHeadExtra(pathname: string, lang: Lang, meta: PageMeta): string {
   const canonicalPath = pathname === '' ? '/' : pathname
-  const urlFor = (l: string) => (l === DEFAULT_LANG ? `${SITE_ORIGIN}${canonicalPath}` : `${SITE_ORIGIN}${canonicalPath}?lang=${l}`)
+  const tags = [`<title>${escapeHtml(meta.title)}</title>`, `<meta name="description" content="${escapeHtml(meta.description)}" />`]
+  // Страницы нет: просим не индексировать и не объявляем ей адрес и языковые версии.
+  if (meta.state === 'missing') return [...tags, '<meta name="robots" content="noindex" />'].join('\n    ')
 
-  const hreflangLinks = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${urlFor(l)}" />`).join('\n    ')
-  const xDefault = `<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${canonicalPath}" />`
-  const canonical = `<link rel="canonical" href="${urlFor(lang)}" />`
+  const url = pageUrl(canonicalPath, lang)
+  tags.push(`<link rel="canonical" href="${url}" />`)
+  for (const l of LANGS) tags.push(`<link rel="alternate" hreflang="${l}" href="${pageUrl(canonicalPath, l)}" />`)
+  tags.push(`<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${canonicalPath}" />`)
 
-  return `<title>${escapeHtml(meta.title)}</title>\n    <meta name="description" content="${escapeHtml(meta.description)}" />\n    ${canonical}\n    ${hreflangLinks}\n    ${xDefault}`
+  // Превью ссылки в Telegram, VK и соцсетях. Обложка вертикальная — маленькая карточка, общая картинка — большая.
+  const og: [string, string][] = [
+    ['og:site_name', 'MangaGreen'],
+    ['og:type', 'website'],
+    ['og:title', meta.title],
+    ['og:description', meta.description],
+    ['og:url', url],
+    ['og:image', meta.image ?? `${SITE_ORIGIN}/og-default.png`],
+  ]
+  for (const [property, content] of og) tags.push(`<meta property="${property}" content="${escapeHtml(content)}" />`)
+  tags.push(`<meta name="twitter:card" content="${meta.image ? 'summary' : 'summary_large_image'}" />`)
+
+  // «<» внутри JSON экранируем: иначе текст пользователя мог бы закрыть тег <script>.
+  for (const block of meta.jsonLd ?? []) tags.push(`<script type="application/ld+json">${JSON.stringify(block).replace(/</g, '\\u003c')}</script>`)
+  return tags.join('\n    ')
 }
 
 // "matcher" — best-effort подсказка платформе, каких путей это вообще
@@ -386,6 +483,8 @@ export default async function middleware(request: Request): Promise<Response | u
   html = html.replace(/<title>[\s\S]*?<\/title>/, '')
   html = html.replace(/<meta\s+name="description"[\s\S]*?\/>/, '')
   html = html.replace(/<meta\s+name="keywords"[\s\S]*?\/>/, '')
+  // Общие теги превью из index.html заменяем тегами этой страницы.
+  html = html.replace(/\s*<meta\s+(?:property="og:|name="twitter:)[^>]*>/g, '')
   html = html.replace('</head>', () => `    ${headExtra}\n  </head>`)
   // Содержимое в самом HTML: React при запуске заменяет содержимое #root своим.
   if (meta.body) {
@@ -394,7 +493,7 @@ export default async function middleware(request: Request): Promise<Response | u
   }
 
   return new Response(html, {
-    status: 200,
+    status: meta.state === 'missing' ? 404 : 200,
     headers: {
       'content-type': 'text/html; charset=utf-8',
       // Без Cache-Control этот Response не кэшировался на CDN Vercel вообще —
@@ -406,7 +505,9 @@ export default async function middleware(request: Request): Promise<Response | u
       // пути+языка), stale-while-revalidate — отдаём кэш мгновенно, обновляя
       // в фоне, max-age=300 — короткое кэширование и в браузере тоже
       // (title/description не обязаны быть свежими посекундно).
-      'cache-control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+      // Отсутствующую страницу и молчащий сервер кэшируем совсем ненадолго: иначе общий
+      // заголовок вместо названия работы остался бы на час.
+      'cache-control': meta.state ? `public, max-age=0, s-maxage=${meta.state === 'down' ? 30 : 60}` : 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
     },
   })
 }

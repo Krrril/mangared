@@ -26,7 +26,8 @@ function upsertMeta(name: string, content: string) {
 }
 
 function clearManagedLinks() {
-  document.querySelectorAll(`link[${MANAGED_ATTR}]`).forEach((el) => el.remove())
+  // Вместе со своими убираем и те, что вставил middleware.ts в первый HTML.
+  document.querySelectorAll(`link[${MANAGED_ATTR}], link[rel="canonical"], link[rel="alternate"][hreflang]`).forEach((el) => el.remove())
 }
 
 function addLink(rel: string, href: string, hreflang?: string) {
