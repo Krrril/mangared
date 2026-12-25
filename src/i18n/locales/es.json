@@ -422,7 +422,21 @@
       "moveDown": "Bajar",
       "remove": "Eliminar página",
       "replace": "Reemplazar página",
-      "dragHandle": "Arrastrar para reordenar"
+      "dragHandle": "Arrastrar para reordenar",
+      "formats": "Puedes subir un ZIP o CBZ de Clip Studio, Krita, ibisPaint o Procreate. Las tiras largas de webtoon se dividen en páginas automáticamente.",
+      "preparing": "Preparando las páginas…",
+      "progress": "Subidas {{done}} de {{total}}",
+      "failed": "No se pudieron subir: {{total}}. Reinténtalo o elimina esas páginas.",
+      "sliced": "Tiras largas divididas en páginas: {{total}}. Revisa dónde quedaron los cortes.",
+      "compressed": "Imágenes pesadas comprimidas al límite de 10 MB: {{total}}.",
+      "skip": {
+        "unsupported": "formato no admitido, guárdalo como JPG, PNG o WebP",
+        "broken": "no se pudo leer el archivo",
+        "tooBig": "el archivo es demasiado grande",
+        "limit": "un capítulo admite hasta 300 páginas",
+        "archive": "no se pudo abrir el archivo comprimido (usa un ZIP o CBZ normal sin contraseña)",
+        "more": "y {{total}} archivos más"
+      }
     },
     "new": {
       "title": "Nueva obra",

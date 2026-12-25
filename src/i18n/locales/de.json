@@ -422,7 +422,21 @@
       "moveDown": "Nach unten",
       "remove": "Seite entfernen",
       "replace": "Seite ersetzen",
-      "dragHandle": "Zum Sortieren ziehen"
+      "dragHandle": "Zum Sortieren ziehen",
+      "formats": "Du kannst eine ZIP- oder CBZ-Datei aus Clip Studio, Krita, ibisPaint oder Procreate hochladen. Lange Webtoon-Streifen werden automatisch in Seiten geteilt.",
+      "preparing": "Seiten werden vorbereitet…",
+      "progress": "{{done}} von {{total}} hochgeladen",
+      "failed": "Nicht hochgeladen: {{total}}. Versuche es erneut oder entferne diese Seiten.",
+      "sliced": "In Seiten geteilte lange Streifen: {{total}}. Prüfe, wo die Schnitte liegen.",
+      "compressed": "Große Bilder auf das Limit von 10 MB komprimiert: {{total}}.",
+      "skip": {
+        "unsupported": "Format nicht unterstützt, speichere als JPG, PNG oder WebP",
+        "broken": "die Datei konnte nicht gelesen werden",
+        "tooBig": "die Datei ist zu groß",
+        "limit": "ein Kapitel kann höchstens 300 Seiten haben",
+        "archive": "das Archiv ließ sich nicht öffnen (normales ZIP oder CBZ ohne Passwort verwenden)",
+        "more": "und {{total}} weitere Dateien"
+      }
     },
     "new": {
       "title": "Neues Werk",

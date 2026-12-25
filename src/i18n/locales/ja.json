@@ -422,7 +422,21 @@
       "moveDown": "下に移動",
       "remove": "ページを削除",
       "replace": "ページを差し替え",
-      "dragHandle": "ドラッグして並べ替え"
+      "dragHandle": "ドラッグして並べ替え",
+      "formats": "Clip Studio、Krita、ibisPaint、Procreate から書き出した ZIP や CBZ をアップロードできます。縦に長いウェブトゥーン原稿は自動でページに分割されます。",
+      "preparing": "ページを準備しています…",
+      "progress": "{{total}}件中{{done}}件アップロード済み",
+      "failed": "アップロード失敗：{{total}}件。再試行するか、該当ページを削除してください。",
+      "sliced": "ページに分割した長い原稿：{{total}}件。切れ目の位置を確認してください。",
+      "compressed": "10 MB 以内に圧縮した大きな画像：{{total}}件。",
+      "skip": {
+        "unsupported": "対応していない形式です。JPG、PNG、WebP で保存してください",
+        "broken": "ファイルを読み込めませんでした",
+        "tooBig": "ファイルが大きすぎます",
+        "limit": "1話は300ページまでです",
+        "archive": "アーカイブを開けませんでした（パスワードなしの通常の ZIP または CBZ を使ってください）",
+        "more": "ほか{{total}}件"
+      }
     },
     "new": {
       "title": "新しい作品",

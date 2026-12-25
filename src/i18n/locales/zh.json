@@ -422,7 +422,21 @@
       "moveDown": "下移",
       "remove": "删除页面",
       "replace": "替换页面",
-      "dragHandle": "拖动以重新排序"
+      "dragHandle": "拖动以重新排序",
+      "formats": "可以上传从 Clip Studio、Krita、ibisPaint 或 Procreate 导出的 ZIP 或 CBZ。条漫长图会自动切成多页。",
+      "preparing": "正在处理页面…",
+      "progress": "已上传 {{done}} / {{total}}",
+      "failed": "上传失败：{{total}}。请重试或删除这些页面。",
+      "sliced": "已切分的长图：{{total}}。请检查切分位置。",
+      "compressed": "已压缩到 10 MB 以内的大图：{{total}}。",
+      "skip": {
+        "unsupported": "格式不支持，请另存为 JPG、PNG 或 WebP",
+        "broken": "无法读取文件",
+        "tooBig": "文件过大",
+        "limit": "每话最多 300 页",
+        "archive": "无法打开压缩包（请使用不带密码的普通 ZIP 或 CBZ）",
+        "more": "另有 {{total}} 个文件"
+      }
     },
     "new": {
       "title": "新作品",

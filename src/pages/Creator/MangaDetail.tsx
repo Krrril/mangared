@@ -91,6 +91,10 @@ function MangaDetailContent() {
   const [newLang, setNewLang] = useState<string | null>(null)
   const [newLangPages, setNewLangPages] = useState<string[]>([])
   const [savingNewLang, setSavingNewLang] = useState(false)
+  // Страницы ещё грузятся: сохранять нельзя, иначе глава уйдёт без них (см. PagesDropzone, onBusyChange).
+  const [busyDrafts, setBusyDrafts] = useState<Record<string, boolean>>({})
+  const [newLangBusy, setNewLangBusy] = useState(false)
+  const [editingBusy, setEditingBusy] = useState(false)
   const [newLangError, setNewLangError] = useState<string | null>(null)
   const [editingChapterPages, setEditingChapterPages] = useState<string[]>([])
   // Кастомная миниатюра для ленты "Последние главы" на профиле автора (см.
@@ -496,11 +500,14 @@ function MangaDetailContent() {
           </div>
 
           <label className={styles.label}>{t('creator.detail.pagesLabel')}</label>
-          <PagesDropzone onChange={(pages) => updateDraftPages(draft.id, pages)} />
+          <PagesDropzone
+            onChange={(pages) => updateDraftPages(draft.id, pages)}
+            onBusyChange={(busy) => setBusyDrafts((prev) => ({ ...prev, [draft.id]: busy }))}
+          />
 
           {draft.error && <p className={styles.error}>{draft.error}</p>}
 
-          <button type="button" className={styles.primaryButton} onClick={() => handleSaveDraft(draft.id)} disabled={draft.saving}>
+          <button type="button" className={styles.primaryButton} onClick={() => handleSaveDraft(draft.id)} disabled={draft.saving || busyDrafts[draft.id]}>
             {draft.saving ? t('common.loading') : t('creator.detail.saveChapter')}
           </button>
         </div>
@@ -561,9 +568,9 @@ function MangaDetailContent() {
                     ariaLabel={t('creator.detail.newLanguageLabel') ?? ''}
                   />
                   <label className={styles.label}>{t('creator.detail.pagesLabel')}</label>
-                  <PagesDropzone key={`new-${c.id}`} onChange={setNewLangPages} />
+                  <PagesDropzone key={`new-${c.id}`} onChange={setNewLangPages} onBusyChange={setNewLangBusy} />
                   {newLangError && <p className={styles.error}>{newLangError}</p>}
-                  <button type="button" className={styles.primaryButton} disabled={savingNewLang} onClick={() => handleSaveNewLanguage(c.id)}>
+                  <button type="button" className={styles.primaryButton} disabled={savingNewLang || newLangBusy} onClick={() => handleSaveNewLanguage(c.id)}>
                     {savingNewLang ? t('common.loading') : t('creator.detail.saveLanguageVersion')}
                   </button>
                 </div>
@@ -584,13 +591,18 @@ function MangaDetailContent() {
                   )}
 
                   <label className={styles.label}>{t('creator.detail.managePagesHint')}</label>
-                  <PagesDropzone key={`${c.id}-${editingLang}`} initialPages={pagesForLanguage(c, editingLang)} onChange={setEditingChapterPages} />
+                  <PagesDropzone
+                    key={`${c.id}-${editingLang}`}
+                    initialPages={pagesForLanguage(c, editingLang)}
+                    onChange={setEditingChapterPages}
+                    onBusyChange={setEditingBusy}
+                  />
                   {chapterPagesError && <p className={styles.error}>{chapterPagesError}</p>}
                   <div className={styles.headerRow}>
                     <button
                       type="button"
                       className={styles.primaryButtonSmall}
-                      disabled={savingChapterPages}
+                      disabled={savingChapterPages || editingBusy}
                       onClick={handleSaveChapterPages}
                     >
                       <Check size={14} /> {savingChapterPages ? t('common.loading') : t('common.save')}

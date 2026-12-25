@@ -479,7 +479,21 @@
       "moveDown": "Move down",
       "remove": "Remove page",
       "replace": "Replace page",
-      "dragHandle": "Drag to reorder"
+      "dragHandle": "Drag to reorder",
+      "formats": "You can upload a ZIP or CBZ from Clip Studio, Krita, ibisPaint or Procreate. Long webtoon strips are split into pages automatically.",
+      "preparing": "Preparing pages…",
+      "progress": "Uploaded {{done}} of {{total}}",
+      "failed": "Failed to upload: {{total}}. Retry or remove these pages.",
+      "sliced": "Long strips split into pages: {{total}}. Check where the cuts fell.",
+      "compressed": "Heavy images compressed to fit the 10 MB limit: {{total}}.",
+      "skip": {
+        "unsupported": "unsupported format, save it as JPG, PNG or WebP",
+        "broken": "the file could not be read",
+        "tooBig": "the file is too large",
+        "limit": "a chapter can hold up to 300 pages",
+        "archive": "the archive could not be opened (use a regular ZIP or CBZ without a password)",
+        "more": "and {{total}} more files"
+      }
     },
     "new": {
       "title": "New work",

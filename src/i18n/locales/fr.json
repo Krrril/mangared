@@ -422,7 +422,21 @@
       "moveDown": "Descendre",
       "remove": "Supprimer la page",
       "replace": "Remplacer la page",
-      "dragHandle": "Glisser pour réorganiser"
+      "dragHandle": "Glisser pour réorganiser",
+      "formats": "Vous pouvez envoyer un ZIP ou un CBZ depuis Clip Studio, Krita, ibisPaint ou Procreate. Les longues bandes webtoon sont découpées en pages automatiquement.",
+      "preparing": "Préparation des pages…",
+      "progress": "{{done}} envoyées sur {{total}}",
+      "failed": "Échec de l’envoi : {{total}}. Réessayez ou supprimez ces pages.",
+      "sliced": "Longues bandes découpées en pages : {{total}}. Vérifiez l’emplacement des coupes.",
+      "compressed": "Images lourdes compressées sous la limite de 10 Mo : {{total}}.",
+      "skip": {
+        "unsupported": "format non pris en charge, enregistrez en JPG, PNG ou WebP",
+        "broken": "impossible de lire le fichier",
+        "tooBig": "le fichier est trop volumineux",
+        "limit": "un chapitre contient 300 pages au maximum",
+        "archive": "impossible d’ouvrir l’archive (utilisez un ZIP ou CBZ classique sans mot de passe)",
+        "more": "et {{total}} autres fichiers"
+      }
     },
     "new": {
       "title": "Nouvelle œuvre",

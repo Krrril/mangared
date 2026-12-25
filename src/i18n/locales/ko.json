@@ -422,7 +422,21 @@
       "moveDown": "아래로 이동",
       "remove": "페이지 삭제",
       "replace": "페이지 교체",
-      "dragHandle": "끌어서 순서 변경"
+      "dragHandle": "끌어서 순서 변경",
+      "formats": "Clip Studio, Krita, ibisPaint, Procreate에서 내보낸 ZIP 또는 CBZ를 올릴 수 있습니다. 긴 웹툰 원고는 자동으로 페이지로 나뉩니다.",
+      "preparing": "페이지를 준비하는 중…",
+      "progress": "{{total}}개 중 {{done}}개 업로드됨",
+      "failed": "업로드 실패: {{total}}. 다시 시도하거나 해당 페이지를 삭제하세요.",
+      "sliced": "페이지로 나눈 긴 원고: {{total}}. 잘린 위치를 확인하세요.",
+      "compressed": "10MB 제한에 맞게 압축한 큰 이미지: {{total}}.",
+      "skip": {
+        "unsupported": "지원하지 않는 형식입니다. JPG, PNG, WebP로 저장하세요",
+        "broken": "파일을 읽을 수 없습니다",
+        "tooBig": "파일이 너무 큽니다",
+        "limit": "한 회차에는 최대 300페이지까지 올릴 수 있습니다",
+        "archive": "압축 파일을 열 수 없습니다 (암호 없는 일반 ZIP 또는 CBZ를 사용하세요)",
+        "more": "그 외 파일 {{total}}개"
+      }
     },
     "new": {
       "title": "새 작품",

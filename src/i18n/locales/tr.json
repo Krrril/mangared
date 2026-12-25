@@ -422,7 +422,21 @@
       "moveDown": "Aşağı taşı",
       "remove": "Sayfayı kaldır",
       "replace": "Sayfayı değiştir",
-      "dragHandle": "Sıralamak için sürükle"
+      "dragHandle": "Sıralamak için sürükle",
+      "formats": "Clip Studio, Krita, ibisPaint veya Procreate’ten ZIP ya da CBZ yükleyebilirsin. Uzun webtoon şeritleri otomatik olarak sayfalara bölünür.",
+      "preparing": "Sayfalar hazırlanıyor…",
+      "progress": "{{total}} sayfanın {{done}} tanesi yüklendi",
+      "failed": "Yüklenemeyen: {{total}}. Bu sayfaları yeniden dene veya kaldır.",
+      "sliced": "Sayfalara bölünen uzun şerit: {{total}}. Kesim yerlerini kontrol et.",
+      "compressed": "10 MB sınırına sıkıştırılan büyük görsel: {{total}}.",
+      "skip": {
+        "unsupported": "desteklenmeyen biçim, JPG, PNG veya WebP olarak kaydet",
+        "broken": "dosya okunamadı",
+        "tooBig": "dosya çok büyük",
+        "limit": "bir bölüm en fazla 300 sayfa olabilir",
+        "archive": "arşiv açılamadı (parolasız normal bir ZIP veya CBZ kullan)",
+        "more": "ve {{total}} dosya daha"
+      }
     },
     "new": {
       "title": "Yeni eser",
