@@ -37,6 +37,7 @@ const ProfileSettings = lazyPage(() => import('../pages/Settings/ProfileSettings
 import CookieConsent from '../components/CookieConsent'
 import AnalyticsTracker from '../components/AnalyticsTracker'
 import ErrorBoundary from '../components/ErrorBoundary'
+import RouteTitle from '../components/RouteTitle'
 
 export default function App() {
   return (
@@ -90,6 +91,7 @@ export default function App() {
         <Route path="*" element={<ComingSoon labelKey="comingSoon.notFound" />} />
       </Routes>
       </Suspense>
+      <RouteTitle />
       <AnalyticsTracker />
       <CookieConsent />
       </BrowserRouter>

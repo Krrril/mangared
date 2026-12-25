@@ -58,6 +58,11 @@ export default function Reader() {
   // навсегда, и пользователь видел вечную надпись "Загрузка страниц..."
   // без единого намёка, что что-то пошло не так и стоит попробовать ещё раз.
   const [pagesFailed, setPagesFailed] = useState(false)
+
+  // Во вкладке и в истории браузера — что именно читают.
+  useEffect(() => {
+    if (title && chapter) document.title = `${title.name}, ${t('common.chapter', { number: chapter.number })} | MangaGreen`
+  }, [title, chapter, t])
   // Сколько раз уже запрашивали новую at-home сессию (см. handlePageExhausted
   // ниже) для текущей главы — ограничиваем, чтобы битый узел не заставил нас
   // бесконечно долбить API, если не повезёт с новым узлом тоже пару раз подряд.
