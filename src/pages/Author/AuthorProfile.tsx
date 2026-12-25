@@ -25,6 +25,7 @@ import { customizePremium } from '../../services/premium/api'
 import type { PublicAuthorProfile, SocialLink } from '../../services/originals/types'
 import type { PremiumSelectionValue } from '../../components/PremiumPicker'
 import styles from './AuthorProfile.module.css'
+import { showLikes, showViews } from '../../utils/publicStats'
 
 interface LinkRow extends SocialLink {
   id: string
@@ -325,14 +326,18 @@ export default function AuthorProfile() {
               <AuthorBadges profile={profile} />
 
               <div className={styles.statsRow}>
-                <span className={styles.statItem}>
-                  <strong>{profile.totalReads}</strong>
-                  <span>{t('author.reads')}</span>
-                </span>
-                <span className={styles.statItem}>
-                  <strong>{profile.totalLikes}</strong>
-                  <span>{t('author.likes')}</span>
-                </span>
+                {(profile.isOwnProfile || showViews(profile.totalReads)) && (
+                  <span className={styles.statItem}>
+                    <strong>{profile.totalReads}</strong>
+                    <span>{t('author.reads')}</span>
+                  </span>
+                )}
+                {(profile.isOwnProfile || showLikes(profile.totalLikes)) && (
+                  <span className={styles.statItem}>
+                    <strong>{profile.totalLikes}</strong>
+                    <span>{t('author.likes')}</span>
+                  </span>
+                )}
                 <button type="button" className={styles.statItem} onClick={() => setFollowListMode('followers')}>
                   <strong>{profile.followersCount}</strong>
                   <span>{t('author.followers')}</span>

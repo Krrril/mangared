@@ -9,6 +9,7 @@ import LanguageBadge from './LanguageBadge'
 import { readingPath } from '../services/readingLanguage'
 import { getWorkingLanguages } from '../api/mangadex/workingLanguages'
 import styles from './CatalogCard.module.css'
+import { showLikes } from '../utils/publicStats'
 
 export type CatalogItem = { kind: 'original'; manga: PublicManga } | { kind: 'mangadex'; title: Title }
 
@@ -33,7 +34,7 @@ export default function CatalogCard({ item }: { item: CatalogItem }) {
             name={manga.title}
             imageUrl={manga.coverUrl ?? undefined}
           />
-          {manga.favoritesCount > 0 && (
+          {showLikes(manga.favoritesCount) && (
             <span className={styles.badge}>
               <Heart size={12} fill="currentColor" />
               {formatCount(manga.favoritesCount)}

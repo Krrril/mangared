@@ -841,7 +841,8 @@
   "stats": {
     "views": "조회수",
     "favorites": "즐겨찾기 수",
-    "chapters": "챕터"
+    "chapters": "챕터",
+    "fresh": "신작"
   },
   "notifications": {
     "heading": "알림",

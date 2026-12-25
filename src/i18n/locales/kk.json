@@ -841,7 +841,8 @@
   "stats": {
     "views": "Қаралымдар",
     "favorites": "Таңдаулыларда",
-    "chapters": "Тараулар"
+    "chapters": "Тараулар",
+    "fresh": "Жаңа"
   },
   "notifications": {
     "heading": "Хабарландырулар",

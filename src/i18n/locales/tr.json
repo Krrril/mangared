@@ -841,7 +841,8 @@
   "stats": {
     "views": "Görüntülenme",
     "favorites": "Favorilerde",
-    "chapters": "Bölümler"
+    "chapters": "Bölümler",
+    "fresh": "Yeni"
   },
   "notifications": {
     "heading": "Bildirimler",

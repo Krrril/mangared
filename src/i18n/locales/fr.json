@@ -841,7 +841,8 @@
   "stats": {
     "views": "Vues",
     "favorites": "Dans les favoris",
-    "chapters": "Chapitres"
+    "chapters": "Chapitres",
+    "fresh": "Nouveau"
   },
   "notifications": {
     "heading": "Notifications",

@@ -18,6 +18,7 @@ import { formatCount } from '../../utils/formatCount'
 import { pickReadingLanguage, READ_PARAM, storeReadingLanguage } from '../../services/readingLanguage'
 import { getWorkingLanguages, type WorkingLanguage } from '../../api/mangadex/workingLanguages'
 import styles from './TitlePage.module.css'
+import { showLikes, showViews } from '../../utils/publicStats'
 
 export default function TitlePage() {
   const { titleId } = useParams<{ titleId: string }>()
@@ -164,7 +165,7 @@ export default function TitlePage() {
                 {g}
               </span>
             ))}
-            {stats.views > 0 && (
+            {showViews(stats.views) && (
               <span className={styles.rating} title={t('stats.views') ?? ''}>
                 <Eye size={14} />
                 {formatCount(stats.views)}
@@ -205,7 +206,7 @@ export default function TitlePage() {
               >
                 <Heart size={20} fill={favorite ? 'currentColor' : 'none'} />
               </button>
-              {stats.favorites > 0 && (
+              {showLikes(stats.favorites) && (
                 <span className={styles.favoriteCount} title={t('stats.favorites') ?? ''}>
                   {formatCount(stats.favorites)}
                 </span>

@@ -898,7 +898,8 @@
   "stats": {
     "views": "Просмотры",
     "favorites": "В избранном",
-    "chapters": "Главы"
+    "chapters": "Главы",
+    "fresh": "Новинка"
   },
   "ageRating": {
     "six_plus": "6+",
