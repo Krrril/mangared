@@ -1321,7 +1321,8 @@
     "framesHeading": "Profile frames",
     "framesHint": "A bought frame is yours forever and changes how your name looks in comments. Premium includes all of them.",
     "frameWear": "Wear",
-    "frameRemove": "Take off"
+    "frameRemove": "Take off",
+    "framesLink": "Buy a frame with coins"
   },
   "artcards": {
     "status": {

@@ -1,3 +1,4 @@
+import { useWalletEnabled } from '../services/wallet/api'
 import { Crown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -39,12 +40,14 @@ function frameLabel(t: (k: string) => string, id: PremiumFrameId) {
  */
 export default function PremiumPicker({ avatarUrl, name, current, isPremium, saving, onCustomize }: Props) {
   const { t } = useTranslation()
+  const walletEnabled = useWalletEnabled()
 
   return (
     <div className={styles.wrap}>
       {!isPremium && (
         <p className={styles.upsell}>
           <Crown size={14} /> {t('premium.tryOnHint')} <Link to="/premium">{t('premium.learnMore')}</Link>
+          {walletEnabled && <Link to="/wallet">{t('wallet.framesLink')}</Link>}
         </p>
       )}
 

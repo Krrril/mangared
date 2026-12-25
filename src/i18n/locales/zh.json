@@ -1321,7 +1321,8 @@
     "framesHeading": "头像框",
     "framesHint": "购买的头像框永久拥有，并会改变评论中昵称的样式。Premium 包含全部头像框。",
     "frameWear": "佩戴",
-    "frameRemove": "取下"
+    "frameRemove": "取下",
+    "framesLink": "用金币购买头像框"
   },
   "artcards": {
     "status": {

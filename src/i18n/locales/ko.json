@@ -1321,7 +1321,8 @@
     "framesHeading": "프로필 테두리",
     "framesHint": "구매한 테두리는 영구 소장이며 댓글의 닉네임 모양도 바뀝니다. Premium은 모든 테두리를 포함합니다.",
     "frameWear": "착용",
-    "frameRemove": "해제"
+    "frameRemove": "해제",
+    "framesLink": "코인으로 테두리 구매"
   },
   "artcards": {
     "status": {

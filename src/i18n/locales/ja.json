@@ -1321,7 +1321,8 @@
     "framesHeading": "プロフィールフレーム",
     "framesHint": "購入したフレームはずっと使え、コメントの名前の見た目も変わります。Premium なら全部使えます。",
     "frameWear": "付ける",
-    "frameRemove": "外す"
+    "frameRemove": "外す",
+    "framesLink": "コインでフレームを買う"
   },
   "artcards": {
     "status": {
