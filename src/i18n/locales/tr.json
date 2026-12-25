@@ -857,7 +857,8 @@
     "cardApproved": "“{{title}}” kartınız onaylandı ve satışta",
     "cardRejected": "“{{title}}” kartınız reddedildi",
     "cardSold": "{{name}}, “{{title}}” kartınızı satın aldı",
-    "cardRefunded": "“{{title}}” kartı kaldırıldı, jetonlarınız iade edildi"
+    "cardRefunded": "“{{title}}” kartı kaldırıldı, jetonlarınız iade edildi",
+    "cardPending": "{{name}}, “{{title}}” kartını incelemeye gönderdi"
   },
   "publishGuide": {
     "seo": {

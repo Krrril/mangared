@@ -10,6 +10,7 @@ ALTER TYPE "NotificationType" ADD VALUE 'card_approved';
 ALTER TYPE "NotificationType" ADD VALUE 'card_rejected';
 ALTER TYPE "NotificationType" ADD VALUE 'card_sold';
 ALTER TYPE "NotificationType" ADD VALUE 'card_refunded';
+ALTER TYPE "NotificationType" ADD VALUE 'card_pending';
 
 -- AlterTable
 ALTER TABLE "notifications" ADD COLUMN     "card_id" TEXT;

@@ -123,6 +123,8 @@ enum NotificationType {
   card_rejected
   card_sold
   card_refunded
+  // Администратору: автор прислал карту на проверку.
+  card_pending
 }
 
 // actorId/mangaId — намеренно НЕ foreign key (по той же причине, что и

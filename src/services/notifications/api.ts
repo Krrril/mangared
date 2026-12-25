@@ -1,6 +1,6 @@
 import { authorizedFetch } from '../auth/api'
 
-export type NotificationType = 'follow' | 'like' | 'comment' | 'forum_reply' | 'card_approved' | 'card_rejected' | 'card_sold' | 'card_refunded'
+export type NotificationType = 'follow' | 'like' | 'comment' | 'forum_reply' | 'card_approved' | 'card_rejected' | 'card_sold' | 'card_refunded' | 'card_pending'
 
 export interface NotificationActor {
   name: string

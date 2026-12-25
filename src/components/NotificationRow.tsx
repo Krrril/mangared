@@ -17,6 +17,7 @@ const CARD_TEXT = {
   card_rejected: 'notifications.cardRejected',
   card_sold: 'notifications.cardSold',
   card_refunded: 'notifications.cardRefunded',
+  card_pending: 'notifications.cardPending',
 } as const
 
 interface Props {
@@ -52,7 +53,7 @@ export default function NotificationRow({ entry, onRead }: Props) {
         : t('notifications.newLike', { name: actorName, title: entry.manga?.title ?? t('notifications.yourWork') })
 
   const href = cardKey
-    ? entry.type === 'card_refunded'
+    ? entry.type === 'card_refunded' || entry.type === 'card_pending'
       ? '/wallet'
       : entry.card
         ? `/author/${entry.card.username}`

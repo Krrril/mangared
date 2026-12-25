@@ -857,7 +857,8 @@
     "cardApproved": "カード「{{title}}」が承認され、販売中です",
     "cardRejected": "カード「{{title}}」は却下されました",
     "cardSold": "{{name}} さんがカード「{{title}}」を購入しました",
-    "cardRefunded": "カード「{{title}}」は削除され、コインが返されました"
+    "cardRefunded": "カード「{{title}}」は削除され、コインが返されました",
+    "cardPending": "{{name}} さんがカード「{{title}}」の審査を依頼しました"
   },
   "publishGuide": {
     "seo": {

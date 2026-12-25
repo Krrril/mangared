@@ -242,7 +242,8 @@
     "cardApproved": "Карта «{{title}}» одобрена и уже продаётся",
     "cardRejected": "Карта «{{title}}» отклонена",
     "cardSold": "{{name}} покупает вашу карту «{{title}}»",
-    "cardRefunded": "Карта «{{title}}» снята с сайта, монеты вернулись вам"
+    "cardRefunded": "Карта «{{title}}» снята с сайта, монеты вернулись вам",
+    "cardPending": "{{name}} отправляет карту «{{title}}» на проверку"
   },
   "common": {
     "chapter": "Глава {{number}}",

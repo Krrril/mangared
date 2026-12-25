@@ -59,10 +59,19 @@ export default async function handler(): Promise<Response> {
     // нет файла или сеть — просто без блога
   }
 
+  // Страница карт появляется вместе с кошельком: пока он выключен, в карту сайта её не кладём.
+  let cardsPaths: string[] = []
+  try {
+    const res = await fetch(`${API_ORIGIN}/api/wallet/config`, { signal: AbortSignal.timeout(4000) })
+    if (res.ok && ((await res.json()) as { enabled?: boolean }).enabled) cardsPaths = ['/cards']
+  } catch {
+    // сервер не ответил: без страницы карт
+  }
+
   const authorUsernames = [...new Set(mangas.map((m) => m.author?.username).filter(Boolean))]
 
   const entries = [
-    ...staticPaths.map((p) => urlEntry(p)),
+    ...[...staticPaths, ...cardsPaths].map((p) => urlEntry(p)),
     ...mangas.map((m) => urlEntry(`/originals/${m.id}`)),
     ...authorUsernames.map((u) => urlEntry(`/author/${u}`)),
     ...(posts.length ? [plainEntry('/blog', posts[0].updated), ...posts.map((p) => plainEntry(`/blog/${p.slug}`, p.updated))] : []),

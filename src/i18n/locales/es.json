@@ -857,7 +857,8 @@
     "cardApproved": "Tu carta «{{title}}» fue aprobada y ya está a la venta",
     "cardRejected": "Tu carta «{{title}}» fue rechazada",
     "cardSold": "{{name}} compró tu carta «{{title}}»",
-    "cardRefunded": "La carta «{{title}}» se retiró y recuperaste tus monedas"
+    "cardRefunded": "La carta «{{title}}» se retiró y recuperaste tus monedas",
+    "cardPending": "{{name}} envió la carta «{{title}}» a revisión"
   },
   "publishGuide": {
     "seo": {

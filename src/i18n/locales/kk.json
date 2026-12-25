@@ -857,7 +857,8 @@
     "cardApproved": "«{{title}}» картаңыз мақұлданып, сатылымға шықты",
     "cardRejected": "«{{title}}» картаңыз қабылданбады",
     "cardSold": "{{name}} «{{title}}» картаңызды сатып алды",
-    "cardRefunded": "«{{title}}» картасы алынды, тиындарыңыз қайтарылды"
+    "cardRefunded": "«{{title}}» картасы алынды, тиындарыңыз қайтарылды",
+    "cardPending": "{{name}} «{{title}}» картасын тексеруге жіберді"
   },
   "publishGuide": {
     "seo": {

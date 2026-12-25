@@ -33,7 +33,7 @@ export async function createArtCard(userId: string, input: NewArtCard) {
   if (taken) throw new WalletError(409, 'card_image_taken', 'Эта картинка уже используется в чужой карте')
   if (!official && author._count.mangas === 0) throw new WalletError(403, 'card_author_only', 'Сначала опубликуйте свою работу')
 
-  return prisma.$transaction(async (tx) => {
+  const card = await prisma.$transaction(async (tx) => {
     const fee = official ? 0 : ART_CARD_FEE
     // Списание идёт первым: оно блокирует строку пользователя, и проверка очереди ниже не обгоняется вторым запросом.
     if (fee) await spend(tx, userId, fee, 'artcard_fee')
@@ -55,6 +55,12 @@ export async function createArtCard(userId: string, input: NewArtCard) {
       },
     })
   })
+  // Без этого о карте в очереди можно узнать только случайно, а автор уже заплатил и ждёт.
+  if (!official) {
+    const admins = await prisma.user.findMany({ where: { isAdmin: true }, select: { id: true } })
+    for (const a of admins) await notify(a.id, 'card_pending', card.id, userId)
+  }
+  return card
 }
 
 export async function buyArtCard(userId: string, cardId: string, expectedPrice: number) {

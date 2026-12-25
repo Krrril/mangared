@@ -857,7 +857,8 @@
     "cardApproved": "你的卡牌《{{title}}》已通过审核并开始出售",
     "cardRejected": "你的卡牌《{{title}}》未通过审核",
     "cardSold": "{{name}} 购买了你的卡牌《{{title}}》",
-    "cardRefunded": "卡牌《{{title}}》已下架，金币已退还给你"
+    "cardRefunded": "卡牌《{{title}}》已下架，金币已退还给你",
+    "cardPending": "{{name}} 提交了卡牌《{{title}}》等待审核"
   },
   "publishGuide": {
     "seo": {

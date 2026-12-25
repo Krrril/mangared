@@ -857,7 +857,8 @@
     "cardApproved": "카드 \"{{title}}\"이(가) 승인되어 판매 중입니다",
     "cardRejected": "카드 \"{{title}}\"이(가) 반려되었습니다",
     "cardSold": "{{name}}님이 카드 \"{{title}}\"을(를) 구매했습니다",
-    "cardRefunded": "카드 \"{{title}}\"이(가) 내려갔고 코인이 환불되었습니다"
+    "cardRefunded": "카드 \"{{title}}\"이(가) 내려갔고 코인이 환불되었습니다",
+    "cardPending": "{{name}}님이 카드 \"{{title}}\"의 검토를 요청했습니다"
   },
   "publishGuide": {
     "seo": {

@@ -242,7 +242,8 @@
     "cardApproved": "Your card \"{{title}}\" was approved and is on sale",
     "cardRejected": "Your card \"{{title}}\" was rejected",
     "cardSold": "{{name}} bought your card \"{{title}}\"",
-    "cardRefunded": "The card \"{{title}}\" was removed, your coins are back"
+    "cardRefunded": "The card \"{{title}}\" was removed, your coins are back",
+    "cardPending": "{{name}} sent the card \"{{title}}\" for review"
   },
   "common": {
     "chapter": "Chapter {{number}}",
