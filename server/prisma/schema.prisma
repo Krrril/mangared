@@ -49,6 +49,7 @@ model User {
   avatarFrame  String?   @map("avatar_frame")
   // Рамки, купленные за монеты: видны и без Premium.
   ownedFrames  String[]  @default([]) @map("owned_frames")
+  artCards     ArtCardOwner[]
   // Hex одного из 4 пресетов (см. PREMIUM_ACCENT_COLORS) — не id, чтобы
   // фронтенду не пришлось резолвить цвет отдельным справочником ради
   // одной строки в inline-style.
@@ -260,6 +261,7 @@ model AuthorProfile {
   user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   mangas    UserManga[]
   followers AuthorFollow[]
+  artCards  ArtCard[]
 
   @@map("author_profiles")
 }
@@ -817,4 +819,51 @@ model UserCard {
 
   @@unique([userId, cardId])
   @@map("user_cards")
+}
+
+// Карта с рисунком автора: продаётся за монеты после проверки администратором.
+// status: pending | approved | rejected (снята администратором) | hidden (автор убрал из продажи).
+model ArtCard {
+  id           String    @id @default(uuid())
+  authorId     String    @map("author_id")
+  title        String
+  description  String?
+  imageUrl     String    @map("image_url")
+  price        Int
+  // Тираж; пусто = без ограничения.
+  supply       Int?
+  sold         Int       @default(0)
+  // Выпущена администрацией сайта.
+  official     Boolean   @default(false)
+  status       String    @default("pending")
+  rejectReason String?   @map("reject_reason")
+  feePaid      Int       @default(0) @map("fee_paid")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  reviewedAt   DateTime? @map("reviewed_at")
+
+  author AuthorProfile  @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  owners ArtCardOwner[]
+
+  @@index([authorId])
+  @@index([status, createdAt])
+  @@map("art_cards")
+}
+
+model ArtCardOwner {
+  id          String   @id @default(uuid())
+  cardId      String   @map("card_id")
+  userId      String   @map("user_id")
+  // Номер экземпляра: 3 из 50.
+  serial      Int
+  pricePaid   Int      @map("price_paid")
+  authorShare Int      @map("author_share")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  card ArtCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  user User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([cardId, userId])
+  @@unique([cardId, serial])
+  @@index([userId])
+  @@map("art_card_owners")
 }

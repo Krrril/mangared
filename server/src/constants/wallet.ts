@@ -37,6 +37,17 @@ export function authorSharePercent(): number {
 /** Рамка за монеты остаётся навсегда. С Premium все рамки доступны и так. */
 export const FRAME_PRICE = 120
 
+/*
+  Авторские карты. Сбор за создание берётся при отправке на проверку и
+  возвращается, если карту отклонили. Цену продажи ставит автор.
+*/
+export const ART_CARD_FEE = 100
+export const ART_CARD_MIN_PRICE = 5
+export const ART_CARD_MAX_PRICE = 1000
+export const ART_CARD_MAX_SUPPLY = 10_000
+/** Сколько карт одного автора может одновременно ждать проверки. */
+export const ART_CARD_MAX_PENDING = 5
+
 export type CardRarity = 'common' | 'rare' | 'legendary'
 
 export const CARD_PRICES: Record<CardRarity, number> = { common: 40, rare: 90, legendary: 200 }

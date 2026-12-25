@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, Lock, User, Heart, History, Languages, Check, Settings, Bookmark, BookOpen, Coins } from 'lucide-react'
+import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, Lock, User, Heart, History, Languages, Check, Settings, Bookmark, BookOpen, Coins, Images } from 'lucide-react'
 import { useWalletEnabled } from '../services/wallet/api'
 import WalletChip from '../components/WalletChip'
 import { useTranslation } from 'react-i18next'
@@ -259,6 +259,12 @@ export default function Topbar() {
                   <Link to="/wallet" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
                     <Coins size={15} />
                     {t('wallet.title')}
+                  </Link>
+                )}
+                {walletEnabled && (
+                  <Link to="/cards" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
+                    <Images size={15} />
+                    {t('artcards.pageTitle')}
                   </Link>
                 )}
                 <Link to="/favorites" className={styles.menuItem} onClick={() => setMenuOpen(false)}>

@@ -16,6 +16,7 @@ import SeoHead from '../../components/SeoHead'
 import AgeRatingBadge from '../../components/AgeRatingBadge'
 import AvatarWithFrame from '../../components/AvatarWithFrame'
 import CardShowcase from '../../components/CardShowcase'
+import AuthorCards from '../../components/AuthorCards'
 import PremiumBadge from '../../components/PremiumBadge'
 import PremiumPicker from '../../components/PremiumPicker'
 import { isHttpUrl } from '../../utils/safeUrl'
@@ -387,6 +388,7 @@ export default function AuthorProfile() {
         />
       )}
 
+      <AuthorCards username={username!} />
       <CardShowcase username={username!} />
 
       <div className={styles.tabs} role="tablist">

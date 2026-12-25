@@ -1280,7 +1280,10 @@
       "chapter": "Chapitre",
       "card": "Carte",
       "pack": "Paquet de cartes",
-      "frame": "Cadre"
+      "frame": "Cadre",
+      "artcard": "Carte d’auteur",
+      "artcard_fee": "Création de carte",
+      "artcard_refund": "Remboursement de carte"
     },
     "errors": {
       "insufficient": "Pas assez de pièces",
@@ -1295,7 +1298,12 @@
       "claimed": "Récompense du jour déjà récupérée",
       "no_sparks": "Pas assez d’étincelles",
       "frame_owned": "Vous avez déjà ce cadre",
-      "frame_locked": "Achetez d’abord ce cadre"
+      "frame_locked": "Achetez d’abord ce cadre",
+      "card_author_only": "Les cartes sont réservées aux auteurs ayant une œuvre publiée",
+      "card_queue_full": "Attendez la vérification de vos cartes précédentes",
+      "card_gone": "Cette carte n’est pas en vente",
+      "card_own": "C’est votre propre carte",
+      "card_sold_out": "Tous les exemplaires sont vendus"
     },
     "sparks": "Étincelles",
     "sparksHint": "Les étincelles sont offertes à chaque visite quotidienne. Elles ouvrent des paquets de cartes.",
@@ -1312,5 +1320,46 @@
     "framesHint": "Un cadre acheté reste à vous pour toujours et change l’apparence de votre nom dans les commentaires. Premium les inclut tous.",
     "frameWear": "Porter",
     "frameRemove": "Retirer"
+  },
+  "artcards": {
+    "status": {
+      "pending": "En vérification",
+      "rejected": "Refusée",
+      "hidden": "Pas en vente"
+    },
+    "heading": "Cartes de l’auteur",
+    "create": "Créer une carte",
+    "pageTitle": "Cartes d’auteurs",
+    "seoTitle": "Cartes d’auteurs de manga et BD | MangaGreen",
+    "seoDescription": "Cartes à collectionner avec les dessins des auteurs MangaGreen : tirages limités et exemplaires numérotés.",
+    "intro": "Les auteurs MangaGreen publient des cartes avec leurs dessins. La carte achetée reste dans votre collection et l’auteur reçoit {{percent}} % du prix.",
+    "forAuthors": "Vous êtes auteur ? Ouvrez votre profil et créez une carte : {{fee}} pièces pour la vérification, et vous fixez le prix.",
+    "name": "Titre",
+    "about": "Qui figure sur la carte (facultatif)",
+    "price": "Prix en pièces",
+    "supply": "Tirage (vide : illimité)",
+    "rights": "C’est mon dessin ou j’en détiens les droits, sans personnages appartenant à d’autres.",
+    "feeNote": "La création coûte {{fee}} pièces, rendues en cas de refus. Vous recevez {{percent}} % de chaque vente.",
+    "send": "Envoyer pour vérification",
+    "publish": "Publier",
+    "sent": "La carte a été envoyée pour vérification.",
+    "yours": "Dans votre collection",
+    "left": "Il reste {{left}} sur {{supply}}",
+    "soldOut": "Épuisée",
+    "numberOf": "N° {{serial}} sur {{supply}}",
+    "number": "N° {{serial}}",
+    "sales": "Vendues : {{sold}}, prix {{price}}",
+    "hide": "Retirer de la vente",
+    "show": "Remettre en vente",
+    "changePrice": "Changer le prix",
+    "empty": "Pas encore de cartes.",
+    "moderation": "Cartes à vérifier",
+    "approve": "Accepter",
+    "reject": "Refuser",
+    "reason": "Motif du refus",
+    "queueEmpty": "La file est vide.",
+    "view": "Ouvrir le dessin",
+    "needImage": "Ajoutez votre dessin",
+    "earnings": "Cartes : {{sales}} vendues, votre part {{earned}} pièces."
   }
 }

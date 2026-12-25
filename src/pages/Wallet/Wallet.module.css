@@ -119,27 +119,6 @@
   margin-bottom: var(--space-4);
 }
 
-.reveal {
-  width: 150px;
-  margin: 0 auto var(--space-4);
-  text-align: center;
-  font-size: 13px;
-  animation: reveal 0.45s ease-out;
-}
-
-@keyframes reveal {
-  from {
-    transform: rotateY(90deg) scale(0.8);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    animation: none;
-  }
-}
-
 .history {
   margin: 0;
   padding: 0;

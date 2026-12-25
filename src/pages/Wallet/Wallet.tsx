@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom'
 import { Coins, Send, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
+import ArtCardModeration from '../../components/ArtCardModeration'
 import CardArt from '../../components/CardArt'
 import FrameShop from '../../components/FrameShop'
+import PackReveal from '../../components/PackReveal'
 import { useAuth } from '../../services/auth/AuthContext'
 import { buyCard, buyPremium, claimDaily, getWallet, getWalletCatalog, grantCoins, openPack, useWalletEnabled, WalletError } from '../../services/wallet/api'
 import type { WalletCatalog, WalletMe } from '../../services/wallet/api'
@@ -240,12 +242,7 @@ export default function Wallet() {
                 </button>
                 <p className={styles.note}>{t('wallet.packOdds', catalog.sparkPackOdds)}</p>
               </div>
-              {revealed && (
-                <div className={styles.reveal} key={revealed.id}>
-                  <CardArt id={revealed.id} rarity={revealed.rarity} name={t(`wallet.cardNames.${revealed.id}`)} />
-                  <p>{t('wallet.newCard')}</p>
-                </div>
-              )}
+              {revealed && <PackReveal id={revealed.id} rarity={revealed.rarity} name={t(`wallet.cardNames.${revealed.id}`)} onClose={() => setNewCard(null)} />}
               <div className={styles.cards}>
                 {catalog.cards.map((c) => (
                   <div key={c.id} className={styles.card}>
@@ -290,9 +287,20 @@ export default function Wallet() {
           </section>
         )}
 
+        <Link to="/cards" className={styles.link}>
+          {t('artcards.pageTitle')}
+        </Link>
+
         <a className={styles.link} href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
           <Send size={14} /> {t('wallet.telegram')}
         </a>
+
+        {user?.isAdmin && (
+          <section className={styles.section}>
+            <h2>{t('artcards.moderation')}</h2>
+            <ArtCardModeration />
+          </section>
+        )}
 
         {user?.isAdmin && (
           <section className={styles.section}>

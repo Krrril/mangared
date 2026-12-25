@@ -16,6 +16,25 @@ export interface WalletCatalog {
   dailyRewards: number[]
   maxChapterPrice: number
   framePrice: number
+  artCard: { fee: number; minPrice: number; maxPrice: number; sharePercent: number }
+}
+
+export interface ArtCardData {
+  id: string
+  title: string
+  description: string | null
+  imageUrl: string
+  price: number
+  /** Тираж; null: без ограничения. */
+  supply: number | null
+  sold: number
+  official: boolean
+  author: { username: string; name: string }
+  /** Номер вашего экземпляра, если карта куплена. */
+  serial: number | null
+  /** Приходят только автору о своих картах. */
+  status?: 'pending' | 'approved' | 'rejected' | 'hidden'
+  rejectReason?: string | null
 }
 
 export interface WalletMe {
@@ -37,6 +56,8 @@ export interface WalletEarnings {
   sales: number
   earned: number
   sharePercent: number
+  cardSales: number
+  cardEarned: number
 }
 
 /** Ошибка кошелька: code выбирает перевод (wallet.errors.*), message - запасной текст сервера. */
@@ -76,7 +97,16 @@ export const openPack = (currency: 'coins' | 'sparks' = 'coins') => request<{ ca
 export const buyFrame = (frame: string) => request<{ balance: number }>('/frames/buy', 'POST', { frame })
 export const equipFrame = (frame: string | null) => request<{ avatarFrame: string | null }>('/frames/equip', 'POST', { frame })
 export const getUserCards = (username: string) =>
-  request<{ total: number; cards: { id: string; rarity: CardRarity }[] }>(`/users/${encodeURIComponent(username)}/cards`)
+  request<{ total: number; cards: { id: string; rarity: CardRarity }[]; art: ArtCardData[] }>(`/users/${encodeURIComponent(username)}/cards`)
+export const getAuthorArtCards = (username: string) =>
+  request<{ own: boolean; canCreate: boolean; cards: ArtCardData[] }>(`/artcards/by/${encodeURIComponent(username)}`)
+export const getLatestArtCards = () => request<ArtCardData[]>('/artcards/latest')
+export const createArtCard = (input: { title: string; description?: string; imageUrl: string; price: number; supply: number | null; rights: boolean }) =>
+  request<{ id: string; status: string }>('/artcards', 'POST', input)
+export const buyArtCard = (id: string, price: number) => request<{ serial: number; balance: number }>(`/artcards/${id}/buy`, 'POST', { price })
+export const updateArtCard = (id: string, patch: { price?: number; hidden?: boolean }) => request<{ ok: true }>(`/artcards/${id}`, 'PATCH', patch)
+export const getPendingArtCards = () => request<ArtCardData[]>('/artcards/admin/pending')
+export const reviewArtCard = (id: string, approve: boolean, reason?: string) => request<{ status: string }>(`/artcards/admin/${id}`, 'POST', { approve, reason })
 export const claimDaily = () => request<{ reward: number; streak: number }>('/daily', 'POST', {})
 export const setWorkPrice = (mangaId: string, price: number, freeFirst: number) =>
   request<{ paid: number }>(`/mangas/${mangaId}/price`, 'PUT', { price, freeFirst })

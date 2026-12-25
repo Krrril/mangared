@@ -1280,7 +1280,10 @@
       "chapter": "Bölüm",
       "card": "Kart",
       "pack": "Kart paketi",
-      "frame": "Çerçeve"
+      "frame": "Çerçeve",
+      "artcard": "Yazar kartı",
+      "artcard_fee": "Kart oluşturma",
+      "artcard_refund": "Kart iadesi"
     },
     "errors": {
       "insufficient": "Yeterli jeton yok",
@@ -1295,7 +1298,12 @@
       "claimed": "Bugünkü ödül zaten alındı",
       "no_sparks": "Yeterli kıvılcım yok",
       "frame_owned": "Bu çerçeve sizde zaten var",
-      "frame_locked": "Önce bu çerçeveyi satın alın"
+      "frame_locked": "Önce bu çerçeveyi satın alın",
+      "card_author_only": "Kartları yayınlanmış eseri olan yazarlar oluşturabilir",
+      "card_queue_full": "Önceki kartlarınızın incelenmesini bekleyin",
+      "card_gone": "Bu kart satışta değil",
+      "card_own": "Bu sizin kartınız",
+      "card_sold_out": "Tüm kopyalar satıldı"
     },
     "sparks": "Kıvılcım",
     "sparksHint": "Kıvılcımlar her gün giriş yapınca ücretsiz verilir. Kart paketi açmak için kullanılır.",
@@ -1312,5 +1320,46 @@
     "framesHint": "Satın alınan çerçeve sonsuza kadar sizindir ve yorumlardaki adınızın görünümünü değiştirir. Premium hepsini içerir.",
     "frameWear": "Tak",
     "frameRemove": "Çıkar"
+  },
+  "artcards": {
+    "status": {
+      "pending": "İncelemede",
+      "rejected": "Reddedildi",
+      "hidden": "Satışta değil"
+    },
+    "heading": "Yazar kartları",
+    "create": "Kart oluştur",
+    "pageTitle": "Yazar kartları",
+    "seoTitle": "Manga ve çizgi roman yazarlarının kartları | MangaGreen",
+    "seoDescription": "MangaGreen yazarlarının çizimlerini taşıyan koleksiyon kartları: sınırlı baskılar ve numaralı kopyalar.",
+    "intro": "MangaGreen yazarları kendi çizimleriyle kart çıkarır. Aldığınız kart koleksiyonunuzda kalır, yazar fiyatın %{{percent}}’ini alır.",
+    "forAuthors": "Yazar mısınız? Profilinizi açıp kart oluşturun: inceleme için {{fee}} jeton, satış fiyatını siz belirlersiniz.",
+    "name": "Başlık",
+    "about": "Kartta kim var (isteğe bağlı)",
+    "price": "Jeton fiyatı",
+    "supply": "Baskı sayısı (boş: sınırsız)",
+    "rights": "Bu çizim bana ait veya haklarına sahibim, içinde başkasının karakteri yok.",
+    "feeNote": "Oluşturmak {{fee}} jetondur, reddedilirse iade edilir. Her satıştan %{{percent}} alırsınız.",
+    "send": "İncelemeye gönder",
+    "publish": "Yayınla",
+    "sent": "Kart incelemeye gönderildi.",
+    "yours": "Koleksiyonunuzda",
+    "left": "{{supply}} kopyadan {{left}} kaldı",
+    "soldOut": "Tükendi",
+    "numberOf": "{{serial}}/{{supply}} numara",
+    "number": "{{serial}} numara",
+    "sales": "Satılan: {{sold}}, fiyat {{price}}",
+    "hide": "Satıştan kaldır",
+    "show": "Yeniden sat",
+    "changePrice": "Fiyatı değiştir",
+    "empty": "Henüz kart yok.",
+    "moderation": "İncelemedeki kartlar",
+    "approve": "Onayla",
+    "reject": "Reddet",
+    "reason": "Ret nedeni",
+    "queueEmpty": "Sıra boş.",
+    "view": "Çizimi aç",
+    "needImage": "Çiziminizi ekleyin",
+    "earnings": "Kartlar: {{sales}} satıldı, payınız {{earned}} jeton."
   }
 }

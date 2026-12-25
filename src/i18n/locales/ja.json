@@ -1280,7 +1280,10 @@
       "chapter": "エピソード",
       "card": "カード",
       "pack": "カードパック",
-      "frame": "フレーム"
+      "frame": "フレーム",
+      "artcard": "作者カード",
+      "artcard_fee": "カード作成",
+      "artcard_refund": "カードの返金"
     },
     "errors": {
       "insufficient": "コインが足りません",
@@ -1295,7 +1298,12 @@
       "claimed": "今日の報酬は受け取り済みです",
       "no_sparks": "スパークが足りません",
       "frame_owned": "このフレームは持っています",
-      "frame_locked": "先にこのフレームを購入してください"
+      "frame_locked": "先にこのフレームを購入してください",
+      "card_author_only": "公開作品のある作者だけがカードを作れます",
+      "card_queue_full": "以前のカードの審査をお待ちください",
+      "card_gone": "このカードは販売されていません",
+      "card_own": "これは自分のカードです",
+      "card_sold_out": "完売しました"
     },
     "sparks": "スパーク",
     "sparksHint": "スパークは毎日の訪問で無料で受け取れます。カードパックを開けるのに使います。",
@@ -1312,5 +1320,46 @@
     "framesHint": "購入したフレームはずっと使え、コメントの名前の見た目も変わります。Premium なら全部使えます。",
     "frameWear": "付ける",
     "frameRemove": "外す"
+  },
+  "artcards": {
+    "status": {
+      "pending": "審査中",
+      "rejected": "却下されました",
+      "hidden": "販売停止中"
+    },
+    "heading": "作者カード",
+    "create": "カードを作る",
+    "pageTitle": "作者カード",
+    "seoTitle": "マンガ作者のカード | MangaGreen",
+    "seoDescription": "MangaGreen の作者のイラストを使ったコレクションカード。限定数とシリアル番号付き。",
+    "intro": "MangaGreen の作者が自分の絵でカードを出しています。購入したカードはコレクションに残り、作者には価格の {{percent}}% が入ります。",
+    "forAuthors": "作者の方はプロフィールからカードを作れます。審査料は {{fee}} コイン、販売価格は自分で決められます。",
+    "name": "タイトル",
+    "about": "カードの人物（任意）",
+    "price": "価格（コイン）",
+    "supply": "発行枚数（空欄は無制限）",
+    "rights": "自分で描いたか権利を持つ絵で、他人のキャラクターは含みません。",
+    "feeNote": "作成には {{fee}} コインかかり、却下された場合は返却されます。売上の {{percent}}% を受け取れます。",
+    "send": "審査に送る",
+    "publish": "発行する",
+    "sent": "カードを審査に送りました。",
+    "yours": "所持しています",
+    "left": "残り {{left}} / {{supply}}",
+    "soldOut": "売り切れ",
+    "numberOf": "{{supply}} 枚中 {{serial}} 番",
+    "number": "{{serial}} 番",
+    "sales": "販売数 {{sold}}、価格 {{price}}",
+    "hide": "販売をやめる",
+    "show": "販売を再開",
+    "changePrice": "価格を変更",
+    "empty": "カードはまだありません。",
+    "moderation": "審査待ちのカード",
+    "approve": "承認",
+    "reject": "却下",
+    "reason": "却下の理由",
+    "queueEmpty": "審査待ちはありません。",
+    "view": "イラストを開く",
+    "needImage": "イラストを追加してください",
+    "earnings": "カード：{{sales}} 枚販売、取り分 {{earned}} コイン。"
   }
 }

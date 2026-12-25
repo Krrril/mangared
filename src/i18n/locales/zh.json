@@ -1280,7 +1280,10 @@
       "chapter": "章节",
       "card": "卡牌",
       "pack": "卡包",
-      "frame": "头像框"
+      "frame": "头像框",
+      "artcard": "作者卡牌",
+      "artcard_fee": "制作卡牌",
+      "artcard_refund": "卡牌退款"
     },
     "errors": {
       "insufficient": "金币不足",
@@ -1295,7 +1298,12 @@
       "claimed": "今日奖励已领取",
       "no_sparks": "火花不足",
       "frame_owned": "你已经拥有这个头像框",
-      "frame_locked": "请先购买这个头像框"
+      "frame_locked": "请先购买这个头像框",
+      "card_author_only": "只有发布过作品的作者可以制作卡牌",
+      "card_queue_full": "请等待之前的卡牌审核完成",
+      "card_gone": "该卡牌未在出售",
+      "card_own": "这是你自己的卡牌",
+      "card_sold_out": "已全部售出"
     },
     "sparks": "火花",
     "sparksHint": "每天访问即可免费获得火花，用来开卡包。",
@@ -1312,5 +1320,46 @@
     "framesHint": "购买的头像框永久拥有，并会改变评论中昵称的样式。Premium 包含全部头像框。",
     "frameWear": "佩戴",
     "frameRemove": "取下"
+  },
+  "artcards": {
+    "status": {
+      "pending": "审核中",
+      "rejected": "未通过",
+      "hidden": "未出售"
+    },
+    "heading": "作者卡牌",
+    "create": "制作卡牌",
+    "pageTitle": "作者卡牌",
+    "seoTitle": "漫画作者卡牌 | MangaGreen",
+    "seoDescription": "MangaGreen 作者画作收藏卡：限量发行，编号收藏。",
+    "intro": "MangaGreen 的作者用自己的画作发行卡牌。购买后永久收藏，作者获得售价的 {{percent}}%。",
+    "forAuthors": "你是作者吗？打开个人主页制作卡牌：审核费 {{fee}} 金币，售价由你决定。",
+    "name": "名称",
+    "about": "卡牌上的角色（选填）",
+    "price": "价格（金币）",
+    "supply": "发行数量（留空为不限量）",
+    "rights": "这是我本人的画作或我拥有其权利，且不含他人的角色。",
+    "feeNote": "制作需 {{fee}} 金币，未通过会退还。每笔销售你获得 {{percent}}%。",
+    "send": "提交审核",
+    "publish": "发行",
+    "sent": "卡牌已提交审核。",
+    "yours": "已在你的收藏中",
+    "left": "剩余 {{left}} / {{supply}}",
+    "soldOut": "已售罄",
+    "numberOf": "第 {{serial}} 号，共 {{supply}} 张",
+    "number": "第 {{serial}} 号",
+    "sales": "已售 {{sold}}，价格 {{price}}",
+    "hide": "停止出售",
+    "show": "恢复出售",
+    "changePrice": "修改价格",
+    "empty": "还没有卡牌。",
+    "moderation": "待审核卡牌",
+    "approve": "通过",
+    "reject": "拒绝",
+    "reason": "拒绝原因",
+    "queueEmpty": "没有待审核内容。",
+    "view": "查看画作",
+    "needImage": "请添加画作",
+    "earnings": "卡牌：售出 {{sales}} 张，你的收入 {{earned}} 金币。"
   }
 }

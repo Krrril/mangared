@@ -525,7 +525,10 @@ function MangaDetailContent() {
       ))}
 
       {walletEnabled && earnings && (
-        <p className={styles.hint}>{t('wallet.earnings', { sales: earnings.sales, earned: earnings.earned, percent: earnings.sharePercent })}</p>
+        <p className={styles.hint}>
+          {t('wallet.earnings', { sales: earnings.sales, earned: earnings.earned, percent: earnings.sharePercent })}{' '}
+          {earnings.cardSales > 0 && t('artcards.earnings', { sales: earnings.cardSales, earned: earnings.cardEarned })}
+        </p>
       )}
 
       {walletEnabled && manga.chapters.length > 1 && <BulkPrice mangaId={manga.id} max={MAX_CHAPTER_PRICE} onApplied={reload} />}

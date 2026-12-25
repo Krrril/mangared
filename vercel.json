@@ -58,6 +58,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/cards",
+      "destination": "/index.html"
+    },
+    {
       "source": "/library",
       "destination": "/index.html"
     },

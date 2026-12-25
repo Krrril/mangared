@@ -1280,7 +1280,10 @@
       "chapter": "Chapter",
       "card": "Card",
       "pack": "Card pack",
-      "frame": "Frame"
+      "frame": "Frame",
+      "artcard": "Author card",
+      "artcard_fee": "Card creation",
+      "artcard_refund": "Card refund"
     },
     "errors": {
       "insufficient": "Not enough coins",
@@ -1295,7 +1298,12 @@
       "claimed": "Today’s reward is already claimed",
       "no_sparks": "Not enough sparks",
       "frame_owned": "You already have this frame",
-      "frame_locked": "Buy this frame first"
+      "frame_locked": "Buy this frame first",
+      "card_author_only": "Cards can be created by authors with a published work",
+      "card_queue_full": "Wait until your earlier cards are reviewed",
+      "card_gone": "This card is not on sale",
+      "card_own": "This is your own card",
+      "card_sold_out": "All copies are sold"
     },
     "sparks": "Sparks",
     "sparksHint": "Sparks are free for visiting every day. Use them to open card packs.",
@@ -1312,5 +1320,46 @@
     "framesHint": "A bought frame is yours forever and changes how your name looks in comments. Premium includes all of them.",
     "frameWear": "Wear",
     "frameRemove": "Take off"
+  },
+  "artcards": {
+    "status": {
+      "pending": "In review",
+      "rejected": "Rejected",
+      "hidden": "Not on sale"
+    },
+    "heading": "Author cards",
+    "create": "Create a card",
+    "pageTitle": "Author cards",
+    "seoTitle": "Manga and comic author cards | MangaGreen",
+    "seoDescription": "Collectible cards with art by MangaGreen authors: limited runs and numbered copies.",
+    "intro": "MangaGreen authors release cards with their own art. A card you buy stays in your collection, and the author gets {{percent}}% of the price.",
+    "forAuthors": "Are you an author? Open your profile and create a card: {{fee}} coins for review, and you set the price.",
+    "name": "Title",
+    "about": "Who is on the card (optional)",
+    "price": "Price in coins",
+    "supply": "Copies (empty: unlimited)",
+    "rights": "This is my art or I have the rights to it, and it has no characters that belong to others.",
+    "feeNote": "Creating costs {{fee}} coins, returned if the card is rejected. You get {{percent}}% of every sale.",
+    "send": "Send for review",
+    "publish": "Release",
+    "sent": "The card was sent for review.",
+    "yours": "In your collection",
+    "left": "{{left}} of {{supply}} left",
+    "soldOut": "Sold out",
+    "numberOf": "No. {{serial}} of {{supply}}",
+    "number": "No. {{serial}}",
+    "sales": "Sold: {{sold}}, price {{price}}",
+    "hide": "Stop selling",
+    "show": "Sell again",
+    "changePrice": "Change price",
+    "empty": "No cards yet.",
+    "moderation": "Cards waiting for review",
+    "approve": "Approve",
+    "reject": "Reject",
+    "reason": "Reason for rejection",
+    "queueEmpty": "The queue is empty.",
+    "view": "Open the art",
+    "needImage": "Add your art",
+    "earnings": "Cards: {{sales}} sold, your share {{earned}} coins."
   }
 }

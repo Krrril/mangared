@@ -1,11 +1,13 @@
 import { Router } from 'express'
-import type { NextFunction, Request, Response } from 'express'
+import { artCardsRouter } from './artcards.js'
+import { publicArtCard } from '../services/artcards.js'
+import { handle, parse } from '../utils/walletRoute.js'
 import { z } from 'zod'
 import { prisma } from '../db.js'
 import { requireAuth } from '../middleware/auth.js'
 import { requireAdmin } from '../middleware/admin.js'
 import { PREMIUM_FRAMES, isPremiumActive } from '../constants/premium.js'
-import { CARDS, CARD_PRICES, DAILY_REWARDS, FRAME_PRICE, MAX_CHAPTER_PRICE, PACK_ODDS, PACK_PRICE, PREMIUM_PLANS, SPARK_PACK_ODDS, SPARK_PACK_PRICE, TOPUP_PACKS, authorSharePercent, walletEnabled } from '../constants/wallet.js'
+import { CARDS, CARD_PRICES, ART_CARD_FEE, ART_CARD_MAX_PRICE, ART_CARD_MIN_PRICE, DAILY_REWARDS, FRAME_PRICE, MAX_CHAPTER_PRICE, PACK_ODDS, PACK_PRICE, PREMIUM_PLANS, SPARK_PACK_ODDS, SPARK_PACK_PRICE, TOPUP_PACKS, authorSharePercent, walletEnabled } from '../constants/wallet.js'
 import { WalletError, buyCard, buyFrame, buyPremium, claimDaily, credit, dailyState, openPack, spend, unlockChapter } from '../services/wallet.js'
 
 export const walletRouter = Router()
@@ -23,26 +25,7 @@ walletRouter.use((_req, res, next) => {
   next()
 })
 
-/** WalletError превращаем в ответ с кодом, по которому фронтенд выбирает перевод. */
-function handle(fn: (req: Request, res: Response) => Promise<void>) {
-  return async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      await fn(req, res)
-    } catch (err) {
-      if (err instanceof WalletError) {
-        res.status(err.status).json({ error: err.message, code: err.code })
-        return
-      }
-      next(err)
-    }
-  }
-}
-
-function parse<T>(schema: z.ZodType<T>, body: unknown): T {
-  const parsed = schema.safeParse(body)
-  if (!parsed.success) throw new WalletError(400, 'bad_request', 'Некорректные данные')
-  return parsed.data
-}
+walletRouter.use('/artcards', artCardsRouter)
 
 walletRouter.get('/catalog', (_req, res) => {
   res.json({
@@ -57,6 +40,7 @@ walletRouter.get('/catalog', (_req, res) => {
     dailyRewards: DAILY_REWARDS,
     maxChapterPrice: MAX_CHAPTER_PRICE,
     framePrice: FRAME_PRICE,
+    artCard: { fee: ART_CARD_FEE, minPrice: ART_CARD_MIN_PRICE, maxPrice: ART_CARD_MAX_PRICE, sharePercent: authorSharePercent() },
   })
 })
 
@@ -201,7 +185,16 @@ walletRouter.get(
     const totals = author
       ? await prisma.chapterUnlock.aggregate({ where: { authorId: author.id }, _sum: { authorShare: true }, _count: true })
       : null
-    res.json({ sales: totals?._count ?? 0, earned: totals?._sum.authorShare ?? 0, sharePercent: authorSharePercent() })
+    const cards = author
+      ? await prisma.artCardOwner.aggregate({ where: { card: { authorId: author.id } }, _sum: { authorShare: true }, _count: true })
+      : null
+    res.json({
+      sales: totals?._count ?? 0,
+      earned: totals?._sum.authorShare ?? 0,
+      cardSales: cards?._count ?? 0,
+      cardEarned: cards?._sum.authorShare ?? 0,
+      sharePercent: authorSharePercent(),
+    })
   }),
 )
 
@@ -272,6 +265,12 @@ walletRouter.get(
     const ids = new Set(owned.map((c) => c.cardId))
     const rank = { legendary: 0, rare: 1, common: 2 }
     const cards = CARDS.filter((c) => ids.has(c.id)).sort((a, b) => rank[a.rarity] - rank[b.rarity])
-    res.json({ total: CARDS.length, cards })
+    const art = await prisma.artCardOwner.findMany({
+      where: { userId: profile.userId, card: { status: { in: ['approved', 'hidden'] } } },
+      orderBy: { createdAt: 'desc' },
+      take: 60,
+      include: { card: { include: { author: { select: { username: true, displayName: true } } } } },
+    })
+    res.json({ total: CARDS.length, cards, art: art.map((o) => publicArtCard(o.card, o.serial)) })
   }),
 )

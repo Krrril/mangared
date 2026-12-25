@@ -1280,7 +1280,10 @@
       "chapter": "Capítulo",
       "card": "Carta",
       "pack": "Sobre de cartas",
-      "frame": "Marco"
+      "frame": "Marco",
+      "artcard": "Carta de autor",
+      "artcard_fee": "Creación de carta",
+      "artcard_refund": "Reembolso de carta"
     },
     "errors": {
       "insufficient": "No tienes suficientes monedas",
@@ -1295,7 +1298,12 @@
       "claimed": "Ya recogiste la recompensa de hoy",
       "no_sparks": "No tienes suficientes chispas",
       "frame_owned": "Ya tienes este marco",
-      "frame_locked": "Primero compra este marco"
+      "frame_locked": "Primero compra este marco",
+      "card_author_only": "Solo los autores con una obra publicada pueden crear cartas",
+      "card_queue_full": "Espera a que revisen tus cartas anteriores",
+      "card_gone": "Esta carta no está a la venta",
+      "card_own": "Es tu propia carta",
+      "card_sold_out": "No quedan copias"
     },
     "sparks": "Chispas",
     "sparksHint": "Las chispas son gratis por entrar cada día. Sirven para abrir sobres de cartas.",
@@ -1312,5 +1320,46 @@
     "framesHint": "El marco comprado es tuyo para siempre y cambia el aspecto de tu nombre en los comentarios. Premium incluye todos.",
     "frameWear": "Usar",
     "frameRemove": "Quitar"
+  },
+  "artcards": {
+    "status": {
+      "pending": "En revisión",
+      "rejected": "Rechazada",
+      "hidden": "No está a la venta"
+    },
+    "heading": "Cartas del autor",
+    "create": "Crear carta",
+    "pageTitle": "Cartas de autores",
+    "seoTitle": "Cartas de autores de manga y cómic | MangaGreen",
+    "seoDescription": "Cartas coleccionables con dibujos de autores de MangaGreen: tiradas limitadas y copias numeradas.",
+    "intro": "Los autores de MangaGreen publican cartas con sus dibujos. La carta comprada queda en tu colección y el autor recibe el {{percent}}% del precio.",
+    "forAuthors": "¿Eres autor? Abre tu perfil y crea una carta: {{fee}} monedas por la revisión y tú pones el precio.",
+    "name": "Título",
+    "about": "Quién sale en la carta (opcional)",
+    "price": "Precio en monedas",
+    "supply": "Tirada (vacío: sin límite)",
+    "rights": "Es mi dibujo o tengo los derechos, y no incluye personajes ajenos.",
+    "feeNote": "Crear cuesta {{fee}} monedas, que se devuelven si se rechaza. Recibes el {{percent}}% de cada venta.",
+    "send": "Enviar a revisión",
+    "publish": "Publicar",
+    "sent": "La carta se envió a revisión.",
+    "yours": "En tu colección",
+    "left": "Quedan {{left}} de {{supply}}",
+    "soldOut": "Agotada",
+    "numberOf": "N.º {{serial}} de {{supply}}",
+    "number": "N.º {{serial}}",
+    "sales": "Vendidas: {{sold}}, precio {{price}}",
+    "hide": "Dejar de vender",
+    "show": "Volver a vender",
+    "changePrice": "Cambiar precio",
+    "empty": "Todavía no hay cartas.",
+    "moderation": "Cartas en revisión",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "reason": "Motivo del rechazo",
+    "queueEmpty": "La cola está vacía.",
+    "view": "Abrir el dibujo",
+    "needImage": "Añade tu dibujo",
+    "earnings": "Cartas: {{sales}} vendidas, tu parte {{earned}} monedas."
   }
 }

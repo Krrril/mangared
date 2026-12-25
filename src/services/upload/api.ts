@@ -1,7 +1,7 @@
 import { API_BASE } from '../../config/api'
 import i18n from '../../i18n'
 
-export type UploadFolder = 'covers' | 'pages' | 'avatars'
+export type UploadFolder = 'covers' | 'pages' | 'avatars' | 'cards'
 
 export interface UploadResult {
   url: string

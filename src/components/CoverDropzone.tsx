@@ -12,11 +12,13 @@ interface Props {
   value: string | null
   onChange: (url: string | null) => void
   /** Логическая папка в R2 — 'covers' для обложек тайтлов (по умолчанию), 'avatars' для аватара автора. */
-  folder?: 'covers' | 'avatars'
+  folder?: 'covers' | 'avatars' | 'cards'
+  /** Своя подпись вместо «перетащите обложку». */
+  prompt?: string
 }
 
 /** Загрузка обложки/аватара: drag&drop или клик, превью сразу (до ответа сервера), прогресс, retry при ошибке. */
-export default function CoverDropzone({ value, onChange, folder = 'covers' }: Props) {
+export default function CoverDropzone({ value, onChange, folder = 'covers', prompt }: Props) {
   const { t } = useTranslation()
   const { token } = useAuth()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -106,7 +108,7 @@ export default function CoverDropzone({ value, onChange, folder = 'covers' }: Pr
       ) : (
         <div className={styles.placeholder}>
           <ImagePlus size={28} />
-          <span>{t('creator.cover.prompt')}</span>
+          <span>{prompt ?? t('creator.cover.prompt')}</span>
         </div>
       )}
 

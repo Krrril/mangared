@@ -55,7 +55,7 @@ uploadRouter.post('/', (req, res) => {
       return
     }
 
-    const folder = req.body.folder === 'avatars' || req.body.folder === 'pages' ? req.body.folder : 'covers'
+    const folder = req.body.folder === 'avatars' || req.body.folder === 'pages' || req.body.folder === 'cards' ? req.body.folder : 'covers'
 
     try {
       const result = await uploadFile(req.file.buffer, req.file.mimetype, folder)

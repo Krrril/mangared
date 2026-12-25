@@ -1280,7 +1280,10 @@
       "chapter": "Kapitel",
       "card": "Karte",
       "pack": "Kartenpaket",
-      "frame": "Rahmen"
+      "frame": "Rahmen",
+      "artcard": "Autorenkarte",
+      "artcard_fee": "Kartenerstellung",
+      "artcard_refund": "Rückerstattung für Karte"
     },
     "errors": {
       "insufficient": "Nicht genug Münzen",
@@ -1295,7 +1298,12 @@
       "claimed": "Die heutige Belohnung ist schon abgeholt",
       "no_sparks": "Nicht genug Funken",
       "frame_owned": "Diesen Rahmen hast du schon",
-      "frame_locked": "Kaufe zuerst diesen Rahmen"
+      "frame_locked": "Kaufe zuerst diesen Rahmen",
+      "card_author_only": "Karten können Autoren mit veröffentlichtem Werk erstellen",
+      "card_queue_full": "Warte auf die Prüfung deiner früheren Karten",
+      "card_gone": "Diese Karte wird nicht verkauft",
+      "card_own": "Das ist deine eigene Karte",
+      "card_sold_out": "Alle Exemplare sind verkauft"
     },
     "sparks": "Funken",
     "sparksHint": "Funken gibt es gratis für jeden täglichen Besuch. Damit öffnest du Kartenpakete.",
@@ -1312,5 +1320,46 @@
     "framesHint": "Ein gekaufter Rahmen gehört dir für immer und verändert deinen Namen in den Kommentaren. Premium enthält alle.",
     "frameWear": "Anlegen",
     "frameRemove": "Ablegen"
+  },
+  "artcards": {
+    "status": {
+      "pending": "In Prüfung",
+      "rejected": "Abgelehnt",
+      "hidden": "Nicht im Verkauf"
+    },
+    "heading": "Karten des Autors",
+    "create": "Karte erstellen",
+    "pageTitle": "Autorenkarten",
+    "seoTitle": "Karten von Manga- und Comicautoren | MangaGreen",
+    "seoDescription": "Sammelkarten mit Zeichnungen der MangaGreen-Autoren: limitierte Auflagen und nummerierte Exemplare.",
+    "intro": "Autoren von MangaGreen veröffentlichen Karten mit eigenen Zeichnungen. Eine gekaufte Karte bleibt in deiner Sammlung, der Autor erhält {{percent}} % des Preises.",
+    "forAuthors": "Du bist Autor? Öffne dein Profil und erstelle eine Karte: {{fee}} Münzen für die Prüfung, den Preis legst du fest.",
+    "name": "Titel",
+    "about": "Wer ist auf der Karte (optional)",
+    "price": "Preis in Münzen",
+    "supply": "Auflage (leer: unbegrenzt)",
+    "rights": "Das ist meine Zeichnung oder ich habe die Rechte daran, ohne fremde Figuren.",
+    "feeNote": "Das Erstellen kostet {{fee}} Münzen, bei Ablehnung gibt es sie zurück. Von jedem Verkauf erhältst du {{percent}} %.",
+    "send": "Zur Prüfung senden",
+    "publish": "Veröffentlichen",
+    "sent": "Die Karte wurde zur Prüfung gesendet.",
+    "yours": "In deiner Sammlung",
+    "left": "{{left}} von {{supply}} übrig",
+    "soldOut": "Ausverkauft",
+    "numberOf": "Nr. {{serial}} von {{supply}}",
+    "number": "Nr. {{serial}}",
+    "sales": "Verkauft: {{sold}}, Preis {{price}}",
+    "hide": "Nicht mehr verkaufen",
+    "show": "Wieder verkaufen",
+    "changePrice": "Preis ändern",
+    "empty": "Noch keine Karten.",
+    "moderation": "Karten zur Prüfung",
+    "approve": "Freigeben",
+    "reject": "Ablehnen",
+    "reason": "Grund der Ablehnung",
+    "queueEmpty": "Die Warteschlange ist leer.",
+    "view": "Zeichnung öffnen",
+    "needImage": "Füge deine Zeichnung hinzu",
+    "earnings": "Karten: {{sales}} verkauft, dein Anteil {{earned}} Münzen."
   }
 }

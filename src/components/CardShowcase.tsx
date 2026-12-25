@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import ArtCard from './ArtCard'
 import CardArt from './CardArt'
 import { getUserCards, useWalletEnabled } from '../services/wallet/api'
-import type { CardRarity } from '../services/wallet/api'
+import type { ArtCardData, CardRarity } from '../services/wallet/api'
 import styles from './CardShowcase.module.css'
 
 /** Собранные карточки в профиле. Пусто или кошелёк выключен: блока нет. */
 export default function CardShowcase({ username }: { username: string }) {
   const { t } = useTranslation()
   const enabled = useWalletEnabled()
-  const [data, setData] = useState<{ username: string; total: number; cards: { id: string; rarity: CardRarity }[] } | null>(null)
+  const [data, setData] = useState<{ username: string; total: number; cards: { id: string; rarity: CardRarity }[]; art: ArtCardData[] } | null>(null)
 
   useEffect(() => {
     if (!enabled) return
@@ -22,13 +23,20 @@ export default function CardShowcase({ username }: { username: string }) {
     }
   }, [enabled, username])
 
-  if (!data || data.username !== username || data.cards.length === 0) return null
+  if (!data || data.username !== username || (data.cards.length === 0 && data.art.length === 0)) return null
 
   return (
     <section className={styles.section}>
       <h2>
         {t('wallet.cardsHeading')} <span>{data.cards.length}/{data.total}</span>
       </h2>
+      {data.art.length > 0 && (
+        <div className={styles.art}>
+          {data.art.map((c) => (
+            <ArtCard key={c.id} card={c} onOpen={() => window.open(c.imageUrl, '_blank', 'noopener,noreferrer')} />
+          ))}
+        </div>
+      )}
       <div className={styles.cards}>
         {data.cards.map((c) => (
           <div key={c.id} className={styles.card}>
