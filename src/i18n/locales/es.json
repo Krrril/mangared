@@ -1238,7 +1238,7 @@
     "owned": "La tienes",
     "historyHeading": "Historial",
     "historyEmpty": "Todavía no hay nada.",
-    "telegram": "Noticias y sorteos en nuestro Telegram",
+    "telegram": "Noticias en nuestro Telegram",
     "adminHeading": "Dar monedas (admin)",
     "adminLogin": "Correo o apodo del autor",
     "adminAmount": "Cantidad (negativa para restar)",
@@ -1290,7 +1290,20 @@
       "collection_complete": "Ya tienes todas las cartas",
       "retry": "Inténtalo de nuevo",
       "user_not_found": "Usuario no encontrado",
-      "generic": "Algo salió mal. Inténtalo de nuevo."
-    }
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "claimed": "Ya recogiste la recompensa de hoy",
+      "no_sparks": "No tienes suficientes chispas"
+    },
+    "sparks": "Chispas",
+    "sparksHint": "Las chispas son gratis por entrar cada día. Sirven para abrir sobres de cartas.",
+    "dailyHeading": "Recompensa diaria",
+    "dailyClaim": "Recoger recompensa",
+    "dailyDone": "Ya la tienes hoy. Vuelve mañana.",
+    "sparkPack": "Abrir sobre por {{price}} chispas",
+    "exclusiveTitle": "Exclusivas de autores",
+    "bulkHeading": "Obra exclusiva: un precio para todos los capítulos",
+    "bulkFree": "Primeros gratis",
+    "bulkApply": "Aplicar",
+    "bulkDone": "Listo. Capítulos de pago: {{number}}"
   }
 }

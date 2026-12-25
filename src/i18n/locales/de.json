@@ -1238,7 +1238,7 @@
     "owned": "Vorhanden",
     "historyHeading": "Verlauf",
     "historyEmpty": "Noch nichts vorhanden.",
-    "telegram": "Neuigkeiten und Verlosungen in unserem Telegram",
+    "telegram": "Neuigkeiten in unserem Telegram",
     "adminHeading": "Münzen vergeben (Admin)",
     "adminLogin": "E-Mail oder Autorenname",
     "adminAmount": "Anzahl (negativ zum Abziehen)",
@@ -1290,7 +1290,20 @@
       "collection_complete": "Du hast alle Karten",
       "retry": "Bitte versuche es erneut",
       "user_not_found": "Nutzer nicht gefunden",
-      "generic": "Etwas ist schiefgelaufen. Versuche es erneut."
-    }
+      "generic": "Etwas ist schiefgelaufen. Versuche es erneut.",
+      "claimed": "Die heutige Belohnung ist schon abgeholt",
+      "no_sparks": "Nicht genug Funken"
+    },
+    "sparks": "Funken",
+    "sparksHint": "Funken gibt es gratis für jeden täglichen Besuch. Damit öffnest du Kartenpakete.",
+    "dailyHeading": "Tägliche Belohnung",
+    "dailyClaim": "Belohnung abholen",
+    "dailyDone": "Heute schon abgeholt. Komm morgen wieder.",
+    "sparkPack": "Paket für {{price}} Funken öffnen",
+    "exclusiveTitle": "Exklusives der Autoren",
+    "bulkHeading": "Exklusives Werk: ein Preis für alle Kapitel",
+    "bulkFree": "Erste Kapitel gratis",
+    "bulkApply": "Übernehmen",
+    "bulkDone": "Fertig. Bezahlkapitel: {{number}}"
   }
 }

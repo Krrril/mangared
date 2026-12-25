@@ -11,11 +11,18 @@ export interface WalletCatalog {
   cards: { id: string; rarity: CardRarity; price: number }[]
   packPrice: number
   packOdds: Record<CardRarity, number>
+  sparkPackPrice: number
+  sparkPackOdds: Record<CardRarity, number>
+  dailyRewards: number[]
   maxChapterPrice: number
 }
 
 export interface WalletMe {
   balance: number
+  /** Бесплатная валюта, только на карточки. */
+  sparks: number
+  /** streak: какой день подряд будет засчитан (или уже засчитан сегодня). */
+  daily: { available: boolean; streak: number }
   isPremium: boolean
   premiumUntil: string | null
   transactions: { id: string; amount: number; kind: string; createdAt: string }[]
@@ -37,6 +44,9 @@ export class WalletError extends Error {
   }
 }
 
+/** Событие после любой операции: шапка перечитывает баланс. */
+export const WALLET_CHANGED = 'wallet:changed'
+
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const token = getStoredToken()
   const res = await fetch(`${API_BASE}/wallet${path}`, {
@@ -49,6 +59,7 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
   })
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new WalletError(data.code ?? 'generic', data.error ?? String(res.status))
+  if (method !== 'GET') window.dispatchEvent(new Event(WALLET_CHANGED))
   return data
 }
 
@@ -57,7 +68,11 @@ export const getWallet = () => request<WalletMe>('/me')
 export const buyPremium = (planId: string) => request<{ balance: number }>('/premium', 'POST', { planId })
 export const unlockChapter = (chapterId: string, price: number) => request<{ balance: number }>('/unlock', 'POST', { chapterId, price })
 export const buyCard = (cardId: string) => request<{ cardId: string; balance: number }>('/cards/buy', 'POST', { cardId })
-export const openPack = () => request<{ cardId: string; balance: number }>('/cards/pack', 'POST', {})
+export const openPack = (currency: 'coins' | 'sparks' = 'coins') => request<{ cardId: string }>('/cards/pack', 'POST', { currency })
+export const claimDaily = () => request<{ reward: number; streak: number }>('/daily', 'POST', {})
+export const setWorkPrice = (mangaId: string, price: number, freeFirst: number) =>
+  request<{ paid: number }>(`/mangas/${mangaId}/price`, 'PUT', { price, freeFirst })
+export const getExclusive = () => request<{ id: string; title: string; coverUrl: string | null; paidChapters: number }[]>('/exclusive')
 export const setChapterPrice = (chapterId: string, price: number) => request<{ priceCoins: number }>(`/chapters/${chapterId}/price`, 'PUT', { price })
 export const getEarnings = () => request<WalletEarnings>('/earnings')
 export const grantCoins = (login: string, amount: number) => request<{ name: string; balance: number }>('/admin/grant', 'POST', { login, amount })

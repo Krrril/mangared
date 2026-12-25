@@ -1238,7 +1238,7 @@
     "owned": "Sende var",
     "historyHeading": "Geçmiş",
     "historyEmpty": "Henüz bir şey yok.",
-    "telegram": "Haberler ve çekilişler Telegram kanalımızda",
+    "telegram": "Haberler Telegram kanalımızda",
     "adminHeading": "Jeton ver (yönetici)",
     "adminLogin": "E-posta veya yazar adı",
     "adminAmount": "Miktar (düşmek için eksi)",
@@ -1290,7 +1290,20 @@
       "collection_complete": "Tüm kartları topladınız",
       "retry": "Lütfen tekrar deneyin",
       "user_not_found": "Kullanıcı bulunamadı",
-      "generic": "Bir sorun oluştu. Tekrar deneyin."
-    }
+      "generic": "Bir sorun oluştu. Tekrar deneyin.",
+      "claimed": "Bugünkü ödül zaten alındı",
+      "no_sparks": "Yeterli kıvılcım yok"
+    },
+    "sparks": "Kıvılcım",
+    "sparksHint": "Kıvılcımlar her gün giriş yapınca ücretsiz verilir. Kart paketi açmak için kullanılır.",
+    "dailyHeading": "Günlük ödül",
+    "dailyClaim": "Ödülü al",
+    "dailyDone": "Bugün alındı. Yarın tekrar gelin.",
+    "sparkPack": "{{price}} kıvılcımla paket aç",
+    "exclusiveTitle": "Yazar özelleri",
+    "bulkHeading": "Özel eser: tüm bölümlere tek fiyat",
+    "bulkFree": "İlk ücretsiz bölüm",
+    "bulkApply": "Uygula",
+    "bulkDone": "Tamam. Ücretli bölüm: {{number}}"
   }
 }

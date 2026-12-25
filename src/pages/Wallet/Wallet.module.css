@@ -202,3 +202,56 @@
   color: var(--accent-hover);
   font-weight: 700;
 }
+
+.amounts {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.sparks svg {
+  color: #38bdf8;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.days li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface);
+  font-size: 13px;
+}
+
+.days li span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.days .dayDone {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  border-color: var(--accent);
+}
+
+.days .dayCurrent {
+  border: 2px solid #38bdf8;
+}
+
+.sparkButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: var(--space-3);
+  background: #0369a1;
+}

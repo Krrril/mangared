@@ -1238,7 +1238,7 @@
     "owned": "Obtenue",
     "historyHeading": "Historique",
     "historyEmpty": "Rien pour le moment.",
-    "telegram": "Actualités et tirages sur notre Telegram",
+    "telegram": "Actualités sur notre Telegram",
     "adminHeading": "Attribuer des pièces (admin)",
     "adminLogin": "E-mail ou pseudo d’auteur",
     "adminAmount": "Quantité (négative pour retirer)",
@@ -1290,7 +1290,20 @@
       "collection_complete": "Vous avez toutes les cartes",
       "retry": "Veuillez réessayer",
       "user_not_found": "Utilisateur introuvable",
-      "generic": "Une erreur est survenue. Réessayez."
-    }
+      "generic": "Une erreur est survenue. Réessayez.",
+      "claimed": "Récompense du jour déjà récupérée",
+      "no_sparks": "Pas assez d’étincelles"
+    },
+    "sparks": "Étincelles",
+    "sparksHint": "Les étincelles sont offertes à chaque visite quotidienne. Elles ouvrent des paquets de cartes.",
+    "dailyHeading": "Récompense quotidienne",
+    "dailyClaim": "Récupérer la récompense",
+    "dailyDone": "Déjà récupérée. Revenez demain.",
+    "sparkPack": "Ouvrir un paquet pour {{price}} étincelles",
+    "exclusiveTitle": "Exclusivités des auteurs",
+    "bulkHeading": "Œuvre exclusive : un prix pour tous les chapitres",
+    "bulkFree": "Premiers chapitres gratuits",
+    "bulkApply": "Appliquer",
+    "bulkDone": "Terminé. Chapitres payants : {{number}}"
   }
 }

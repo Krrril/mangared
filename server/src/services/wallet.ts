@@ -2,7 +2,7 @@ import { randomInt } from 'node:crypto'
 import { Prisma } from '@prisma/client'
 import { prisma } from '../db.js'
 import { isPremiumActive, isPremiumForever } from '../constants/premium.js'
-import { CARDS, CARD_PRICES, PACK_ODDS, PACK_PRICE, PREMIUM_PLANS, authorSharePercent } from '../constants/wallet.js'
+import { CARDS, CARD_PRICES, DAILY_REWARDS, PACK_ODDS, PACK_PRICE, PREMIUM_PLANS, SPARK_PACK_ODDS, SPARK_PACK_PRICE, authorSharePercent } from '../constants/wallet.js'
 import type { CardRarity } from '../constants/wallet.js'
 
 /*
@@ -117,9 +117,9 @@ export async function buyCard(userId: string, cardId: string) {
 }
 
 /** Случайная карточка из тех, которых ещё нет; пустые редкости из розыгрыша исключаются. */
-export function pickCard(owned: ReadonlySet<string>, roll: (max: number) => number = randomInt): string | null {
-  const pools = (Object.keys(PACK_ODDS) as CardRarity[])
-    .map((rarity) => ({ weight: PACK_ODDS[rarity], cards: CARDS.filter((c) => c.rarity === rarity && !owned.has(c.id)) }))
+export function pickCard(owned: ReadonlySet<string>, odds: Record<CardRarity, number> = PACK_ODDS, roll: (max: number) => number = randomInt): string | null {
+  const pools = (Object.keys(odds) as CardRarity[])
+    .map((rarity) => ({ weight: odds[rarity], cards: CARDS.filter((c) => c.rarity === rarity && !owned.has(c.id)) }))
     .filter((p) => p.cards.length > 0)
   if (pools.length === 0) return null
   let point = roll(pools.reduce((sum, p) => sum + p.weight, 0))
@@ -127,17 +127,45 @@ export function pickCard(owned: ReadonlySet<string>, roll: (max: number) => numb
   return pool.cards[roll(pool.cards.length)].id
 }
 
-export async function openPack(userId: string) {
+export async function openPack(userId: string, currency: 'coins' | 'sparks' = 'coins') {
   const owned = await prisma.userCard.findMany({ where: { userId }, select: { cardId: true } })
-  const cardId = pickCard(new Set(owned.map((c) => c.cardId)))
+  const cardId = pickCard(new Set(owned.map((c) => c.cardId)), currency === 'sparks' ? SPARK_PACK_ODDS : PACK_ODDS)
   if (!cardId) throw new WalletError(409, 'collection_complete', 'Вы собрали все карточки')
   try {
     return await prisma.$transaction(async (tx) => {
-      await tx.userCard.create({ data: { userId, cardId, source: 'pack' } })
-      return { cardId, balance: await spend(tx, userId, PACK_PRICE, 'pack', cardId) }
+      await tx.userCard.create({ data: { userId, cardId, source: currency === 'sparks' ? 'spark_pack' : 'pack' } })
+      if (currency === 'coins') return { cardId, balance: await spend(tx, userId, PACK_PRICE, 'pack', cardId) }
+      const paid = await tx.user.updateMany({ where: { id: userId, sparks: { gte: SPARK_PACK_PRICE } }, data: { sparks: { decrement: SPARK_PACK_PRICE } } })
+      if (paid.count === 0) throw new WalletError(402, 'no_sparks', 'Не хватает искр')
+      return { cardId }
     })
   } catch (err) {
     if (isDuplicate(err)) throw new WalletError(409, 'retry', 'Попробуйте открыть пак ещё раз')
     throw err
   }
+}
+
+const startOfDay = (time: number) => Math.floor(time / 86_400_000) * 86_400_000
+
+/** Какой день подряд будет следующим и можно ли забрать награду сегодня (сутки по UTC). */
+export function dailyState(lastDailyAt: Date | null, streak: number, now = Date.now()) {
+  const today = startOfDay(now)
+  const last = lastDailyAt ? startOfDay(lastDailyAt.getTime()) : null
+  if (last === today) return { available: false, streak, today }
+  return { available: true, streak: last === today - 86_400_000 ? streak + 1 : 1, today }
+}
+
+export async function claimDaily(userId: string) {
+  const user = await prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { lastDailyAt: true, dailyStreak: true } })
+  const state = dailyState(user.lastDailyAt, user.dailyStreak)
+  const claimed = () => new WalletError(409, 'claimed', 'Сегодня награда уже получена')
+  if (!state.available) throw claimed()
+  const reward = DAILY_REWARDS[(state.streak - 1) % DAILY_REWARDS.length]
+  // Условие по дате стоит в самом UPDATE, поэтому два нажатия подряд не дадут две награды.
+  const updated = await prisma.user.updateMany({
+    where: { id: userId, OR: [{ lastDailyAt: null }, { lastDailyAt: { lt: new Date(state.today) } }] },
+    data: { sparks: { increment: reward }, lastDailyAt: new Date(), dailyStreak: state.streak },
+  })
+  if (updated.count === 0) throw claimed()
+  return { reward, streak: state.streak }
 }

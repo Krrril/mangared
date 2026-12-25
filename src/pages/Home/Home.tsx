@@ -8,6 +8,7 @@ import FeaturedCarousel from '../../components/FeaturedCarousel'
 import AuthorsFeed from '../../components/AuthorsFeed'
 import Reveal from '../../components/Reveal'
 import OriginalsShowcase from '../../components/OriginalsShowcase'
+import ExclusiveRow from '../../components/ExclusiveRow'
 import AuthorsStrip from '../../components/AuthorsStrip'
 import AuthorCtaBand from '../../components/AuthorCtaBand'
 import PopularOriginals from '../../components/PopularOriginals'
@@ -55,6 +56,8 @@ export default function Home() {
       <FeaturedCarousel />
 
       <OriginalsShowcase />
+
+      <ExclusiveRow />
 
       <Reveal>
         <AuthorCtaBand />

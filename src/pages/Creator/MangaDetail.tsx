@@ -8,6 +8,7 @@ import CoverPlaceholder from '../../components/CoverPlaceholder'
 import CoverDropzone from '../../components/CoverDropzone'
 import PagesDropzone from '../../components/PagesDropzone'
 import ChapterPriceField from '../../components/ChapterPriceField'
+import BulkPrice from '../../components/BulkPrice'
 import { getEarnings, useWalletEnabled } from '../../services/wallet/api'
 import type { WalletEarnings } from '../../services/wallet/api'
 import GenreRatingFields from '../../components/GenreRatingFields'
@@ -527,6 +528,8 @@ function MangaDetailContent() {
         <p className={styles.hint}>{t('wallet.earnings', { sales: earnings.sales, earned: earnings.earned, percent: earnings.sharePercent })}</p>
       )}
 
+      {walletEnabled && manga.chapters.length > 1 && <BulkPrice mangaId={manga.id} max={MAX_CHAPTER_PRICE} onApplied={reload} />}
+
       {manga.chapters.length > 0 && (
         <ul className={styles.chapterList}>
           {manga.chapters.map((c) => (
@@ -542,7 +545,7 @@ function MangaDetailContent() {
                 )}
               </div>
 
-              {walletEnabled && <ChapterPriceField chapterId={c.id} initial={c.priceCoins ?? 0} max={MAX_CHAPTER_PRICE} />}
+              {walletEnabled && <ChapterPriceField key={c.priceCoins ?? 0} chapterId={c.id} initial={c.priceCoins ?? 0} max={MAX_CHAPTER_PRICE} />}
 
               <div className={styles.langRow}>
                 {[manga.primaryLanguage, ...c.translations.map((tr) => tr.language)].map((code) => (

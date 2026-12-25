@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { Coins, Send } from 'lucide-react'
+import { Coins, Send, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import CardArt from '../../components/CardArt'
 import { useAuth } from '../../services/auth/AuthContext'
-import { buyCard, buyPremium, getWallet, getWalletCatalog, grantCoins, openPack, useWalletEnabled, WalletError } from '../../services/wallet/api'
+import { buyCard, buyPremium, claimDaily, getWallet, getWalletCatalog, grantCoins, openPack, useWalletEnabled, WalletError } from '../../services/wallet/api'
 import type { WalletCatalog, WalletMe } from '../../services/wallet/api'
 import { TELEGRAM_URL } from '../../config/links'
 import styles from './Wallet.module.css'
@@ -84,9 +84,14 @@ export default function Wallet() {
         <div className={styles.balance}>
           <h1>{t('wallet.title')}</h1>
           {user ? (
-            <span className={styles.amount} title={t('wallet.balance') ?? ''}>
-              <Coins size={26} /> {balance}
-            </span>
+            <div className={styles.amounts}>
+              <span className={styles.amount} title={t('wallet.balance') ?? ''}>
+                <Coins size={26} /> {balance}
+              </span>
+              <span className={`${styles.amount} ${styles.sparks}`} title={t('wallet.sparks') ?? ''}>
+                <Sparkles size={24} /> {me?.sparks ?? 0}
+              </span>
+            </div>
           ) : (
             <Link to="/auth" className={styles.link}>
               {t('wallet.login')}
@@ -98,6 +103,44 @@ export default function Wallet() {
           <p className={styles.message} role="status">
             {message}
           </p>
+        )}
+
+        {catalog && me && (
+          <section className={styles.section}>
+            <h2>{t('wallet.dailyHeading')}</h2>
+            <p className={styles.note}>{t('wallet.sparksHint')}</p>
+            <ol className={styles.days}>
+              {catalog.dailyRewards.map((reward, i) => {
+                const day = ((me.daily.streak - 1) % catalog.dailyRewards.length) + 1
+                const done = me.daily.streak > 0 && (i + 1 < day || (i + 1 === day && !me.daily.available))
+                const current = me.daily.available && i + 1 === day
+                return (
+                  <li key={i} className={`${done ? styles.dayDone : ''} ${current ? styles.dayCurrent : ''}`}>
+                    <span>{i + 1}</span>
+                    <strong>+{reward}</strong>
+                  </li>
+                )
+              })}
+            </ol>
+            <button
+              type="button"
+              className={styles.button}
+              disabled={busy || !me.daily.available}
+              onClick={async () => {
+                setBusy(true)
+                setMessage(null)
+                try {
+                  await claimDaily()
+                } catch (err) {
+                  setMessage(errorText(err))
+                }
+                await reload()
+                setBusy(false)
+              }}
+            >
+              {me.daily.available ? t('wallet.dailyClaim') : t('wallet.dailyDone')}
+            </button>
+          </section>
         )}
 
         {catalog && (
@@ -157,6 +200,25 @@ export default function Wallet() {
                   {t('wallet.packButton', { price: coins(catalog.packPrice) })}
                 </button>
                 <p className={styles.note}>{t('wallet.packOdds', catalog.packOdds)}</p>
+                <button
+                  type="button"
+                  className={`${styles.button} ${styles.sparkButton}`}
+                  disabled={!user || busy || (me?.sparks ?? 0) < catalog.sparkPackPrice || owned.size >= catalog.cards.length}
+                  onClick={async () => {
+                    setBusy(true)
+                    setMessage(null)
+                    try {
+                      setNewCard((await openPack('sparks')).cardId)
+                    } catch (err) {
+                      setMessage(errorText(err))
+                    }
+                    await reload()
+                    setBusy(false)
+                  }}
+                >
+                  <Sparkles size={14} /> {t('wallet.sparkPack', { price: catalog.sparkPackPrice })}
+                </button>
+                <p className={styles.note}>{t('wallet.packOdds', catalog.sparkPackOdds)}</p>
               </div>
               {revealed && (
                 <div className={styles.reveal} key={revealed.id}>

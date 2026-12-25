@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, Lock, User, Heart, History, Languages, Check, Settings, Bookmark, BookOpen, Coins } from 'lucide-react'
 import { useWalletEnabled } from '../services/wallet/api'
+import WalletChip from '../components/WalletChip'
 import { useTranslation } from 'react-i18next'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { useAuth } from '../services/auth/AuthContext'
@@ -148,6 +149,7 @@ export default function Topbar() {
       </form>
 
       <div className={styles.actions}>
+        {user && <WalletChip />}
         <MobileMenu />
         <PublishMenu />
 

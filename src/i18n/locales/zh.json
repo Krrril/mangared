@@ -1238,7 +1238,7 @@
     "owned": "已拥有",
     "historyHeading": "记录",
     "historyEmpty": "暂无记录。",
-    "telegram": "关注 Telegram 获取消息和抽奖",
+    "telegram": "关注 Telegram 获取消息",
     "adminHeading": "发放金币（管理员）",
     "adminLogin": "邮箱或作者昵称",
     "adminAmount": "数量（负数为扣除）",
@@ -1290,7 +1290,20 @@
       "collection_complete": "你已集齐全部卡牌",
       "retry": "请重试",
       "user_not_found": "未找到用户",
-      "generic": "出错了，请重试。"
-    }
+      "generic": "出错了，请重试。",
+      "claimed": "今日奖励已领取",
+      "no_sparks": "火花不足"
+    },
+    "sparks": "火花",
+    "sparksHint": "每天访问即可免费获得火花，用来开卡包。",
+    "dailyHeading": "每日奖励",
+    "dailyClaim": "领取奖励",
+    "dailyDone": "今日已领取，明天再来。",
+    "sparkPack": "花 {{price}} 火花开卡包",
+    "exclusiveTitle": "作者独家",
+    "bulkHeading": "设为独家：一次给所有章节定价",
+    "bulkFree": "前几章免费",
+    "bulkApply": "应用",
+    "bulkDone": "完成。付费章节：{{number}}"
   }
 }

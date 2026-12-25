@@ -5,8 +5,8 @@ import { prisma } from '../db.js'
 import { requireAuth } from '../middleware/auth.js'
 import { requireAdmin } from '../middleware/admin.js'
 import { isPremiumActive } from '../constants/premium.js'
-import { CARDS, CARD_PRICES, MAX_CHAPTER_PRICE, PACK_ODDS, PACK_PRICE, PREMIUM_PLANS, TOPUP_PACKS, authorSharePercent, walletEnabled } from '../constants/wallet.js'
-import { WalletError, buyCard, buyPremium, credit, openPack, spend, unlockChapter } from '../services/wallet.js'
+import { CARDS, CARD_PRICES, DAILY_REWARDS, MAX_CHAPTER_PRICE, PACK_ODDS, PACK_PRICE, PREMIUM_PLANS, SPARK_PACK_ODDS, SPARK_PACK_PRICE, TOPUP_PACKS, authorSharePercent, walletEnabled } from '../constants/wallet.js'
+import { WalletError, buyCard, buyPremium, claimDaily, credit, dailyState, openPack, spend, unlockChapter } from '../services/wallet.js'
 
 export const walletRouter = Router()
 
@@ -52,6 +52,9 @@ walletRouter.get('/catalog', (_req, res) => {
     cards: CARDS.map((c) => ({ ...c, price: CARD_PRICES[c.rarity] })),
     packPrice: PACK_PRICE,
     packOdds: PACK_ODDS,
+    sparkPackPrice: SPARK_PACK_PRICE,
+    sparkPackOdds: SPARK_PACK_ODDS,
+    dailyRewards: DAILY_REWARDS,
     maxChapterPrice: MAX_CHAPTER_PRICE,
   })
 })
@@ -60,7 +63,7 @@ walletRouter.get(
   '/me',
   requireAuth,
   handle(async (req, res) => {
-    const user = await prisma.user.findUnique({ where: { id: req.userId! }, select: { coinBalance: true, isAdmin: true, premiumUntil: true } })
+    const user = await prisma.user.findUnique({ where: { id: req.userId! }, select: { coinBalance: true, sparks: true, dailyStreak: true, lastDailyAt: true, isAdmin: true, premiumUntil: true } })
     if (!user) throw new WalletError(404, 'not_found', 'Пользователь не найден')
     const [transactions, cards] = await Promise.all([
       prisma.coinTransaction.findMany({
@@ -73,6 +76,8 @@ walletRouter.get(
     ])
     res.json({
       balance: user.coinBalance,
+      sparks: user.sparks,
+      daily: (({ available, streak }) => ({ available, streak }))(dailyState(user.lastDailyAt, user.dailyStreak)),
       isPremium: isPremiumActive(user),
       premiumUntil: user.premiumUntil,
       transactions,
@@ -109,10 +114,19 @@ walletRouter.post(
 )
 
 walletRouter.post(
+  '/daily',
+  requireAuth,
+  handle(async (req, res) => {
+    res.json(await claimDaily(req.userId!))
+  }),
+)
+
+walletRouter.post(
   '/cards/pack',
   requireAuth,
   handle(async (req, res) => {
-    res.json(await openPack(req.userId!))
+    const { currency } = parse(z.object({ currency: z.enum(['coins', 'sparks']).default('coins') }), req.body ?? {})
+    res.json(await openPack(req.userId!, currency))
   }),
 )
 
@@ -135,6 +149,43 @@ walletRouter.put(
     if (!chapter || chapter.manga.author.userId !== req.userId) throw new WalletError(404, 'not_found', 'Глава не найдена')
     await prisma.chapter.update({ where: { id: chapter.id }, data: { priceCoins: price } })
     res.json({ priceCoins: price })
+  }),
+)
+
+/** Одна цена на всю работу: первые freeFirst глав остаются бесплатными, чтобы читателю было с чего начать. */
+walletRouter.put(
+  '/mangas/:mangaId/price',
+  requireAuth,
+  handle(async (req, res) => {
+    const { price, freeFirst } = parse(
+      z.object({ price: z.number().int().min(0).max(MAX_CHAPTER_PRICE), freeFirst: z.number().int().min(0).max(10000) }),
+      req.body,
+    )
+    const manga = await prisma.userManga.findUnique({
+      where: { id: req.params.mangaId },
+      select: { author: { select: { userId: true } }, chapters: { orderBy: { number: 'asc' }, select: { id: true } } },
+    })
+    if (!manga || manga.author.userId !== req.userId) throw new WalletError(404, 'not_found', 'Работа не найдена')
+    const ids = manga.chapters.map((c) => c.id)
+    await prisma.$transaction([
+      prisma.chapter.updateMany({ where: { id: { in: ids.slice(0, freeFirst) } }, data: { priceCoins: 0 } }),
+      prisma.chapter.updateMany({ where: { id: { in: ids.slice(freeFirst) } }, data: { priceCoins: price } }),
+    ])
+    res.json({ paid: price > 0 ? Math.max(ids.length - freeFirst, 0) : 0 })
+  }),
+)
+
+/** Опубликованные работы с платными главами: ряд «Эксклюзивы» на главной. 18+ туда не попадают. */
+walletRouter.get(
+  '/exclusive',
+  handle(async (_req, res) => {
+    const works = await prisma.userManga.findMany({
+      where: { status: 'published', ageRating: { notIn: ['eighteen_plus', 'unrated'] }, chapters: { some: { priceCoins: { gt: 0 } } } },
+      orderBy: { updatedAt: 'desc' },
+      take: 20,
+      select: { id: true, title: true, coverUrl: true, _count: { select: { chapters: { where: { priceCoins: { gt: 0 } } } } } },
+    })
+    res.json(works.map(({ _count, ...w }) => ({ ...w, paidChapters: _count.chapters })))
   }),
 )
 

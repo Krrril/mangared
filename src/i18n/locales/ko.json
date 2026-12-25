@@ -1238,7 +1238,7 @@
     "owned": "보유 중",
     "historyHeading": "내역",
     "historyEmpty": "아직 내역이 없습니다.",
-    "telegram": "소식과 이벤트는 텔레그램에서",
+    "telegram": "소식은 텔레그램에서",
     "adminHeading": "코인 지급 (관리자)",
     "adminLogin": "이메일 또는 작가 닉네임",
     "adminAmount": "수량 (차감은 음수)",
@@ -1290,7 +1290,20 @@
       "collection_complete": "모든 카드를 모았습니다",
       "retry": "다시 시도하세요",
       "user_not_found": "사용자를 찾을 수 없습니다",
-      "generic": "문제가 생겼습니다. 다시 시도하세요."
-    }
+      "generic": "문제가 생겼습니다. 다시 시도하세요.",
+      "claimed": "오늘 보상은 이미 받았습니다",
+      "no_sparks": "스파크가 부족합니다"
+    },
+    "sparks": "스파크",
+    "sparksHint": "스파크는 매일 방문하면 무료로 받습니다. 카드 팩을 여는 데 사용합니다.",
+    "dailyHeading": "일일 보상",
+    "dailyClaim": "보상 받기",
+    "dailyDone": "오늘은 받았습니다. 내일 다시 오세요.",
+    "sparkPack": "{{price}} 스파크로 팩 열기",
+    "exclusiveTitle": "작가 독점작",
+    "bulkHeading": "독점작으로 만들기: 모든 화에 한 번에 가격 설정",
+    "bulkFree": "처음 무료 화 수",
+    "bulkApply": "적용",
+    "bulkDone": "완료. 유료 화: {{number}}"
   }
 }

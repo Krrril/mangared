@@ -30,3 +30,18 @@
   font-style: normal;
   font-size: 12px;
 }
+
+.bulk {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--space-4);
+  border: 1px solid #eab308;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+}
+
+.bulk p {
+  margin: 0;
+  font-size: 13px;
+}

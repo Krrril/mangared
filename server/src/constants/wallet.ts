@@ -41,6 +41,15 @@ export const PACK_PRICE = 60
 /** Шансы пака в процентах; показываются покупателю. */
 export const PACK_ODDS: Record<CardRarity, number> = { common: 70, rare: 25, legendary: 5 }
 
+/*
+  Искры даются бесплатно и тратятся только на паки карточек. За главы и Premium
+  ими платить нельзя: иначе доля автора начислялась бы с денег, которых никто не платил.
+*/
+/** Награда по дням подряд, на 8-й день круг начинается заново. */
+export const DAILY_REWARDS = [5, 5, 10, 10, 15, 15, 30] as const
+export const SPARK_PACK_PRICE = 100
+export const SPARK_PACK_ODDS: Record<CardRarity, number> = { common: 85, rare: 14, legendary: 1 }
+
 /** Свои карточки. Картинки рисуются на фронтенде (см. components/CardArt.tsx). */
 export const CARDS: readonly { id: string; rarity: CardRarity }[] = [
   { id: 'ember', rarity: 'common' },

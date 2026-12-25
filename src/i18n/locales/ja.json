@@ -1238,7 +1238,7 @@
     "owned": "所持中",
     "historyHeading": "履歴",
     "historyEmpty": "まだ履歴はありません。",
-    "telegram": "最新情報と抽選は Telegram で",
+    "telegram": "最新情報は Telegram で",
     "adminHeading": "コイン付与（管理者）",
     "adminLogin": "メールまたは作者名",
     "adminAmount": "枚数（減らす場合はマイナス）",
@@ -1290,7 +1290,20 @@
       "collection_complete": "すべてのカードを集めました",
       "retry": "もう一度お試しください",
       "user_not_found": "ユーザーが見つかりません",
-      "generic": "エラーが発生しました。もう一度お試しください。"
-    }
+      "generic": "エラーが発生しました。もう一度お試しください。",
+      "claimed": "今日の報酬は受け取り済みです",
+      "no_sparks": "スパークが足りません"
+    },
+    "sparks": "スパーク",
+    "sparksHint": "スパークは毎日の訪問で無料で受け取れます。カードパックを開けるのに使います。",
+    "dailyHeading": "デイリー報酬",
+    "dailyClaim": "報酬を受け取る",
+    "dailyDone": "今日は受け取り済みです。また明日どうぞ。",
+    "sparkPack": "{{price}}スパークでパックを開ける",
+    "exclusiveTitle": "作者の限定作品",
+    "bulkHeading": "限定作品にする：全話に一括で価格設定",
+    "bulkFree": "最初の無料話数",
+    "bulkApply": "適用",
+    "bulkDone": "完了。有料話：{{number}}"
   }
 }

@@ -62,6 +62,10 @@ model User {
   coinTransactions CoinTransaction[]
   chapterUnlocks   ChapterUnlock[]
   cards            UserCard[]
+  // Искры: бесплатная валюта за ежедневный вход, тратится только на карточки.
+  sparks      Int       @default(0)
+  dailyStreak Int       @default(0) @map("daily_streak")
+  lastDailyAt DateTime? @map("last_daily_at")
 
   // --- Ник и имя (work/nickname) ---
   // Сам юзернейм живёт на AuthorProfile.username (URL /author/:username).

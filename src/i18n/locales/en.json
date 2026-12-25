@@ -1238,7 +1238,7 @@
     "owned": "Owned",
     "historyHeading": "History",
     "historyEmpty": "Nothing here yet.",
-    "telegram": "News and giveaways in our Telegram",
+    "telegram": "News in our Telegram",
     "adminHeading": "Grant coins (admin)",
     "adminLogin": "Email or author nickname",
     "adminAmount": "Amount (negative to take away)",
@@ -1290,7 +1290,20 @@
       "collection_complete": "You have collected every card",
       "retry": "Please try again",
       "user_not_found": "User not found",
-      "generic": "Something went wrong. Please try again."
-    }
+      "generic": "Something went wrong. Please try again.",
+      "claimed": "Today’s reward is already claimed",
+      "no_sparks": "Not enough sparks"
+    },
+    "sparks": "Sparks",
+    "sparksHint": "Sparks are free for visiting every day. Use them to open card packs.",
+    "dailyHeading": "Daily reward",
+    "dailyClaim": "Claim reward",
+    "dailyDone": "Claimed today. Come back tomorrow.",
+    "sparkPack": "Open a pack for {{price}} sparks",
+    "exclusiveTitle": "Author exclusives",
+    "bulkHeading": "Make it exclusive: one price for all chapters",
+    "bulkFree": "Free first chapters",
+    "bulkApply": "Apply",
+    "bulkDone": "Done. Paid chapters: {{number}}"
   }
 }
