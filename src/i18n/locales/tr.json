@@ -1288,7 +1288,8 @@
       "frame": "Çerçeve",
       "artcard": "Yazar kartı",
       "artcard_fee": "Kart oluşturma",
-      "artcard_refund": "Kart iadesi"
+      "artcard_refund": "Kart iadesi",
+      "unlock_refund": "Silinen bölüm için iade"
     },
     "errors": {
       "insufficient": "Yeterli jeton yok",

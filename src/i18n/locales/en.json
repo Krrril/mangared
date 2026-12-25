@@ -1288,7 +1288,8 @@
       "frame": "Frame",
       "artcard": "Author card",
       "artcard_fee": "Card creation",
-      "artcard_refund": "Card refund"
+      "artcard_refund": "Card refund",
+      "unlock_refund": "Refund for a removed chapter"
     },
     "errors": {
       "insufficient": "Not enough coins",

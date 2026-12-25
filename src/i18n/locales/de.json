@@ -1288,7 +1288,8 @@
       "frame": "Rahmen",
       "artcard": "Autorenkarte",
       "artcard_fee": "Kartenerstellung",
-      "artcard_refund": "Rückerstattung für Karte"
+      "artcard_refund": "Rückerstattung für Karte",
+      "unlock_refund": "Erstattung für ein gelöschtes Kapitel"
     },
     "errors": {
       "insufficient": "Nicht genug Münzen",

@@ -1288,7 +1288,8 @@
       "frame": "フレーム",
       "artcard": "作者カード",
       "artcard_fee": "カード作成",
-      "artcard_refund": "カードの返金"
+      "artcard_refund": "カードの返金",
+      "unlock_refund": "削除された話の返金"
     },
     "errors": {
       "insufficient": "コインが足りません",

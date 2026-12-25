@@ -11,6 +11,7 @@ import { HEARD_FROM_OPTIONS } from '../constants/heardFrom.js'
 import { enqueueOriginalChapter } from '../services/telegramPosts.js'
 import { IdentityError, changeName, lookupAuthorUsername, suggestUniqueUsername } from '../services/identity.js'
 import { deleteFile } from '../services/storage.js'
+import { refundRemoved } from '../services/wallet.js'
 import { getCategoryImages } from '../services/categoryImages.js'
 import { APP_LANGUAGE_CODES, orderLanguages } from '../constants/languages.js'
 import { isPremiumActive, visibleFrame } from '../constants/premium.js'
@@ -574,7 +575,13 @@ originalsRouter.delete('/mine/:id', requireAuth, async (req, res) => {
     res.status(404).json({ error: 'Тайтл не найден' })
     return
   }
-  await prisma.userManga.delete({ where: { id: manga.id } })
+  await prisma.$transaction(
+    async (tx) => {
+      await refundRemoved(tx, { chapterIds: manga.chapters.map((c) => c.id), note: manga.title })
+      await tx.userManga.delete({ where: { id: manga.id } })
+    },
+    { timeout: 30_000 },
+  )
   res.json({ ok: true })
 })
 

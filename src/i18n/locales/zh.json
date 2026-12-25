@@ -1288,7 +1288,8 @@
       "frame": "头像框",
       "artcard": "作者卡牌",
       "artcard_fee": "制作卡牌",
-      "artcard_refund": "卡牌退款"
+      "artcard_refund": "卡牌退款",
+      "unlock_refund": "已删除章节的退款"
     },
     "errors": {
       "insufficient": "金币不足",

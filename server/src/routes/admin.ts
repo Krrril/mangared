@@ -11,6 +11,7 @@ import { telegramAdminRouter } from './telegramAdmin.js'
 import { postOriginalTitle } from '../services/telegramPosts.js'
 import { IdentityError, changeName, changeUsername, getIdentityState, resetIdentityLimits } from '../services/identity.js'
 import { deleteFile } from '../services/storage.js'
+import { refundRemoved } from '../services/wallet.js'
 import { isAppLanguage, orderLanguages } from '../constants/languages.js'
 import {
   PREMIUM_GRANT_DURATIONS,
@@ -815,14 +816,20 @@ adminRouter.patch('/mangas/:id', async (req, res) => {
 adminRouter.delete('/mangas/:id', async (req, res) => {
   const manga = await prisma.userManga.findUnique({
     where: { id: req.params.id },
-    include: { author: true, _count: { select: { chapters: true } } },
+    include: { author: true, chapters: { select: { id: true } }, _count: { select: { chapters: true } } },
   })
   if (!manga) {
     res.status(404).json({ error: 'Тайтл не найден' })
     return
   }
 
-  await prisma.userManga.delete({ where: { id: manga.id } })
+  await prisma.$transaction(
+    async (tx) => {
+      await refundRemoved(tx, { chapterIds: manga.chapters.map((c) => c.id), note: manga.title })
+      await tx.userManga.delete({ where: { id: manga.id } })
+    },
+    { timeout: 30_000 },
+  )
   await logAction(
     req.userId!,
     'manga.delete',
@@ -841,7 +848,13 @@ adminRouter.delete('/chapters/:id', async (req, res) => {
     return
   }
 
-  await prisma.chapter.delete({ where: { id: chapter.id } })
+  await prisma.$transaction(
+    async (tx) => {
+      await refundRemoved(tx, { chapterIds: [chapter.id], note: chapter.manga.title })
+      await tx.chapter.delete({ where: { id: chapter.id } })
+    },
+    { timeout: 30_000 },
+  )
   await logAction(req.userId!, 'chapter.delete', 'chapter', chapter.id, `глава ${chapter.number} тайтла «${chapter.manga.title}»`)
   res.json({ ok: true })
 })
@@ -907,7 +920,15 @@ adminRouter.delete('/users/:id', async (req, res) => {
     return
   }
 
-  await prisma.user.delete({ where: { id: user.id } })
+  // Вместе с аккаунтом автора исчезают его главы и карты: купившим сначала возвращаем монеты.
+  const chapters = user.authorProfile ? await prisma.chapter.findMany({ where: { manga: { authorId: user.authorProfile.id } }, select: { id: true } }) : []
+  await prisma.$transaction(
+    async (tx) => {
+      await refundRemoved(tx, { chapterIds: chapters.map((c) => c.id), cardAuthorId: user.authorProfile?.id, note: user.name })
+      await tx.user.delete({ where: { id: user.id } })
+    },
+    { timeout: 30_000 },
+  )
   const worksNote = user.authorProfile ? `, включая ${user.authorProfile._count.mangas} тайтл(ов) автора` : ''
   await logAction(req.userId!, 'user.delete', 'user', user.id, `${user.email} (${user.name})${worksNote}`)
   res.json({ ok: true })

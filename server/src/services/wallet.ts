@@ -181,3 +181,23 @@ export async function claimDaily(userId: string) {
   if (updated.count === 0) throw claimed()
   return { reward, streak: state.streak }
 }
+
+/**
+ * Вызывать в той же транзакции перед удалением работы, главы или аккаунта автора:
+ * за купленные главы и карты монеты возвращаются, эти продажи автору не
+ * засчитываются. Сначала удаляется строка покупки, и монеты начисляются только
+ * тому, кто её удалил: два одновременных удаления не вернут деньги дважды.
+ */
+export async function refundRemoved(tx: Tx, { chapterIds, cardAuthorId, note }: { chapterIds: string[]; cardAuthorId?: string; note: string }) {
+  for (const unlock of await tx.chapterUnlock.findMany({ where: { chapterId: { in: chapterIds } } })) {
+    const removed = await tx.chapterUnlock.deleteMany({ where: { id: unlock.id } })
+    if (removed.count) await credit(tx, unlock.userId, unlock.priceCoins, 'unlock_refund', { note })
+  }
+  if (!cardAuthorId) return
+  // У отклонённых карт монеты покупателям уже вернули при снятии.
+  const owners = await tx.artCardOwner.findMany({ where: { card: { authorId: cardAuthorId, status: { not: 'rejected' } } }, include: { card: { select: { title: true } } } })
+  for (const owner of owners) {
+    const removed = await tx.artCardOwner.deleteMany({ where: { id: owner.id } })
+    if (removed.count) await credit(tx, owner.userId, owner.pricePaid, 'artcard_refund', { note: owner.card.title })
+  }
+}

@@ -1288,7 +1288,8 @@
       "frame": "Жақтау",
       "artcard": "Автор картасы",
       "artcard_fee": "Карта жасау",
-      "artcard_refund": "Карта үшін қайтару"
+      "artcard_refund": "Карта үшін қайтару",
+      "unlock_refund": "Жойылған тарау үшін қайтарым"
     },
     "errors": {
       "insufficient": "Тиын жеткіліксіз",

@@ -1288,7 +1288,8 @@
       "frame": "Cadre",
       "artcard": "Carte d’auteur",
       "artcard_fee": "Création de carte",
-      "artcard_refund": "Remboursement de carte"
+      "artcard_refund": "Remboursement de carte",
+      "unlock_refund": "Remboursement d’un chapitre supprimé"
     },
     "errors": {
       "insufficient": "Pas assez de pièces",

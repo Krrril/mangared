@@ -1292,7 +1292,8 @@
       "frame": "Рамка",
       "artcard": "Карта автора",
       "artcard_fee": "Создание карты",
-      "artcard_refund": "Возврат за карту"
+      "artcard_refund": "Возврат за карту",
+      "unlock_refund": "Возврат за удалённую главу"
     },
     "errors": {
       "insufficient": "Не хватает монет",

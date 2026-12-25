@@ -1288,7 +1288,8 @@
       "frame": "Marco",
       "artcard": "Carta de autor",
       "artcard_fee": "Creación de carta",
-      "artcard_refund": "Reembolso de carta"
+      "artcard_refund": "Reembolso de carta",
+      "unlock_refund": "Reembolso por un capítulo eliminado"
     },
     "errors": {
       "insufficient": "No tienes suficientes monedas",

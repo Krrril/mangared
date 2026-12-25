@@ -1288,7 +1288,8 @@
       "frame": "테두리",
       "artcard": "작가 카드",
       "artcard_fee": "카드 제작",
-      "artcard_refund": "카드 환불"
+      "artcard_refund": "카드 환불",
+      "unlock_refund": "삭제된 회차 환불"
     },
     "errors": {
       "insufficient": "코인이 부족합니다",
