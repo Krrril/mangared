@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, Lock, User, Heart, History, Languages, Check, Settings, Bookmark, BookOpen } from 'lucide-react'
+import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, Lock, User, Heart, History, Languages, Check, Settings, Bookmark, BookOpen, Coins } from 'lucide-react'
+import { useWalletEnabled } from '../services/wallet/api'
 import { useTranslation } from 'react-i18next'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { useAuth } from '../services/auth/AuthContext'
@@ -26,6 +27,7 @@ export default function Topbar() {
   const [value, setValue] = useState(() => searchParams.get('q') ?? '')
   const debouncedValue = useDebouncedValue(value, 350)
   const [menuOpen, setMenuOpen] = useState(false)
+  const walletEnabled = useWalletEnabled()
   const [langOpen, setLangOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
   const [notifications, setNotifications] = useState<NotificationEntry[] | null>(null)
@@ -251,6 +253,12 @@ export default function Topbar() {
                   <Settings size={15} />
                   {t('profileMenu.settings')}
                 </Link>
+                {walletEnabled && (
+                  <Link to="/wallet" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
+                    <Coins size={15} />
+                    {t('wallet.title')}
+                  </Link>
+                )}
                 <Link to="/favorites" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
                   <Heart size={15} />
                   {t('nav.favorites')}

@@ -8,6 +8,7 @@ const Search = lazyPage(() => import('../pages/Search/Search'))
 const Categories = lazyPage(() => import('../pages/Categories/Categories'))
 const Top = lazyPage(() => import('../pages/Top/Top'))
 const Library = lazyPage(() => import('../pages/Library/Library'))
+const Wallet = lazyPage(() => import('../pages/Wallet/Wallet'))
 const Favorites = lazyPage(() => import('../pages/Favorites/Favorites'))
 const History = lazyPage(() => import('../pages/History/History'))
 const Updates = lazyPage(() => import('../pages/Updates/Updates'))
@@ -87,6 +88,7 @@ export default function App() {
         <Route path="/publish-guide" element={<PublishGuide />} />
         <Route path="/become-author" element={<BecomeAuthor />} />
         <Route path="/premium" element={<Premium />} />
+        <Route path="/wallet" element={<Wallet />} />
         <Route path="/settings" element={<ProfileSettings />} />
         <Route path="*" element={<ComingSoon labelKey="comingSoon.notFound" />} />
       </Routes>

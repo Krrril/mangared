@@ -9,6 +9,7 @@ import { matchPath, useLocation } from 'react-router-dom'
  */
 const TITLES: [path: string, key: string][] = [
   ['/library', 'nav.library'],
+  ['/wallet', 'wallet.title'],
   ['/favorites', 'nav.favorites'],
   ['/history', 'nav.history'],
   ['/downloads', 'nav.downloads'],

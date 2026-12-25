@@ -15,6 +15,7 @@ import { useAuth } from '../../services/auth/AuthContext'
 import { deleteAdminPage } from '../../services/admin/api'
 import ImageWithRetry from '../../components/ImageWithRetry'
 import ReactionButtons from '../../components/ReactionButtons'
+import ChapterLock from '../../components/ChapterLock'
 import CommentSection from '../../components/CommentSection'
 import TelegramCta from '../../components/TelegramCta'
 import styles from './Reader.module.css'
@@ -58,6 +59,9 @@ export default function Reader() {
   // навсегда, и пользователь видел вечную надпись "Загрузка страниц..."
   // без единого намёка, что что-то пошло не так и стоит попробовать ещё раз.
   const [pagesFailed, setPagesFailed] = useState(false)
+  // Цена платной главы, которую этот читатель ещё не купил (только Originals).
+  const [lockedPrice, setLockedPrice] = useState<number | null>(null)
+  const [unlockCount, setUnlockCount] = useState(0)
 
   // Во вкладке и в истории браузера — что именно читают.
   useEffect(() => {
@@ -96,13 +100,14 @@ export default function Reader() {
       getPublicChapter(titleId, chapterId, wantedLang ?? undefined).then((res) => {
         setChapter(mapPublicChapterToChapter(res))
         setPageUrls(res.pages)
+        setLockedPrice(res.locked ? (res.priceCoins ?? 0) : null)
       })
     } else {
       getTitleById(titleId).then((res) => setTitle(res ?? null))
       getChapterById(titleId, chapterId).then((res) => setChapter(res ?? null))
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [titleId, chapterId, isOriginals])
+  }, [titleId, chapterId, isOriginals, unlockCount])
 
   // Полный список глав тайтла — нужен, чтобы найти следующую/предыдущую
   // главу по порядку номеров (список уже дедуплицирован по группам
@@ -160,9 +165,9 @@ export default function Reader() {
     // /title/:titleId/read/... и /originals/:titleId/read/... оба несут
     // его в одном и том же параметре. Лицензированные (isExternal) главы
     // не читаются у нас — не засчитываем их как "просмотр".
-    if (!titleId || !chapter || chapter.isExternal) return
+    if (!titleId || !chapter || chapter.isExternal || lockedPrice !== null) return
     recordChapterView(titleId, chapter.id, isOriginals ? 'original' : 'mangadex')
-  }, [titleId, chapter, isOriginals])
+  }, [titleId, chapter, isOriginals, lockedPrice])
 
   const totalPages = pageUrls.length
 
@@ -280,6 +285,18 @@ export default function Reader() {
 
   if (!title || !chapter) {
     return <div className={styles.loading}>{t('common.loading')}</div>
+  }
+
+  if (isOriginals && lockedPrice !== null && chapter.id === chapterId) {
+    return (
+      <ChapterLock
+        chapterId={chapter.id}
+        price={lockedPrice}
+        backTo={`${basePath}/${title.id}${langQuery}`}
+        heading={`${title.name}, ${t('common.chapter', { number: chapter.number })}`}
+        onUnlocked={() => setUnlockCount((n) => n + 1)}
+      />
+    )
   }
 
   if (chapter.isExternal) {

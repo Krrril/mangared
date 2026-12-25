@@ -79,6 +79,7 @@ export interface CoverChangeRequest {
 
 export interface MyMangaChapter {
   id: string
+  priceCoins?: number
   number: number
   title: string | null
   pages: string[]
@@ -164,6 +165,8 @@ export interface PublicManga extends TitleStatsFields {
 }
 
 export interface PublicMangaChapterSummary {
+  priceCoins?: number
+  unlocked?: boolean
   id: string
   number: number
   title: string | null
@@ -184,6 +187,9 @@ export interface PublicChapter {
   number: number
   title: string | null
   pages: string[]
+  /** Цена в монетах (0 = бесплатно) и закрыта ли глава для этого зрителя. */
+  priceCoins?: number
+  locked?: boolean
   /** Язык отданной версии (при отсутствии запрошенной — основной) */
   language: string
   languages: string[]

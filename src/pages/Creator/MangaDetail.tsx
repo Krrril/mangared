@@ -7,6 +7,9 @@ import RequireAuth from '../../components/RequireAuth'
 import CoverPlaceholder from '../../components/CoverPlaceholder'
 import CoverDropzone from '../../components/CoverDropzone'
 import PagesDropzone from '../../components/PagesDropzone'
+import ChapterPriceField from '../../components/ChapterPriceField'
+import { getEarnings, useWalletEnabled } from '../../services/wallet/api'
+import type { WalletEarnings } from '../../services/wallet/api'
 import GenreRatingFields from '../../components/GenreRatingFields'
 import AgeRatingBadge from '../../components/AgeRatingBadge'
 import LanguageFlag from '../../components/LanguageFlag'
@@ -53,6 +56,8 @@ function nextChapterNumber(chapters: MyMangaDetail['chapters'], drafts: ChapterD
   return String(Math.max(0, ...known) + 1)
 }
 
+const MAX_CHAPTER_PRICE = 200
+
 function MangaDetailContent() {
   const { t, i18n } = useTranslation()
   const uiLang = i18n.resolvedLanguage ?? i18n.language
@@ -61,6 +66,11 @@ function MangaDetailContent() {
   const navigate = useNavigate()
 
   const [manga, setManga] = useState<MyMangaDetail | null>(null)
+  const walletEnabled = useWalletEnabled()
+  const [earnings, setEarnings] = useState<WalletEarnings | null>(null)
+  useEffect(() => {
+    if (walletEnabled) getEarnings().then(setEarnings).catch(() => setEarnings(null))
+  }, [walletEnabled])
   const [error, setError] = useState<string | null>(null)
   const [drafts, setDrafts] = useState<ChapterDraft[]>([])
   const [submittingReview, setSubmittingReview] = useState(false)
@@ -513,6 +523,10 @@ function MangaDetailContent() {
         </div>
       ))}
 
+      {walletEnabled && earnings && (
+        <p className={styles.hint}>{t('wallet.earnings', { sales: earnings.sales, earned: earnings.earned, percent: earnings.sharePercent })}</p>
+      )}
+
       {manga.chapters.length > 0 && (
         <ul className={styles.chapterList}>
           {manga.chapters.map((c) => (
@@ -527,6 +541,8 @@ function MangaDetailContent() {
                   </button>
                 )}
               </div>
+
+              {walletEnabled && <ChapterPriceField chapterId={c.id} initial={c.priceCoins ?? 0} max={MAX_CHAPTER_PRICE} />}
 
               <div className={styles.langRow}>
                 {[manga.primaryLanguage, ...c.translations.map((tr) => tr.language)].map((code) => (

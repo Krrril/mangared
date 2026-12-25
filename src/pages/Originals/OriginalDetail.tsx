@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Heart, Eye, BookOpen, ArrowDownUp, Search, Pencil, Trash2, X, Check } from 'lucide-react'
+import { Heart, Eye, BookOpen, ArrowDownUp, Search, Pencil, Trash2, X, Check, Lock, LockOpen } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import CoverPlaceholder from '../../components/CoverPlaceholder'
@@ -385,6 +385,11 @@ export default function OriginalDetail() {
             <Link to={readingPath(`/originals/${manga.id}/read/${c.id}`, readingLang)} className={styles.chapterRow}>
               <span>{t('common.chapter', { number: c.number })}</span>
               {c.title && <span className={styles.chapterTitleText}>{c.title}</span>}
+              {!!c.priceCoins && (
+                <span className={styles.chapterPrice}>
+                  {c.unlocked ? <LockOpen size={13} /> : <Lock size={13} />} {c.priceCoins}
+                </span>
+              )}
               <span className={styles.chapterDate}>{new Date(c.publishedAt).toLocaleDateString()}</span>
             </Link>
             {isAdminView && (

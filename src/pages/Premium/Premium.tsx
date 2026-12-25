@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Crown, Frame, Palette, Image as ImageIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { useWalletEnabled } from '../../services/wallet/api'
 import { useAuth } from '../../services/auth/AuthContext'
 import { getMyPremium } from '../../services/premium/api'
 import type { PremiumMe } from '../../services/premium/api'
@@ -29,6 +31,7 @@ export default function Premium() {
   const { t } = useTranslation()
   const { token, user } = useAuth()
   const [me, setMe] = useState<PremiumMe | null>(null)
+  const walletEnabled = useWalletEnabled()
 
   // Свой статус (до какого числа / навсегда / постоянный у админа) — только залогиненному
   // и только если Premium вообще активен; без новых полей в ответе просто ничего не покажем.
@@ -101,7 +104,13 @@ export default function Premium() {
         ))}
       </div>
 
-      <span className={styles.soonTag}>{t('premium.comingSoon')}</span>
+      {walletEnabled ? (
+        <Link to="/wallet" className={styles.soonTag}>
+          {t('wallet.premiumBuy')}
+        </Link>
+      ) : (
+        <span className={styles.soonTag}>{t('premium.comingSoon')}</span>
+      )}
 
       <p className={styles.footnote}>{t('premium.legalNote')}</p>
     </MainLayout>

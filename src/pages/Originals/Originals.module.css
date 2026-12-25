@@ -555,3 +555,12 @@
   flex: none;
   white-space: nowrap;
 }
+
+.chapterPrice {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #eab308;
+}
