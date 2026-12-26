@@ -2,12 +2,88 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-6);
-  padding: var(--space-5) var(--space-8);
+  gap: var(--space-3);
+  /* Содержимое выровнено по центру страницы (контейнер 1320px), фон шапки — на всю ширину. */
+  padding: var(--space-3) max(var(--space-6), calc((100% - 1320px) / 2));
   position: sticky;
   top: 0;
   background: var(--bg-base);
+  border-bottom: 1px solid var(--border-subtle);
   z-index: 10;
+}
+
+/* Обёртка под новогоднюю шапку: сам аватар обрезает всё, что за кругом. */
+.hatHolder {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.logoMark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gradient);
+  color: var(--text-on-accent);
+  font-weight: 800;
+}
+
+.logoText {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-size: 15px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.navLink:hover {
+  background: var(--bg-surface-hover);
+}
+
+@media (max-width: 1100px) {
+  .logoText {
+    display: none;
+  }
+}
+
+/* Ниже этой ширины разделы уезжают в бургер (MobileMenu), иначе поиску не остаётся места. */
+@media (max-width: 1150px) {
+  .nav {
+    display: none;
+  }
+}
+
+/* На телефоне те же разделы — в нижней панели, логотип не нужен (тесная шапка). */
+@media (max-width: 767px) {
+  .brand {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {
@@ -81,6 +157,13 @@
   flex-shrink: 0;
 }
 
+/* На средних ширинах поиску и так тесно: подсказку про горячую клавишу прячем. */
+@media (max-width: 1499px) {
+  .shortcut {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   /* "Ctrl+/" бессмысленен без физической клавиатуры */
   .shortcut {
@@ -95,7 +178,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   flex-shrink: 0;
 }
 
@@ -160,39 +243,6 @@
   }
 }
 
-.publishButton {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  padding: 9px var(--space-4);
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.publishButton:hover {
-  background: var(--bg-surface-hover);
-}
-
-@media (max-width: 767px) {
-  /* Топбар и так тесный на узких экранах (см. .searchBox выше) — на
-     мобильном кнопка публикации просто иконка, как остальные iconButton */
-  .publishButton {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .publishButtonLabel {
-    display: none;
-  }
-}
-
 .newBadge {
   position: absolute;
   top: -4px;
@@ -227,20 +277,12 @@
   cursor: pointer;
 }
 
+/* Имя не показываем: шапка не шире 1320px, и оно съедало место у поиска. Имя есть в подсказке аватара. */
 .profileEmail {
-  max-width: 140px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: none;
 }
 
 @media (max-width: 767px) {
-  /* Имя занимает слишком много места на узком экране — профиль виден
-     через MobileTabBar внизу, здесь достаточно аватара */
-  .profileEmail {
-    display: none;
-  }
-
   .profile {
     padding: 5px;
   }
@@ -302,13 +344,7 @@
    выбор уже есть в Sidebar, см. Sidebar.tsx; дублировать его там же в
    Topbar незачем — на десктопе Sidebar виден постоянно). */
 .langWrap {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .langWrap {
-    display: block;
-  }
+  display: block;
 }
 
 .langMenu {
@@ -410,4 +446,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Закладки в шапке: на телефоне они уже есть в нижней панели (Library). */
+@media (max-width: 767px) {
+  .bookmarksLink {
+    display: none;
+  }
 }

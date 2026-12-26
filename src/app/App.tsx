@@ -1,48 +1,73 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Fragment, Suspense, type ReactNode } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { lazyPage } from '../utils/lazyPage'
 import Home from '../pages/Home/Home'
-import TitlePage from '../pages/TitlePage/TitlePage'
-import Reader from '../pages/Reader/Reader'
-import Search from '../pages/Search/Search'
-import Categories from '../pages/Categories/Categories'
-import Top from '../pages/Top/Top'
-import Library from '../pages/Library/Library'
-import Favorites from '../pages/Favorites/Favorites'
-import History from '../pages/History/History'
-import Updates from '../pages/Updates/Updates'
-import Auth from '../pages/Auth/Auth'
-import ForgotPassword from '../pages/ForgotPassword/ForgotPassword'
-import ResetPassword from '../pages/ResetPassword/ResetPassword'
-import AuthYandexComplete from '../pages/AuthYandexComplete/AuthYandexComplete'
-import Admin from '../pages/Admin/Admin'
-import CreatorHome from '../pages/Creator/CreatorHome'
-import NewManga from '../pages/Creator/NewManga'
-import MangaDetail from '../pages/Creator/MangaDetail'
-import AuthorProfile from '../pages/Author/AuthorProfile'
-import OriginalsCatalog from '../pages/Originals/OriginalsCatalog'
-import OriginalDetail from '../pages/Originals/OriginalDetail'
-import PrivacyPolicy from '../pages/PrivacyPolicy/PrivacyPolicy'
-import PublishingRules from '../pages/PublishingRules/PublishingRules'
-import Terms from '../pages/Terms/Terms'
-import PublishGuide from '../pages/PublishGuide/PublishGuide'
-import BecomeAuthor from '../pages/BecomeAuthor/BecomeAuthor'
-import ComingSoon from '../pages/ComingSoon/ComingSoon'
-import Catalog from '../pages/Catalog/Catalog'
-import Premium from '../pages/Premium/Premium'
-import ProfileSettings from '../pages/Settings/ProfileSettings'
+const TitlePage = lazyPage(() => import('../pages/TitlePage/TitlePage'))
+const Reader = lazyPage(() => import('../pages/Reader/Reader'))
+const Search = lazyPage(() => import('../pages/Search/Search'))
+const Categories = lazyPage(() => import('../pages/Categories/Categories'))
+const Top = lazyPage(() => import('../pages/Top/Top'))
+const Library = lazyPage(() => import('../pages/Library/Library'))
+const Wallet = lazyPage(() => import('../pages/Wallet/Wallet'))
+const Cards = lazyPage(() => import('../pages/Cards/Cards'))
+const Favorites = lazyPage(() => import('../pages/Favorites/Favorites'))
+const History = lazyPage(() => import('../pages/History/History'))
+const Updates = lazyPage(() => import('../pages/Updates/Updates'))
+const Auth = lazyPage(() => import('../pages/Auth/Auth'))
+const ForgotPassword = lazyPage(() => import('../pages/ForgotPassword/ForgotPassword'))
+const ResetPassword = lazyPage(() => import('../pages/ResetPassword/ResetPassword'))
+const AuthYandexComplete = lazyPage(() => import('../pages/AuthYandexComplete/AuthYandexComplete'))
+const Admin = lazyPage(() => import('../pages/Admin/Admin'))
+const CreatorHome = lazyPage(() => import('../pages/Creator/CreatorHome'))
+const NewManga = lazyPage(() => import('../pages/Creator/NewManga'))
+const MangaDetail = lazyPage(() => import('../pages/Creator/MangaDetail'))
+const AuthorProfile = lazyPage(() => import('../pages/Author/AuthorProfile'))
+const OriginalsCatalog = lazyPage(() => import('../pages/Originals/OriginalsCatalog'))
+const Authors = lazyPage(() => import('../pages/Authors/Authors'))
+const Forum = lazyPage(() => import('../pages/Forum/Forum'))
+const ForumTopic = lazyPage(() => import('../pages/Forum/ForumTopic'))
+const OriginalDetail = lazyPage(() => import('../pages/Originals/OriginalDetail'))
+const PrivacyPolicy = lazyPage(() => import('../pages/PrivacyPolicy/PrivacyPolicy'))
+const PublishingRules = lazyPage(() => import('../pages/PublishingRules/PublishingRules'))
+const Terms = lazyPage(() => import('../pages/Terms/Terms'))
+const PublishGuide = lazyPage(() => import('../pages/PublishGuide/PublishGuide'))
+const BecomeAuthor = lazyPage(() => import('../pages/BecomeAuthor/BecomeAuthor'))
+const ComingSoon = lazyPage(() => import('../pages/ComingSoon/ComingSoon'))
+const Catalog = lazyPage(() => import('../pages/Catalog/Catalog'))
+const Premium = lazyPage(() => import('../pages/Premium/Premium'))
+const ProfileSettings = lazyPage(() => import('../pages/Settings/ProfileSettings'))
 import CookieConsent from '../components/CookieConsent'
 import AnalyticsTracker from '../components/AnalyticsTracker'
 import ErrorBoundary from '../components/ErrorBoundary'
+import RouteTitle from '../components/RouteTitle'
+
+/**
+ * Названия и описания с MangaDex выбираются по языку интерфейса в момент
+ * загрузки, поэтому при смене языка страницы с ними открываются заново.
+ * Остальные не трогаем: там можно потерять набранный текст или файлы.
+ */
+const MANGADEX_PAGES = /^\/($|(title|catalog|search|top|updates|library|favorites|history)(\/|$))/
+
+function ByLanguage({ children }: { children: ReactNode }) {
+  const { i18n } = useTranslation()
+  const { pathname } = useLocation()
+  return <Fragment key={MANGADEX_PAGES.test(pathname) ? i18n.resolvedLanguage : 'keep'}>{children}</Fragment>
+}
 
 export default function App() {
   return (
     <ErrorBoundary fullPage>
       <BrowserRouter>
+      <ByLanguage>
+      <Suspense fallback={<div style={{ minHeight: '60vh' }} aria-busy="true" />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/title/:titleId" element={<TitlePage />} />
         <Route path="/title/:titleId/read/:chapterId" element={<Reader />} />
         <Route path="/search" element={<Search />} />
         <Route path="/catalog" element={<Catalog />} />
+        <Route path="/catalog/:type" element={<Catalog />} />
         <Route path="/categories" element={<Categories />} />
         <Route path="/top" element={<Top />} />
         <Route path="/library" element={<Library />} />
@@ -66,6 +91,9 @@ export default function App() {
         <Route path="/creator/:mangaId" element={<MangaDetail />} />
         <Route path="/author/:username" element={<AuthorProfile />} />
         <Route path="/originals" element={<OriginalsCatalog />} />
+        <Route path="/authors" element={<Authors />} />
+        <Route path="/forum" element={<Forum />} />
+        <Route path="/forum/:topicId" element={<ForumTopic />} />
         <Route path="/originals/:mangaId" element={<OriginalDetail />} />
         {/* Тот же компонент читалки, что и для MangaDex (/title/.../read/...) —
             параметр называется titleId, а не mangaId, чтобы совпадать с
@@ -76,9 +104,14 @@ export default function App() {
         <Route path="/publish-guide" element={<PublishGuide />} />
         <Route path="/become-author" element={<BecomeAuthor />} />
         <Route path="/premium" element={<Premium />} />
+        <Route path="/wallet" element={<Wallet />} />
+        <Route path="/cards" element={<Cards />} />
         <Route path="/settings" element={<ProfileSettings />} />
         <Route path="*" element={<ComingSoon labelKey="comingSoon.notFound" />} />
       </Routes>
+      </Suspense>
+      </ByLanguage>
+      <RouteTitle />
       <AnalyticsTracker />
       <CookieConsent />
       </BrowserRouter>

@@ -1,5 +1,5 @@
 import { mdFetch } from './client'
-import { CONTENT_RATINGS, CONTENT_LANGUAGE } from './constants'
+import { CONTENT_RATINGS, listLanguages } from './constants'
 import type { MDListResponse, MDEntityResponse, MDManga, MDStatisticsResponse } from './types'
 
 const MANGA_INCLUDES = ['cover_art', 'author', 'artist']
@@ -10,7 +10,7 @@ export async function getNewManga(limit = 8, offset = 0): Promise<MDManga[]> {
     offset,
     includes: MANGA_INCLUDES,
     contentRating: [...CONTENT_RATINGS],
-    availableTranslatedLanguage: [CONTENT_LANGUAGE],
+    availableTranslatedLanguage: listLanguages(),
     order: { createdAt: 'desc' },
   })
   return res.data
@@ -76,7 +76,7 @@ export async function getTopManga(limit = 24, offset = 0): Promise<MDManga[]> {
     offset,
     includes: MANGA_INCLUDES,
     contentRating: [...CONTENT_RATINGS],
-    availableTranslatedLanguage: [CONTENT_LANGUAGE],
+    availableTranslatedLanguage: listLanguages(),
     order: { rating: 'desc' },
   })
   return res.data
@@ -110,8 +110,8 @@ export interface CatalogPageParams {
 
 /**
  * Одна страница общего каталога (/catalog) — постраничная подгрузка по
- * offset. Только тайтлы с английскими главами (как в getTopManga/
- * getNewManga), иначе в выдачу попадает много пустых карточек.
+ * offset. Только тайтлы с главами на английском или языке интерфейса (как в
+ * getTopManga/getNewManga), иначе в выдачу попадает много пустых карточек.
  */
 export async function getCatalogPage(params: CatalogPageParams): Promise<{ data: MDManga[]; total: number }> {
   const res = await mdFetch<MDListResponse<MDManga>>('/manga', {
@@ -119,7 +119,7 @@ export async function getCatalogPage(params: CatalogPageParams): Promise<{ data:
     offset: params.offset,
     includes: MANGA_INCLUDES,
     contentRating: [...CONTENT_RATINGS],
-    availableTranslatedLanguage: [CONTENT_LANGUAGE],
+    availableTranslatedLanguage: listLanguages(),
     originalLanguage: params.originalLanguages,
     includedTags: params.includedTags,
     order: { [params.order]: params.direction },

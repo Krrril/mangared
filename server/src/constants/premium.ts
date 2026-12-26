@@ -8,15 +8,37 @@
   все привилегии только вокруг профиля и комментариев.
 */
 
-export const PREMIUM_FRAMES = ['sakura', 'cosmos', 'kitsune', 'wanderer'] as const
+// 'wanderer' остался только для уже сохранённых значений (на сайте рисуется как 'blade'), выбрать его нельзя.
+export const PREMIUM_FRAMES = ['flame', 'frost', 'sakura', 'leaf', 'thunder', 'chains', 'catears', 'kitsune', 'cosmos', 'neon', 'moon', 'hearts', 'laurel', 'blade', 'wanderer'] as const
 export type PremiumFrame = (typeof PREMIUM_FRAMES)[number]
 
 /** Один акцентный цвет-пресет на рамку (см. задачу E6). */
 export const PREMIUM_ACCENT_COLORS: Record<PremiumFrame, string> = {
+  flame: '#ef4444',
+  frost: '#38bdf8',
   sakura: '#f472b6',
+  leaf: '#4ade80',
+  thunder: '#facc15',
+  chains: '#94a3b8',
+  catears: '#fb923c',
+  kitsune: '#f97316',
   cosmos: '#a78bfa',
-  kitsune: '#fb923c',
+  neon: '#22d3ee',
+  moon: '#818cf8',
+  hearts: '#fb7185',
+  laurel: '#eab308',
+  blade: '#ef4444',
   wanderer: '#ca8a04',
+}
+
+/** Фон шапки профиля автора (только Premium). Градиенты и большие картинки лежат на фронтенде (src/constants/premium.tsx, public/premium/bg). */
+export const PREMIUM_PROFILE_THEMES = [
+  'sakuraTree', 'katanaMoon', 'torii', 'seaStorm', 'darkEnergy', 'snowBamboo', 'neonCity', 'skyDragon', 'lanternLake', 'spiderLily',
+  'dawn', 'ocean', 'forest', 'aurora', 'ember', 'midnight', 'sakura', 'graphite',
+] as const
+export type PremiumProfileTheme = (typeof PREMIUM_PROFILE_THEMES)[number]
+export function isPremiumProfileTheme(v: unknown): v is PremiumProfileTheme {
+  return typeof v === 'string' && (PREMIUM_PROFILE_THEMES as readonly string[]).includes(v)
 }
 
 export function isPremiumFrame(v: unknown): v is PremiumFrame {
@@ -53,6 +75,13 @@ export function isPremiumPermanent(user: PremiumSubject | null | undefined): boo
 }
 
 export const PREMIUM_GRANT_DURATIONS = [7, 30, 90, 365] as const
+
+/** Рамку видно, пока активен Premium, или если она куплена за монеты. */
+export function visibleFrame(user: (PremiumSubject & { avatarFrame?: string | null; ownedFrames?: string[] | null }) | null | undefined): string | null {
+  const frame = user?.avatarFrame
+  if (!frame) return null
+  return isPremiumActive(user) || user.ownedFrames?.includes(frame) ? frame : null
+}
 
 /** "Навсегда" — условная дата в БД (колонка nullable DateTime, отдельного флага нет, миграция не нужна). */
 export const PREMIUM_FOREVER_DATE = new Date('2099-12-31T23:59:59.000Z')

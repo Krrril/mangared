@@ -1,0 +1,132 @@
+.footer {
+  margin-top: var(--space-12);
+  background: var(--bg-sidebar);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6) var(--space-8);
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: var(--space-8);
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+}
+
+.logoMark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gradient);
+  color: var(--text-on-accent);
+  font-weight: 800;
+}
+
+.logoText {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.premium {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.heading {
+  margin: 0 0 var(--space-2);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--text-secondary);
+}
+
+.iconLink {
+  gap: 6px;
+}
+
+.col a:hover {
+  color: var(--text-primary);
+}
+
+.bottom {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.bottom p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    /* запас под нижний таб-бар (64px) */
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .inner {
+    padding: var(--space-8) var(--space-4) var(--space-6);
+    gap: var(--space-6);
+  }
+
+  .bottom {
+    padding: var(--space-4);
+  }
+}

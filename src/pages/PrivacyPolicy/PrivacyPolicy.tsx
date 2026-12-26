@@ -1,5 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
+import SeoHead from '../../components/SeoHead'
 import styles from './PrivacyPolicy.module.css'
 
 /*
@@ -24,6 +25,7 @@ export default function PrivacyPolicy() {
 
   return (
     <MainLayout>
+      <SeoHead title={t('seo.pages.privacy.title')} description={t('seo.pages.privacy.description')} />
       <div className={styles.wrap}>
         <h1 className={styles.title}>{t('legal.privacy.title')}</h1>
         <p className={styles.updated}>{t('legal.privacy.updated')}</p>

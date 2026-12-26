@@ -107,7 +107,7 @@ export default function AdminMangaDetailModal({ mangaId, token, onClose, onAppro
                   >
                     <span>
                       {t('common.chapter', { number: c.number })}
-                      {c.title ? ` — ${c.title}` : ''}
+                      {c.title ? `: ${c.title}` : ''}
                     </span>
                     <span className={styles.langInline}>
                       {[manga.primaryLanguage, ...c.translations.map((tr) => tr.language)].map((code) => (

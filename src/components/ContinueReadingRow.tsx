@@ -11,11 +11,13 @@ interface Props {
   progress: ReadingProgress
   /** compact — узкая строка для правой панели, иначе — карточка для главной */
   compact?: boolean
+  /** card: плитка для горизонтальной ленты на главной */
+  card?: boolean
   /** Если передан — рядом с "..." появляется пункт "Удалить из истории" (см. History.tsx) */
   onRemove?: (titleId: string) => void
 }
 
-export default function ContinueReadingRow({ title, progress, compact, onRemove }: Props) {
+export default function ContinueReadingRow({ title, progress, compact, card, onRemove }: Props) {
   const { t } = useTranslation()
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -23,7 +25,7 @@ export default function ContinueReadingRow({ title, progress, compact, onRemove 
     <div className={styles.wrap}>
       <Link
         to={`/title/${title.id}/read/${progress.chapterId}`}
-        className={`${styles.row} ${compact ? styles.compact : ''}`}
+        className={`${styles.row} ${compact ? styles.compact : ''} ${card ? styles.card : ''}`}
       >
         <CoverPlaceholder
           cover={title.cover}
@@ -48,7 +50,7 @@ export default function ContinueReadingRow({ title, progress, compact, onRemove 
                 <MoreHorizontal size={16} />
               </button>
             )}
-            {!compact && !onRemove && <MoreHorizontal size={16} className={styles.menu} />}
+            {!compact && !card && !onRemove && <MoreHorizontal size={16} className={styles.menu} />}
           </div>
           <p className={styles.chapter}>
             {t('common.chapter', { number: progress.chapterNumber })}

@@ -202,3 +202,30 @@
 .itemActions button:disabled {
   opacity: 0.3;
 }
+
+.formats {
+  font-size: 12px;
+  opacity: 0.8;
+  text-align: center;
+}
+
+.status,
+.notice {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.statusError {
+  color: var(--danger, #ef4444);
+}
+
+.notice p,
+.notice ul {
+  margin: 0;
+}
+
+.notice ul {
+  padding-left: var(--space-4);
+  overflow-wrap: anywhere;
+}

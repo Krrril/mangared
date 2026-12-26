@@ -1,0 +1,142 @@
+.backdrop {
+  --glow: #94a3b8;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(5, 5, 10, 0.9);
+  color: #fff;
+}
+
+.common {
+  --glow: #94a3b8;
+}
+
+.rare {
+  --glow: #a855f7;
+}
+
+.legendary {
+  --glow: #f59e0b;
+}
+
+.pack {
+  width: 150px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #6fc298, #1f5c41);
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 50px color-mix(in srgb, var(--glow) 70%, transparent);
+  font-size: 2.4rem;
+  font-weight: 900;
+  animation: shake 1.1s ease-in;
+}
+
+@keyframes shake {
+  0% {
+    transform: scale(0.7);
+  }
+  20% {
+    transform: scale(1) rotate(0);
+  }
+  35%,
+  55%,
+  75% {
+    transform: rotate(-5deg);
+  }
+  45%,
+  65%,
+  85% {
+    transform: rotate(5deg);
+  }
+  100% {
+    transform: scale(1.18);
+  }
+}
+
+.result {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.rays {
+  position: absolute;
+  top: 130px;
+  left: 50%;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--glow) 45%, transparent) 0 8deg, transparent 8deg 24deg);
+  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent);
+  mask: radial-gradient(closest-side, #000 20%, transparent);
+  animation: spin 16s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.card {
+  position: relative;
+  width: min(210px, 60vw);
+  filter: drop-shadow(0 0 22px var(--glow));
+  animation: flip 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes flip {
+  from {
+    transform: perspective(800px) rotateY(100deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.result p {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+.result p strong {
+  font-size: 1.2rem;
+}
+
+.result p span {
+  color: var(--glow);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.result button {
+  position: relative;
+  min-height: 44px;
+  min-width: 160px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .pack,
+  .rays {
+    animation: none;
+  }
+}

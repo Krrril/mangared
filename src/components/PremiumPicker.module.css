@@ -9,6 +9,7 @@
 
 .upsell {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   margin: 0 0 var(--space-3);
@@ -54,6 +55,14 @@
 
 .optionSwatchActive {
   border-color: var(--accent);
+}
+
+/* Кружок фона профиля чуть крупнее цветового: на нём виден градиент из двух цветов. */
+.themeSwatch {
+  width: 64px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
 }
 
 .colorSwatch {

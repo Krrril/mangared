@@ -2,11 +2,12 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { GoogleLogin, type CredentialResponse } from '@react-oauth/google'
-import { Apple, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import MainLayout from '../../layouts/MainLayout'
 import { useAuth } from '../../services/auth/AuthContext'
 import ContactsInline from '../../components/ContactsInline'
 import YandexMark from '../../components/YandexMark'
+import VkMark from '../../components/VkMark'
 import { GOOGLE_CLIENT_ID } from '../../config/google'
 import { YANDEX_CLIENT_ID } from '../../config/yandex'
 import { API_BASE } from '../../config/api'
@@ -62,7 +63,17 @@ export default function Auth() {
   // приходит через query, не location.state, потому что это настоящий
   // переход с внешнего домена (oauth.yandex.ru), а не клиентская
   // навигация роутера.
-  const yandexError = searchParams.get('error')
+  const oauthError = searchParams.get('error')
+  const oauthErrorText = oauthError ? (oauthError.startsWith('vk_') ? t('auth.vkError') : t('auth.yandexError')) : null
+
+  // Какие способы входа включены на сервере (VK и Яндекс показываем только если там заданы ключи).
+  const [providers, setProviders] = useState<{ google: boolean; yandex: boolean; vk: boolean } | null>(null)
+  useEffect(() => {
+    fetch(`${API_BASE}/auth/providers`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((p) => p && setProviders(p))
+      .catch(() => {})
+  }, [])
 
   // Будим backend заранее, пока пользователь ещё заполняет форму —
   // см. комментарий у pingServer().
@@ -94,6 +105,10 @@ export default function Auth() {
     }
   }
 
+  const handleVkLogin = () => {
+    window.location.href = `${API_BASE}/auth/vk/start`
+  }
+
   const handleYandexLogin = () => {
     window.location.href = `${API_BASE}/auth/yandex/start`
   }
@@ -114,7 +129,7 @@ export default function Auth() {
       <div className={styles.wrap}>
         <div className={styles.card}>
           {notice && <p className={styles.notice}>{t(notice)}</p>}
-          {yandexError && <p className={styles.error}>{t('auth.yandexError')}</p>}
+          {oauthErrorText && <p className={styles.error}>{oauthErrorText}</p>}
           <div className={styles.tabs}>
             <button
               type="button"
@@ -130,6 +145,41 @@ export default function Auth() {
             >
               {t('auth.register')}
             </button>
+          </div>
+
+          <div className={styles.socialButtons}>
+            {GOOGLE_CLIENT_ID && (
+              <div className={styles.googleButtonWrap} ref={googleWrapRef}>
+                <GoogleLogin
+                  key={googleLocale}
+                  locale={googleLocale}
+                  onSuccess={handleGoogleSuccess}
+                  onError={() => setError(t('auth.genericError'))}
+                  theme="filled_black"
+                  shape="pill"
+                  width={googleButtonWidth}
+                />
+              </div>
+            )}
+            {providers?.vk && (
+              <button type="button" className={styles.vkButton} onClick={handleVkLogin}>
+                <VkMark size={18} />
+                <span className={styles.providerText}>
+                  {t('auth.continueWithVk')}
+                  <small>{t('auth.vkQrHint')}</small>
+                </span>
+              </button>
+            )}
+            {(providers?.yandex ?? !!YANDEX_CLIENT_ID) && (
+              <button type="button" className={styles.yandexButton} onClick={handleYandexLogin}>
+                <YandexMark size={18} />
+                {t('auth.continueWithYandex')}
+              </button>
+            )}
+          </div>
+
+          <div className={styles.divider}>
+            <span>{t('auth.orEmail')}</span>
           </div>
 
           <form onSubmit={handleSubmit} className={styles.form}>
@@ -205,36 +255,6 @@ export default function Auth() {
               </Link>
             )}
           </form>
-
-          <div className={styles.divider}>
-            <span>{t('auth.or')}</span>
-          </div>
-          <div className={styles.socialButtons}>
-            {GOOGLE_CLIENT_ID && (
-              <div className={styles.googleButtonWrap} ref={googleWrapRef}>
-                <GoogleLogin
-                  key={googleLocale}
-                  locale={googleLocale}
-                  onSuccess={handleGoogleSuccess}
-                  onError={() => setError(t('auth.genericError'))}
-                  theme="filled_black"
-                  shape="pill"
-                  width={googleButtonWidth}
-                />
-              </div>
-            )}
-            {YANDEX_CLIENT_ID && (
-              <button type="button" className={styles.yandexButton} onClick={handleYandexLogin}>
-                <YandexMark size={18} />
-                {t('auth.continueWithYandex')}
-              </button>
-            )}
-            <button type="button" className={styles.appleButton} disabled title={t('auth.appleSoonHint')}>
-              <Apple size={18} />
-              {t('auth.continueWithApple')}
-              <span className={styles.soonTag}>{t('auth.soon')}</span>
-            </button>
-          </div>
 
           <p className={styles.help}>{t('auth.contactHelp')}</p>
           <ContactsInline />

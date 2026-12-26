@@ -1,0 +1,24 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.header p {
+  margin: 0 0 6px;
+  max-width: 68ch;
+  line-height: 1.5;
+}
+
+.note {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}

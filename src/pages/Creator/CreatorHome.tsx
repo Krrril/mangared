@@ -83,7 +83,7 @@ function CreatorHomeContent() {
           </div>
           <div className={`${styles.dashboardTile} ${styles.dashboardTileSoon}`} title={t('creator.dashboard.commentsSoonHint') ?? ''}>
             <MessageCircle size={18} />
-            <span className={styles.dashboardValue}>—</span>
+            <span className={styles.dashboardValue}>-</span>
             <span className={styles.dashboardLabel}>{t('creator.dashboard.comments')}</span>
           </div>
         </div>

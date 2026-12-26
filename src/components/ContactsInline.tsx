@@ -1,10 +1,10 @@
-import { Send, MessageCircle, Mail } from 'lucide-react'
+import { Send, MessageCircle } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { CONTACTS } from '../config/contacts'
 import styles from './ContactsInline.module.css'
 
 /**
- * Блок "Связь с нами" — Telegram/Discord/почта. TG и Discord показываются,
+ * Блок "Связь с нами" — Telegram/Discord (почту поддержки владелец убрал с сайта). TG и Discord показываются,
  * только когда заполнены в src/config/contacts.ts (Discord пока заглушка).
  * Lucide не содержит фирменных логотипов мессенджеров, поэтому иконки
  * условные (Send/MessageCircle), а не официальные брендовые значки.
@@ -28,10 +28,6 @@ export default function ContactsInline() {
             Discord
           </a>
         )}
-        <a href={`mailto:${CONTACTS.email}`} className={styles.link}>
-          <Mail size={15} />
-          {CONTACTS.email}
-        </a>
       </div>
     </div>
   )

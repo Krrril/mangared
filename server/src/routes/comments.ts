@@ -5,7 +5,7 @@ import { ipRateLimit } from '../middleware/ipRateLimit.js'
 import { prisma } from '../db.js'
 import { requireAuth, optionalAuth } from '../middleware/auth.js'
 import { containsProfanity } from '../constants/profanity.js'
-import { isPremiumActive } from '../constants/premium.js'
+import { isPremiumActive, visibleFrame } from '../constants/premium.js'
 
 export const commentsRouter = Router()
 
@@ -34,6 +34,7 @@ function publicCommentAuthor(u: {
   isAdmin: boolean
   premiumUntil: Date | null
   avatarFrame: string | null
+  ownedFrames: string[]
   accentColor: string | null
 }) {
   const premium = isPremiumActive(u)
@@ -46,7 +47,7 @@ function publicCommentAuthor(u: {
     // при истечении выбор не стирается в БД (см. schema.prisma), но посторонним
     // больше не показывается (та же логика, что publicAuthor в originals.ts).
     isPremium: premium,
-    avatarFrame: premium ? u.avatarFrame : null,
+    avatarFrame: visibleFrame(u),
     accentColor: premium ? u.accentColor : null,
   }
 }
@@ -58,6 +59,7 @@ const USER_SELECT = {
   isAdmin: true,
   premiumUntil: true,
   avatarFrame: true,
+  ownedFrames: true,
   accentColor: true,
 } as const
 
@@ -96,6 +98,41 @@ commentsRouter.get('/', optionalAuth, async (req, res) => {
       mine: c.userId === req.userId,
     })),
   )
+})
+
+/**
+ * Последние комментарии к работам наших авторов (блок на главной). Публично.
+ * Только живые комментарии к опубликованным Originals; текст обрезается, чтобы
+ * лента не превращалась в полотно. Без миграций: используются существующие таблицы.
+ */
+commentsRouter.get('/recent', async (_req, res) => {
+  const comments = await prisma.comment.findMany({
+    where: { deletedAt: null },
+    orderBy: { createdAt: 'desc' },
+    include: { user: { select: USER_SELECT } },
+    take: 60,
+  })
+  const ids = [...new Set(comments.map((c) => c.mangaId))]
+  const mangas = await prisma.userManga.findMany({
+    where: { id: { in: ids }, status: 'published' },
+    select: { id: true, title: true, coverUrl: true },
+  })
+  const byId = new Map(mangas.map((m) => [m.id, m]))
+  const out = comments
+    .filter((c) => byId.has(c.mangaId))
+    .slice(0, 8)
+    .map((c) => {
+      const m = byId.get(c.mangaId)!
+      return {
+        id: c.id,
+        text: c.text.length > 220 ? `${c.text.slice(0, 217)}...` : c.text,
+        createdAt: c.createdAt,
+        author: publicCommentAuthor(c.user),
+        manga: { id: m.id, title: m.title, coverUrl: m.coverUrl },
+      }
+    })
+  res.set('Cache-Control', 'public, max-age=60')
+  res.json(out)
 })
 
 const createCommentSchema = z.object({

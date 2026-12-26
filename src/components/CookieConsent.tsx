@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import styles from './CookieConsent.module.css'
 
@@ -8,8 +7,8 @@ const STORAGE_KEY = 'mangared:cookie-consent'
 /*
   Простой баннер согласия на cookies/local storage — показывается один
   раз при первом визите (флаг в localStorage), закрывается кнопкой
-  "Принять". Никакого блокирующего оверлея — сайт полностью работает
-  и без нажатия, баннер просто напоминает и даёт ссылку на политику.
+  "Принять". Никакого блокирующего оверлея, сайт полностью работает
+  и без нажатия. Ссылку на политику убрали по просьбе владельца.
 */
 export default function CookieConsent() {
   const { t } = useTranslation()
@@ -25,12 +24,7 @@ export default function CookieConsent() {
 
   return (
     <div className={styles.banner} role="dialog" aria-label={t('cookies.heading')}>
-      <p className={styles.text}>
-        {t('cookies.text')}{' '}
-        <Link to="/privacy" className={styles.link}>
-          {t('cookies.policyLink')}
-        </Link>
-      </p>
+      <p className={styles.text}>{t('cookies.text')}</p>
       <button
         type="button"
         className={styles.accept}

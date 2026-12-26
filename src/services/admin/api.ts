@@ -15,6 +15,8 @@ export interface AdminUser {
   premiumUntil: string | null
   /** Ответ автора на «Как вы о нас узнали?» (id из constants/heardFrom.ts), если был. */
   heardFrom?: string | null
+  /** Контакт для связи, который оставил автор (видят только админы). */
+  contact?: string | null
   /** Текущий @ник и имя, то, что видят другие (старый бэкенд может не присылать). */
   username?: string | null
   displayName?: string | null
@@ -409,4 +411,28 @@ export function deleteLastTelegramDigest(
 
 export function retryTelegramPost(token: string, id: string): Promise<{ ok: boolean; message: string }> {
   return authorizedFetch(`/admin/telegram/posts/${id}/retry`, token, { method: 'POST' })
+}
+
+// --- Жалобы на форум (см. ForumReport) ---
+
+export interface ForumReportItem {
+  kind: 'topic' | 'post'
+  targetId: string
+  topicId: string
+  text: string
+  author: string
+  reportCount: number
+  firstReportedAt: string
+}
+
+export function fetchForumReports(token: string): Promise<ForumReportItem[]> {
+  return authorizedFetch('/admin/forum-reports', token)
+}
+
+export function resolveForumReport(token: string, kind: string, targetId: string) {
+  return authorizedFetch(`/admin/forum-reports/${kind}/${targetId}/resolve`, token, { method: 'POST' })
+}
+
+export function deleteForumReportTarget(token: string, kind: string, targetId: string) {
+  return authorizedFetch(`/admin/forum-reports/${kind}/${targetId}`, token, { method: 'DELETE' })
 }

@@ -3,6 +3,8 @@ import type { NextFunction, Request, Response } from 'express'
 import rateLimit from 'express-rate-limit'
 import { z } from 'zod'
 import { requireAuth } from '../middleware/auth.js'
+import { prisma } from '../db.js'
+import { buildLevelPayload } from '../lib/level.js'
 import {
   IdentityError,
   changeName,
@@ -77,6 +79,18 @@ profileRouter.get('/identity', wrap(async (req, res) => {
     return
   }
   res.json(state)
+}))
+
+/** Уровень, очки и ачивки читателя. Считается из существующих таблиц, в базу ничего не пишет. */
+profileRouter.get('/level', wrap(async (req, res) => {
+  const userId = req.userId!
+  const [titlesRead, comments, favorites, reactions] = await Promise.all([
+    prisma.readingProgress.count({ where: { userId } }),
+    prisma.comment.count({ where: { userId, deletedAt: null } }),
+    prisma.favorite.count({ where: { userId } }),
+    prisma.reaction.count({ where: { userId } }),
+  ])
+  res.json(buildLevelPayload({ titlesRead, comments, favorites, reactions }))
 }))
 
 const availabilityQuery = z.object({ username: z.string().max(64) })

@@ -1,15 +1,22 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, SquarePen, Lock, User, Heart, History, Languages, Check, HelpCircle, Settings } from 'lucide-react'
+import { Search, Sun, Moon, Sparkles, ChevronDown, LogOut, Lock, User, Heart, History, Languages, Check, Settings, Bookmark, BookOpen, Coins, Images } from 'lucide-react'
+import { useWalletEnabled } from '../services/wallet/api'
+import WalletChip from '../components/WalletChip'
 import { useTranslation } from 'react-i18next'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
-import { usePublishCta } from '../hooks/usePublishCta'
 import { useAuth } from '../services/auth/AuthContext'
 import { useTheme } from '../services/theme/ThemeContext'
 import { getNotifications, getUnreadNotificationCount, markAllNotificationsRead, markNotificationRead } from '../services/notifications/api'
 import type { NotificationEntry } from '../services/notifications/api'
 import NotificationRow from '../components/NotificationRow'
 import { APP_LANGUAGES } from '../i18n/languages'
+import { BLOG_ENABLED } from '../config/blog'
+import CatalogMenu from './CatalogMenu'
+import PublishMenu from './PublishMenu'
+import MobileMenu from './MobileMenu'
+import Garland from '../components/Garland'
+import SantaHat from '../components/SantaHat'
 import styles from './Topbar.module.css'
 
 export default function Topbar() {
@@ -19,11 +26,11 @@ export default function Topbar() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { user, token, logout } = useAuth()
   const { theme, toggleTheme } = useTheme()
-  const goToPublish = usePublishCta()
 
   const [value, setValue] = useState(() => searchParams.get('q') ?? '')
   const debouncedValue = useDebouncedValue(value, 350)
   const [menuOpen, setMenuOpen] = useState(false)
+  const walletEnabled = useWalletEnabled()
   const [langOpen, setLangOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
   const [notifications, setNotifications] = useState<NotificationEntry[] | null>(null)
@@ -97,6 +104,36 @@ export default function Topbar() {
 
   return (
     <header className={styles.topbar}>
+      <Link to="/" className={styles.brand} aria-label={t('app.name') ?? ''}>
+        <span className={styles.hatHolder}>
+          <span className={styles.logoMark}>M</span>
+          <SantaHat size={34} />
+        </span>
+        <span className={styles.logoText}>{t('app.name')}</span>
+      </Link>
+
+      <nav className={styles.nav} aria-label={t('a11y.mainNav') ?? ''}>
+        <CatalogMenu />
+        <Link to="/categories" className={styles.navLink}>
+          {t('nav.categories')}
+        </Link>
+        <Link to="/top" className={styles.navLink}>
+          {t('nav.top')}
+        </Link>
+        <Link to="/authors" className={styles.navLink}>
+          {t('nav.authors')}
+        </Link>
+        <Link to="/forum" className={styles.navLink}>
+          {t('nav.forum')}
+        </Link>
+        {/* Блог — отдельные готовые HTML-страницы, не часть SPA: обычная ссылка, не Link. */}
+        {BLOG_ENABLED && (
+          <a href="/blog" className={styles.navLink}>
+            {t('common.blog')}
+          </a>
+        )}
+      </nav>
+
       <form
         className={styles.searchBox}
         role="search"
@@ -117,15 +154,9 @@ export default function Topbar() {
       </form>
 
       <div className={styles.actions}>
-        <Link to="/publish-guide" className={styles.guideButton} title={t('common.publishGuideLink') ?? ''}>
-          <HelpCircle size={16} />
-          <span className={styles.guideButtonLabel}>{t('common.publishGuideLink')}</span>
-        </Link>
-
-        <button type="button" className={styles.publishButton} onClick={goToPublish}>
-          <SquarePen size={16} />
-          <span className={styles.publishButtonLabel}>{t('publish.topbarCta')}</span>
-        </button>
+        {user && <WalletChip />}
+        <MobileMenu />
+        <PublishMenu />
 
         <div className={`${styles.langWrap} ${styles.profileWrap}`}>
           <button
@@ -167,6 +198,12 @@ export default function Topbar() {
         </button>
 
         {token && (
+          <Link to="/favorites" className={`${styles.iconButton} ${styles.bookmarksLink}`} aria-label={t('nav.favorites') ?? ''} title={t('nav.favorites') ?? ''}>
+            <Bookmark size={18} />
+          </Link>
+        )}
+
+        {token && (
           <div className={styles.profileWrap}>
             <button type="button" className={styles.iconButton} aria-label={t('a11y.notifications') ?? ''} onClick={openNotifications}>
               <Sparkles size={18} />
@@ -200,9 +237,12 @@ export default function Topbar() {
 
         {user ? (
           <div className={styles.profileWrap}>
-            <button type="button" className={styles.profile} onClick={() => setMenuOpen((v) => !v)}>
-              <span className={styles.avatar}>
-                {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" /> : user.name.charAt(0).toUpperCase()}
+            <button type="button" className={styles.profile} title={user.name} aria-label={user.name} onClick={() => setMenuOpen((v) => !v)}>
+              <span className={styles.hatHolder}>
+                <span className={styles.avatar}>
+                  {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" /> : user.name.charAt(0).toUpperCase()}
+                </span>
+                <SantaHat size={32} />
               </span>
               <span className={styles.profileEmail}>{user.name}</span>
               <ChevronDown size={16} />
@@ -215,10 +255,26 @@ export default function Topbar() {
                     {t('profileMenu.authorProfile')}
                   </Link>
                 )}
+                <Link to="/creator" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
+                  <BookOpen size={15} />
+                  {t('profileMenu.myWorks')}
+                </Link>
                 <Link to="/settings" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
                   <Settings size={15} />
                   {t('profileMenu.settings')}
                 </Link>
+                {walletEnabled && (
+                  <Link to="/wallet" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
+                    <Coins size={15} />
+                    {t('wallet.title')}
+                  </Link>
+                )}
+                {walletEnabled && (
+                  <Link to="/cards" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
+                    <Images size={15} />
+                    {t('artcards.pageTitle')}
+                  </Link>
+                )}
                 <Link to="/favorites" className={styles.menuItem} onClick={() => setMenuOpen(false)}>
                   <Heart size={15} />
                   {t('nav.favorites')}
@@ -253,6 +309,7 @@ export default function Topbar() {
           </Link>
         )}
       </div>
+      <Garland />
     </header>
   )
 }

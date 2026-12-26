@@ -98,7 +98,8 @@ export function deleteChapterTranslation(token: string, mangaId: string, chapter
   return authorizedFetch(`/originals/mine/${mangaId}/chapters/${chapterId}/languages/${language}`, token, { method: 'DELETE' })
 }
 
-export function getMyAuthorProfile(token: string): Promise<AuthorSummary> {
+/** Профиль владельца: единственный ответ, где есть приватный контакт для связи. */
+export function getMyAuthorProfile(token: string): Promise<AuthorSummary & { contact: string | null }> {
   return authorizedFetch('/originals/authors/me', token)
 }
 
@@ -107,6 +108,8 @@ export interface UpdateAuthorProfileInput {
   bio?: string
   avatarUrl?: string
   socialLinks?: SocialLink[]
+  /** Приватный контакт; пустая строка стирает. */
+  contact?: string
 }
 
 export function updateMyAuthorProfile(token: string, patch: UpdateAuthorProfileInput): Promise<AuthorSummary> {
@@ -220,4 +223,46 @@ export function getPublicManga(id: string): Promise<PublicMangaDetail> {
 export function getPublicChapter(mangaId: string, chapterId: string, language?: string): Promise<PublicChapter> {
   const qs = language ? `?read=${encodeURIComponent(language)}` : ''
   return publicFetchWithOptionalAuth(`/originals/mangas/${mangaId}/chapters/${chapterId}${qs}`)
+}
+
+export interface TrendingEntry {
+  mangaId: string
+  views: number
+}
+
+/** «Сейчас читают»: id работ авторов и число просмотров глав за трое суток. Публично; при ошибке пусто. */
+export interface ChapterUpdate {
+  mangaId: string
+  title: string
+  coverUrl: string | null
+  author: { displayName: string; username: string }
+  from: number
+  to: number
+  /** Сколько глав в пачке, и сколько из них платных. */
+  count: number
+  paid: number
+  latestAt: string
+}
+
+/** Лента «Новые главы». Сбой или старый сервер без этого адреса дают пустой список: блок просто не показывается. */
+export async function getChapterUpdates(limit: number): Promise<ChapterUpdate[]> {
+  try {
+    const res = await fetch(`${API_BASE}/originals/updates?limit=${limit}`)
+    if (!res.ok) return []
+    const data: unknown = await res.json()
+    return Array.isArray(data) ? (data as ChapterUpdate[]) : []
+  } catch {
+    return []
+  }
+}
+
+export async function getTrending(): Promise<TrendingEntry[]> {
+  try {
+    const res = await fetch(`${API_BASE}/originals/trending`)
+    if (!res.ok) return []
+    const data: unknown = await res.json()
+    return Array.isArray(data) ? (data as TrendingEntry[]) : []
+  } catch {
+    return []
+  }
 }

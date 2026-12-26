@@ -1,8 +1,9 @@
 import { StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { GoogleOAuthProvider } from '@react-oauth/google'
-import './i18n'
+import { i18nReady } from './i18n'
 import './styles/global.css'
+import './styles/premium-names.css'
 import App from './app/App'
 import { AuthProvider } from './services/auth/AuthContext'
 import { ThemeProvider } from './services/theme/ThemeContext'
@@ -22,7 +23,8 @@ const rootElement = document.getElementById('root')!
 // Капча при заходе: закрывает приложение, пока не пройдена (роботы поисковиков проходят без неё).
 void runEntryGate(rootElement)
 
-createRoot(rootElement).render(
+i18nReady.then(() =>
+  createRoot(rootElement).render(
   <StrictMode>
     <ThemeProvider>
       <MaybeGoogleProvider>
@@ -32,4 +34,5 @@ createRoot(rootElement).render(
       </MaybeGoogleProvider>
     </ThemeProvider>
   </StrictMode>,
+),
 )

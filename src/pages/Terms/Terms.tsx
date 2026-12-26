@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Trans, useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
+import SeoHead from '../../components/SeoHead'
 import styles from './Terms.module.css'
 
 /*
@@ -24,6 +25,7 @@ export default function Terms() {
 
   return (
     <MainLayout>
+      <SeoHead title={t('seo.pages.terms.title')} description={t('seo.pages.terms.description')} />
       <div className={styles.wrap}>
         <h1 className={styles.title}>{t('legal.terms.title')}</h1>
         <p className={styles.updated}>{t('legal.terms.updated')}</p>

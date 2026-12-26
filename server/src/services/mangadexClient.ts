@@ -14,11 +14,16 @@
       один скрейпер с уникальными query (offset/фильтры) занимал общую
       очередь (≈4 запроса/с на весь сайт) целиком, и каталог переставал
       грузиться у всех остальных.
+    - БЫСТРЫЙ ОТВЕТ: запросу из браузера недавно просроченная запись (не
+      старше REFRESH_WINDOW_MS) отдаётся сразу, а обновляется уже после, в
+      фоне. Посетитель не ждёт MangaDex ради списка двухминутной давности.
     - STALE-IF-ERROR: просроченный, но не старше STALE_MAX_MS ответ отдаётся,
       если MangaDex ответил 429/5xx, не ответил вовсе или наша очередь
       переполнена — каталог и страницы тайтлов остаются доступными, пока
       MangaDex/мы под нагрузкой.
 */
+import { trimBody } from './mangadexTrim.js'
+
 export const MANGADEX_BASE = 'https://api.mangadex.org'
 export const USER_AGENT = 'MangaGreen/1.0 (+https://www.mangagreen.com)'
 
@@ -26,6 +31,8 @@ const DEFAULT_TTL_MS = 2 * 60_000
 const AT_HOME_TTL_MS = 4 * 60_000
 // Сколько после истечения TTL запись ещё годится как "запасной" ответ при ошибке.
 const STALE_MAX_MS = 30 * 60_000
+// Сколько после TTL запись отдаётся сразу, с обновлением в фоне.
+const REFRESH_WINDOW_MS = 10 * 60_000
 const MAX_CACHE_ENTRIES = 400
 // Огромные ответы (фид на 500 глав) в кэш не кладём — чтобы он не раздувал память.
 const MAX_CACHED_BODY = 300_000
@@ -104,8 +111,32 @@ const busyEntry = (message: string): CacheEntry => ({ status: 429, body: JSON.st
 async function fetchUpstream(url: string): Promise<CacheEntry> {
   if (!(await throttle())) return busyEntry('MangaGreen busy, retry shortly')
   const upstream = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) })
-  const body = await upstream.text()
+  const text = await upstream.text()
+  const body = upstream.status === 200 ? trimBody(new URL(url).pathname, text) : text
   return { status: upstream.status, body, expiresAt: 0 }
+}
+
+/** Успешный ответ — в кэш; отказы и слишком большие тела не храним. */
+function keep(url: string, entry: CacheEntry): boolean {
+  if (entry.status !== 200 || entry.body.length >= MAX_CACHED_BODY) return false
+  remember(url, { ...entry, expiresAt: Date.now() + ttlFor(new URL(url).pathname) })
+  return true
+}
+
+/** Обновляет запись, не заставляя никого ждать. Тратит бюджет того, кто спросил. */
+function refreshInBackground(url: string, clientKey: string): void {
+  if (inFlight.has(url) || !takeClientBudget(clientKey)) return
+  const pending = fetchUpstream(url)
+    .then((entry) => {
+      keep(url, entry)
+      return entry
+    })
+    .finally(() => {
+      if (inFlight.get(url) === pending) inFlight.delete(url)
+    })
+  inFlight.set(url, pending)
+  // Сбой фонового обновления никому не мешает: старая запись остаётся.
+  pending.catch(() => {})
 }
 
 /** Ответ из кэша, который можно отдать вместо ошибки (не старше STALE_MAX_MS), либо undefined. */
@@ -133,6 +164,13 @@ export async function mdGet(
   const cached = cache.get(url)
   if (!fresh && cacheable && cached && cached.expiresAt > Date.now()) return cached
 
+  // at-home выдаёт временные ссылки на страницы — просроченные не отдаём.
+  const recent = cached && Date.now() - cached.expiresAt < REFRESH_WINDOW_MS
+  if (!fresh && cacheable && recent && opts.clientKey && !pathWithQuery.startsWith('/at-home/')) {
+    refreshInBackground(url, opts.clientKey)
+    return cached
+  }
+
   let pending = fresh || !cacheable ? undefined : inFlight.get(url)
   if (!pending) {
     // Идём наверх: это единственное место, где тратится бюджет клиента и
@@ -156,11 +194,7 @@ export async function mdGet(
     throw err
   }
 
-  if (cacheable && entry.status === 200 && entry.body.length < MAX_CACHED_BODY) {
-    const path = pathWithQuery.split('?')[0]
-    remember(url, { ...entry, expiresAt: Date.now() + ttlFor(path) })
-    return entry
-  }
+  if (cacheable && keep(url, entry)) return entry
   if (cacheable && (entry.status === 429 || entry.status >= 500)) {
     const stale = staleFor(url)
     if (stale) return stale

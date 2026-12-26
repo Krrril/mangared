@@ -1,0 +1,155 @@
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 280px;
+  flex: none;
+}
+
+.rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.score {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+
+.good {
+  color: #3fbf7a;
+}
+
+.mid {
+  color: #d9a634;
+}
+
+.low {
+  color: #e05555;
+}
+
+.votes {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.vote {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.rate {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.voteButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.voteButton:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  transform: translateY(-1px);
+}
+
+.voteButton:disabled {
+  opacity: 0.6;
+}
+
+.activeLike {
+  color: #3fbf7a;
+  border-color: #3fbf7a;
+}
+
+.activeDislike {
+  color: #e05555;
+  border-color: #e05555;
+}
+
+.similarTitle {
+  margin: 0 0 var(--space-3);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  transition: background 0.15s ease;
+}
+
+.item:hover {
+  background: var(--bg-surface-hover);
+}
+
+.thumb {
+  flex: none;
+  width: 48px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.itemTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.itemBy {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 1099px) {
+  .aside {
+    width: 100%;
+  }
+}

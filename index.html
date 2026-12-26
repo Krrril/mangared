@@ -5,23 +5,23 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="toVKWleq4iUywcOMhiv1sMNrYzv69TxAEDWZ-a-ICgw" />
-    <title>MangaGreen — Read Manga in English Online</title>
+    <title>MangaGreen | Read Manga in English Online</title>
     <meta
       name="description"
-      content="MangaGreen — read manga, manhwa and comics in English online for free. Читайте мангу и манхву на английском языке онлайн бесплатно."
+      content="MangaGreen: read manga, manhwa and comics in English online for free. Читайте мангу и манхву на английском языке онлайн бесплатно."
     />
     <meta
       name="keywords"
       content="manga in English, read manga online, manhwa, comics, читать мангу на английском языке, манга на английском, читать на английском комиксы манхвы"
     />
-    <!--
-      Первые панели PublishHero видны на всех вьюпортах при первой отрисовке
-      (мобильный — их и видно первыми в горизонтальном скролле, десктоп —
-      весь ряд сразу, см. PublishHero.module.css); это самый крупный
-      визуальный блок в первом экране и обычно LCP-кандидат. Без preload
-      браузер узнаёт про них поздно — это background-image, объявленный
-      инлайн-стилем из React уже после гидратации, а не <img> в разметке.
-    -->
+    <!-- Превью ссылки в мессенджерах. На страницах из middleware.ts заменяется своим. -->
+    <meta property="og:site_name" content="MangaGreen" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MangaGreen | Manga, Manhwa and Comics to Read or Publish" />
+    <meta property="og:description" content="Read manga, manhwa and comics online for free, or publish your own." />
+    <meta property="og:image" content="https://www.mangagreen.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Preload первых обложек на главной: они крупнее всего в первом экране и обычно определяют LCP. -->
     <link rel="preload" as="image" fetchpriority="high" href="/hero-authors/latent-of-hema.webp" />
     <link rel="preload" as="image" fetchpriority="high" href="/hero-authors/janet.webp" />
   </head>

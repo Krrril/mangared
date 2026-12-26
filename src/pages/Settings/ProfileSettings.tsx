@@ -16,6 +16,7 @@ import {
   fetchIdentity,
 } from '../../services/profile/api'
 import type { IdentityState } from '../../services/profile/api'
+import LevelCard from '../../components/LevelCard'
 import styles from './ProfileSettings.module.css'
 
 type Availability = 'idle' | 'checking' | 'available' | 'same' | 'invalid' | 'unavailable' | 'error'
@@ -214,6 +215,7 @@ function ProfileSettingsForm() {
       <div className={styles.page}>
         <h1 className={styles.title}>{t('settings.title')}</h1>
         <p className={styles.lead}>{t('settings.lead')}</p>
+        <LevelCard />
 
         {loadError && <p className={styles.statusError}>{t('settings.errors.generic')}</p>}
         {!identity && !loadError && <p className={styles.statusNeutral}>{t('common.loading')}</p>}

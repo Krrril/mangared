@@ -9,11 +9,13 @@ export interface PremiumMe {
   premiumUntil: string | null
   avatarFrame: string | null
   accentColor: string | null
+  profileTheme?: string | null
 }
 
 export interface PremiumSelection {
   avatarFrame: string | null
   accentColor: string | null
+  profileTheme?: string | null
 }
 
 export function getMyPremium(token: string): Promise<PremiumMe> {
@@ -23,7 +25,7 @@ export function getMyPremium(token: string): Promise<PremiumMe> {
 /** Рамка аватара и акцентный цвет — любое поле по отдельности, см. E7. */
 export function customizePremium(
   token: string,
-  patch: { avatarFrame?: string | null; accentColor?: string | null },
+  patch: { avatarFrame?: string | null; accentColor?: string | null; profileTheme?: string | null },
 ): Promise<PremiumSelection> {
   return authorizedFetch('/premium/customize', token, { method: 'PATCH', body: JSON.stringify(patch) })
 }

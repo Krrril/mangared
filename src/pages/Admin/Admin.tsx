@@ -42,10 +42,11 @@ import MainLayout from '../../layouts/MainLayout'
 import AdminMangaDetailModal from './AdminMangaDetailModal'
 import AdminIdentityModal from './AdminIdentityModal'
 import TelegramAdmin from './TelegramAdmin'
+import ForumReportsAdmin from './ForumReportsAdmin'
 import styles from './Admin.module.css'
 
 type Tab = 'users' | 'moderation' | 'content' | 'analytics' | 'log' | 'premium' | 'telegram'
-type ModerationSubTab = 'pending' | 'coverRequests' | 'commentReports' | 'approved' | 'rejected'
+type ModerationSubTab = 'pending' | 'coverRequests' | 'commentReports' | 'forumReports' | 'approved' | 'rejected'
 
 const STATUS_FILTERS: (MangaStatus | 'all')[] = ['all', 'draft', 'pending', 'published', 'rejected']
 
@@ -168,7 +169,8 @@ export default function Admin() {
       tab !== 'moderation' ||
       moderationSubTab === 'pending' ||
       moderationSubTab === 'coverRequests' ||
-      moderationSubTab === 'commentReports'
+      moderationSubTab === 'commentReports' ||
+      moderationSubTab === 'forumReports'
     )
       return
     setArchive(null)
@@ -434,6 +436,13 @@ export default function Admin() {
               </button>
               <button
                 type="button"
+                className={moderationSubTab === 'forumReports' ? styles.tabButtonActive : styles.tabButton}
+                onClick={() => setModerationSubTab('forumReports')}
+              >
+                {t('admin.subForumReports')}
+              </button>
+              <button
+                type="button"
                 className={moderationSubTab === 'approved' ? styles.tabButtonActive : styles.tabButton}
                 onClick={() => setModerationSubTab('approved')}
               >
@@ -612,6 +621,8 @@ export default function Admin() {
               </>
             )}
 
+            {moderationSubTab === 'forumReports' && <ForumReportsAdmin />}
+
             {moderationSubTab === 'commentReports' && (
               <>
                 {commentReportsError && <div className={styles.state}>{commentReportsError}</div>}
@@ -673,7 +684,7 @@ export default function Admin() {
               </>
             )}
 
-            {moderationSubTab !== 'pending' && moderationSubTab !== 'coverRequests' && moderationSubTab !== 'commentReports' && (
+            {moderationSubTab !== 'pending' && moderationSubTab !== 'coverRequests' && moderationSubTab !== 'commentReports' && moderationSubTab !== 'forumReports' && (
               <>
                 {archiveError && <div className={styles.state}>{archiveError}</div>}
                 {!archiveError && !archive && <div className={styles.state}>{t('common.loading')}</div>}
@@ -1151,6 +1162,7 @@ export default function Admin() {
                     <tr>
                       <th>{t('admin.colName')}</th>
                       <th>{t('admin.colEmail')}</th>
+                      <th>{t('admin.colContact')}</th>
                       <th>{t('admin.colRegistered')}</th>
                       <th>{t('admin.colLoginMethod')}</th>
                       <th>{t('admin.colPremium')}</th>
@@ -1171,6 +1183,7 @@ export default function Admin() {
                           )}
                         </td>
                         <td data-label={t('admin.colEmail')}>{u.email}</td>
+                        <td data-label={t('admin.colContact')}>{u.contact ?? ''}</td>
                         <td data-label={t('admin.colRegistered')}>{new Date(u.createdAt).toLocaleDateString()}</td>
                         <td data-label={t('admin.colLoginMethod')}>
                           <span className={styles.badge}>{u.loginMethod}</span>

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
+import SeoHead from '../../components/SeoHead'
 import styles from './PublishingRules.module.css'
 
 /*
@@ -21,6 +22,7 @@ export default function PublishingRules() {
 
   return (
     <MainLayout>
+      <SeoHead title={t('seo.pages.publishingRules.title')} description={t('seo.pages.publishingRules.description')} />
       <div className={styles.wrap}>
         <h1 className={styles.title}>{t('legal.rules.title')}</h1>
         <p className={styles.updated}>{t('legal.rules.updated')}</p>

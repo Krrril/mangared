@@ -52,6 +52,12 @@ export interface UploadResult {
   key: string
 }
 
+/** Лежит ли файл в нашем хранилище, в указанной папке. */
+export function isUploadedFile(url: string, folder: 'cards'): boolean {
+  const env = getEnv()
+  return !!env && url.startsWith(`${env.R2_PUBLIC_URL.replace(/\/$/, '')}/${folder}/`) && !url.includes('..')
+}
+
 /**
  * Заливает файл в R2 под случайным ключом (не доверяем оригинальному
  * имени — коллизии, path traversal, спецсимволы) и возвращает публичный
@@ -61,7 +67,7 @@ export interface UploadResult {
 export async function uploadFile(
   buffer: Buffer,
   contentType: string,
-  folder: 'covers' | 'pages' | 'avatars',
+  folder: 'covers' | 'pages' | 'avatars' | 'cards',
 ): Promise<UploadResult> {
   const conn = getClient()
   if (!conn) {

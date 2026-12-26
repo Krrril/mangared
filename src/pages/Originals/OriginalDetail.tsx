@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Heart, Eye, Pencil, Trash2, X, Check } from 'lucide-react'
+import { Heart, Eye, BookOpen, ArrowDownUp, Search, Pencil, Trash2, X, Check, Lock, LockOpen } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import CoverPlaceholder from '../../components/CoverPlaceholder'
@@ -8,8 +8,9 @@ import SeoHead from '../../components/SeoHead'
 import CoverDropzone from '../../components/CoverDropzone'
 import GenreRatingFields from '../../components/GenreRatingFields'
 import AgeRatingBadge from '../../components/AgeRatingBadge'
-import ReactionButtons from '../../components/ReactionButtons'
+import TitleAside from '../../components/TitleAside'
 import CommentSection from '../../components/CommentSection'
+import ReviewSection from '../../components/ReviewSection'
 import LanguageBadge from '../../components/LanguageBadge'
 import { pickReadingLanguage, READ_PARAM, readingPath, storeReadingLanguage } from '../../services/readingLanguage'
 import { getPublicManga } from '../../services/originals/api'
@@ -20,6 +21,7 @@ import { useAuth } from '../../services/auth/AuthContext'
 import { deleteAdminChapter, deleteAdminManga, updateAdminManga } from '../../services/admin/api'
 import { formatCount } from '../../utils/formatCount'
 import { CURATED_GENRES } from '../../constants/genres'
+import { APP_LANGUAGES } from '../../i18n/languages'
 import type { SelectableAgeRating } from '../../constants/ageRating'
 import styles from './Originals.module.css'
 
@@ -36,6 +38,9 @@ export default function OriginalDetail() {
   const { user, token } = useAuth()
   const [manga, setManga] = useState<PublicMangaDetail | null>(null)
   const [notFound, setNotFound] = useState(false)
+  const [tab, setTab] = useState<'about' | 'chapters' | 'reviews' | 'comments'>('chapters')
+  const [chapterQuery, setChapterQuery] = useState('')
+  const [newestFirst, setNewestFirst] = useState(true)
   const [favorite, setFavorite] = useState(false)
 
   const [editing, setEditing] = useState(false)
@@ -158,6 +163,10 @@ export default function OriginalDetail() {
     }) ?? manga.primaryLanguage
   const visibleChapters = manga.chapters.filter((c) => c.languages.includes(readingLang))
   const firstChapter = visibleChapters[0]
+  const needle = chapterQuery.trim().toLowerCase()
+  const shownChapters = visibleChapters
+    .filter((c) => !needle || String(c.number).includes(needle) || (c.title ?? '').toLowerCase().includes(needle))
+    .sort((a, b) => (newestFirst ? b.number - a.number : a.number - b.number))
   // Число глав на каждый язык — для списка в LanguageBadge (variant="block").
   const chapterCounts = Object.fromEntries(manga.languages.map((l) => [l, manga.chapters.filter((c) => c.languages.includes(l)).length]))
 
@@ -247,11 +256,23 @@ export default function OriginalDetail() {
                     {genreLabel(g, t)}
                   </span>
                 ))}
-                {manga.viewsCount > 0 && (
-                  <span className={styles.pill} title={t('stats.views') ?? ''}>
-                    <Eye size={13} /> {formatCount(manga.viewsCount)}
-                  </span>
-                )}
+              </div>
+              <div className={styles.statsRow}>
+                <div className={styles.statTile}>
+                  <Eye size={16} />
+                  <span className={styles.statValue}>{formatCount(manga.viewsCount)}</span>
+                  <span className={styles.statLabel}>{t('stats.views')}</span>
+                </div>
+                <div className={styles.statTile}>
+                  <Heart size={16} />
+                  <span className={styles.statValue}>{formatCount(manga.favoritesCount)}</span>
+                  <span className={styles.statLabel}>{t('stats.favorites')}</span>
+                </div>
+                <div className={styles.statTile}>
+                  <BookOpen size={16} />
+                  <span className={styles.statValue}>{manga.chapters.length}</span>
+                  <span className={styles.statLabel}>{t('stats.chapters')}</span>
+                </div>
               </div>
               <p className={styles.description}>{manga.description}</p>
             </>
@@ -300,7 +321,6 @@ export default function OriginalDetail() {
                 )}
               </div>
             )}
-            {!editing && <ReactionButtons mangaId={manga.id} />}
             {isAdminView && !editing && (
               <>
                 <button type="button" className={styles.adminToolButton} onClick={startEditing}>
@@ -313,16 +333,63 @@ export default function OriginalDetail() {
             )}
           </div>
         </div>
+        {!editing && <TitleAside manga={manga} />}
       </div>
 
-      <h2 className={styles.sectionHeading}>{t('creator.detail.chapters', { count: visibleChapters.length })}</h2>
+      <div className={styles.tabs} role="tablist">
+        <button type="button" role="tab" aria-selected={tab === 'about'} className={`${styles.tab} ${tab === 'about' ? styles.tabActive : ''}`} onClick={() => setTab('about')}>
+          {t('originals.tabAbout')}
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'chapters'} className={`${styles.tab} ${tab === 'chapters' ? styles.tabActive : ''}`} onClick={() => setTab('chapters')}>
+          {t('creator.detail.chapters', { count: visibleChapters.length })}
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'reviews'} className={`${styles.tab} ${tab === 'reviews' ? styles.tabActive : ''}`} onClick={() => setTab('reviews')}>
+          {t('reviews.tab')}
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'comments'} className={`${styles.tab} ${tab === 'comments' ? styles.tabActive : ''}`} onClick={() => setTab('comments')}>
+          {t('originals.tabComments')}
+        </button>
+      </div>
 
+      {tab === 'about' && (
+        <dl className={styles.infoTable}>
+          <dt>{t('originals.infoAuthor')}</dt>
+          <dd><Link to={`/author/${manga.author.username}`}>{manga.author.displayName}</Link></dd>
+          <dt>{t('originals.infoType')}</dt>
+          <dd>{t(`creator.contentType.${manga.contentType}`)}</dd>
+          <dt>{t('originals.infoAge')}</dt>
+          <dd><AgeRatingBadge rating={manga.ageRating} /></dd>
+          <dt>{t('originals.infoLanguages')}</dt>
+          <dd>{manga.languages.map((l) => APP_LANGUAGES.find((x) => x.code === l)?.nativeName ?? l).join(', ')}</dd>
+          <dt>{t('originals.infoGenres')}</dt>
+          <dd>{manga.genres.map((g) => genreLabel(g, t)).join(', ')}</dd>
+        </dl>
+      )}
+
+      {tab === 'chapters' && (
+        <div className={styles.chapterToolbar}>
+          <label className={styles.chapterSearch}>
+            <Search size={16} />
+            <input type="search" value={chapterQuery} onChange={(e) => setChapterQuery(e.target.value)} placeholder={t('originals.searchChapters') ?? ''} />
+          </label>
+          <button type="button" className={styles.sortToggle} onClick={() => setNewestFirst((v) => !v)}>
+            <ArrowDownUp size={15} /> {newestFirst ? t('originals.sortNewest') : t('originals.sortOldest')}
+          </button>
+        </div>
+      )}
+
+      {tab === 'chapters' && (
       <div className={styles.chapterList}>
-        {visibleChapters.map((c) => (
+        {shownChapters.map((c) => (
           <div key={c.id} className={styles.chapterRowWrap}>
             <Link to={readingPath(`/originals/${manga.id}/read/${c.id}`, readingLang)} className={styles.chapterRow}>
               <span>{t('common.chapter', { number: c.number })}</span>
               {c.title && <span className={styles.chapterTitleText}>{c.title}</span>}
+              {!!c.priceCoins && (
+                <span className={styles.chapterPrice}>
+                  {c.unlocked ? <LockOpen size={13} /> : <Lock size={13} />} {c.priceCoins}
+                </span>
+              )}
               <span className={styles.chapterDate}>{new Date(c.publishedAt).toLocaleDateString()}</span>
             </Link>
             {isAdminView && (
@@ -338,8 +405,10 @@ export default function OriginalDetail() {
           </div>
         ))}
       </div>
+      )}
 
-      <CommentSection mangaId={manga.id} />
+      {tab === 'reviews' && <ReviewSection mangaId={manga.id} isOwnWork={isOwnerView} />}
+      {tab === 'comments' && <CommentSection mangaId={manga.id} />}
     </MainLayout>
   )
 }

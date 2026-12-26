@@ -11,7 +11,7 @@ import { sendPasswordResetEmail } from '../services/email.js'
 import { ensureUniqueUsername } from './originals.js'
 import { requireTurnstile } from '../middleware/turnstile.js'
 import { ipRateLimit } from '../middleware/ipRateLimit.js'
-import { signOauthState, verifyOauthState } from '../utils/oauthState.js'
+import { oauthNonce, pkceVerifier, signOauthState, verifyOauthState } from '../utils/oauthState.js'
 import { isPremiumActive, isPremiumPermanent } from '../constants/premium.js'
 import { IdentityError, sanitizeOauthName, usernameProblem, validateName } from '../services/identity.js'
 
@@ -66,8 +66,10 @@ function publicUser(
     premiumUntil?: Date | null
     avatarFrame?: string | null
     accentColor?: string | null
+    profileTheme?: string | null
     googleId?: string | null
     yandexId?: string | null
+    vkId?: string | null
     usernameChangedAt?: Date | null
   },
   authorUsername?: string | null,
@@ -88,10 +90,11 @@ function publicUser(
     premiumPermanent: isPremiumPermanent(user),
     avatarFrame: user.avatarFrame ?? null,
     accentColor: user.accentColor ?? null,
+    profileTheme: user.profileTheme ?? null,
     // Нужны для мягкой подсказки "Выберите свой @ник" (см. NicknamePrompt
     // на фронтенде): вошёл через Google/Яндекс и ник ещё ни разу не менял.
     usernameChangedAt: user.usernameChangedAt ? user.usernameChangedAt.toISOString() : null,
-    oauthAccount: !!(user.googleId || user.yandexId),
+    oauthAccount: !!(user.googleId || user.yandexId || user.vkId),
   }
 }
 
@@ -351,6 +354,130 @@ authRouter.get('/yandex/callback', async (req, res) => {
   }
 
   const token = signToken({ userId: user.id })
+  res.redirect(`${FRONTEND_ORIGIN}/auth/yandex/complete?token=${token}`)
+})
+
+/*
+  Вход через VK ID (id.vk.com): authorization code + PKCE, без client_secret.
+  Как и Яндекс, VK-аккаунт НИКОГДА не сливается с обычным по email: отдельная
+  запись. QR-код для входа показывает сама страница VK ID, у нас отдельной
+  QR-страницы нет. Включается переменными окружения на сервере:
+  VK_CLIENT_ID (ID приложения VK ID), VK_REDIRECT_URI (адрес /api/auth/vk/callback
+  на бэкенде, он же указывается в кабинете VK ID как доверенный Redirect URL),
+  необязательная VK_ID_BASE (по умолчанию https://id.vk.com).
+*/
+const VK_CLIENT_ID = process.env.VK_CLIENT_ID
+const vkConfigured = !!VK_CLIENT_ID
+const VK_ID_BASE = (process.env.VK_ID_BASE ?? 'https://id.vk.com').replace(/\/$/, '')
+const VK_REDIRECT_URI = process.env.VK_REDIRECT_URI ?? 'http://localhost:4000/api/auth/vk/callback'
+
+/** Какие способы входа включены на сервере: по ним страница входа решает, какие кнопки показывать. */
+authRouter.get('/providers', (_req, res) => {
+  res.json({ google: !!googleClient, yandex: yandexConfigured, vk: vkConfigured })
+})
+
+authRouter.get('/vk/start', (_req, res) => {
+  if (!vkConfigured) {
+    res.redirect(`${FRONTEND_ORIGIN}/auth?error=vk_not_configured`)
+    return
+  }
+  const state = signOauthState('vk')
+  const verifier = pkceVerifier(oauthNonce(state, 'vk')!)
+  const url = new URL(`${VK_ID_BASE}/authorize`)
+  url.searchParams.set('response_type', 'code')
+  url.searchParams.set('client_id', VK_CLIENT_ID!)
+  url.searchParams.set('redirect_uri', VK_REDIRECT_URI)
+  url.searchParams.set('state', state)
+  url.searchParams.set('code_challenge', createHash('sha256').update(verifier).digest('base64url'))
+  url.searchParams.set('code_challenge_method', 'S256')
+  url.searchParams.set('scope', 'email')
+  res.redirect(url.toString())
+})
+
+interface VkTokenResponse {
+  access_token?: string
+  user_id?: number | string
+  error?: string
+}
+
+interface VkUserInfo {
+  user?: { user_id?: string | number; first_name?: string; last_name?: string; email?: string }
+}
+
+authRouter.get('/vk/callback', async (req, res) => {
+  if (!vkConfigured) {
+    res.redirect(`${FRONTEND_ORIGIN}/auth?error=vk_not_configured`)
+    return
+  }
+  const { code, state, device_id: deviceId, error } = req.query
+  if (typeof error === 'string') {
+    res.redirect(`${FRONTEND_ORIGIN}/auth?error=vk_denied`)
+    return
+  }
+  const nonce = typeof state === 'string' ? oauthNonce(state, 'vk') : null
+  if (typeof code !== 'string' || typeof state !== 'string' || typeof deviceId !== 'string' || !nonce) {
+    res.redirect(`${FRONTEND_ORIGIN}/auth?error=vk_state`)
+    return
+  }
+
+  let accessToken: string
+  let vkUserId: string | null = null
+  try {
+    const tokenRes = await fetch(`${VK_ID_BASE}/oauth2/auth`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'authorization_code',
+        code_verifier: pkceVerifier(nonce),
+        redirect_uri: VK_REDIRECT_URI,
+        code,
+        client_id: VK_CLIENT_ID!,
+        device_id: deviceId,
+        state,
+      }),
+    })
+    const tokenData = (await tokenRes.json()) as VkTokenResponse
+    if (!tokenData.access_token) throw new Error(tokenData.error ?? 'no access_token')
+    accessToken = tokenData.access_token
+    if (tokenData.user_id != null) vkUserId = String(tokenData.user_id)
+  } catch (err) {
+    console.error('VK token exchange failed:', err)
+    res.redirect(`${FRONTEND_ORIGIN}/auth?error=vk_token`)
+    return
+  }
+
+  let info: VkUserInfo['user']
+  try {
+    const infoRes = await fetch(`${VK_ID_BASE}/oauth2/user_info`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ client_id: VK_CLIENT_ID!, access_token: accessToken }),
+    })
+    if (!infoRes.ok) throw new Error(`status ${infoRes.status}`)
+    info = ((await infoRes.json()) as VkUserInfo).user
+  } catch (err) {
+    console.error('VK user info fetch failed:', err)
+    res.redirect(`${FRONTEND_ORIGIN}/auth?error=vk_info`)
+    return
+  }
+
+  const vkId = String(info?.user_id ?? vkUserId ?? '')
+  if (!vkId) {
+    res.redirect(`${FRONTEND_ORIGIN}/auth?error=vk_info`)
+    return
+  }
+  const email = (info?.email ?? `${vkId}@vk-noemail.invalid`).toLowerCase()
+  const name = sanitizeOauthName([info?.first_name, info?.last_name].filter(Boolean).join(' '), 'VK User')
+
+  let user = await prisma.user.findUnique({ where: { vkId } })
+  if (!user) {
+    user = await prisma.user.create({ data: { email, name, vkId } })
+    const authorUsername = await ensureUniqueUsername(name)
+    await prisma.authorProfile.create({ data: { userId: user.id, username: authorUsername, displayName: name } })
+  }
+
+  const token = signToken({ userId: user.id })
+  // Та же промежуточная страница, что и у Яндекса: она только сохраняет токен и уводит на главную.
   res.redirect(`${FRONTEND_ORIGIN}/auth/yandex/complete?token=${token}`)
 })
 

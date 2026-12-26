@@ -33,11 +33,6 @@
   line-height: 1.5;
 }
 
-.link {
-  color: var(--accent-hover);
-  font-weight: 600;
-}
-
 .accept {
   flex-shrink: 0;
   background: var(--accent);

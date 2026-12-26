@@ -2,7 +2,7 @@ import { Router } from 'express'
 import { z } from 'zod'
 import { prisma } from '../db.js'
 import { requireAuth } from '../middleware/auth.js'
-import { isPremiumActive, isPremiumPermanent, isPremiumForever, isPremiumAccentColor, isPremiumFrame } from '../constants/premium.js'
+import { isPremiumActive, isPremiumPermanent, isPremiumForever, isPremiumAccentColor, isPremiumFrame, isPremiumProfileTheme } from '../constants/premium.js'
 
 export const premiumRouter = Router()
 
@@ -18,7 +18,7 @@ export const premiumRouter = Router()
 premiumRouter.get('/me', requireAuth, async (req, res) => {
   const user = await prisma.user.findUnique({
     where: { id: req.userId! },
-    select: { isAdmin: true, premiumUntil: true, avatarFrame: true, accentColor: true },
+    select: { isAdmin: true, premiumUntil: true, avatarFrame: true, accentColor: true, profileTheme: true },
   })
   if (!user) {
     res.status(404).json({ error: 'Пользователь не найден' })
@@ -38,6 +38,7 @@ premiumRouter.get('/me', requireAuth, async (req, res) => {
 const customizeSchema = z.object({
   avatarFrame: z.string().nullable().optional(),
   accentColor: z.string().nullable().optional(),
+  profileTheme: z.string().nullable().optional(),
 })
 
 premiumRouter.patch('/customize', requireAuth, async (req, res) => {
@@ -46,13 +47,18 @@ premiumRouter.patch('/customize', requireAuth, async (req, res) => {
     res.status(400).json({ error: 'Некорректные данные' })
     return
   }
-  const { avatarFrame, accentColor } = parsed.data
+  const { avatarFrame, accentColor, profileTheme } = parsed.data
   if (avatarFrame !== undefined && avatarFrame !== null && !isPremiumFrame(avatarFrame)) {
     res.status(400).json({ error: 'Некорректная рамка' })
     return
   }
   if (accentColor !== undefined && accentColor !== null && !isPremiumAccentColor(accentColor)) {
     res.status(400).json({ error: 'Некорректный цвет' })
+    return
+  }
+
+  if (profileTheme !== undefined && profileTheme !== null && !isPremiumProfileTheme(profileTheme)) {
+    res.status(400).json({ error: 'Некорректный фон профиля' })
     return
   }
 
@@ -64,8 +70,8 @@ premiumRouter.patch('/customize', requireAuth, async (req, res) => {
 
   const updated = await prisma.user.update({
     where: { id: req.userId! },
-    data: { avatarFrame, accentColor },
-    select: { avatarFrame: true, accentColor: true },
+    data: { avatarFrame, accentColor, profileTheme },
+    select: { avatarFrame: true, accentColor: true, profileTheme: true },
   })
   res.json(updated)
 })

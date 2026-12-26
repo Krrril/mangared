@@ -1,7 +1,8 @@
 import { API_BASE } from '../../config/api'
 import i18n from '../../i18n'
+import { compressImage } from './compress'
 
-export type UploadFolder = 'covers' | 'pages' | 'avatars'
+export type UploadFolder = 'covers' | 'pages' | 'avatars' | 'cards'
 
 export interface UploadResult {
   url: string
@@ -14,15 +15,26 @@ export interface UploadResult {
   XMLHttpRequest, а не fetch — только у него есть событие прогресса
   загрузки (upload.onprogress), нужное для превью с прогресс-баром.
 */
-export function uploadFile(
+/** status нужен, чтобы отличить «слишком часто» (429) от настоящей ошибки. */
+export class UploadError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+  ) {
+    super(message)
+  }
+}
+
+export async function uploadFile(
   token: string,
   file: File,
   folder: UploadFolder,
   onProgress?: (percent: number) => void,
 ): Promise<UploadResult> {
+  const body = await compressImage(file, folder)
   return new Promise((resolve, reject) => {
     const formData = new FormData()
-    formData.append('file', file)
+    formData.append('file', body)
     formData.append('folder', folder)
 
     const xhr = new XMLHttpRequest()
@@ -44,7 +56,7 @@ export function uploadFile(
         resolve(body as UploadResult)
       } else {
         const message = body && typeof body === 'object' && 'error' in body ? String((body as { error: unknown }).error) : i18n.t('errors.uploadFailed', { status: xhr.status })
-        reject(new Error(message))
+        reject(new UploadError(message, xhr.status))
       }
     }
     xhr.onerror = () => reject(new Error(i18n.t('errors.uploadNetwork')))
