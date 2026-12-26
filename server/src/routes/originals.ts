@@ -9,6 +9,7 @@ import { AGE_RATINGS } from '../constants/ageRating.js'
 import { CURATED_GENRE_SLUGS } from '../constants/genres.js'
 import { HEARD_FROM_OPTIONS } from '../constants/heardFrom.js'
 import { enqueueOriginalChapter } from '../services/telegramPosts.js'
+import { notifyNewChapter } from '../services/chapterNotice.js'
 import { IdentityError, changeName, lookupAuthorUsername, suggestUniqueUsername } from '../services/identity.js'
 import { deleteFile } from '../services/storage.js'
 import { refundRemoved } from '../services/wallet.js'
@@ -254,6 +255,59 @@ originalsRouter.get('/trending', async (_req, res) => {
   const ok = new Set(published.map((m) => m.id))
   res.set('Cache-Control', 'public, max-age=120')
   res.json(rows.filter((r) => ok.has(r.mangaId)).slice(0, 20).map((r) => ({ mangaId: r.mangaId, views: r._count._all })))
+})
+
+/**
+ * «Новые главы»: тайтлы по времени последней главы, по строке на тайтл. В пачку
+ * входят главы за сутки до последней, чтобы массовая загрузка не заняла всю ленту.
+ */
+const CHAPTER_BATCH_MS = 24 * 3600 * 1000
+originalsRouter.get('/updates', async (req, res) => {
+  const limit = Math.min(Math.max(Math.trunc(Number(req.query.limit)) || 12, 1), 50)
+  const latest = await prisma.chapter.groupBy({
+    by: ['mangaId'],
+    where: { manga: { status: 'published' } },
+    _max: { publishedAt: true },
+    orderBy: { _max: { publishedAt: 'desc' } },
+    take: limit,
+  })
+  res.set('Cache-Control', 'public, max-age=60')
+  if (latest.length === 0) {
+    res.json([])
+    return
+  }
+  const [chapters, mangas] = await Promise.all([
+    prisma.chapter.findMany({
+      where: { OR: latest.map((l) => ({ mangaId: l.mangaId, publishedAt: { gte: new Date(l._max.publishedAt!.getTime() - CHAPTER_BATCH_MS) } })) },
+      select: { mangaId: true, number: true, priceCoins: true },
+    }),
+    prisma.userManga.findMany({
+      where: { id: { in: latest.map((l) => l.mangaId) } },
+      include: { author: { include: { user: { select: PREMIUM_USER_SELECT } } } },
+    }),
+  ])
+  const byId = new Map(mangas.map((m) => [m.id, m]))
+  res.json(
+    latest.flatMap((l) => {
+      const m = byId.get(l.mangaId)
+      const batch = chapters.filter((c) => c.mangaId === l.mangaId)
+      if (!m || batch.length === 0) return []
+      const numbers = batch.map((c) => c.number)
+      return [
+        {
+          mangaId: m.id,
+          title: m.title,
+          coverUrl: m.coverUrl,
+          author: publicAuthor(m.author),
+          from: Math.min(...numbers),
+          to: Math.max(...numbers),
+          count: batch.length,
+          paid: batch.filter((c) => c.priceCoins > 0).length,
+          latestAt: l._max.publishedAt!.toISOString(),
+        },
+      ]
+    }),
+  )
 })
 
 /** Курируемый список жанров (см. constants/genres.ts) — для фильтра в /originals и /search (см. фронтенд). Статический, не зависит от того, что уже реально опубликовано, — так фильтр остаётся стабильным набором при пустом/малом каталоге. */
@@ -634,6 +688,7 @@ originalsRouter.post('/mine/:id/chapters', requireAuth, async (req, res) => {
   const chapter = await prisma.chapter.create({ data: { ...parsed.data, mangaId: manga.id } })
   // Для одобренных тайтлов — в очередь постов Telegram (пачки склеиваются, см. telegramPosts.ts).
   enqueueOriginalChapter(chapter.id, manga.id)
+  notifyNewChapter(manga.id)
   res.status(201).json(chapter)
 })
 

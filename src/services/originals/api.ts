@@ -229,6 +229,31 @@ export interface TrendingEntry {
 }
 
 /** «Сейчас читают»: id работ авторов и число просмотров глав за трое суток. Публично; при ошибке пусто. */
+export interface ChapterUpdate {
+  mangaId: string
+  title: string
+  coverUrl: string | null
+  author: { displayName: string; username: string }
+  from: number
+  to: number
+  /** Сколько глав в пачке, и сколько из них платных. */
+  count: number
+  paid: number
+  latestAt: string
+}
+
+/** Лента «Новые главы». Сбой или старый сервер без этого адреса дают пустой список: блок просто не показывается. */
+export async function getChapterUpdates(limit: number): Promise<ChapterUpdate[]> {
+  try {
+    const res = await fetch(`${API_BASE}/originals/updates?limit=${limit}`)
+    if (!res.ok) return []
+    const data: unknown = await res.json()
+    return Array.isArray(data) ? (data as ChapterUpdate[]) : []
+  } catch {
+    return []
+  }
+}
+
 export async function getTrending(): Promise<TrendingEntry[]> {
   try {
     const res = await fetch(`${API_BASE}/originals/trending`)

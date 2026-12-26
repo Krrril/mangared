@@ -883,7 +883,8 @@
     "cardRejected": "カード「{{title}}」は却下されました",
     "cardSold": "{{name}} さんがカード「{{title}}」を購入しました",
     "cardRefunded": "カード「{{title}}」は削除され、コインが返されました",
-    "cardPending": "{{name}} さんがカード「{{title}}」の審査を依頼しました"
+    "cardPending": "{{name}} さんがカード「{{title}}」の審査を依頼しました",
+    "newChapter": "{{name}}さんが『{{title}}』を更新しました"
   },
   "publishGuide": {
     "seo": {
@@ -1413,5 +1414,12 @@
     "takedownAsk": "理由。購入者にはコインが返ります。",
     "rules": "他人のキャラクター（ファンアートを含む）、他人の絵、18禁は受け付けません。違反したカードは削除し、購入者にコインを返します。",
     "all": "すべてのカード"
+  },
+  "newChapters": {
+    "title": "新着話",
+    "range": "第{{from}}-{{to}}話",
+    "several": "新着{{count}}話",
+    "paid": "有料の話を含みます",
+    "catalog": "MangaDexカタログから"
   }
 }

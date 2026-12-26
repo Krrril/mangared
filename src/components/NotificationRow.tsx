@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { UserPlus, Heart, MessageCircle, MessagesSquare, Images } from 'lucide-react'
+import { UserPlus, Heart, MessageCircle, MessagesSquare, Images, BookOpen } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { NotificationEntry } from '../services/notifications/api'
 import styles from './NotificationRow.module.css'
@@ -33,6 +33,8 @@ export default function NotificationRow({ entry, onRead }: Props) {
   const cardKey = entry.type.startsWith('card_') ? CARD_TEXT[entry.type as keyof typeof CARD_TEXT] : null
   const icon = cardKey ? (
       <Images size={16} />
+    ) : entry.type === 'new_chapter' ? (
+      <BookOpen size={16} />
     ) : entry.type === 'follow' ? (
       <UserPlus size={16} />
     ) : entry.type === 'forum_reply' ? (
@@ -44,6 +46,8 @@ export default function NotificationRow({ entry, onRead }: Props) {
     )
   const text = cardKey
     ? t(cardKey, { name: actorName, title: entry.card?.title ?? '' })
+    : entry.type === 'new_chapter'
+      ? t('notifications.newChapter', { name: actorName, title: entry.manga?.title ?? '' })
     : entry.type === 'follow'
       ? t('notifications.newFollower', { name: actorName })
       : entry.type === 'forum_reply'
@@ -77,7 +81,7 @@ export default function NotificationRow({ entry, onRead }: Props) {
   const content = (
     <>
       <span
-        className={`${styles.icon} ${cardKey || entry.type === 'follow' ? styles.iconFollow : entry.type === 'comment' || entry.type === 'forum_reply' ? styles.iconComment : styles.iconLike}`}
+        className={`${styles.icon} ${cardKey || entry.type === 'follow' || entry.type === 'new_chapter' ? styles.iconFollow : entry.type === 'comment' || entry.type === 'forum_reply' ? styles.iconComment : styles.iconLike}`}
       >
         {icon}
       </span>

@@ -118,6 +118,8 @@ enum NotificationType {
   comment
   // Ответ в теме форума: уведомление автору темы (см. POST /forum/topics/:id/posts).
   forum_reply
+  // Подписчикам и добавившим в избранное: вышла новая глава.
+  new_chapter
   // Авторские карты: одобрена, отклонена, куплена; покупателю: снята, монеты возвращены.
   card_approved
   card_rejected

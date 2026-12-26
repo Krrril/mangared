@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import NewChapters from '../../components/NewChapters'
 import MainLayout from '../../layouts/MainLayout'
 import SeoHead from '../../components/SeoHead'
 import FeaturedCarousel from '../../components/FeaturedCarousel'
@@ -57,6 +58,8 @@ export default function Home() {
       <FeaturedCarousel />
 
       <OriginalsShowcase />
+
+      <NewChapters limit={9} seeAll />
 
       <ExclusiveRow />
       <LatestCardsRow />

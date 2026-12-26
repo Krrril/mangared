@@ -883,7 +883,8 @@
     "cardRejected": "你的卡牌《{{title}}》未通过审核",
     "cardSold": "{{name}} 购买了你的卡牌《{{title}}》",
     "cardRefunded": "卡牌《{{title}}》已下架，金币已退还给你",
-    "cardPending": "{{name}} 提交了卡牌《{{title}}》等待审核"
+    "cardPending": "{{name}} 提交了卡牌《{{title}}》等待审核",
+    "newChapter": "{{name}} 更新了《{{title}}》"
   },
   "publishGuide": {
     "seo": {
@@ -1413,5 +1414,12 @@
     "takedownAsk": "原因。买家会收回金币。",
     "rules": "不接受他人的角色（含同人图）、他人的画作以及 18+ 内容。违规卡牌将下架，并退还买家金币。",
     "all": "全部卡牌"
+  },
+  "newChapters": {
+    "title": "最新章节",
+    "range": "第{{from}}-{{to}}话",
+    "several": "新增{{count}}话",
+    "paid": "含付费章节",
+    "catalog": "来自 MangaDex 目录"
   }
 }

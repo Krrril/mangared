@@ -243,7 +243,8 @@
     "cardRejected": "Your card \"{{title}}\" was rejected",
     "cardSold": "{{name}} bought your card \"{{title}}\"",
     "cardRefunded": "The card \"{{title}}\" was removed, your coins are back",
-    "cardPending": "{{name}} sent the card \"{{title}}\" for review"
+    "cardPending": "{{name}} sent the card \"{{title}}\" for review",
+    "newChapter": "{{name}} updated “{{title}}”"
   },
   "common": {
     "chapter": "Chapter {{number}}",
@@ -1413,5 +1414,12 @@
     "takedownAsk": "Reason. Buyers get their coins back.",
     "rules": "Not accepted: characters that belong to others (fan art included), other people’s drawings and 18+. A card that breaks this is removed and buyers get their coins back.",
     "all": "All cards"
+  },
+  "newChapters": {
+    "title": "New chapters",
+    "range": "Chapters {{from}}-{{to}}",
+    "several": "New chapters: {{count}}",
+    "paid": "Includes paid chapters",
+    "catalog": "From the MangaDex catalog"
   }
 }

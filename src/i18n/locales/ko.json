@@ -883,7 +883,8 @@
     "cardRejected": "카드 \"{{title}}\"이(가) 반려되었습니다",
     "cardSold": "{{name}}님이 카드 \"{{title}}\"을(를) 구매했습니다",
     "cardRefunded": "카드 \"{{title}}\"이(가) 내려갔고 코인이 환불되었습니다",
-    "cardPending": "{{name}}님이 카드 \"{{title}}\"의 검토를 요청했습니다"
+    "cardPending": "{{name}}님이 카드 \"{{title}}\"의 검토를 요청했습니다",
+    "newChapter": "{{name}}님이 「{{title}}」을(를) 업데이트했습니다"
   },
   "publishGuide": {
     "seo": {
@@ -1413,5 +1414,12 @@
     "takedownAsk": "사유. 구매자에게 코인이 환불됩니다.",
     "rules": "타인의 캐릭터(팬아트 포함), 타인의 그림, 19금은 받지 않습니다. 위반하면 카드가 내려가고 구매자에게 코인이 환불됩니다.",
     "all": "모든 카드"
+  },
+  "newChapters": {
+    "title": "새 회차",
+    "range": "{{from}}-{{to}}화",
+    "several": "새 회차 {{count}}개",
+    "paid": "유료 회차 포함",
+    "catalog": "MangaDex 카탈로그"
   }
 }

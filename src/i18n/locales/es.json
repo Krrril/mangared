@@ -883,7 +883,8 @@
     "cardRejected": "Tu carta «{{title}}» fue rechazada",
     "cardSold": "{{name}} compró tu carta «{{title}}»",
     "cardRefunded": "La carta «{{title}}» se retiró y recuperaste tus monedas",
-    "cardPending": "{{name}} envió la carta «{{title}}» a revisión"
+    "cardPending": "{{name}} envió la carta «{{title}}» a revisión",
+    "newChapter": "{{name}} ha actualizado «{{title}}»"
   },
   "publishGuide": {
     "seo": {
@@ -1413,5 +1414,12 @@
     "takedownAsk": "Motivo. Los compradores recuperan sus monedas.",
     "rules": "No se aceptan personajes ajenos (tampoco fan art), dibujos de otros ni contenido +18. Si se incumple, la carta se retira y los compradores recuperan sus monedas.",
     "all": "Todas las cartas"
+  },
+  "newChapters": {
+    "title": "Capítulos nuevos",
+    "range": "Capítulos {{from}}-{{to}}",
+    "several": "Capítulos nuevos: {{count}}",
+    "paid": "Incluye capítulos de pago",
+    "catalog": "Del catálogo de MangaDex"
   }
 }

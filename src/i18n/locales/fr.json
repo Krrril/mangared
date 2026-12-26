@@ -883,7 +883,8 @@
     "cardRejected": "Votre carte « {{title}} » est refusée",
     "cardSold": "{{name}} a acheté votre carte « {{title}} »",
     "cardRefunded": "La carte « {{title}} » a été retirée, vos pièces sont revenues",
-    "cardPending": "{{name}} a envoyé la carte « {{title}} » en vérification"
+    "cardPending": "{{name}} a envoyé la carte « {{title}} » en vérification",
+    "newChapter": "{{name}} a mis à jour « {{title}} »"
   },
   "publishGuide": {
     "seo": {
@@ -1413,5 +1414,12 @@
     "takedownAsk": "Motif. Les acheteurs récupèrent leurs pièces.",
     "rules": "Sont refusés : les personnages d’autrui (fan art compris), les dessins d’autres personnes et le contenu 18+. En cas d’infraction, la carte est retirée et les acheteurs sont remboursés en pièces.",
     "all": "Toutes les cartes"
+  },
+  "newChapters": {
+    "title": "Nouveaux chapitres",
+    "range": "Chapitres {{from}}-{{to}}",
+    "several": "Nouveaux chapitres : {{count}}",
+    "paid": "Contient des chapitres payants",
+    "catalog": "Du catalogue MangaDex"
   }
 }

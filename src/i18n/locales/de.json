@@ -883,7 +883,8 @@
     "cardRejected": "Deine Karte „{{title}}“ wurde abgelehnt",
     "cardSold": "{{name}} hat deine Karte „{{title}}“ gekauft",
     "cardRefunded": "Die Karte „{{title}}“ wurde entfernt, deine Münzen sind zurück",
-    "cardPending": "{{name}} hat die Karte „{{title}}“ zur Prüfung eingereicht"
+    "cardPending": "{{name}} hat die Karte „{{title}}“ zur Prüfung eingereicht",
+    "newChapter": "{{name}} hat „{{title}}“ aktualisiert"
   },
   "publishGuide": {
     "seo": {
@@ -1413,5 +1414,12 @@
     "takedownAsk": "Grund. Käufer bekommen ihre Münzen zurück.",
     "rules": "Nicht erlaubt: fremde Figuren (auch Fanart), fremde Zeichnungen und 18+. Bei Verstoß wird die Karte entfernt und Käufer erhalten ihre Münzen zurück.",
     "all": "Alle Karten"
+  },
+  "newChapters": {
+    "title": "Neue Kapitel",
+    "range": "Kapitel {{from}}-{{to}}",
+    "several": "Neue Kapitel: {{count}}",
+    "paid": "Enthält kostenpflichtige Kapitel",
+    "catalog": "Aus dem MangaDex-Katalog"
   }
 }

@@ -883,7 +883,8 @@
     "cardRejected": "“{{title}}” kartınız reddedildi",
     "cardSold": "{{name}}, “{{title}}” kartınızı satın aldı",
     "cardRefunded": "“{{title}}” kartı kaldırıldı, jetonlarınız iade edildi",
-    "cardPending": "{{name}}, “{{title}}” kartını incelemeye gönderdi"
+    "cardPending": "{{name}}, “{{title}}” kartını incelemeye gönderdi",
+    "newChapter": "{{name}}, “{{title}}” eserini güncelledi"
   },
   "publishGuide": {
     "seo": {
@@ -1413,5 +1414,12 @@
     "takedownAsk": "Neden. Alıcılara jetonları iade edilir.",
     "rules": "Kabul edilmez: başkasına ait karakterler (hayran çizimi dahil), başkasının çizimleri ve 18+. Kurala uymayan kart kaldırılır, alıcılara jetonları iade edilir.",
     "all": "Tüm kartlar"
+  },
+  "newChapters": {
+    "title": "Yeni bölümler",
+    "range": "Bölüm {{from}}-{{to}}",
+    "several": "Yeni bölüm: {{count}}",
+    "paid": "Ücretli bölümler içerir",
+    "catalog": "MangaDex kataloğundan"
   }
 }
