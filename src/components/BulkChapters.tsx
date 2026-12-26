@@ -41,7 +41,8 @@ export default function BulkChapters({ mangaId, existingNumbers, published, onUp
   const [skipped, setSkipped] = useState<ImportResult['skipped']>([])
   const [reading, setReading] = useState(false)
   const [running, setRunning] = useState(false)
-  const [waiting, setWaiting] = useState(false)
+  // Сколько страниц сейчас ждут из-за ограничения сервера.
+  const [waiting, setWaiting] = useState(0)
   const [message, setMessage] = useState<string | null>(null)
   const stop = useRef(false)
   const [canPickFolder] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches)
@@ -112,12 +113,12 @@ export default function BulkChapters({ mangaId, existingNumbers, published, onUp
       if (stop.current) throw new Error(t('creator.bulk.stopped'))
       try {
         const result = await uploadFile(token!, file, 'pages')
-        setWaiting(false)
         return result.url
       } catch (err) {
         if (err instanceof UploadError && err.status === 429) {
-          setWaiting(true)
+          setWaiting((n) => n + 1)
           await sleep(WAIT_MS)
+          setWaiting((n) => n - 1)
         } else if (++failures > RETRIES) {
           throw err
         } else {
@@ -176,7 +177,6 @@ export default function BulkChapters({ mangaId, existingNumbers, published, onUp
         break
       }
     }
-    setWaiting(false)
     setRunning(false)
   }
 
@@ -269,7 +269,7 @@ export default function BulkChapters({ mangaId, existingNumbers, published, onUp
                 />
                 <span className={styles.label}>{row.label}</span>
                 <span className={styles.count}>{t('creator.detail.pageCount', { count: row.files.length })}</span>
-                <span className={row.done ? styles.ok : issue === 'exists' ? styles.note : styles.warn} role="status">
+                <span className={row.done ? styles.ok : !row.progress && (row.error || (issue && issue !== 'exists')) ? styles.warn : styles.note} role="status">
                   {row.done
                     ? t('creator.bulk.done')
                     : row.progress
@@ -287,7 +287,7 @@ export default function BulkChapters({ mangaId, existingNumbers, published, onUp
         </ul>
       )}
 
-      {waiting && <p className={styles.warn}>{t('creator.bulk.waiting')}</p>}
+      {waiting > 0 && <p className={styles.warn}>{t('creator.bulk.waiting')}</p>}
 
       {running ? (
         <button type="button" className={styles.picker} onClick={() => (stop.current = true)}>
