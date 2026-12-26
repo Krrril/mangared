@@ -526,7 +526,8 @@
       "addLink": "Ajouter un lien",
       "save": "Enregistrer",
       "cancel": "Annuler",
-      "presetAvatars": "Ou choisissez un avatar prêt à l'emploi"
+      "presetAvatars": "Ou choisissez un avatar prêt à l'emploi",
+      "linksHint": "Collez un lien vers n’importe quelle plateforme, le nom se remplit seul. {{max}} liens au plus."
     },
     "heardFrom": {
       "title": "Comment nous avez-vous connus ?",

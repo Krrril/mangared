@@ -526,7 +526,8 @@
       "addLink": "링크 추가",
       "save": "저장",
       "cancel": "취소",
-      "presetAvatars": "또는 준비된 아바타를 선택하세요"
+      "presetAvatars": "또는 준비된 아바타를 선택하세요",
+      "linksHint": "아무 플랫폼 링크나 붙여 넣으면 이름이 자동으로 채워집니다. 최대 {{max}}개."
     },
     "heardFrom": {
       "title": "저희를 어떻게 알게 되셨나요?",

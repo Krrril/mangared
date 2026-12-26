@@ -526,7 +526,8 @@
       "addLink": "Añadir enlace",
       "save": "Guardar",
       "cancel": "Cancelar",
-      "presetAvatars": "O elige un avatar ya hecho"
+      "presetAvatars": "O elige un avatar ya hecho",
+      "linksHint": "Pega un enlace a cualquier plataforma y el nombre se completa solo. Hasta {{max}} enlaces."
     },
     "heardFrom": {
       "title": "¿Cómo nos conociste?",
