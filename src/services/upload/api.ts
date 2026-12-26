@@ -1,5 +1,6 @@
 import { API_BASE } from '../../config/api'
 import i18n from '../../i18n'
+import { compressImage } from './compress'
 
 export type UploadFolder = 'covers' | 'pages' | 'avatars' | 'cards'
 
@@ -24,15 +25,16 @@ export class UploadError extends Error {
   }
 }
 
-export function uploadFile(
+export async function uploadFile(
   token: string,
   file: File,
   folder: UploadFolder,
   onProgress?: (percent: number) => void,
 ): Promise<UploadResult> {
+  const body = await compressImage(file, folder)
   return new Promise((resolve, reject) => {
     const formData = new FormData()
-    formData.append('file', file)
+    formData.append('file', body)
     formData.append('folder', folder)
 
     const xhr = new XMLHttpRequest()
