@@ -569,7 +569,8 @@
       "start": "上传章节：{{count}}",
       "stop": "停止",
       "stopped": "已停止上传",
-      "close": "关闭"
+      "close": "关闭",
+      "remove": "从列表中移除"
     }
   },
   "author": {

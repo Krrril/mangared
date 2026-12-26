@@ -276,6 +276,11 @@ export default function BulkChapters({ mangaId, existingNumbers, published, onUp
                       ? t('creator.bulk.progress', row.progress)
                       : (row.error ?? (issue ? t(`creator.bulk.${issue}`) : ''))}
                 </span>
+                {!running && !row.done && (
+                  <button type="button" className={styles.close} aria-label={t('creator.bulk.remove') ?? ''} onClick={() => setRows((prev) => prev.filter((r) => r.id !== row.id))}>
+                    <X size={14} />
+                  </button>
+                )}
               </li>
             )
           })}

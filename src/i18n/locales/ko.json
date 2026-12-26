@@ -569,7 +569,8 @@
       "start": "회차 올리기: {{count}}",
       "stop": "중지",
       "stopped": "업로드를 중지했습니다",
-      "close": "닫기"
+      "close": "닫기",
+      "remove": "목록에서 빼기"
     }
   },
   "author": {

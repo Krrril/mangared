@@ -631,7 +631,8 @@
       "start": "Upload chapters: {{count}}",
       "stop": "Stop",
       "stopped": "Upload stopped",
-      "close": "Close"
+      "close": "Close",
+      "remove": "Remove from the list"
     }
   },
   "author": {

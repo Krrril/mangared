@@ -569,7 +569,8 @@
       "start": "Bölümleri yükle: {{count}}",
       "stop": "Durdur",
       "stopped": "Yükleme durduruldu",
-      "close": "Kapat"
+      "close": "Kapat",
+      "remove": "Listeden çıkar"
     }
   },
   "author": {

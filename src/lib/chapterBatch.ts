@@ -44,12 +44,16 @@ export function groupChapters(sources: Source[]): BatchChapter[] {
     if (!groups.has(key)) groups.set(key, { archive: source.archive, dir, files: [] })
     groups.get(key)!.files.push({ name, load: source.load })
   }
+  const perArchive = new Map<string, number>()
+  for (const { archive } of groups.values()) perArchive.set(archive, (perArchive.get(archive) ?? 0) + 1)
   const chapters = [...groups.values()].map(({ archive, dir, files }) => {
     const folder = dir.split('/').pop() ?? ''
     const fromFolder = chapterNumber(folder)
+    // Архив с одной главой: номер можно взять из его имени. Если глав несколько, имя архива общее и номером не служит.
+    const alone = !!archive && perArchive.get(archive) === 1
     return {
-      label: folder && (fromFolder !== null || !archive) ? folder : archive || folder,
-      number: fromFolder ?? chapterNumber(archive),
+      label: (alone && fromFolder === null) || !folder ? archive : folder,
+      number: fromFolder ?? (alone ? chapterNumber(archive) : null),
       files: sortByName(files),
     }
   })
