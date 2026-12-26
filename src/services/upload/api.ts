@@ -14,6 +14,16 @@ export interface UploadResult {
   XMLHttpRequest, а не fetch — только у него есть событие прогресса
   загрузки (upload.onprogress), нужное для превью с прогресс-баром.
 */
+/** status нужен, чтобы отличить «слишком часто» (429) от настоящей ошибки. */
+export class UploadError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+  ) {
+    super(message)
+  }
+}
+
 export function uploadFile(
   token: string,
   file: File,
@@ -44,7 +54,7 @@ export function uploadFile(
         resolve(body as UploadResult)
       } else {
         const message = body && typeof body === 'object' && 'error' in body ? String((body as { error: unknown }).error) : i18n.t('errors.uploadFailed', { status: xhr.status })
-        reject(new Error(message))
+        reject(new UploadError(message, xhr.status))
       }
     }
     xhr.onerror = () => reject(new Error(i18n.t('errors.uploadNetwork')))

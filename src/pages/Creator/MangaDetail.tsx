@@ -7,6 +7,7 @@ import RequireAuth from '../../components/RequireAuth'
 import CoverPlaceholder from '../../components/CoverPlaceholder'
 import CoverDropzone from '../../components/CoverDropzone'
 import PagesDropzone from '../../components/PagesDropzone'
+import BulkChapters from '../../components/BulkChapters'
 import GenreRatingFields from '../../components/GenreRatingFields'
 import AgeRatingBadge from '../../components/AgeRatingBadge'
 import LanguageFlag from '../../components/LanguageFlag'
@@ -469,6 +470,8 @@ function MangaDetailContent() {
           {t('creator.detail.addChapter')}
         </button>
       </div>
+
+      <BulkChapters mangaId={manga.id} existingNumbers={manga.chapters.map((c) => c.number)} published={manga.status === 'published'} onUploaded={reload} />
 
       {drafts.map((draft) => (
         <div key={draft.id} className={styles.chapterForm}>

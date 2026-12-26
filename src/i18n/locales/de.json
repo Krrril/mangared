@@ -547,6 +547,29 @@
       "placeholder": "Telegram (@name) oder eine andere E-Mail",
       "hint": "Nur Sie und das Team der Seite sehen das. Wir nutzen es, um Sie zu Ihren Werken und Auszahlungen zu erreichen. Auf Ihrer Autorenseite wird es nicht angezeigt.",
       "required": "Bitte geben Sie einen Kontaktweg an: Telegram oder E-Mail"
+    },
+    "bulk": {
+      "button": "Mehrere Kapitel auf einmal",
+      "intro": "Ein ZIP oder CBZ mit einem Ordner pro Kapitel oder ein Archiv pro Kapitel. Die Nummer kommt aus dem Namen und lässt sich vor dem Hochladen ändern.",
+      "publishedNow": "Das Werk ist veröffentlicht: Kapitel erscheinen sofort auf der Seite.",
+      "draftNote": "Kapitel kommen zum Werk und werden mit ihm geprüft.",
+      "pickFiles": "Archive wählen",
+      "pickFolder": "Ordner wählen",
+      "reading": "Dateien werden gelesen…",
+      "nothing": "Keine Bilder gefunden",
+      "tooMany": "Höchstens {{max}} Kapitel auf einmal, den Rest danach wählen",
+      "skipped": "Übersprungene Dateien: {{count}}.",
+      "noNumber": "Nummer eintragen",
+      "exists": "gibt es schon, wird übersprungen",
+      "duplicate": "Nummer doppelt",
+      "badPage": "Datei {{name}} lässt sich nicht öffnen oder passt nicht, Kapitel nicht hochgeladen",
+      "progress": "{{done}} von {{total}} Seiten",
+      "done": "Hochgeladen",
+      "waiting": "Der Server nimmt 300 Seiten pro 10 Minuten an. Ich warte und mache weiter, den Tab offen lassen.",
+      "start": "Kapitel hochladen: {{count}}",
+      "stop": "Anhalten",
+      "stopped": "Hochladen angehalten",
+      "close": "Schließen"
     }
   },
   "author": {

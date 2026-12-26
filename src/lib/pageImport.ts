@@ -32,7 +32,7 @@ export function sortByName<T extends { name: string }>(files: T[]): T[] {
   return [...files].sort((a, b) => collator.compare(a.name, b.name))
 }
 
-function isArchive(name: string) {
+export function isArchive(name: string) {
   return ARCHIVE_EXTENSIONS.some((ext) => name.toLowerCase().endsWith(ext))
 }
 
@@ -45,7 +45,7 @@ function imageTypeByName(name: string): string | null {
 }
 
 /** Служебные файлы архиваторов и системы: их не считаем ни страницами, ни ошибками. */
-function isJunk(path: string) {
+export function isJunk(path: string) {
   const parts = path.split('/')
   const base = parts[parts.length - 1]
   return parts.includes('__MACOSX') || base.startsWith('.') || base.toLowerCase() === 'thumbs.db'
@@ -67,11 +67,19 @@ async function inflate(data: Blob, limit: number): Promise<Blob | null> {
   }
 }
 
+/** Картинка внутри архива: путь с папками и распаковка по требованию. */
+export interface ArchiveImage {
+  path: string
+  /** null — распакованный файл оказался больше разрешённого. */
+  load: () => Promise<File | null>
+}
+
 /**
- * Читает картинки из ZIP/CBZ по оглавлению в конце файла. ZIP64 (архивы больше
- * 4 ГБ) и пароли не поддерживаются.
+ * Читает оглавление ZIP/CBZ в конце файла. Сами картинки распаковываются только
+ * вызовом load(), поэтому большой архив с десятками глав не ложится в память
+ * целиком. ZIP64 (архивы больше 4 ГБ) и пароли не поддерживаются.
  */
-export async function readArchive(file: File): Promise<Pick<ImportResult, 'pages' | 'skipped'>> {
+export async function listArchive(file: File): Promise<{ images: ArchiveImage[]; skipped: ImportResult['skipped'] }> {
   const tailStart = Math.max(0, file.size - 65557)
   const tail = new DataView(await file.slice(tailStart).arrayBuffer())
   let end = -1
@@ -106,9 +114,8 @@ export async function readArchive(file: File): Promise<Pick<ImportResult, 'pages
     at += 46 + nameLength + dir.getUint16(at + 30, true) + dir.getUint16(at + 32, true)
   }
 
-  const pages: File[] = []
+  const images: ArchiveImage[] = []
   const skipped: ImportResult['skipped'] = []
-  let total = 0
   for (const entry of sortByName(entries)) {
     if (entry.name.endsWith('/') || isJunk(entry.name)) continue
     const type = imageTypeByName(entry.name)
@@ -120,27 +127,44 @@ export async function readArchive(file: File): Promise<Pick<ImportResult, 'pages
       skipped.push({ name: entry.name, reason: 'broken' })
       continue
     }
-    if (entry.size > MAX_ENTRY_SIZE || total + entry.size > MAX_ARCHIVE_TOTAL) {
+    if (entry.size > MAX_ENTRY_SIZE) {
       skipped.push({ name: entry.name, reason: 'tooBig' })
       continue
     }
+    images.push({
+      path: entry.name,
+      load: async () => {
+        const header = new DataView(await file.slice(entry.offset, entry.offset + 30).arrayBuffer())
+        const start = entry.offset + 30 + header.getUint16(26, true) + header.getUint16(28, true)
+        const packed = file.slice(start, start + entry.packed)
+        const data = entry.method === 0 ? packed : await inflate(packed, MAX_ENTRY_SIZE)
+        return data ? new File([data], entry.name.split('/').pop()!, { type }) : null
+      },
+    })
+  }
+  return { images, skipped }
+}
+
+/** Все картинки архива одной главой. */
+export async function readArchive(file: File): Promise<Pick<ImportResult, 'pages' | 'skipped'>> {
+  const { images, skipped } = await listArchive(file)
+  const pages: File[] = []
+  let total = 0
+  for (const image of images) {
     if (pages.length >= MAX_PAGES) {
-      skipped.push({ name: entry.name, reason: 'limit' })
+      skipped.push({ name: image.path, reason: 'limit' })
       continue
     }
     try {
-      const header = new DataView(await file.slice(entry.offset, entry.offset + 30).arrayBuffer())
-      const start = entry.offset + 30 + header.getUint16(26, true) + header.getUint16(28, true)
-      const packed = file.slice(start, start + entry.packed)
-      const data = entry.method === 0 ? packed : await inflate(packed, MAX_ENTRY_SIZE)
-      if (!data) {
-        skipped.push({ name: entry.name, reason: 'tooBig' })
+      const page = await image.load()
+      if (!page || total + page.size > MAX_ARCHIVE_TOTAL) {
+        skipped.push({ name: image.path, reason: 'tooBig' })
         continue
       }
-      total += data.size
-      pages.push(new File([data], entry.name.split('/').pop()!, { type }))
+      total += page.size
+      pages.push(page)
     } catch {
-      skipped.push({ name: entry.name, reason: 'broken' })
+      skipped.push({ name: image.path, reason: 'broken' })
     }
   }
   return { pages, skipped }

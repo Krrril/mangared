@@ -547,6 +547,29 @@
       "placeholder": "Telegram（@用户名）或其他邮箱",
       "hint": "只有您和网站团队可以看到。用于就作品和结算事宜联系您，不会显示在作者主页上。",
       "required": "请填写联系方式：Telegram 或邮箱"
+    },
+    "bulk": {
+      "button": "一次上传多个章节",
+      "intro": "可以用一个 ZIP 或 CBZ（每章一个文件夹），或每章一个压缩包。章节号取自名称，上传前可以修改。",
+      "publishedNow": "作品已发布：章节会立即出现在网站上。",
+      "draftNote": "章节会加入作品，并和作品一起审核。",
+      "pickFiles": "选择压缩包",
+      "pickFolder": "选择文件夹",
+      "reading": "正在读取文件…",
+      "nothing": "没有找到图片",
+      "tooMany": "每次最多 {{max}} 章，其余请稍后选择",
+      "skipped": "跳过的文件：{{count}}。",
+      "noNumber": "请填写章节号",
+      "exists": "已存在，将跳过",
+      "duplicate": "章节号重复",
+      "badPage": "文件 {{name}} 打不开或放不下，该章节未上传",
+      "progress": "{{total}} 页中已上传 {{done}} 页",
+      "done": "已上传",
+      "waiting": "服务器每 10 分钟接收 300 页。我会等待并自动继续，请不要关闭标签页。",
+      "start": "上传章节：{{count}}",
+      "stop": "停止",
+      "stopped": "已停止上传",
+      "close": "关闭"
     }
   },
   "author": {

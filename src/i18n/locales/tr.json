@@ -547,6 +547,29 @@
       "placeholder": "Telegram (@kullanıcı) veya başka bir e-posta",
       "hint": "Yalnızca siz ve site ekibi görür. Eserleriniz ve ödemeler konusunda size ulaşmak için gerekir. Yazar sayfanızda gösterilmez.",
       "required": "Lütfen ulaşım yolu belirtin: Telegram veya e-posta"
+    },
+    "bulk": {
+      "button": "Birden çok bölüm",
+      "intro": "Her bölümün kendi klasöründe olduğu bir ZIP ya da CBZ, veya bölüm başına bir arşiv. Numara addan alınır, yüklemeden önce düzeltebilirsiniz.",
+      "publishedNow": "Eser yayında: bölümler sitede hemen görünür.",
+      "draftNote": "Bölümler esere eklenir ve onunla birlikte incelenir.",
+      "pickFiles": "Arşiv seç",
+      "pickFolder": "Klasör seç",
+      "reading": "Dosyalar okunuyor…",
+      "nothing": "Görsel bulunamadı",
+      "tooMany": "Tek seferde en fazla {{max}} bölüm, kalanını sonra seçin",
+      "skipped": "Atlanan dosya: {{count}}.",
+      "noNumber": "numara yazın",
+      "exists": "zaten var, atlanacak",
+      "duplicate": "numara tekrarlanıyor",
+      "badPage": "{{name}} dosyası açılmadı ya da sığmıyor, bölüm yüklenmedi",
+      "progress": "{{total}} sayfanın {{done}} tanesi",
+      "done": "Yüklendi",
+      "waiting": "Sunucu 10 dakikada 300 sayfa alıyor. Bekleyip devam edeceğim, sekmeyi kapatmayın.",
+      "start": "Bölümleri yükle: {{count}}",
+      "stop": "Durdur",
+      "stopped": "Yükleme durduruldu",
+      "close": "Kapat"
     }
   },
   "author": {
