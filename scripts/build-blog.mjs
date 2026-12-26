@@ -115,7 +115,7 @@ ${body}
 <div class="cols">
 <div><h3>${l.catalog}</h3><a href="/catalog/manga">${l.manga}</a><a href="/catalog/manhwa">${l.manhwa}</a><a href="/catalog/manhua">${l.manhua}</a><a href="/catalog/comic">${l.comic}</a></div>
 <div><h3>${l.forAuthors}</h3><a href="/become-author">${l.become}</a><a href="/publish-guide">${l.howTo}</a><a href="/publishing-rules">${l.rules}</a><a href="/authors">${l.authors}</a></div>
-<div><h3>${l.about}</h3><a href="/blog">${l.blog}</a><a href="/terms">${l.terms}</a><a href="/privacy">${l.privacy}</a></div>
+<div><h3>${l.about}</h3><a href="/blog">${l.blog}</a><a href="/terms">${l.terms}</a></div>
 </div>
 <p class="legal">&copy; MangaGreen</p>
 </footer>
