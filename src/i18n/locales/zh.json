@@ -953,7 +953,17 @@
     "mystery": "悬疑",
     "horror": "恐怖",
     "girlsLove": "百合",
-    "thriller": "惊悚"
+    "thriller": "惊悚",
+    "boysLove": "耽美",
+    "crime": "犯罪",
+    "historical": "历史",
+    "magicalGirls": "魔法少女",
+    "mecha": "机甲",
+    "medical": "医疗",
+    "philosophical": "哲学",
+    "sports": "运动",
+    "superhero": "超级英雄",
+    "wuxia": "武侠"
   },
   "comments": {
     "heading": "评论（{{count}}）",

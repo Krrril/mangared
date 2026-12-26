@@ -953,7 +953,17 @@
     "mystery": "미스터리",
     "horror": "공포",
     "girlsLove": "백합",
-    "thriller": "스릴러"
+    "thriller": "스릴러",
+    "boysLove": "BL",
+    "crime": "범죄",
+    "historical": "역사",
+    "magicalGirls": "마법소녀",
+    "mecha": "메카",
+    "medical": "의료",
+    "philosophical": "철학",
+    "sports": "스포츠",
+    "superhero": "슈퍼히어로",
+    "wuxia": "무협"
   },
   "comments": {
     "heading": "댓글 ({{count}})",

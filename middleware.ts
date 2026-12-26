@@ -8,6 +8,7 @@ import tr from './src/i18n/locales/tr.json'
 import ko from './src/i18n/locales/ko.json'
 import zh from './src/i18n/locales/zh.json'
 import ja from './src/i18n/locales/ja.json'
+import { genreId } from './src/constants/genres'
 
 /*
   Сайт — чисто клиентский Vite/React SPA без SSR: без этого middleware
@@ -270,10 +271,15 @@ async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> 
     if (res === 'missing') return missing
     if (res === 'down') return down
     const titleMap = res.json?.data?.attributes?.title ?? {}
-    const name = titleMap[lang] ?? titleMap[DEFAULT_LANG] ?? Object.values(titleMap)[0] ?? ''
+    // Название на другом языке у MangaDex обычно лежит в altTitles.
+    const altTitles: Record<string, string>[] = res.json?.data?.attributes?.altTitles ?? []
+    const localName = titleMap[lang] ?? altTitles.find((alt) => alt[lang])?.[lang]
+    const name = localName ?? titleMap[DEFAULT_LANG] ?? Object.values(titleMap)[0] ?? ''
     if (!name) return down
     const tags = (res.json?.data?.attributes?.tags ?? []).filter((tag: any) => tag?.attributes?.group === 'genre')
-    const genre = tags[0] ? localizedTagName(tags[0], lang) : ''
+    const genreName = tags[0] ? localizedTagName(tags[0], DEFAULT_LANG) : ''
+    const key = genreId(genreName)
+    const genre = (key && t?.genres?.[key]) || genreName
     const cover = res.json?.data?.relationships?.find((r: any) => r.type === 'cover_art')?.attributes?.fileName
     return {
       title: interpolate(titleTitleTemplate, { name }),

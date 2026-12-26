@@ -953,7 +953,17 @@
     "mystery": "Gizem",
     "horror": "Korku",
     "girlsLove": "Yuri",
-    "thriller": "Gerilim"
+    "thriller": "Gerilim",
+    "boysLove": "Boys’ Love",
+    "crime": "Suç",
+    "historical": "Tarihi",
+    "magicalGirls": "Büyücü kızlar",
+    "mecha": "Mecha",
+    "medical": "Tıp",
+    "philosophical": "Felsefi",
+    "sports": "Spor",
+    "superhero": "Süper kahraman",
+    "wuxia": "Wuxia"
   },
   "comments": {
     "heading": "Yorumlar ({{count}})",

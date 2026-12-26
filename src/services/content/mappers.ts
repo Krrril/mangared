@@ -1,5 +1,7 @@
 import type { MDChapter, MDManga } from '../../api/mangadex/types'
 import { getCoverUrl } from '../../api/mangadex/covers'
+import i18n from '../../i18n'
+import { genreId } from '../../constants/genres'
 import { CONTENT_LANGUAGE } from '../../api/mangadex/constants'
 import type { Chapter, CoverStyle, MangaType, Title } from './types'
 
@@ -36,6 +38,19 @@ function pickLocalized(map: Record<string, string> | undefined, fallbackLang: st
   return map[fallbackLang] ?? map.en ?? Object.values(map)[0] ?? ''
 }
 
+/** Коды MangaDex, которые подходят языку интерфейса (остальные совпадают с нашими). */
+const MANGADEX_CODES: Record<string, string[]> = { es: ['es', 'es-la'], zh: ['zh', 'zh-hk'] }
+
+/** Текст на языке интерфейса из первого набора, где он есть. Для английского всё как раньше. */
+function inInterfaceLanguage(maps: (Record<string, string> | undefined)[]): string {
+  const lang = i18n.resolvedLanguage ?? i18n.language ?? 'en'
+  if (lang === 'en') return ''
+  for (const code of MANGADEX_CODES[lang] ?? [lang]) {
+    for (const map of maps) if (map?.[code]) return map[code]
+  }
+  return ''
+}
+
 function typeFromLanguage(originalLanguage: string): MangaType {
   if (originalLanguage === 'ja') return 'manga'
   if (originalLanguage === 'ko') return 'manhwa'
@@ -67,19 +82,24 @@ export function mapMangaToTitle(manga: MDManga, rating = 0): Title {
     .filter((t) => t.attributes.group === 'genre')
     .slice(0, 4)
     .map((t) => pickLocalized(t.attributes.name, 'en'))
+    .map((name) => {
+      const id = genreId(name)
+      return id ? i18n.t(`genres.${id}`) : name
+    })
 
   const lastChapter = attributes.lastChapter ? Number.parseFloat(attributes.lastChapter) : 0
 
   return {
     id: manga.id,
-    name: pickLocalized(attributes.title, CONTENT_LANGUAGE) || pickLocalized(attributes.title, attributes.originalLanguage),
+    // Название на другом языке у MangaDex обычно лежит в altTitles, а не в title.
+    name: inInterfaceLanguage([attributes.title, ...(attributes.altTitles ?? [])]) || pickLocalized(attributes.title, CONTENT_LANGUAGE) || pickLocalized(attributes.title, attributes.originalLanguage),
     author: authors.join(', '),
     artist: artists.length > 0 ? artists.join(', ') : undefined,
     type: typeFromLanguage(attributes.originalLanguage),
     year: attributes.year ?? undefined,
     rating,
     genres,
-    description: cleanDescription(pickLocalized(attributes.description, CONTENT_LANGUAGE)),
+    description: cleanDescription(inInterfaceLanguage([attributes.description]) || pickLocalized(attributes.description, CONTENT_LANGUAGE)),
     cover: gradientForId(manga.id),
     coverUrl: getCoverUrl(manga, 256),
     coverUrlLarge: getCoverUrl(manga, 512),
