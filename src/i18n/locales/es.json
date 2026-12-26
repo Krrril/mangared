@@ -547,6 +547,29 @@
       "placeholder": "Telegram (@usuario) u otro correo",
       "hint": "Solo lo ven usted y el equipo del sitio. Sirve para escribirle sobre sus obras y pagos. No se muestra en su página de autor.",
       "required": "Indique cómo contactarle: Telegram o correo"
+    },
+    "bulk": {
+      "button": "Varios capítulos a la vez",
+      "intro": "Sirve un ZIP o CBZ con cada capítulo en su carpeta, o un archivo por capítulo. El número sale del nombre y puedes corregirlo antes de subir.",
+      "publishedNow": "La obra ya está publicada: los capítulos salen en el sitio enseguida.",
+      "draftNote": "Los capítulos se añaden a la obra y se revisan junto con ella.",
+      "pickFiles": "Elegir archivos",
+      "pickFolder": "Elegir carpeta",
+      "reading": "Leyendo archivos…",
+      "nothing": "No se encontraron imágenes",
+      "tooMany": "Máximo {{max}} capítulos por vez, elige el resto después",
+      "skipped": "Archivos omitidos: {{count}}.",
+      "noNumber": "escribe el número",
+      "exists": "ya existe, se omite",
+      "duplicate": "número repetido",
+      "badPage": "El archivo {{name}} no se abre o no cabe, capítulo no subido",
+      "progress": "{{done}} de {{total}} páginas",
+      "done": "Subido",
+      "waiting": "El servidor admite 300 páginas cada 10 minutos. Esperaré y seguiré solo, no cierres la pestaña.",
+      "start": "Subir capítulos: {{count}}",
+      "stop": "Detener",
+      "stopped": "Subida detenida",
+      "close": "Cerrar"
     }
   },
   "author": {

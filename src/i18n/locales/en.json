@@ -609,6 +609,29 @@
       "placeholder": "Telegram (@handle) or another email",
       "hint": "Only you and the site team can see this. We use it to reach you about your works and payouts. It is not shown on your author page.",
       "required": "Please add a way to contact you: Telegram or email"
+    },
+    "bulk": {
+      "button": "Several chapters at once",
+      "intro": "Use a ZIP or CBZ with each chapter in its own folder, or one archive per chapter. The number comes from the name and you can edit it before uploading.",
+      "publishedNow": "This work is published: chapters appear on the site right away.",
+      "draftNote": "Chapters are added to the work and reviewed together with it.",
+      "pickFiles": "Choose archives",
+      "pickFolder": "Choose a folder",
+      "reading": "Reading files…",
+      "nothing": "No images found",
+      "tooMany": "Up to {{max}} chapters at a time, pick the rest later",
+      "skipped": "Files skipped: {{count}}.",
+      "noNumber": "enter a number",
+      "exists": "already exists, will skip",
+      "duplicate": "number is repeated",
+      "badPage": "File {{name}} could not be opened or does not fit, chapter not uploaded",
+      "progress": "{{done}} of {{total}} pages",
+      "done": "Uploaded",
+      "waiting": "The server takes 300 pages per 10 minutes. I will wait and continue, keep this tab open.",
+      "start": "Upload chapters: {{count}}",
+      "stop": "Stop",
+      "stopped": "Upload stopped",
+      "close": "Close"
     }
   },
   "author": {

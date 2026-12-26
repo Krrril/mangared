@@ -547,6 +547,29 @@
       "placeholder": "Telegram (@pseudo) ou une autre adresse e-mail",
       "hint": "Seuls vous et l’équipe du site pouvez le voir. Cela sert à vous écrire à propos de vos œuvres et paiements. Ce n’est pas affiché sur votre page d’auteur.",
       "required": "Indiquez un moyen de vous contacter : Telegram ou e-mail"
+    },
+    "bulk": {
+      "button": "Plusieurs chapitres à la fois",
+      "intro": "Un ZIP ou CBZ avec un dossier par chapitre, ou une archive par chapitre. Le numéro vient du nom et se corrige avant l’envoi.",
+      "publishedNow": "L’œuvre est publiée : les chapitres apparaissent tout de suite.",
+      "draftNote": "Les chapitres rejoignent l’œuvre et sont vérifiés avec elle.",
+      "pickFiles": "Choisir des archives",
+      "pickFolder": "Choisir un dossier",
+      "reading": "Lecture des fichiers…",
+      "nothing": "Aucune image trouvée",
+      "tooMany": "{{max}} chapitres au plus par envoi, choisissez le reste ensuite",
+      "skipped": "Fichiers ignorés : {{count}}.",
+      "noNumber": "saisissez le numéro",
+      "exists": "existe déjà, ignoré",
+      "duplicate": "numéro en double",
+      "badPage": "Le fichier {{name}} ne s’ouvre pas ou ne tient pas, chapitre non envoyé",
+      "progress": "{{done}} pages sur {{total}}",
+      "done": "Envoyé",
+      "waiting": "Le serveur accepte 300 pages par 10 minutes. J’attends et je reprends, gardez l’onglet ouvert.",
+      "start": "Envoyer les chapitres : {{count}}",
+      "stop": "Arrêter",
+      "stopped": "Envoi arrêté",
+      "close": "Fermer"
     }
   },
   "author": {
