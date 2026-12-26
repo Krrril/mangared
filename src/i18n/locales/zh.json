@@ -1112,7 +1112,7 @@
     "worksCount": "作品数:{{count}}",
     "ctaTitle": "你是作者吗?免费发布",
     "ctaText": "上传你的漫画或条漫。权利归你，作者主页会立即创建。",
-    "ctaPoint1": "免费,无佣金",
+    "ctaPoint1": "发布免费",
     "ctaPoint2": "权利全部归你",
     "ctaPoint3": "带粉丝和统计的作者主页",
     "popularOriginals": "作者作品阅读榜",
@@ -1353,7 +1353,11 @@
     "framesHint": "购买的头像框永久拥有，并会改变评论中昵称的样式。Premium 包含全部头像框。",
     "frameWear": "佩戴",
     "frameRemove": "取下",
-    "framesLink": "用金币购买头像框"
+    "framesLink": "用金币购买头像框",
+    "optionalNote": "在你自己定价之前，章节都是免费的。只有想赚钱时才需要付费章节。",
+    "optionalButton": "付费章节（可选）",
+    "allFree": "全部设为免费",
+    "freeNow": "免费"
   },
   "artcards": {
     "status": {

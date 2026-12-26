@@ -1112,7 +1112,7 @@
     "worksCount": "Works: {{count}}",
     "ctaTitle": "Are you an author? Publish for free",
     "ctaText": "Upload your manga, manhwa or comic. You keep the rights, and your author profile is created right away.",
-    "ctaPoint1": "Free, no fees",
+    "ctaPoint1": "Publishing is free",
     "ctaPoint2": "All rights stay with you",
     "ctaPoint3": "Author profile with followers and stats",
     "popularOriginals": "Most read works by our authors",
@@ -1353,7 +1353,11 @@
     "framesHint": "A bought frame is yours forever and changes how your name looks in comments. Premium includes all of them.",
     "frameWear": "Wear",
     "frameRemove": "Take off",
-    "framesLink": "Buy a frame with coins"
+    "framesLink": "Buy a frame with coins",
+    "optionalNote": "Chapters are free until you set a price yourself. Paid chapters are only for earning money.",
+    "optionalButton": "Paid chapters (optional)",
+    "allFree": "Make everything free",
+    "freeNow": "free"
   },
   "artcards": {
     "status": {

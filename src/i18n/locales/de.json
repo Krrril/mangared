@@ -1112,7 +1112,7 @@
     "worksCount": "Werke: {{count}}",
     "ctaTitle": "Du bist Autor? Veröffentliche kostenlos",
     "ctaText": "Lade deinen Manga, Manhwa oder Comic hoch. Die Rechte bleiben bei dir, und dein Autorenprofil wird sofort angelegt.",
-    "ctaPoint1": "Kostenlos, ohne Gebühren",
+    "ctaPoint1": "Veröffentlichen ist kostenlos",
     "ctaPoint2": "Alle Rechte bleiben bei dir",
     "ctaPoint3": "Autorenprofil mit Followern und Statistiken",
     "popularOriginals": "Meistgelesene Werke unserer Autoren",
@@ -1353,7 +1353,11 @@
     "framesHint": "Ein gekaufter Rahmen gehört dir für immer und verändert deinen Namen in den Kommentaren. Premium enthält alle.",
     "frameWear": "Anlegen",
     "frameRemove": "Ablegen",
-    "framesLink": "Rahmen mit Münzen kaufen"
+    "framesLink": "Rahmen mit Münzen kaufen",
+    "optionalNote": "Kapitel sind kostenlos, bis du selbst einen Preis festlegst. Bezahlkapitel sind nur zum Geldverdienen da.",
+    "optionalButton": "Bezahlkapitel (optional)",
+    "allFree": "Alles kostenlos machen",
+    "freeNow": "kostenlos"
   },
   "artcards": {
     "status": {

@@ -35,6 +35,7 @@ export default function ChapterPriceField({ chapterId, initial, max }: { chapter
           {t('wallet.save')}
         </button>
       )}
+      {state === 'idle' && price === 0 && saved === 0 && value !== '' && <em>{t('wallet.freeNow')}</em>}
       {!valid && <em>{t('wallet.priceHint', { max })}</em>}
       {state === 'ok' && <em>{t('wallet.saved')}</em>}
       {state === 'error' && <em>{t('wallet.errors.generic')}</em>}

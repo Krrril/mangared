@@ -527,7 +527,7 @@ function MangaDetailContent() {
         </div>
       ))}
 
-      {walletEnabled && earnings && (
+      {walletEnabled && earnings && (earnings.sales > 0 || earnings.cardSales > 0) && (
         <p className={styles.hint}>
           {t('wallet.earnings', { sales: earnings.sales, earned: earnings.earned, percent: earnings.sharePercent })}{' '}
           {earnings.cardSales > 0 && t('artcards.earnings', { sales: earnings.cardSales, earned: earnings.cardEarned })}

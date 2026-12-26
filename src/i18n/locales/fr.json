@@ -1112,7 +1112,7 @@
     "worksCount": "Œuvres : {{count}}",
     "ctaTitle": "Vous êtes auteur ? Publiez gratuitement",
     "ctaText": "Importez votre manga, manhwa ou BD. Vous gardez les droits et votre profil d’auteur est créé tout de suite.",
-    "ctaPoint1": "Gratuit, sans commission",
+    "ctaPoint1": "La publication est gratuite",
     "ctaPoint2": "Tous les droits restent à vous",
     "ctaPoint3": "Profil d’auteur avec abonnés et statistiques",
     "popularOriginals": "Œuvres les plus lues de nos auteurs",
@@ -1353,7 +1353,11 @@
     "framesHint": "Un cadre acheté reste à vous pour toujours et change l’apparence de votre nom dans les commentaires. Premium les inclut tous.",
     "frameWear": "Porter",
     "frameRemove": "Retirer",
-    "framesLink": "Acheter un cadre avec des pièces"
+    "framesLink": "Acheter un cadre avec des pièces",
+    "optionalNote": "Les chapitres sont gratuits tant que vous ne fixez pas de prix. Le payant sert seulement à gagner de l’argent.",
+    "optionalButton": "Chapitres payants (facultatif)",
+    "allFree": "Tout rendre gratuit",
+    "freeNow": "gratuit"
   },
   "artcards": {
     "status": {

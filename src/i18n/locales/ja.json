@@ -1112,7 +1112,7 @@
     "worksCount": "作品数:{{count}}",
     "ctaTitle": "作者の方へ。無料で公開できます",
     "ctaText": "マンガやマンファをアップロードしてください。権利は作者のもので、作者プロフィールはすぐに作られます。",
-    "ctaPoint1": "無料・手数料なし",
+    "ctaPoint1": "投稿は無料",
     "ctaPoint2": "権利はすべて作者に",
     "ctaPoint3": "フォロワーと統計つきの作者プロフィール",
     "popularOriginals": "作者の作品 人気ランキング",
@@ -1353,7 +1353,11 @@
     "framesHint": "購入したフレームはずっと使え、コメントの名前の見た目も変わります。Premium なら全部使えます。",
     "frameWear": "付ける",
     "frameRemove": "外す",
-    "framesLink": "コインでフレームを買う"
+    "framesLink": "コインでフレームを買う",
+    "optionalNote": "値段を付けるまで話は無料です。有料の話は収益を得たい場合だけ必要です。",
+    "optionalButton": "有料の話（任意）",
+    "allFree": "すべて無料にする",
+    "freeNow": "無料"
   },
   "artcards": {
     "status": {

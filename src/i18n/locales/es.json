@@ -1112,7 +1112,7 @@
     "worksCount": "Obras: {{count}}",
     "ctaTitle": "¿Eres autor? Publica gratis",
     "ctaText": "Sube tu manga, manhwa o cómic. Los derechos siguen siendo tuyos y tu perfil de autor se crea al instante.",
-    "ctaPoint1": "Gratis, sin comisiones",
+    "ctaPoint1": "Publicar es gratis",
     "ctaPoint2": "Todos los derechos son tuyos",
     "ctaPoint3": "Perfil de autor con seguidores y estadísticas",
     "popularOriginals": "Obras más leídas de nuestros autores",
@@ -1353,7 +1353,11 @@
     "framesHint": "El marco comprado es tuyo para siempre y cambia el aspecto de tu nombre en los comentarios. Premium incluye todos.",
     "frameWear": "Usar",
     "frameRemove": "Quitar",
-    "framesLink": "Comprar un marco con monedas"
+    "framesLink": "Comprar un marco con monedas",
+    "optionalNote": "Los capítulos son gratis hasta que pongas un precio. Los de pago solo sirven para ganar dinero.",
+    "optionalButton": "Capítulos de pago (opcional)",
+    "allFree": "Hacer todo gratis",
+    "freeNow": "gratis"
   },
   "artcards": {
     "status": {

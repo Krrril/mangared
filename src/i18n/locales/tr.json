@@ -1112,7 +1112,7 @@
     "worksCount": "Eser: {{count}}",
     "ctaTitle": "Yazar mısınız? Ücretsiz yayınlayın",
     "ctaText": "Manganızı, manhwanızı veya çizgi romanınızı yükleyin. Haklar sizde kalır, yazar profiliniz hemen oluşturulur.",
-    "ctaPoint1": "Ücretsiz, komisyon yok",
+    "ctaPoint1": "Yayınlamak ücretsiz",
     "ctaPoint2": "Tüm haklar sizde kalır",
     "ctaPoint3": "Takipçi ve istatistikli yazar profili",
     "popularOriginals": "Yazarlarımızın en çok okunan eserleri",
@@ -1353,7 +1353,11 @@
     "framesHint": "Satın alınan çerçeve sonsuza kadar sizindir ve yorumlardaki adınızın görünümünü değiştirir. Premium hepsini içerir.",
     "frameWear": "Tak",
     "frameRemove": "Çıkar",
-    "framesLink": "Jetonla çerçeve al"
+    "framesLink": "Jetonla çerçeve al",
+    "optionalNote": "Siz fiyat koymadıkça bölümler ücretsizdir. Ücretli bölümler yalnızca kazanmak isterseniz gerekir.",
+    "optionalButton": "Ücretli bölümler (isteğe bağlı)",
+    "allFree": "Hepsini ücretsiz yap",
+    "freeNow": "ücretsiz"
   },
   "artcards": {
     "status": {
