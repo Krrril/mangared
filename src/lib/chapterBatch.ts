@@ -52,7 +52,7 @@ export function groupChapters(sources: Source[]): BatchChapter[] {
     // Архив с одной главой: номер можно взять из его имени. Если глав несколько, имя архива общее и номером не служит.
     const alone = !!archive && perArchive.get(archive) === 1
     return {
-      label: (alone && fromFolder === null) || !folder ? archive : folder,
+      label: ((alone && fromFolder === null) || !folder ? archive : folder) || files[0].name,
       number: fromFolder ?? (alone ? chapterNumber(archive) : null),
       files: sortByName(files),
     }
