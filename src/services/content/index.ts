@@ -103,8 +103,9 @@ export interface ContinueReadingEntry {
   progress: ReadingProgress
 }
 
-export async function getContinueReading(): Promise<ContinueReadingEntry[]> {
-  const progressList = await getAllProgress()
+/** limit: сколько последних тайтлов нужно; лишние даже не запрашиваются у каталога. */
+export async function getContinueReading(limit?: number): Promise<ContinueReadingEntry[]> {
+  const progressList = (await getAllProgress()).slice(0, limit)
   if (progressList.length === 0) return []
 
   const titles = await getTitlesByIds(progressList.map((p) => p.titleId))
