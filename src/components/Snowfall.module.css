@@ -1,0 +1,41 @@
+/* z-index -1: выше фона страницы, но ниже карточек и текста. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  animation: fall linear infinite;
+}
+
+:root[data-theme='light'] .flake {
+  background: #7fb2dc;
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), calc(100vh + 24px), 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .flake:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}

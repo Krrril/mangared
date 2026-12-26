@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { FRAME_REGISTRY, resolveFrameId } from '../constants/premium'
 import { usePremiumStyles } from '../hooks/usePremiumStyles'
+import SantaHat from './SantaHat'
 import styles from './AvatarWithFrame.module.css'
 
 /** Насколько SVG-рамка больше самого аватара — части (уши, шляпа, хвост) выходят за круг именно в этот запас (см. constants/premium.tsx, viewBox 0 0 140 140). */
@@ -70,6 +71,7 @@ export default function AvatarWithFrame({ avatarUrl, name, size, frame, classNam
           {FrameArt({ animated: !reducedMotion })}
         </svg>
       )}
+      <SantaHat size={size} />
     </span>
   )
 }

@@ -85,6 +85,11 @@ a.row:hover {
   opacity: 0.85;
 }
 
+.hatHolder {
+  position: relative;
+  flex-shrink: 0;
+}
+
 .avatar {
   width: 36px;
   height: 36px;

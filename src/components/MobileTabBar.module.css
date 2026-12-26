@@ -54,6 +54,11 @@
   flex: 1;
 }
 
+.hatHolder {
+  position: relative;
+  display: inline-flex;
+}
+
 .avatar {
   width: 22px;
   height: 22px;

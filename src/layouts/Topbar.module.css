@@ -12,6 +12,13 @@
   z-index: 10;
 }
 
+/* Обёртка под новогоднюю шапку: сам аватар обрезает всё, что за кругом. */
+.hatHolder {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
