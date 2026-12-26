@@ -68,12 +68,27 @@ export default async function handler(): Promise<Response> {
     // сервер не ответил: без страницы карт
   }
 
+  // Темы форума: по 20 на странице, берём до ста самых свежих.
+  const topics: { id: string; lastPostAt: string }[] = []
+  try {
+    for (let page = 1; page <= 5; page++) {
+      const res = await fetch(`${API_ORIGIN}/api/forum/topics?page=${page}`, { signal: AbortSignal.timeout(4000) })
+      if (!res.ok) break
+      const data = (await res.json()) as { total: number; pageSize: number; topics: { id: string; lastPostAt: string }[] }
+      topics.push(...data.topics)
+      if (page * data.pageSize >= data.total) break
+    }
+  } catch {
+    // сервер не ответил: без тем
+  }
+
   const authorUsernames = [...new Set(mangas.map((m) => m.author?.username).filter(Boolean))]
 
   const entries = [
     ...[...staticPaths, ...cardsPaths].map((p) => urlEntry(p)),
     ...mangas.map((m) => urlEntry(`/originals/${m.id}`)),
     ...authorUsernames.map((u) => urlEntry(`/author/${u}`)),
+    ...topics.map((x) => plainEntry(`/forum/${x.id}`, x.lastPostAt.slice(0, 10))),
     ...(posts.length ? [plainEntry('/blog', posts[0].updated), ...posts.map((p) => plainEntry(`/blog/${p.slug}`, p.updated))] : []),
   ]
 

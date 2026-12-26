@@ -91,7 +91,7 @@ export default function ForumTopic() {
     <MainLayout>
       {/* Темы пишут посторонние люди: пока нет модерации, в поиск их не отдаём (список /forum индексируется). */}
       <SeoNoIndex />
-      <SeoHead title={`${title} | ${t('forum.title')}`} description={data ? data.topic.body.slice(0, 150) : t('seo.pages.forum.description')} />
+      <SeoHead singleLanguage title={`${title} | ${t('forum.title')} MangaGreen`} description={data ? data.topic.body.slice(0, 150) : t('seo.pages.forum.description')} />
       <Link to="/forum" className={styles.back}>
         <ArrowLeft size={16} /> {t('forum.backToList')}
       </Link>

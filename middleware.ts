@@ -129,7 +129,12 @@ const PAGE_BODIES: Record<string, [h1: string, intro: string]> = {
 }
 
 /** Ссылки на работы и авторов для страниц-списков. API молчит — страница остаётся без них. */
-async function listLinks(kind: '/originals' | '/authors'): Promise<PageBody['links'] | null> {
+async function listLinks(kind: '/originals' | '/authors' | '/forum'): Promise<PageBody['links'] | null> {
+  if (kind === '/forum') {
+    const topics = await fetchData(`${API_ORIGIN}/api/forum/topics`, 2500)
+    if (typeof topics === 'string' || !Array.isArray(topics.json?.topics)) return null
+    return topics.json.topics.map((x: any) => ({ path: `/forum/${x.id}`, label: x.title }))
+  }
   const res = await fetchData(`${API_ORIGIN}/api/originals/mangas?sort=new`, 2500)
   if (typeof res === 'string' || !Array.isArray(res.json)) return null
   const json: any[] = res.json
@@ -165,6 +170,8 @@ interface PageMeta {
   image?: string
   /** Разметка schema.org. */
   jsonLd?: unknown[]
+  /** Текст пишут посетители: один адрес без языковых версий и короткий кэш (запись могут удалить). */
+  userContent?: boolean
 }
 
 /** Жанр из MangaDex-тега — переведённое имя на нужном языке, иначе английское, иначе любое. */
@@ -177,7 +184,7 @@ async function resolvePageMeta(pathname: string, lang: Lang): Promise<PageMeta> 
   const meta = await resolveHeadMeta(pathname, lang)
   const keys = PAGE_BODIES[pathname || '/']
   if (!keys) return meta
-  const links = pathname === '/originals' || pathname === '/authors' ? await listLinks(pathname) : undefined
+  const links = pathname === '/originals' || pathname === '/authors' || pathname === '/forum' ? await listLinks(pathname) : undefined
   return {
     ...meta,
     state: links === null ? 'down' : meta.state,
@@ -369,6 +376,37 @@ async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> 
     }
   }
 
+  if ((match = pathname.match(/^\/forum\/([^/]+)$/))) {
+    const res = await fetchData(`${API_ORIGIN}/api/forum/topics/${encodeURIComponent(match[1])}`, 3000)
+    if (res === 'missing') return missing
+    if (res === 'down') return down
+    const topic = res.json?.topic
+    if (!topic?.title) return down
+    const posts: any[] = (res.json.posts ?? []).slice(0, 50)
+    const person = (author: any) => ({ '@type': 'Person', name: author?.name ?? 'MangaGreen', url: author?.username ? pageUrl(`/author/${author.username}`, DEFAULT_LANG) : undefined })
+    const short = String(topic.body ?? '').replace(/\s+/g, ' ').trim()
+    return {
+      title: `${topic.title} | ${text(lang, 'forum.title')} MangaGreen`,
+      description: short.length > 160 ? `${short.slice(0, 157)}...` : short,
+      userContent: true,
+      body: { h1: topic.title, paragraphs: [topic.body, ...posts.map((p) => `${p.author?.name ?? ''}: ${p.text}`)] },
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'DiscussionForumPosting',
+          headline: topic.title,
+          text: topic.body,
+          url: pageUrl(pathname, DEFAULT_LANG),
+          datePublished: topic.createdAt,
+          author: person(topic.author),
+          interactionStatistic: { '@type': 'InteractionCounter', interactionType: 'https://schema.org/CommentAction', userInteractionCount: topic.repliesCount ?? posts.length },
+          comment: posts.map((p) => ({ '@type': 'Comment', text: p.text, datePublished: p.createdAt, author: person(p.author) })),
+        },
+        breadcrumbs(lang, [[text(lang, 'forum.title'), '/forum'], [topic.title, pathname]]),
+      ],
+    }
+  }
+
   // Остальные маршруты (reader, admin, creator studio и т.д.) — SEO не
   // критичен (не целевые для поиска страницы), отдаём дефолтный тег
   // из index.html как есть, middleware их вообще не трогает (см. config.matcher ниже).
@@ -381,10 +419,12 @@ function buildHeadExtra(pathname: string, lang: Lang, meta: PageMeta): string {
   // Страницы нет: просим не индексировать и не объявляем ей адрес и языковые версии.
   if (meta.state === 'missing') return [...tags, '<meta name="robots" content="noindex" />'].join('\n    ')
 
-  const url = pageUrl(canonicalPath, lang)
+  const url = pageUrl(canonicalPath, meta.userContent ? DEFAULT_LANG : lang)
   tags.push(`<link rel="canonical" href="${url}" />`)
-  for (const l of LANGS) tags.push(`<link rel="alternate" hreflang="${l}" href="${pageUrl(canonicalPath, l)}" />`)
-  tags.push(`<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${canonicalPath}" />`)
+  if (!meta.userContent) {
+    for (const l of LANGS) tags.push(`<link rel="alternate" hreflang="${l}" href="${pageUrl(canonicalPath, l)}" />`)
+    tags.push(`<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${canonicalPath}" />`)
+  }
 
   // Превью ссылки в Telegram, VK и соцсетях. Обложка вертикальная — маленькая карточка, общая картинка — большая.
   const og: [string, string][] = [
@@ -426,6 +466,7 @@ export const config = {
     '/premium',
     '/authors',
     '/forum',
+    '/forum/:topicId',
     '/publish-guide',
     '/become-author',
     '/title/:id',
@@ -439,7 +480,7 @@ function isKnownSeoPath(pathname: string): boolean {
     return true
   }
   if (/^\/catalog\/(manga|manhwa|manhua|comic)$/.test(pathname) || SIMPLE_PAGES[pathname]) return true
-  return /^\/title\/[^/]+$/.test(pathname) || /^\/originals\/[^/]+$/.test(pathname) || /^\/author\/[^/]+$/.test(pathname)
+  return /^\/title\/[^/]+$/.test(pathname) || /^\/originals\/[^/]+$/.test(pathname) || /^\/author\/[^/]+$/.test(pathname) || /^\/forum\/[^/]+$/.test(pathname)
 }
 
 export default async function middleware(request: Request): Promise<Response | undefined> {
@@ -513,7 +554,11 @@ export default async function middleware(request: Request): Promise<Response | u
       // (title/description не обязаны быть свежими посекундно).
       // Отсутствующую страницу и молчащий сервер кэшируем совсем ненадолго: иначе общий
       // заголовок вместо названия работы остался бы на час.
-      'cache-control': meta.state ? `public, max-age=0, s-maxage=${meta.state === 'down' ? 30 : 60}` : 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+      'cache-control': meta.state
+        ? `public, max-age=0, s-maxage=${meta.state === 'down' ? 30 : 60}`
+        : meta.userContent
+          ? 'public, max-age=0, s-maxage=300'
+          : 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
     },
   })
 }

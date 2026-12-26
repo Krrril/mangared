@@ -12,6 +12,8 @@ const MANAGED_ATTR = 'data-seo-managed'
 interface Props {
   title: string
   description: string
+  /** Текст посетителей (темы форума): один адрес без языковых версий, как в middleware.ts. */
+  singleLanguage?: boolean
 }
 
 function upsertMeta(name: string, content: string) {
@@ -51,14 +53,14 @@ function addLink(rel: string, href: string, hreflang?: string) {
  * JS) подставляет middleware.ts на Vercel — этот компонент отвечает только
  * за то, что видно в браузере при обычной SPA-навигации без перезагрузки.
  */
-export default function SeoHead({ title, description }: Props) {
+export default function SeoHead({ title, description, singleLanguage }: Props) {
   const { i18n } = useTranslation()
   const location = useLocation()
   const lang = i18n.resolvedLanguage ?? i18n.language
 
   useEffect(() => {
     const path = location.pathname
-    const canonicalUrl = lang === DEFAULT_LANG ? `${SITE_ORIGIN}${path}` : `${SITE_ORIGIN}${path}?lang=${lang}`
+    const canonicalUrl = singleLanguage || lang === DEFAULT_LANG ? `${SITE_ORIGIN}${path}` : `${SITE_ORIGIN}${path}?lang=${lang}`
 
     document.title = title
     document.documentElement.lang = lang
@@ -66,13 +68,15 @@ export default function SeoHead({ title, description }: Props) {
 
     clearManagedLinks()
     addLink('canonical', canonicalUrl)
-    for (const { code } of APP_LANGUAGES) {
-      addLink('alternate', code === DEFAULT_LANG ? `${SITE_ORIGIN}${path}` : `${SITE_ORIGIN}${path}?lang=${code}`, code)
+    if (!singleLanguage) {
+      for (const { code } of APP_LANGUAGES) {
+        addLink('alternate', code === DEFAULT_LANG ? `${SITE_ORIGIN}${path}` : `${SITE_ORIGIN}${path}?lang=${code}`, code)
+      }
+      addLink('alternate', `${SITE_ORIGIN}${path}`, 'x-default')
     }
-    addLink('alternate', `${SITE_ORIGIN}${path}`, 'x-default')
 
     return () => clearManagedLinks()
-  }, [title, description, lang, location.pathname])
+  }, [title, description, singleLanguage, lang, location.pathname])
 
   return null
 }
