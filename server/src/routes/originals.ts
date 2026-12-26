@@ -793,7 +793,7 @@ const updateAuthorProfileSchema = z.object({
   boostyUrl: httpUrl.optional().or(z.literal('')),
   // До 6 ссылок — профиль не должен превращаться в простыню (см. форму
   // редактирования в CreatorHome.tsx).
-  socialLinks: z.array(socialLinkSchema).max(6).optional(),
+  socialLinks: z.array(socialLinkSchema).max(10).optional(),
   // Приватный контакт для связи; пустая строка стирает значение.
   contact: contactField.or(z.literal('')).optional(),
 })

@@ -526,7 +526,8 @@
       "addLink": "添加链接",
       "save": "保存",
       "cancel": "取消",
-      "presetAvatars": "或选择现成头像"
+      "presetAvatars": "或选择现成头像",
+      "linksHint": "粘贴任意平台的链接，名称会自动填写。最多 {{max}} 个链接。"
     },
     "heardFrom": {
       "title": "您是怎么知道我们的?",

@@ -25,13 +25,14 @@ import { getAuthorProfile, getMyAuthorProfile, toggleFollowAuthor, updateMyAutho
 import { customizePremium } from '../../services/premium/api'
 import type { PublicAuthorProfile, SocialLink } from '../../services/originals/types'
 import type { PremiumSelectionValue } from '../../components/PremiumPicker'
+import { autoLabel, normalizeUrl, platformOf } from '../../lib/socialPlatforms'
 import styles from './AuthorProfile.module.css'
 
 interface LinkRow extends SocialLink {
   id: string
 }
 
-const MAX_LINKS = 6
+const MAX_LINKS = 10
 
 export default function AuthorProfile() {
   const { t } = useTranslation()
@@ -109,7 +110,10 @@ export default function AuthorProfile() {
 
   async function handleSaveProfile() {
     if (!token) return
-    const socialLinks = profileLinks.map((l) => ({ label: l.label.trim(), url: l.url.trim() })).filter((l) => l.label && l.url)
+    // Ссылку без названия не выбрасываем: название берём из адреса.
+    const socialLinks = profileLinks
+      .filter((l) => l.url.trim())
+      .map((l) => ({ url: normalizeUrl(l.url), label: l.label.trim() || autoLabel(l.url) || l.url.trim().slice(0, 30) }))
 
     setProfileSaving(true)
     setProfileError(null)
@@ -248,23 +252,24 @@ export default function AuthorProfile() {
               </div>
 
               <label className={styles.label}>{t('creator.profile.links')}</label>
+              <p className={styles.contactHint}>{t('creator.profile.linksHint', { max: MAX_LINKS })}</p>
               <div className={styles.linkRows}>
                 {profileLinks.map((link) => (
                   <div key={link.id} className={styles.linkRow}>
                     <input
                       type="text"
                       className={styles.linkInput}
-                      placeholder={t('creator.profile.linkLabelPlaceholder') ?? ''}
-                      value={link.label}
-                      maxLength={30}
-                      onChange={(e) => updateLinkRow(link.id, { label: e.target.value })}
+                      placeholder={t('creator.profile.linkUrlPlaceholder') ?? ''}
+                      value={link.url}
+                      onChange={(e) => updateLinkRow(link.id, { url: e.target.value })}
                     />
                     <input
                       type="text"
                       className={styles.linkInput}
-                      placeholder={t('creator.profile.linkUrlPlaceholder') ?? ''}
-                      value={link.url}
-                      onChange={(e) => updateLinkRow(link.id, { url: e.target.value })}
+                      placeholder={autoLabel(link.url) || (t('creator.profile.linkLabelPlaceholder') ?? '')}
+                      value={link.label}
+                      maxLength={30}
+                      onChange={(e) => updateLinkRow(link.id, { label: e.target.value })}
                     />
                     <button
                       type="button"
@@ -313,8 +318,8 @@ export default function AuthorProfile() {
               {profile.socialLinks.length > 0 && (
                 <div className={styles.socialLinks}>
                   {profile.socialLinks.filter((link) => isHttpUrl(link.url)).map((link, i) => (
-                    <a key={i} href={link.url} target="_blank" rel="noopener noreferrer" className={styles.socialLinkPill}>
-                      <ExternalLink size={13} />
+                    <a key={i} href={link.url} target="_blank" rel="noopener noreferrer nofollow ugc" className={styles.socialLinkPill}>
+                      {platformOf(link.url) ? <span className={styles.platformDot} style={{ background: platformOf(link.url)!.color }} /> : <ExternalLink size={13} />}
                       {link.label}
                     </a>
                   ))}

@@ -526,7 +526,8 @@
       "addLink": "Bağlantı ekle",
       "save": "Kaydet",
       "cancel": "İptal",
-      "presetAvatars": "Ya da hazır bir avatar seç"
+      "presetAvatars": "Ya da hazır bir avatar seç",
+      "linksHint": "Herhangi bir platformun bağlantısını yapıştırın, adı kendiliğinden gelir. En fazla {{max}} bağlantı."
     },
     "heardFrom": {
       "title": "Bizi nereden duydunuz?",

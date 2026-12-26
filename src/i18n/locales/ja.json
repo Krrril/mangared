@@ -526,7 +526,8 @@
       "addLink": "リンクを追加",
       "save": "保存",
       "cancel": "キャンセル",
-      "presetAvatars": "または用意されたアバターを選ぶ"
+      "presetAvatars": "または用意されたアバターを選ぶ",
+      "linksHint": "好きなサイトのリンクを貼ると名前が自動で入ります。最大 {{max}} 件。"
     },
     "heardFrom": {
       "title": "当サイトをどこで知りましたか?",

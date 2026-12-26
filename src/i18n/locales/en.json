@@ -583,7 +583,8 @@
       "addLink": "Add link",
       "save": "Save",
       "cancel": "Cancel",
-      "presetAvatars": "Or pick a ready-made avatar"
+      "presetAvatars": "Or pick a ready-made avatar",
+      "linksHint": "Paste a link to any platform, the name fills in by itself. Up to {{max}} links."
     },
     "heardFrom": {
       "title": "How did you hear about us?",

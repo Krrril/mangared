@@ -526,7 +526,8 @@
       "addLink": "Link hinzufügen",
       "save": "Speichern",
       "cancel": "Abbrechen",
-      "presetAvatars": "Oder wähle einen fertigen Avatar"
+      "presetAvatars": "Oder wähle einen fertigen Avatar",
+      "linksHint": "Füge einen Link zu einer beliebigen Plattform ein, der Name wird selbst ergänzt. Bis zu {{max}} Links."
     },
     "heardFrom": {
       "title": "Wie haben Sie von uns erfahren?",
