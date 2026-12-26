@@ -37,14 +37,15 @@ import ErrorBoundary from '../components/ErrorBoundary'
 
 /**
  * Названия и описания с MangaDex выбираются по языку интерфейса в момент
- * загрузки, поэтому при смене языка страница открывается заново. Там, где можно
- * потерять набранный текст или загруженные файлы, ничего не перезагружаем.
+ * загрузки, поэтому при смене языка страницы с ними открываются заново.
+ * Остальные не трогаем: там можно потерять набранный текст или файлы.
  */
+const MANGADEX_PAGES = /^\/($|(title|catalog|search|top|updates|library|favorites|history)(\/|$))/
+
 function ByLanguage({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation()
   const { pathname } = useLocation()
-  const keep = /^\/(creator|forum|settings|feedback|auth)/.test(pathname)
-  return <Fragment key={keep ? 'keep' : i18n.resolvedLanguage}>{children}</Fragment>
+  return <Fragment key={MANGADEX_PAGES.test(pathname) ? i18n.resolvedLanguage : 'keep'}>{children}</Fragment>
 }
 
 export default function App() {
