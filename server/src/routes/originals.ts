@@ -2,17 +2,21 @@ import { Router } from 'express'
 import { z } from 'zod'
 import type { AgeRating } from '@prisma/client'
 import { prisma } from '../db.js'
+import { canReadChapter } from '../services/wallet.js'
 import { requireAuth, optionalAuth } from '../middleware/auth.js'
 import { verifyToken } from '../utils/jwt.js'
 import { AGE_RATINGS } from '../constants/ageRating.js'
 import { CURATED_GENRE_SLUGS } from '../constants/genres.js'
 import { HEARD_FROM_OPTIONS } from '../constants/heardFrom.js'
 import { enqueueOriginalChapter } from '../services/telegramPosts.js'
+import { notifyNewChapter } from '../services/chapterNotice.js'
 import { IdentityError, changeName, lookupAuthorUsername, suggestUniqueUsername } from '../services/identity.js'
 import { deleteFile } from '../services/storage.js'
+import { refundRemoved } from '../services/wallet.js'
 import { getCategoryImages } from '../services/categoryImages.js'
 import { APP_LANGUAGE_CODES, orderLanguages } from '../constants/languages.js'
-import { isPremiumActive } from '../constants/premium.js'
+import { isPremiumActive, visibleFrame } from '../constants/premium.js'
+import { isAvatarPresetPath } from '../constants/avatarPresets.js'
 
 /** req.userId уже проверен (см. optionalAuth) — просто смотрим isAdmin в базе, без 401/403 (используется на публичных роутах для превью админом). */
 async function isRequesterAdmin(userId: string | undefined): Promise<boolean> {
@@ -64,7 +68,9 @@ export const PREMIUM_USER_SELECT = {
   isAdmin: true,
   premiumUntil: true,
   avatarFrame: true,
+  ownedFrames: true,
   accentColor: true,
+  profileTheme: true,
 } as const
 
 function publicAuthor(a: {
@@ -76,7 +82,7 @@ function publicAuthor(a: {
   boostyUrl: string | null
   socialLinks: unknown
   followersCount: number
-  user?: { isAdmin: boolean; premiumUntil: Date | null; avatarFrame: string | null; accentColor: string | null } | null
+  user?: { isAdmin: boolean; premiumUntil: Date | null; avatarFrame: string | null; ownedFrames?: string[]; accentColor: string | null; profileTheme?: string | null } | null
 }) {
   return {
     id: a.id,
@@ -101,13 +107,14 @@ function publicAuthor(a: {
  * неактивными, чтобы владелец видел, что сохранено.
  */
 function publicPremiumFields(
-  user?: { isAdmin: boolean; premiumUntil: Date | null; avatarFrame: string | null; accentColor: string | null } | null,
+  user?: { isAdmin: boolean; premiumUntil: Date | null; avatarFrame: string | null; ownedFrames?: string[]; accentColor: string | null; profileTheme?: string | null } | null,
 ) {
   const isPremium = isPremiumActive(user)
   return {
     isPremium,
-    avatarFrame: isPremium ? (user?.avatarFrame ?? null) : null,
+    avatarFrame: visibleFrame(user),
     accentColor: isPremium ? (user?.accentColor ?? null) : null,
+    profileTheme: isPremium ? (user?.profileTheme ?? null) : null,
   }
 }
 
@@ -139,6 +146,27 @@ async function languagesByManga(mangas: { id: string; primaryLanguage: string }[
     extra.set(r.chapter.mangaId, set)
   }
   return new Map(mangas.map((m) => [m.id, orderLanguages(m.primaryLanguage, extra.get(m.id) ?? [])]))
+}
+
+/**
+ * Оценка работы для карточки: доля лайков среди всех реакций на тайтл целиком, в шкале 0..10
+ * (как на странице работы). Меньше трёх голосов оценку не показываем: одна реакция даёт 10.0 или 0.0 и вводит в заблуждение.
+ */
+const MIN_VOTES_FOR_RATING = 3
+async function ratingById(mangaIds: string[]): Promise<Map<string, { rating: number | null; votes: number }>> {
+  const out = new Map<string, { rating: number | null; votes: number }>(mangaIds.map((id) => [id, { rating: null, votes: 0 }]))
+  if (mangaIds.length === 0) return out
+  const rows = await prisma.reaction.groupBy({ by: ['mangaId', 'type'], where: { mangaId: { in: mangaIds }, chapterId: '' }, _count: { _all: true } })
+  const likes = new Map<string, number>()
+  const total = new Map<string, number>()
+  for (const r of rows) {
+    total.set(r.mangaId, (total.get(r.mangaId) ?? 0) + r._count._all)
+    if (r.type === 'like') likes.set(r.mangaId, r._count._all)
+  }
+  for (const [id, votes] of total) {
+    out.set(id, { rating: votes >= MIN_VOTES_FOR_RATING ? Math.round(((likes.get(id) ?? 0) / votes) * 100) / 10 : null, votes })
+  }
+  return out
 }
 
 // --- Каталог (публичный, только опубликованные) ---
@@ -182,6 +210,7 @@ originalsRouter.get('/mangas', async (req, res) => {
   })
 
   const stats = await titleStatsById(mangas.map((m) => m.id))
+  const ratings = await ratingById(mangas.map((m) => m.id))
   const languages = await languagesByManga(mangas)
 
   res.json(
@@ -200,7 +229,84 @@ originalsRouter.get('/mangas', async (req, res) => {
       createdAt: m.createdAt,
       author: publicAuthor(m.author),
       ...stats.get(m.id),
+      ...ratings.get(m.id),
     })),
+  )
+})
+
+/**
+ * «Сейчас читают»: какие работы авторов открывали за последние трое суток. Считается по сырым просмотрам глав
+ * (ChapterView), миграций не нужно. Публично, без личных данных: только id работы и число просмотров.
+ */
+const TRENDING_WINDOW_MS = 72 * 3600 * 1000
+originalsRouter.get('/trending', async (_req, res) => {
+  const since = new Date(Date.now() - TRENDING_WINDOW_MS)
+  const rows = await prisma.chapterView.groupBy({
+    by: ['mangaId'],
+    where: { createdAt: { gte: since } },
+    _count: { _all: true },
+    orderBy: { _count: { mangaId: 'desc' } },
+    take: 60,
+  })
+  const published = await prisma.userManga.findMany({
+    where: { id: { in: rows.map((r) => r.mangaId) }, status: 'published' },
+    select: { id: true },
+  })
+  const ok = new Set(published.map((m) => m.id))
+  res.set('Cache-Control', 'public, max-age=120')
+  res.json(rows.filter((r) => ok.has(r.mangaId)).slice(0, 20).map((r) => ({ mangaId: r.mangaId, views: r._count._all })))
+})
+
+/**
+ * «Новые главы»: тайтлы по времени последней главы, по строке на тайтл. В пачку
+ * входят главы за сутки до последней, чтобы массовая загрузка не заняла всю ленту.
+ */
+const CHAPTER_BATCH_MS = 24 * 3600 * 1000
+originalsRouter.get('/updates', async (req, res) => {
+  const limit = Math.min(Math.max(Math.trunc(Number(req.query.limit)) || 12, 1), 50)
+  const latest = await prisma.chapter.groupBy({
+    by: ['mangaId'],
+    where: { manga: { status: 'published' } },
+    _max: { publishedAt: true },
+    orderBy: { _max: { publishedAt: 'desc' } },
+    take: limit,
+  })
+  res.set('Cache-Control', 'public, max-age=60')
+  if (latest.length === 0) {
+    res.json([])
+    return
+  }
+  const [chapters, mangas] = await Promise.all([
+    prisma.chapter.findMany({
+      where: { OR: latest.map((l) => ({ mangaId: l.mangaId, publishedAt: { gte: new Date(l._max.publishedAt!.getTime() - CHAPTER_BATCH_MS) } })) },
+      select: { mangaId: true, number: true, priceCoins: true },
+    }),
+    prisma.userManga.findMany({
+      where: { id: { in: latest.map((l) => l.mangaId) } },
+      include: { author: { include: { user: { select: PREMIUM_USER_SELECT } } } },
+    }),
+  ])
+  const byId = new Map(mangas.map((m) => [m.id, m]))
+  res.json(
+    latest.flatMap((l) => {
+      const m = byId.get(l.mangaId)
+      const batch = chapters.filter((c) => c.mangaId === l.mangaId)
+      if (!m || batch.length === 0) return []
+      const numbers = batch.map((c) => c.number)
+      return [
+        {
+          mangaId: m.id,
+          title: m.title,
+          coverUrl: m.coverUrl,
+          author: publicAuthor(m.author),
+          from: Math.min(...numbers),
+          to: Math.max(...numbers),
+          count: batch.length,
+          paid: batch.filter((c) => c.priceCoins > 0).length,
+          latestAt: l._max.publishedAt!.toISOString(),
+        },
+      ]
+    }),
   )
 })
 
@@ -223,7 +329,7 @@ originalsRouter.get('/mangas/:id', optionalAuth, async (req, res) => {
     where: { id: req.params.id },
     include: {
       author: { include: { user: { select: PREMIUM_USER_SELECT } } },
-      chapters: { orderBy: { number: 'asc' }, select: { id: true, number: true, title: true, publishedAt: true, translations: { select: { language: true } } } },
+      chapters: { orderBy: { number: 'asc' }, select: { id: true, number: true, title: true, publishedAt: true, priceCoins: true, translations: { select: { language: true } } } },
     },
   })
 
@@ -233,6 +339,12 @@ originalsRouter.get('/mangas/:id', optionalAuth, async (req, res) => {
   }
 
   const stats = (await titleStatsById([manga.id])).get(manga.id)!
+  const paidIds = manga.chapters.filter((c) => c.priceCoins > 0).map((c) => c.id)
+  const unlockedIds = new Set(
+    req.userId && paidIds.length
+      ? (await prisma.chapterUnlock.findMany({ where: { userId: req.userId, chapterId: { in: paidIds } }, select: { chapterId: true } })).map((u) => u.chapterId)
+      : [],
+  )
 
   res.json({
     id: manga.id,
@@ -257,6 +369,7 @@ originalsRouter.get('/mangas/:id', optionalAuth, async (req, res) => {
     ),
     chapters: manga.chapters.map(({ translations, ...c }) => ({
       ...c,
+      unlocked: unlockedIds.has(c.id),
       languages: orderLanguages(manga.primaryLanguage, translations.map((t) => t.language)),
     })),
     ...stats,
@@ -283,12 +396,18 @@ originalsRouter.get('/mangas/:id/chapters/:chapterId', optionalAuth, async (req,
   const wanted = typeof req.query.read === 'string' ? req.query.read : chapter.manga.primaryLanguage
   const translation = wanted !== chapter.manga.primaryLanguage ? chapter.translations.find((t) => t.language === wanted) : undefined
 
+  // Платная глава без покупки: всё, кроме страниц.
+  const locked = !(await canReadChapter(req.userId, chapter))
+  if (chapter.priceCoins > 0) res.set('Cache-Control', 'private, no-store')
+
   res.json({
     id: chapter.id,
     mangaId: chapter.mangaId,
     number: chapter.number,
     title: chapter.title,
-    pages: translation ? translation.pages : chapter.pages,
+    pages: locked ? [] : translation ? translation.pages : chapter.pages,
+    priceCoins: chapter.priceCoins,
+    locked,
     language: translation ? translation.language : chapter.manga.primaryLanguage,
     languages: orderLanguages(chapter.manga.primaryLanguage, chapter.translations.map((t) => t.language)),
     contentType: chapter.manga.contentType,
@@ -296,6 +415,9 @@ originalsRouter.get('/mangas/:id/chapters/:chapterId', optionalAuth, async (req,
 })
 
 // --- Авторская студия (свои тайтлы, любой статус) ---
+
+// Как связаться с автором: Telegram (@ник), почта и т.п. Не ссылка, поэтому без проверки схемы.
+const contactField = z.string().trim().min(3, 'Укажите контакт: Telegram или почту').max(200)
 
 const createMangaSchema = z.object({
   title: z.string().trim().min(2).max(200),
@@ -317,6 +439,8 @@ const createMangaSchema = z.object({
   // Необязательный вопрос "Как вы о нас узнали?" — пишется в профиль автора
   // один раз (см. ниже), к самому тайтлу не относится.
   heardFrom: z.enum(HEARD_FROM_OPTIONS).optional(),
+  // Контакт для связи (приватный, см. AuthorProfile.contact): сохраняется в профиль, если там ещё пусто.
+  contact: contactField.optional(),
 })
 
 originalsRouter.post('/mangas', requireAuth, async (req, res) => {
@@ -327,7 +451,10 @@ originalsRouter.post('/mangas', requireAuth, async (req, res) => {
   }
 
   const author = await getOrCreateAuthorProfile(req.userId!)
-  const { agreedToRules: _agreedToRules, heardFrom, ...data } = parsed.data
+  const { agreedToRules: _agreedToRules, heardFrom, contact, ...data } = parsed.data
+  if (contact && !author.contact) {
+    await prisma.authorProfile.update({ where: { id: author.id }, data: { contact } })
+  }
 
   // Ответ записываем только если автор ещё не отвечал — повторная
   // публикация с другим ответом не перезаписывает первый.
@@ -502,7 +629,13 @@ originalsRouter.delete('/mine/:id', requireAuth, async (req, res) => {
     res.status(404).json({ error: 'Тайтл не найден' })
     return
   }
-  await prisma.userManga.delete({ where: { id: manga.id } })
+  await prisma.$transaction(
+    async (tx) => {
+      await refundRemoved(tx, { chapterIds: manga.chapters.map((c) => c.id), note: manga.title })
+      await tx.userManga.delete({ where: { id: manga.id } })
+    },
+    { timeout: 30_000 },
+  )
   res.json({ ok: true })
 })
 
@@ -555,6 +688,7 @@ originalsRouter.post('/mine/:id/chapters', requireAuth, async (req, res) => {
   const chapter = await prisma.chapter.create({ data: { ...parsed.data, mangaId: manga.id } })
   // Для одобренных тайтлов — в очередь постов Telegram (пачки склеиваются, см. telegramPosts.ts).
   enqueueOriginalChapter(chapter.id, manga.id)
+  notifyNewChapter(manga.id)
   res.status(201).json(chapter)
 })
 
@@ -659,7 +793,7 @@ originalsRouter.post('/mine/:id/chapters/:chapterId/languages', requireAuth, asy
     return
   }
   if (parsed.data.language === manga.primaryLanguage) {
-    res.status(409).json({ error: 'Это основной язык тайтла — его версия главы уже есть' })
+    res.status(409).json({ error: 'Это основной язык тайтла, его версия главы уже есть' })
     return
   }
   if (chapter.translations.some((t) => t.language === parsed.data.language)) {
@@ -712,24 +846,39 @@ originalsRouter.delete('/mine/:id/chapters/:chapterId/languages/:language', requ
 
 // --- Профиль автора: редактирование своего + публичный просмотр чужого ---
 
+// Ссылки от пользователей выводятся в <a href> и <img src>: пропускаем только http(s),
+// иначе zod .url() принимает и javascript:, и data:.
+const httpUrl = z
+  .string()
+  .trim()
+  .url()
+  .refine((u) => /^https?:\/\//i.test(u), 'Ссылка должна начинаться с http:// или https://')
+
 const socialLinkSchema = z.object({
   label: z.string().trim().min(1).max(30),
-  url: z.string().trim().url(),
+  url: httpUrl,
 })
 
 const updateAuthorProfileSchema = z.object({
   displayName: z.string().trim().min(2).max(60).optional(),
   bio: z.string().trim().max(1000).optional(),
-  avatarUrl: z.string().url().optional().or(z.literal('')),
-  boostyUrl: z.string().url().optional().or(z.literal('')),
+  // Своя картинка (полный адрес) или готовый аватар сайта (путь из списка AVATAR_PRESET_IDS).
+  avatarUrl: httpUrl
+    .optional()
+    .or(z.literal(''))
+    .or(z.string().refine(isAvatarPresetPath, 'Некорректный аватар')),
+  boostyUrl: httpUrl.optional().or(z.literal('')),
   // До 6 ссылок — профиль не должен превращаться в простыню (см. форму
   // редактирования в CreatorHome.tsx).
-  socialLinks: z.array(socialLinkSchema).max(6).optional(),
+  socialLinks: z.array(socialLinkSchema).max(10).optional(),
+  // Приватный контакт для связи; пустая строка стирает значение.
+  contact: contactField.or(z.literal('')).optional(),
 })
 
 originalsRouter.get('/authors/me', requireAuth, async (req, res) => {
   const author = await getOrCreateAuthorProfile(req.userId!)
-  res.json(publicAuthor(author))
+  // Единственное место, где контакт отдаётся: владельцу профиля.
+  res.json({ ...publicAuthor(author), contact: author.contact })
 })
 
 originalsRouter.patch('/authors/me', requireAuth, async (req, res) => {
@@ -740,7 +889,7 @@ originalsRouter.patch('/authors/me', requireAuth, async (req, res) => {
   }
 
   const author = await getOrCreateAuthorProfile(req.userId!)
-  const { boostyUrl, avatarUrl, displayName, ...rest } = parsed.data
+  const { boostyUrl, avatarUrl, displayName, contact, ...rest } = parsed.data
 
   // Имя автора — то же самое поле, что и имя пользователя (User.name):
   // меняется по тем же правилам (2–30 символов, без ссылок, не чаще раза в
@@ -767,9 +916,10 @@ originalsRouter.patch('/authors/me', requireAuth, async (req, res) => {
       ...rest,
       ...(boostyUrl !== undefined ? { boostyUrl: boostyUrl || null } : {}),
       ...(avatarUrl !== undefined ? { avatarUrl: avatarUrl || null } : {}),
+      ...(contact !== undefined ? { contact: contact || null } : {}),
     },
   })
-  res.json(publicAuthor(updated))
+  res.json({ ...publicAuthor(updated), contact: updated.contact })
 })
 
 // Регистрируется ДО /authors/:username — иначе "search" сам попал бы туда
@@ -817,6 +967,7 @@ originalsRouter.get('/authors/:username', async (req, res) => {
 
   const mangaIds = author.mangas.map((m) => m.id)
   const worksLanguages = await languagesByManga(author.mangas)
+  const worksStats = await titleStatsById(mangaIds)
 
   // "Суммарные прочтения" — сумма viewsCount по всем главам всех
   // опубликованных тайтлов автора. Простой счётчик, не аналитика с
@@ -841,7 +992,7 @@ originalsRouter.get('/authors/:username', async (req, res) => {
         where: { mangaId: { in: mangaIds } },
         orderBy: { publishedAt: 'desc' },
         take: 20,
-        select: { id: true, number: true, pages: true, feedThumbnailUrl: true, publishedAt: true, mangaId: true },
+        select: { id: true, number: true, pages: true, feedThumbnailUrl: true, publishedAt: true, mangaId: true, priceCoins: true },
       })
     : []
   const mangaTitleById = new Map(author.mangas.map((m) => [m.id, m.title]))
@@ -886,7 +1037,7 @@ originalsRouter.get('/authors/:username', async (req, res) => {
       number: c.number,
       // null == автор не задавал свою миниатюру для ленты — используем
       // первую страницу главы (см. feedThumbnailUrl в schema.prisma).
-      thumbnailUrl: c.feedThumbnailUrl ?? c.pages[0] ?? null,
+      thumbnailUrl: c.feedThumbnailUrl ?? (c.priceCoins > 0 ? null : (c.pages[0] ?? null)),
       publishedAt: c.publishedAt.toISOString(),
     })),
     mangas: author.mangas.map((m) => ({
@@ -898,6 +1049,7 @@ originalsRouter.get('/authors/:username', async (req, res) => {
       chaptersCount: m._count.chapters,
       primaryLanguage: m.primaryLanguage,
       languages: worksLanguages.get(m.id),
+      viewsCount: worksStats.get(m.id)?.viewsCount ?? 0,
     })),
   })
 })

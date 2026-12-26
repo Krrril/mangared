@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import SeoHead from '../../components/SeoHead'
+import ArticleLink from '../../components/ArticleLink'
 import { usePublishCta } from '../../hooks/usePublishCta'
 import styles from './BecomeAuthor.module.css'
 
@@ -38,6 +39,8 @@ export default function BecomeAuthor() {
         </section>
 
         <p className={styles.communityNote}>{t('becomeAuthor.communityNote')}</p>
+
+        <ArticleLink slug="how-to-publish-manga-online" />
 
         <div className={styles.ctaBlock}>
           <p className={styles.ctaHeading}>{t('becomeAuthor.ctaHeading')}</p>

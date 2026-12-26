@@ -44,14 +44,14 @@ export async function sendPasswordResetEmail(to: string, resetUrl: string): Prom
   await t.sendMail({
     from: `MangaGreen <${process.env.GMAIL_USER}>`,
     to,
-    subject: 'Восстановление пароля — MangaGreen',
-    text: `Восстановление пароля\n\nПерейдите по ссылке, чтобы задать новый пароль (ссылка действительна 1 час):\n${resetUrl}\n\nЕсли вы не запрашивали восстановление пароля — просто проигнорируйте это письмо.`,
+    subject: 'Восстановление пароля | MangaGreen',
+    text: `Восстановление пароля\n\nПерейдите по ссылке, чтобы задать новый пароль (ссылка действительна 1 час):\n${resetUrl}\n\nЕсли вы не запрашивали восстановление пароля, просто проигнорируйте это письмо.`,
     html: `
       <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
         <h2>Восстановление пароля</h2>
         <p>Перейдите по ссылке, чтобы задать новый пароль (ссылка действительна 1 час):</p>
         <p><a href="${resetUrl}" style="display:inline-block;padding:10px 20px;background:#3f8a5c;color:#fff;border-radius:999px;text-decoration:none;">Сбросить пароль</a></p>
-        <p style="color:#888;font-size:13px;">Если вы не запрашивали восстановление пароля — просто проигнорируйте это письмо.</p>
+        <p style="color:#888;font-size:13px;">Если вы не запрашивали восстановление пароля, просто проигнорируйте это письмо.</p>
       </div>
     `,
   })

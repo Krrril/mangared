@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
+import SeoHead from '../../components/SeoHead'
 import CategoryCard from '../../components/CategoryCard'
 import { getCategoryImages } from '../../services/originals/api'
 import type { CategoryImage } from '../../services/originals/api'
@@ -17,6 +18,7 @@ export default function Categories() {
 
   return (
     <MainLayout>
+      <SeoHead title={t('seo.pages.categories.title')} description={t('seo.pages.categories.description')} />
       <h1 className={styles.heading}>{t('sections.categories')}</h1>
       <div className={styles.grid}>
         {CURATED_GENRES.map((genre) => (

@@ -4,24 +4,92 @@
   },
   "seo": {
     "home": {
-      "title": "MangaGreen — 漫画・マンファを読む、投稿する",
-      "description": "漫画やマンファを無料で読めるほか、出版社を通さず面倒な手続きもなくご自身の作品を投稿することもできます。MangaGreenには、他では読めないオリジナル作品がすでに集まっています。"
+      "title": "MangaGreen | 漫画・マンファを読む、投稿する",
+      "description": "マンガとマンファを無料で読めます。作者が出版社なしで自分の作品を公開していて、ほかでは読めない作品もあります。"
     },
     "titlePage": {
-      "titleTemplate": "{{name}}を無料で読む — MangaGreen",
-      "descriptionTemplate": "{{name}}（{{genre}}）をMangaGreenで無料オンライン閲覧 — 全話読み放題、登録不要。"
+      "titleTemplate": "{{name}}を無料で読む | MangaGreen",
+      "descriptionTemplate": "{{name}}（{{genre}}）をMangaGreenで無料オンライン閲覧、全話読み放題、登録不要。"
     },
     "authorPage": {
-      "titleTemplate": "{{name}}（@{{username}}）— MangaGreenの作家",
-      "descriptionTemplate": "{{name}}のオリジナル作品をMangaGreenで無料閲覧。フォローして新話更新をお見逃しなく。"
+      "titleTemplate": "{{name}}（@{{username}}）、MangaGreenの作家",
+      "descriptionTemplate": "MangaGreen にある {{name}} さんの作品です。無料で読めて、フォローすると新しい話を見逃しません。"
     },
     "search": {
-      "title": "漫画・マンファ・コミック検索 — MangaGreen",
+      "title": "漫画・マンファ・コミック検索 | MangaGreen",
       "description": "MangaGreenで数千の漫画・マンファ・コミック作品をタイトル、ジャンル、作家名から検索。"
     },
     "catalog": {
-      "title": "マンガ・マンファ・コミックのカタログ — MangaGreen",
-      "description": "MangaGreenの全カタログをチェック。まずは作者たちのオリジナル作品、そのあとに数千点のマンガ、マンファ、コミックが並びます。人気・評価・日付で並べ替え、ジャンルで絞り込めます。"
+      "title": "マンガ・マンファ・コミックのカタログ | MangaGreen",
+      "description": "MangaGreen のカタログ：まず作者たちのオリジナル作品、その次に数千点のマンガ、マンファ、コミックスです。人気順、評価順、日付順で並べ替え、ジャンルで絞り込めます。"
+    },
+    "pages": {
+      "forum": {
+        "title": "MangaGreen フォーラム：マンガとオリジナル作品の話題",
+        "description": "マンガ、マンファ、MangaGreen の作者の作品について話し、質問し、見つけたものを共有しましょう。"
+      },
+      "originals": {
+        "title": "オリジナルのマンガ・マンファ・コミック | MangaGreen",
+        "description": "MangaGreen の独立した作者によるオリジナルのマンガ、マンファ、コミックを読めます。作者をフォローして新しい話の通知を受け取れます。"
+      },
+      "top": {
+        "title": "人気のマンガ・マンファ・コミック | MangaGreen",
+        "description": "MangaGreen で今いちばん人気のマンガ、マンファ、コミックです。読者に多く追われている作品を見て、次に読む作品を選べます。"
+      },
+      "updates": {
+        "title": "マンガ・マンファの最新話 | MangaGreen",
+        "description": "マンガ、マンファ、コミックの新しい話を公開されしだいチェックして、そのまま読めます。"
+      },
+      "categories": {
+        "title": "ジャンル別マンガ・マンファ | MangaGreen",
+        "description": "恋愛、アクション、ファンタジー、ドラマ、異世界、ホラーなど、ジャンル別にマンガ、マンファ、コミックを探せます。ジャンルを選んで読み始めましょう。"
+      },
+      "terms": {
+        "title": "利用規約 | MangaGreen",
+        "description": "MangaGreen の利用規約：公開コンテンツの権利、投稿の削除と編集、個人データ、サイトの一般的なルールについて。"
+      },
+      "privacy": {
+        "title": "プライバシーポリシー | MangaGreen",
+        "description": "MangaGreen が保存する情報：アカウントと閲覧のデータ、Cookie とローカルストレージ、外部サービス、利用者が選べることについて。"
+      },
+      "publishingRules": {
+        "title": "作者向け公開ルール | MangaGreen",
+        "description": "MangaGreen での公開ルール：作者のコンテンツ、年齢制限、禁止コンテンツ、権利と責任、モデレーションについて。"
+      },
+      "premium": {
+        "title": "MangaGreen Premium：アバターフレームとアクセントカラー",
+        "description": "王冠、動くアバターフレーム、ニックネーム下のエフェクト、大きなプロフィール背景で目立てます。Premium は見た目のみの機能です。"
+      },
+      "authors": {
+        "title": "MangaGreen の作者：オリジナルのマンガとコミック",
+        "description": "MangaGreen でオリジナルのマンガ、マンファ、コミックを公開している作者に会えます。プロフィールを開いて作品を読み、フォローしましょう。"
+      }
+    },
+    "catalogType": {
+      "manga": {
+        "title": "マンガのカタログ：マンガをオンラインで読む | MangaGreen",
+        "description": "MangaGreen のマンガカタログ：まず作者たちのオリジナル作品、その次に数千点の作品です。人気順、評価順、日付順で並べ替え、ジャンルで絞り込めます。",
+        "h1": "マンガ",
+        "intro": "マンガは日本のコミックで、伝統的に右から左へ読みます。このページでは、まず MangaGreen の作者によるオリジナルのマンガ、その次に全体カタログの作品を表示します。人気順、評価順、新着順で並べ替え、恋愛、アクション、ファンタジーなどのジャンルで絞り込めます。オリジナル作品は 6+ から 16+ までの年齢区分でも絞り込めます。作品を開いて話数を確認し、読み始めましょう。"
+      },
+      "manhwa": {
+        "title": "マンファのカタログ：マンファをオンラインで読む | MangaGreen",
+        "description": "MangaGreen のマンファカタログ：まず作者たちのオリジナル作品、その次に数千点の作品です。人気順、評価順、日付順で並べ替え、ジャンルで絞り込めます。",
+        "h1": "マンファ",
+        "intro": "マンファは韓国のコミックです。多くはスクロールで読めるように作られた縦長のストリップで、フルカラーの作品もよくあります。このページでは、まず MangaGreen の作者によるオリジナルのマンファ、その次に全体カタログの作品を表示します。人気順、評価順、新着順で並べ替え、ジャンルで絞り込んでファンタジー、恋愛、スリラーなどを探せます。オリジナル作品は 6+ から 16+ までの年齢区分でも絞り込めます。作品を開いて話数を確認しましょう。"
+      },
+      "manhua": {
+        "title": "中国漫画のカタログ：中国漫画をオンラインで読む | MangaGreen",
+        "description": "MangaGreen の中国漫画：もともと中国語で発表されたコミックです。人気順、評価順、日付順で並べ替え、ジャンルで絞り込んで次に読む作品を探せます。",
+        "h1": "中国漫画",
+        "intro": "中国漫画は、もともと中国語で発表されたコミックで、中国本土、香港、台湾の作品です。フルカラーで縦長のストリップとして読む作品が多くあります。人気順、評価順、新着順で並べ替え、武侠、ファンタジー、恋愛などのジャンルで絞り込めます。MangaGreen の作者によるオリジナル作品は 6+ から 16+ までの年齢区分でも絞り込めます。作品を開いて話数を確認しましょう。"
+      },
+      "comic": {
+        "title": "コミックのカタログ：コミックをオンラインで読む | MangaGreen",
+        "description": "MangaGreen のコミック：もともと英語で発表された作品で、ウェブコミックも含みます。人気順、評価順、日付順で並べ替え、ジャンルで絞り込めます。",
+        "h1": "コミック",
+        "intro": "ここでのコミックは、もともと英語で発表された作品を指し、ウェブコミックからグラフィックノベルまで含みます。このページでは、まず MangaGreen の作者によるオリジナルのコミック、その次に全体カタログの作品を表示します。人気順、評価順、新着順で並べ替え、ジャンルで絞り込んで読みたい作品を探せます。オリジナルのコミックは 6+ から 16+ までの年齢区分でも絞り込めます。作品を開いて話数を確認し、読み始めましょう。"
+      }
     }
   },
   "nav": {
@@ -34,7 +102,11 @@
     "favorites": "お気に入り",
     "history": "履歴",
     "downloads": "ダウンロード",
-    "catalog": "カタログ"
+    "catalog": "カタログ",
+    "authors": "作者",
+    "titlesGroup": "作品",
+    "discoverGroup": "探す",
+    "forum": "フォーラム"
   },
   "topbar": {
     "searchPlaceholder": "マンガ、作者、ジャンルで検索...",
@@ -42,7 +114,7 @@
   },
   "premium": {
     "badge": "プレミアム",
-    "tryOnHint": "試着してみましょう — プレミアムに登録するとスタイルを保存できます。",
+    "tryOnHint": "試着してみましょう、プレミアムに登録するとスタイルを保存できます。",
     "learnMore": "詳しく見る",
     "frame": "アバターフレーム",
     "none": "なし",
@@ -51,21 +123,55 @@
       "sakura": "サクラ",
       "cosmos": "コスモス",
       "kitsune": "キツネ",
-      "wanderer": "旅人"
+      "wanderer": "旅人",
+      "laurel": "月桂樹",
+      "flame": "炎",
+      "frost": "霜",
+      "neon": "ネオン",
+      "hearts": "ハート",
+      "thunder": "雷",
+      "moon": "月",
+      "leaf": "木の葉",
+      "chains": "鎖",
+      "catears": "猫耳",
+      "blade": "刀"
     },
     "framesHeading": "フレーム",
     "title": "MangaGreen プレミアム",
-    "pageIntro": "名前の横の王冠バッジ、アニメーション付きアバターフレーム、自分だけのアクセントカラーで個性を表現。",
+    "pageIntro": "名前の横の王冠バッジ、アニメーション付きアバターフレーム、自分だけのアクセントカラー、カラーの背景で個性を表現。",
     "featureBadge": "名前の横に王冠バッジ",
     "featureFrame": "アニメーション付きアバターフレーム",
     "featureAccent": "名前のアクセントカラー",
     "comingSoon": "近日公開",
-    "legalNote": "プレミアムはプロフィール・コメント・名前の装飾のみです。マンガのカタログには影響せず、広告も削除されません。",
+    "legalNote": "Premium が変えるのは、プロフィール、コメント、名前の見た目だけです。マンガのカタログには影響せず、広告も消えません。",
     "description": "王冠、アバターフレーム、自分だけの色で個性を表現。",
     "cta": "詳しく見る",
     "statusPermanent": "プレミアム：恒久（管理者）",
     "statusForever": "プレミアム：無期限",
-    "statusUntil": "プレミアム：{{date}}まで"
+    "statusUntil": "プレミアム：{{date}}まで",
+    "profileTheme": "プロフィール背景",
+    "themesHeading": "プロフィール背景",
+    "featureTheme": "プロフィール上部のカラー背景",
+    "themes": {
+      "dawn": "夜明け",
+      "ocean": "海",
+      "forest": "森",
+      "aurora": "オーロラ",
+      "ember": "燠火",
+      "midnight": "真夜中",
+      "sakura": "花びら",
+      "graphite": "グラファイト",
+      "sakuraTree": "月と桜",
+      "katanaMoon": "刀と月",
+      "torii": "鳥居",
+      "seaStorm": "海の嵐",
+      "darkEnergy": "闇のエネルギー",
+      "snowBamboo": "雪の竹林",
+      "neonCity": "ネオンの街",
+      "skyDragon": "空の龍",
+      "lanternLake": "水上の灯籠",
+      "spiderLily": "彼岸花"
+    }
   },
   "sections": {
     "popularToday": "今日の人気作品",
@@ -94,7 +200,8 @@
     "publishGuideLink": "投稿方法",
     "save": "保存",
     "cancel": "キャンセル",
-    "loadFailed": "読み込めませんでした"
+    "loadFailed": "読み込めませんでした",
+    "blog": "ブログ"
   },
   "settings": {
     "language": "言語",
@@ -160,7 +267,7 @@
     "similar": "似た作品",
     "readExternal": "公式サイトで読む",
     "chapterMissingSingle": "第1話はこの翻訳ではMangaDexにありません",
-    "chaptersMissingRange": "第1–{{to}}話はこの翻訳ではMangaDexにありません",
+    "chaptersMissingRange": "第1-{{to}}話はこの翻訳ではMangaDexにありません",
     "mirrorsLabel": "リンクが開かない場合はこちらもお試しください:",
     "noChaptersInLanguage": "この言語ではMangaDexで利用できません",
     "viewOnMangadex": "MangaDexで見る",
@@ -175,12 +282,12 @@
     "prevChapter": "前の話",
     "nextChapter": "次の話",
     "chapterEnd": "第{{number}}話が終わりました",
-    "chapterSkipped": "第{{skipped}}話はスキップされました — 次は第{{next}}話です",
+    "chapterSkipped": "第{{skipped}}話はスキップされました、次は第{{next}}話です",
     "readNextChapter": "第{{number}}話を読む",
     "lastChapterNotice": "これが最新の話です",
     "backToTitle": "作品ページに戻る",
     "backToPrevChapter": "第{{number}}話",
-    "pageLoadFailed": "ページを読み込めませんでした — タップして再試行",
+    "pageLoadFailed": "ページを読み込めませんでした、タップして再試行",
     "pagesLoadFailed": "この話のページを読み込めませんでした",
     "retry": "再試行",
     "loadingPages": "ページを読み込み中...",
@@ -211,7 +318,7 @@
     "allGenres": "すべてのジャンル",
     "allRatingsOriginals": "年齢制限（オリジナル）",
     "mangadexSection": "MangaDexカタログから",
-    "originalsSection": "オリジナル — 作者からの作品"
+    "originalsSection": "オリジナル、作者からの作品"
   },
   "library": {
     "empty": "まだここには何もありません。何か読み始めるとここに表示されます",
@@ -238,19 +345,23 @@
     "guest": "ゲスト",
     "or": "または",
     "continueWithApple": "Appleで続ける",
-    "appleSoonHint": "有料のApple Developerアカウントが必要です — 近日対応予定",
+    "appleSoonHint": "有料のApple Developerアカウントが必要です、近日対応予定",
     "soon": "近日公開",
-    "wakingUp": "サーバーが起動中です — 最大1分ほどかかることがあります…",
+    "wakingUp": "サーバーが起動中です、最大1分ほどかかることがあります…",
     "forgotPassword": "パスワードをお忘れですか？",
     "username": "ユーザー名",
     "usernamePlaceholder": "username",
-    "usernameHint": "英数字とアンダースコア(3〜20文字) — これであなたを見つけられます(@username)。後からプロフィール設定で変更できます",
+    "usernameHint": "英数字とアンダースコア(3〜20文字)、これであなたを見つけられます(@username)。後からプロフィール設定で変更できます",
     "continueWithYandex": "Yandexで続ける",
-    "yandexError": "Yandexでのログインに失敗しました。もう一度お試しください。"
+    "yandexError": "Yandexでのログインに失敗しました。もう一度お試しください。",
+    "continueWithVk": "VK で続行",
+    "vkQrHint": "パスワードまたは VK の QR コード",
+    "orEmail": "またはメールで",
+    "vkError": "VK でログインできませんでした。もう一度お試しください。"
   },
   "forgotPassword": {
     "title": "パスワード再設定",
-    "description": "登録したメールアドレスを入力してください — アカウントが存在する場合、パスワード再設定用のリンクを送信します。",
+    "description": "登録したメールアドレスを入力してください、アカウントが存在する場合、パスワード再設定用のリンクを送信します。",
     "submit": "リンクを送信",
     "sent": "そのメールアドレスが登録されていれば、リンクを送信済みです。数分経っても届かない場合は迷惑メールフォルダをご確認ください。",
     "backToLogin": "ログインに戻る"
@@ -259,8 +370,8 @@
     "title": "新しいパスワード",
     "newPassword": "新しいパスワード",
     "submit": "パスワードを保存",
-    "success": "パスワードを更新しました — 新しいパスワードでログインできます。",
-    "invalidToken": "このリンクは無効か期限切れです — 再度リクエストしてください。",
+    "success": "パスワードを更新しました、新しいパスワードでログインできます。",
+    "invalidToken": "このリンクは無効か期限切れです、再度リクエストしてください。",
     "goToLogin": "ログインへ"
   },
   "cookies": {
@@ -279,7 +390,7 @@
   },
   "randomFeed": {
     "title": "ランダムピック",
-    "subtitle": "あなたのために選びました — 左にスワイプするか✕をタップすると一時的に非表示にできます",
+    "subtitle": "あなたのために選びました、左にスワイプするか✕をタップすると一時的に非表示にできます",
     "rollDice": "サイコロを振る",
     "hide": "非表示",
     "readFull": "続きを読む"
@@ -291,7 +402,7 @@
     "cta": "作品を公開する",
     "howItWorks": "仕組み",
     "topbarCta": "投稿する",
-    "authNotice": "作品を公開するにはログインまたは登録してください — 1分で完了します。"
+    "authNotice": "作品を公開するにはログインまたは登録してください、1分で完了します。"
   },
   "creator": {
     "genericError": "問題が発生しました。もう一度お試しください",
@@ -311,7 +422,21 @@
       "moveDown": "下に移動",
       "remove": "ページを削除",
       "replace": "ページを差し替え",
-      "dragHandle": "ドラッグして並べ替え"
+      "dragHandle": "ドラッグして並べ替え",
+      "formats": "Clip Studio、Krita、ibisPaint、Procreate から書き出した ZIP や CBZ をアップロードできます。縦に長いウェブトゥーン原稿は自動でページに分割されます。",
+      "preparing": "ページを準備しています…",
+      "progress": "{{total}}件中{{done}}件アップロード済み",
+      "failed": "アップロード失敗：{{total}}件。再試行するか、該当ページを削除してください。",
+      "sliced": "ページに分割した長い原稿：{{total}}件。切れ目の位置を確認してください。",
+      "compressed": "10 MB 以内に圧縮した大きな画像：{{total}}件。",
+      "skip": {
+        "unsupported": "対応していない形式です。JPG、PNG、WebP で保存してください",
+        "broken": "ファイルを読み込めませんでした",
+        "tooBig": "ファイルが大きすぎます",
+        "limit": "1話は300ページまでです",
+        "archive": "アーカイブを開けませんでした（パスワードなしの通常の ZIP または CBZ を使ってください）",
+        "more": "ほか{{total}}件"
+      }
     },
     "new": {
       "title": "新しい作品",
@@ -342,7 +467,7 @@
     "home": {
       "title": "マイ作品",
       "newWork": "新しい作品",
-      "empty": "まだ何も公開していません — 最初の作品を作成しましょう",
+      "empty": "まだ何も公開していません、最初の作品を作成しましょう",
       "chaptersCount": "全{{count}}話"
     },
     "dashboard": {
@@ -369,15 +494,15 @@
       "pageCount": "全{{count}}ページ",
       "submitForReview": "審査に提出",
       "rejectedNotice": "この作品は審査で却下されました。編集して再提出できます。",
-      "pendingNotice": "この作品は審査待ちです — まだカタログには表示されません。",
+      "pendingNotice": "この作品は審査待ちです、まだカタログには表示されません。",
       "removeDraft": "このフォームを削除",
       "deleteManga": "この作品を削除",
       "deleteConfirm": "この作品とすべての話を削除しますか？この操作は元に戻せません。",
       "editGenresRating": "ジャンルと年齢制限を編集",
       "managePages": "ページを管理",
       "feedThumbnailLabel": "フィード用サムネイル",
-      "feedThumbnailHint": "プロフィールの「最新話」フィードでこの話に表示されます — 他の場所の作品カバーは変わりません。デフォルトはこの話の最初のページです。",
-      "managePagesHint": "個々のページを差し替え、並べ替え、追加、削除できます — 「保存」を押すと反映されます。",
+      "feedThumbnailHint": "プロフィールの「最新話」フィードでこの話に表示されます、他の場所の作品カバーは変わりません。デフォルトはこの話の最初のページです。",
+      "managePagesHint": "個々のページを差し替え、並べ替え、追加、削除できます、「保存」を押すと反映されます。",
       "proposeNewCover": "新しい表紙を提案",
       "coverPending": "新しい表紙は審査待ちです。",
       "coverRejected": "前回提案した表紙は却下されました。別の画像をアップロードできます。",
@@ -400,7 +525,9 @@
       "linkUrlPlaceholder": "リンク",
       "addLink": "リンクを追加",
       "save": "保存",
-      "cancel": "キャンセル"
+      "cancel": "キャンセル",
+      "presetAvatars": "または用意されたアバターを選ぶ",
+      "linksHint": "好きなサイトのリンクを貼ると名前が自動で入ります。最大 {{max}} 件。"
     },
     "heardFrom": {
       "title": "当サイトをどこで知りましたか?",
@@ -415,6 +542,36 @@
         "ai": "AIアシスタント",
         "other": "その他"
       }
+    },
+    "contact": {
+      "label": "連絡先",
+      "placeholder": "Telegram（@ユーザー名）または別のメールアドレス",
+      "hint": "本人とサイト運営だけが見られます。作品や支払いについてご連絡するために使い、作者ページには表示されません。",
+      "required": "連絡先を入力してください：Telegram またはメール"
+    },
+    "bulk": {
+      "button": "複数の話をまとめて",
+      "intro": "話ごとのフォルダが入った ZIP か CBZ、または話ごとに 1 つのアーカイブが使えます。番号は名前から読み取り、アップロード前に直せます。",
+      "publishedNow": "公開中の作品です。追加した話はすぐサイトに表示されます。",
+      "draftNote": "話は作品に追加され、作品と一緒に審査されます。",
+      "pickFiles": "アーカイブを選ぶ",
+      "pickFolder": "フォルダを選ぶ",
+      "reading": "ファイルを読み込み中…",
+      "nothing": "画像が見つかりません",
+      "tooMany": "一度に {{max}} 話までです。残りは後で選んでください",
+      "skipped": "スキップしたファイル: {{count}}。",
+      "noNumber": "番号を入力",
+      "exists": "すでにあるのでスキップ",
+      "duplicate": "番号が重複しています",
+      "badPage": "{{name}} が開けないか入りきらないため、この話はアップロードしていません",
+      "progress": "{{total}} ページ中 {{done}} ページ",
+      "done": "完了",
+      "waiting": "サーバーは 10 分で 300 ページまで受け付けます。待ってから自動で続けるので、タブを閉じないでください。",
+      "start": "話をアップロード: {{count}}",
+      "stop": "停止",
+      "stopped": "アップロードを停止しました",
+      "close": "閉じる",
+      "remove": "リストから外す"
     }
   },
   "author": {
@@ -433,7 +590,8 @@
     "followingStat": "フォロー中",
     "followersHeading": "フォロワー",
     "followingHeading": "フォロー中",
-    "followListEmpty": "まだ誰もいません"
+    "followListEmpty": "まだ誰もいません",
+    "updatesTab": "更新"
   },
   "originals": {
     "badge": "オリジナル",
@@ -447,14 +605,28 @@
     "notFound": "作品が見つかりません",
     "editButton": "編集",
     "filterAllRatings": "すべての年齢制限",
-    "adminPreviewBanner": "管理者プレビュー — この作品のステータスは「{{status}}」で、一般の読者には表示されません。",
+    "adminPreviewBanner": "管理者プレビュー、この作品のステータスは「{{status}}」で、一般の読者には表示されません。",
     "deleteMangaConfirm": "「{{title}}」を全{{count}}話ごと削除しますか？この操作は取り消せません。",
-    "deleteChapterConfirm": "第{{number}}話を削除しますか？この操作は取り消せません。"
+    "deleteChapterConfirm": "第{{number}}話を削除しますか？この操作は取り消せません。",
+    "tabComments": "コメント",
+    "votes": "{{count}}票",
+    "noVotes": "まだ評価なし",
+    "rate": "評価する",
+    "similar": "似た作品",
+    "tabAbout": "作品情報",
+    "infoAuthor": "作者",
+    "infoType": "タイプ",
+    "infoAge": "年齢区分",
+    "infoLanguages": "言語",
+    "infoGenres": "ジャンル",
+    "searchChapters": "話を検索",
+    "sortNewest": "新しい順",
+    "sortOldest": "古い順"
   },
   "admin": {
     "menuItem": "管理パネル",
     "title": "管理画面",
-    "accessDenied": "アクセスが拒否されました — このページは管理者専用です。",
+    "accessDenied": "アクセスが拒否されました、このページは管理者専用です。",
     "tabUsers": "ユーザー",
     "tabModeration": "モデレーション",
     "tabContent": "コンテンツ",
@@ -534,7 +706,7 @@
     "errResolve": "処理できませんでした",
     "errDelete": "削除できませんでした",
     "byAuthorHandle": "作者：{{name}}(@{{username}}) · {{type}} ·",
-    "ageRatingNotSet": "年齢区分が未設定です — 承認の前後に、公開されている作品ページで編集してください。",
+    "ageRatingNotSet": "年齢区分が未設定です、承認の前後に、公開されている作品ページで編集してください。",
     "chaptersHeading": "話数一覧({{count}})",
     "noChaptersYet": "アップロードされた話はまだありません。",
     "pagesCount": "{{count}}ページ",
@@ -567,7 +739,7 @@
     "suspiciousHint": "User-Agent がボット、クローラー、稼働監視のように見える訪問です。主要な数値には含まれません。",
     "visitsNote": "訪問とはページビューではなく1回のセッションです(ブラウザごとに約9時間に1回)。ボットは除外されます。",
     "recordsNote": "ログの記録数:{{all}}件、うちボットと判定:{{bots}}件。",
-    "unclassifiedNote": "ボット判定の導入前の古い記録:{{count}}件 — 通常の訪問として集計されます。",
+    "unclassifiedNote": "ボット判定の導入前の古い記録:{{count}}件、通常の訪問として集計されます。",
     "hideDatacenters": "不審なデータセンターを非表示",
     "datacentersHidden": "非表示にした訪問:{{count}}件(対象:{{rules}})。表示のみの切り替えで、誰もブロックされません。",
     "sourcesTitle": "流入元",
@@ -666,10 +838,10 @@
       "varToken": "@BotFather から受け取ったボットのトークン(秘密)",
       "varChannel": "チャンネル ID:公開チャンネルの @名前、または -100… 形式の数値(下記参照)",
       "varCron": "cron-job.org の呼び出しを守る長いランダム文字列(秘密)",
-      "varEnabled": "true — 自動投稿をオンにする(既定 false)",
-      "varOriginals": "true — Originals の投稿:作品の承認と新しい話(既定 false)",
+      "varEnabled": "true、自動投稿をオンにする(既定 false)",
+      "varOriginals": "true、Originals の投稿:作品の承認と新しい話(既定 false)",
       "varLang": "投稿の言語:ru または en(既定 ru)",
-      "varCovers": "true — まとめ投稿に MangaDex の表紙を付ける(既定 false)",
+      "varCovers": "true、まとめ投稿に MangaDex の表紙を付ける(既定 false)",
       "channelTitle": "数値のチャンネル ID の調べ方",
       "channelStep1": "公開チャンネルなら ID は不要です。TELEGRAM_CHANNEL_ID には @チャンネル名 が使えます。",
       "channelStep2": "ボットを、メッセージ投稿権限のある管理者としてチャンネルに追加します。",
@@ -677,15 +849,24 @@
       "channelStep4": "ブラウザで https://api.telegram.org/bot<トークン>/getUpdates を開き(トークンは自分の側だけで入力)、channel_post の中の \"chat\":{\"id\":-100…} を探します。それが ID です。このページは誰にも見せないでください。",
       "cronTitle": "Cron(cron-job.org)",
       "cronText": "{{url}} に POST、ヘッダー X-Cron-Secret = CRON_SECRET の値、1日1回、タイムアウトは60秒以上。その2〜3分前に /health へ GET を送ります(サーバーを起こします)。"
-    }
+    },
+    "colContact": "連絡先",
+    "subForumReports": "フォーラム通報",
+    "noForumReports": "保留中のフォーラム通報はありません。",
+    "forumKindTopic": "フォーラムのトピック",
+    "forumKindPost": "フォーラムの返信",
+    "deleteForumItem": "削除",
+    "deleteForumConfirm": "このフォーラム投稿を削除しますか?"
   },
   "profileMenu": {
     "authorProfile": "作者プロフィール",
-    "settings": "プロフィール設定"
+    "settings": "プロフィール設定",
+    "myWorks": "マイ作品"
   },
   "stats": {
     "views": "閲覧数",
-    "favorites": "お気に入り数"
+    "favorites": "お気に入り数",
+    "chapters": "話数"
   },
   "notifications": {
     "heading": "通知",
@@ -695,7 +876,15 @@
     "newLike": "{{name}}さんが「{{title}}」に「いいね」しました",
     "newComment": "{{name}}さんが「{{title}}」にコメントしました",
     "empty": "まだ通知はありません",
-    "markAllRead": "すべて既読にする"
+    "markAllRead": "すべて既読にする",
+    "newForumReply": "{{name}}さんがあなたのトピック「{{title}}」に返信しました",
+    "yourTopic": "あなたのトピック",
+    "cardApproved": "カード「{{title}}」が承認され、販売中です",
+    "cardRejected": "カード「{{title}}」は却下されました",
+    "cardSold": "{{name}} さんがカード「{{title}}」を購入しました",
+    "cardRefunded": "カード「{{title}}」は削除され、コインが返されました",
+    "cardPending": "{{name}} さんがカード「{{title}}」の審査を依頼しました",
+    "newChapter": "{{name}}さんが『{{title}}』を更新しました"
   },
   "publishGuide": {
     "seo": {
@@ -703,41 +892,41 @@
       "description": "登録からカタログに最初の話が掲載されるまで、MangaGreenでの漫画・マンファの投稿方法を順を追ってご案内します。面倒な手続きはありません。"
     },
     "heading": "MangaGreenで漫画を投稿する方法",
-    "intro": "自分の漫画やマンファ、コミックを読者に見つけてもらうためにアップロードしたいですか？MangaGreenは無料の漫画サイトで、インディー作家によるオリジナル作品専用のセクションがあります。出版社もポートフォリオも費用も不要 — 誰でも投稿できます。",
+    "intro": "自分のマンガやマンファを公開して読んでもらいたいですか？MangaGreen にはそのための Originals セクションがあります。誰でも公開でき、出版社やポートフォリオは不要で、費用もかかりません。",
     "stepsHeading": "投稿までの4ステップ",
     "step1Title": "1. アカウントを作成",
-    "step1Text": "メールアドレスとパスワード、またはGoogleアカウントで登録 — 1分もかかりません。",
+    "step1Text": "メールとパスワード、または Google でのログインで大丈夫です。1分ほどで終わります。",
     "step2Title": "2. 作家スタジオを開く",
-    "step2Text": "作家スタジオで新しい作品を作成 — タイトル、あらすじ、ジャンル、表紙画像を設定します。",
+    "step2Text": "作者スタジオを開いて、新しい作品を作ります：タイトル、説明、ジャンル、表紙。",
     "step3Title": "3. 話数をアップロード",
-    "step3Text": "ページごとに話数を追加（JPEG、PNG、WebP対応）。複数話をまとめて準備することも、公開後にいつでも追加することもできます。",
-    "step4Title": "4. 審査を申請 — 承認されれば公開",
-    "step4Text": "作品を簡単な審査に提出します。承認されるとOriginalsカタログに掲載され、誰でも読めるようになります。",
+    "step3Text": "ページは1枚ずつでもまとめてでもアップロードできます（JPEG、PNG、WebP）。話を先に用意しておくことも、公開後に追加することもできます。",
+    "step4Title": "4. 審査に出す",
+    "step4Text": "モデレーターがすぐに作品を確認します。承認されると Originals カタログに載り、すべての読者が見られます。",
     "benefitsHeading": "MangaGreenで投稿する理由",
-    "benefit1": "完全無料 — 手数料も有料アップロードもありません。",
-    "benefit2": "作品の権利はすべて作家に残ります — MangaGreenは読者に届けるためにホストするだけです。",
-    "benefit3": "フォロワー数や閲覧統計が見られる公開作家プロフィール。",
-    "benefit4": "自分のSNSや支援ページへのリンクを追加できます。",
+    "benefit1": "無料：公開に費用はかかりません。",
+    "benefit2": "作品の権利はすべて作家に残ります、MangaGreenは読者に届けるためにホストするだけです。",
+    "benefit3": "フォロワー数と閲覧統計がある、公開の作者プロフィールが作られます。",
+    "benefit4": "プロフィールに、SNS や支援ページへのリンクを載せられます。",
     "ctaButton": "作品を投稿する",
-    "ctaSecondary": "先に全体像を知りたい方は、作家であることがどういうことかをこちらで。"
+    "ctaSecondary": "MangaGreen で作者になるとどうなるか、詳しくはこちら"
   },
   "becomeAuthor": {
     "seo": {
-      "title": "MangaGreenで作家デビュー — 漫画を無料で投稿",
-      "description": "出版社もポートフォリオも経験も必要ありません。漫画やマンファ、コミックをアップロードして、読者を見つけましょう。ここには他では読めない作品がすでに投稿されています。"
+      "title": "MangaGreenで作家デビュー、漫画を無料で投稿",
+      "description": "出版社もポートフォリオも経験も要りません。マンガやマンファをアップロードすれば、読者が見つけてくれます。ここでしか読めない作品もあります。"
     },
-    "heading": "漫画やマンファをどこで投稿できるか — 出版社なしで",
-    "intro": "漫画やマンファ、コミックを投稿できる場所をお探しですか？MangaGreenのOriginalsセクションは、インディー作家が作品を直接アップロードして本当の読者に届けられる無料のプラットフォームです — 出版契約もエージェントも何年もの経験も必要ありません。",
+    "heading": "出版社なしでマンガやマンファを公開できる場所",
+    "intro": "マンガやマンファをどこに置けばいいか迷っていますか？MangaGreen の Originals セクションでは、作者が自分で作品を公開し、読者を得ています。出版契約もエージェントも経験も必要ありません。",
     "whoHeading": "こんな方におすすめ",
     "who1": "漫画・マンファ・コミックを描き終えた（または執筆中）が、投稿先がない。",
-    "who2": "ファイルフォルダに眠らせるのではなく、本当の読者や反応がほしい。",
+    "who2": "ほしいのは、ディスクに眠るファイルのフォルダではなく、読者と感想です。",
     "who3": "出版社に権利を譲るより、作品の権利を自分で持ち続けたい。",
     "whatYouGetHeading": "作家として得られるもの",
-    "get1": "フォロワー数・累計閲覧数・自分の全作品が一箇所にまとまった公開作家プロフィール。",
-    "get2": "常に作品の完全な権利 — MangaGreenは投稿された作品の権利を一切主張しません。",
+    "get1": "フォロワー、総閲覧数、すべての作品が1か所にまとまった公開プロフィール。",
+    "get2": "作品の権利はすべて作者のものです。MangaGreen は権利を一切取りません。",
     "get3": "プロフィールに直接、自分のSNSや支援ページへのリンクを掲載。",
-    "get4": "初回投稿の話から、プラットフォームと読者と一緒に成長できる場所。",
-    "communityNote": "MangaGreenにはすでに複数のインディー作家がオリジナル作品を投稿しています — ゼロからではなく、成長中の既存カタログに加わることになります。",
+    "get4": "作品は MangaGreen のトップページと Originals カタログに表示されます。",
+    "communityNote": "すでに何人かの独立した作者がここで公開しているので、何もない場所から始めるわけではありません。",
     "ctaHeading": "最初の話を投稿する準備はできましたか？",
     "ctaButton": "投稿を始める",
     "ctaSecondary": "先に手順を確認したい方は、投稿の流れを詳しくこちらで。"
@@ -765,7 +954,17 @@
     "mystery": "ミステリー",
     "horror": "ホラー",
     "girlsLove": "百合",
-    "thriller": "スリラー"
+    "thriller": "スリラー",
+    "boysLove": "BL",
+    "crime": "クライム",
+    "historical": "歴史",
+    "magicalGirls": "魔法少女",
+    "mecha": "メカ",
+    "medical": "医療",
+    "philosophical": "哲学",
+    "sports": "スポーツ",
+    "superhero": "スーパーヒーロー",
+    "wuxia": "武侠"
   },
   "comments": {
     "heading": "コメント（{{count}}）",
@@ -814,7 +1013,10 @@
     "remove": "削除",
     "previousPage": "前のページ",
     "nextPage": "次のページ",
-    "viewDetails": "詳細を見る"
+    "viewDetails": "詳細を見る",
+    "mainNav": "メインメニュー",
+    "like": "好き",
+    "dislike": "好きじゃない"
   },
   "legal": {
     "terms": {
@@ -907,5 +1109,317 @@
   "covers": {
     "retry": "再試行",
     "retryAria": "表紙を再読み込み:{{title}}"
+  },
+  "footer": {
+    "tagline": "マンガ、マンファ、コミックを読もう。自分の作品を無料で公開できます。",
+    "catalog": "カタログ",
+    "forAuthors": "作者の方へ",
+    "about": "サイトについて",
+    "rights": "© {{year}} MangaGreen"
+  },
+  "home": {
+    "authorsTitle": "MangaGreen の作者",
+    "authorsAll": "すべての作者",
+    "worksCount": "作品数:{{count}}",
+    "ctaTitle": "作者の方へ。無料で公開できます",
+    "ctaText": "マンガやマンファをアップロードしてください。権利は作者のもので、作者プロフィールはすぐに作られます。",
+    "ctaPoint1": "投稿は無料",
+    "ctaPoint2": "権利はすべて作者に",
+    "ctaPoint3": "フォロワーと統計つきの作者プロフィール",
+    "popularOriginals": "作者の作品 人気ランキング",
+    "browseTitle": "カタログ",
+    "browse": {
+      "manga": "日本のコミック",
+      "manhwa": "韓国のコミック",
+      "manhua": "中国語のコミック",
+      "comic": "英語のコミック"
+    },
+    "blogTitle": "ブログ",
+    "blogAll": "すべての記事",
+    "genresNav": "ジャンル",
+    "featuredLabel": "作者のおすすめ",
+    "feedTitle": "作者フィード",
+    "prev": "前へ",
+    "next": "次へ",
+    "recentComments": "読者の声",
+    "readingNow": "今読まれている作品",
+    "recentReviews": "最新のレビュー",
+    "forumTitle": "フォーラムの最新トピック"
+  },
+  "authors": {
+    "title": "作者",
+    "intro": "MangaGreen で作品を公開しているすべての作者です。プロフィールを開いて、読んでフォローしましょう。",
+    "empty": "作品を公開している作者はまだいません"
+  },
+  "level": {
+    "title": "読者レベル",
+    "levelN": "レベル {{level}}",
+    "xp": "{{current}} / {{next}} ポイント",
+    "read": "既読",
+    "comments": "コメント",
+    "favorites": "お気に入り",
+    "reactions": "評価",
+    "achievements": "実績",
+    "ach": {
+      "first_read": "初めての読書",
+      "reader_10": "読者：10作品",
+      "reader_50": "本の虫：50作品",
+      "first_comment": "初コメント",
+      "commenter_25": "おしゃべり：25コメント",
+      "collector_5": "コレクション：お気に入り5件",
+      "collector_25": "コレクター：お気に入り25件",
+      "critic_10": "評論家：評価10件"
+    }
+  },
+  "publishMenu": {
+    "title": "コンテンツを追加",
+    "newWork": "新しい作品",
+    "newWorkHint": "マンガ、マンファ、コミックなど",
+    "newChapter": "新しい話",
+    "newChapterHint": "作品を選んでページをアップロード",
+    "profile": "作者プロフィール",
+    "profileHint": "リンク、自己紹介、フォロワー"
+  },
+  "articles": {
+    "howToPublish": "マンガやウェブコミックを無料で公開する方法",
+    "mangaVsManhwa": "日本のマンガ、韓国のマンファ、中国のマンファの違い",
+    "whereToStart": "マンガを読み始めるには"
+  },
+  "authorBadges": {
+    "title": "作者バッジ",
+    "firstWork": "初作品",
+    "firstWorkHint": "最初の作品を公開しました",
+    "threeWorks": "3作品",
+    "threeWorksHint": "3作品を公開しました",
+    "reads100": "100回閲覧",
+    "reads100Hint": "作品が100回読まれました",
+    "reads1000": "1000回閲覧",
+    "reads1000Hint": "作品が1000回読まれました",
+    "likes50": "50いいね",
+    "likes50Hint": "作品が50いいねを獲得しました",
+    "followers10": "フォロワー10人",
+    "followers10Hint": "10人がフォローしています",
+    "followers100": "フォロワー100人",
+    "followers100Hint": "100人がフォローしています"
+  },
+  "reviews": {
+    "tab": "レビュー",
+    "heading": "レビュー（{{count}}）",
+    "average": "平均 {{score}} 点",
+    "yourScore": "あなたの評価",
+    "placeholder": "良かった点と気になった点を書いてください（{{min}} 文字以上）",
+    "submit": "レビューを投稿",
+    "update": "レビューを更新",
+    "empty": "まだレビューはありません。最初に書いてみましょう。",
+    "delete": "削除",
+    "deleteConfirm": "このレビューを削除しますか？",
+    "loginToReview": "レビューを書くにはログインしてください",
+    "ownWork": "作者は自分の作品を評価できません。",
+    "scoreOf": "10 点中 {{score}} 点",
+    "genericError": "レビューを送信できませんでした"
+  },
+  "forum": {
+    "title": "フォーラム",
+    "intro": "マンガ、マンファ、作者たちの作品について話しましょう。",
+    "newTopic": "新しいトピック",
+    "loginToPost": "書き込むにはログインしてください",
+    "titlePlaceholder": "タイトル（5 文字以上）",
+    "bodyPlaceholder": "話したい内容（10 文字以上）",
+    "publish": "投稿",
+    "search": "トピックを検索",
+    "empty": "まだトピックはありません。最初の1つを立てましょう。",
+    "nothingFound": "見つかりませんでした",
+    "loadError": "フォーラムを読み込めませんでした",
+    "replies": "返信",
+    "prev": "前へ",
+    "next": "次へ",
+    "backToList": "すべてのトピック",
+    "topicNotFound": "トピックが見つからないか、削除されました",
+    "repliesHeading": "返信（{{count}}）",
+    "replyPlaceholder": "返信を入力",
+    "reply": "返信する",
+    "delete": "削除",
+    "deleteConfirm": "この返信を削除しますか？",
+    "deleteTopic": "トピックを削除",
+    "deleteTopicConfirm": "このトピックを削除しますか？",
+    "genericError": "送信できませんでした",
+    "allTopics": "すべてのトピック",
+    "report": "通報",
+    "reported": "通報済み"
+  },
+  "guestNudge": {
+    "heading": "アカウントを作成",
+    "text": "ブックマークを保存し、どの端末でも続きから読み、コメントを書けます。",
+    "button": "ログインまたは登録",
+    "close": "閉じる"
+  },
+  "wallet": {
+    "title": "ウォレット",
+    "balance": "残高",
+    "coins_one": "{{count}}コイン",
+    "coins_other": "{{count}}コイン",
+    "off": "ウォレットはまだ利用できません。",
+    "login": "続けるにはログインしてください",
+    "soon": "近日公開",
+    "topupHeading": "コインを追加",
+    "paymentsOff": "決済はまだ利用できません。開始後、ここでコインを購入できます。",
+    "bonus": "+{{bonus}} おまけ",
+    "premiumHeading": "コインで Premium",
+    "premiumAbout": "Premium の内容を見る",
+    "premiumBuy": "コインで購入",
+    "premiumDays_one": "{{count}}日間",
+    "premiumDays_other": "{{count}}日間",
+    "buyFor": "{{price}}で購入",
+    "confirm": "{{price}}を使いますか？",
+    "cardsHeading": "カードコレクション",
+    "cardsProgress": "{{total}}枚中{{owned}}枚を所持",
+    "packButton": "{{price}}でパックを開ける",
+    "packOdds": "未所持のカードがランダムで1枚。確率：ノーマル{{common}}%、レア{{rare}}%、レジェンド{{legendary}}%。",
+    "newCard": "新しいカードを入手しました！",
+    "owned": "所持中",
+    "historyHeading": "履歴",
+    "historyEmpty": "まだ履歴はありません。",
+    "telegram": "最新情報は Telegram で",
+    "adminHeading": "コイン付与（管理者）",
+    "adminLogin": "メールまたは作者名",
+    "adminAmount": "枚数（減らす場合はマイナス）",
+    "adminGrant": "付与",
+    "adminDone": "完了。{{name}}の残高：{{balance}}",
+    "lockTitle": "限定エピソード",
+    "lockText": "作者がコインで公開しているエピソードです。一度購入すればいつでも読めます。",
+    "lockOff": "現在は購入できません。",
+    "unlock": "{{price}}で解放",
+    "goWallet": "ウォレットを開く",
+    "priceLabel": "話の価格（コイン）",
+    "priceHint": "0〜{{max}}。0は無料です。",
+    "save": "保存",
+    "saved": "保存しました",
+    "earnings": "販売数：{{sales}}。あなたの取り分（{{percent}}%）：{{earned}}コイン。",
+    "rarity": {
+      "common": "ノーマル",
+      "rare": "レア",
+      "legendary": "レジェンド"
+    },
+    "cardNames": {
+      "ember": "炎",
+      "frost": "霜",
+      "leaf": "若葉",
+      "wave": "波",
+      "stone": "岩",
+      "wind": "風",
+      "sakura": "桜",
+      "thunder": "雷",
+      "moon": "月",
+      "kitsune": "狐",
+      "dragon": "龍",
+      "phoenix": "鳳凰"
+    },
+    "kind": {
+      "topup": "チャージ",
+      "grant": "運営から付与",
+      "premium": "Premium",
+      "chapter": "エピソード",
+      "card": "カード",
+      "pack": "カードパック",
+      "frame": "フレーム",
+      "artcard": "作者カード",
+      "artcard_fee": "カード作成",
+      "artcard_refund": "カードの返金",
+      "unlock_refund": "削除された話の返金"
+    },
+    "errors": {
+      "insufficient": "コインが足りません",
+      "price_changed": "価格が変わりました。再読み込みしてください",
+      "free": "このエピソードは無料で読めます",
+      "already_forever": "すでに無期限の Premium です",
+      "owned": "このカードは所持済みです",
+      "collection_complete": "すべてのカードを集めました",
+      "retry": "もう一度お試しください",
+      "user_not_found": "ユーザーが見つかりません",
+      "generic": "エラーが発生しました。もう一度お試しください。",
+      "claimed": "今日の報酬は受け取り済みです",
+      "no_sparks": "スパークが足りません",
+      "frame_owned": "このフレームは持っています",
+      "frame_locked": "先にこのフレームを購入してください",
+      "card_author_only": "公開作品のある作者だけがカードを作れます",
+      "card_queue_full": "以前のカードの審査をお待ちください",
+      "card_gone": "このカードは販売されていません",
+      "card_own": "これは自分のカードです",
+      "card_sold_out": "完売しました",
+      "card_image_taken": "この画像はすでに他の人のカードで使われています",
+      "bad_request": "入力内容を確認してください"
+    },
+    "sparks": "スパーク",
+    "sparksHint": "スパークは毎日の訪問で無料で受け取れます。カードパックを開けるのに使います。",
+    "dailyHeading": "デイリー報酬",
+    "dailyClaim": "報酬を受け取る",
+    "dailyDone": "今日は受け取り済みです。また明日どうぞ。",
+    "sparkPack": "{{price}}スパークでパックを開ける",
+    "exclusiveTitle": "作者の限定作品",
+    "bulkHeading": "限定作品にする：全話に一括で価格設定",
+    "bulkFree": "最初の無料話数",
+    "bulkApply": "適用",
+    "bulkDone": "完了。有料話：{{number}}",
+    "framesHeading": "プロフィールフレーム",
+    "framesHint": "購入したフレームはずっと使え、コメントの名前の見た目も変わります。Premium なら全部使えます。",
+    "frameWear": "付ける",
+    "frameRemove": "外す",
+    "framesLink": "コインでフレームを買う",
+    "optionalNote": "値段を付けるまで話は無料です。有料の話は収益を得たい場合だけ必要です。",
+    "optionalButton": "有料の話（任意）",
+    "allFree": "すべて無料にする",
+    "freeNow": "無料"
+  },
+  "artcards": {
+    "status": {
+      "pending": "審査中",
+      "rejected": "却下されました",
+      "hidden": "販売停止中"
+    },
+    "heading": "作者カード",
+    "create": "カードを作る",
+    "pageTitle": "作者カード",
+    "seoTitle": "マンガ作者のカード | MangaGreen",
+    "seoDescription": "MangaGreen の作者のイラストを使ったコレクションカード。限定数とシリアル番号付き。",
+    "intro": "MangaGreen の作者が自分の絵でカードを出しています。購入したカードはコレクションに残り、作者には価格の {{percent}}% が入ります。",
+    "forAuthors": "作者の方はプロフィールからカードを作れます。審査料は {{fee}} コイン、販売価格は自分で決められます。",
+    "name": "タイトル",
+    "about": "カードの人物（任意）",
+    "price": "価格（コイン）",
+    "supply": "発行枚数（空欄は無制限）",
+    "rights": "自分で描いたか権利を持つ絵で、他人のキャラクターは含みません。",
+    "feeNote": "作成には {{fee}} コインかかり、却下された場合は返却されます。売上の {{percent}}% を受け取れます。",
+    "send": "審査に送る",
+    "publish": "発行する",
+    "sent": "カードを審査に送りました。",
+    "yours": "所持しています",
+    "left": "残り {{left}} / {{supply}}",
+    "soldOut": "売り切れ",
+    "numberOf": "{{supply}} 枚中 {{serial}} 番",
+    "number": "{{serial}} 番",
+    "sales": "販売数 {{sold}}、価格 {{price}}",
+    "hide": "販売をやめる",
+    "show": "販売を再開",
+    "changePrice": "価格を変更",
+    "empty": "カードはまだありません。",
+    "moderation": "審査待ちのカード",
+    "approve": "承認",
+    "reject": "却下",
+    "reason": "却下の理由",
+    "queueEmpty": "審査待ちはありません。",
+    "view": "イラストを開く",
+    "needImage": "イラストを追加してください",
+    "earnings": "カード：{{sales}} 枚販売、取り分 {{earned}} コイン。",
+    "takedown": "サイトから削除",
+    "takedownAsk": "理由。購入者にはコインが返ります。",
+    "rules": "他人のキャラクター（ファンアートを含む）、他人の絵、18禁は受け付けません。違反したカードは削除し、購入者にコインを返します。",
+    "all": "すべてのカード"
+  },
+  "newChapters": {
+    "title": "新着話",
+    "range": "第{{from}}-{{to}}話",
+    "several": "新着{{count}}話",
+    "paid": "有料の話を含みます",
+    "catalog": "MangaDexカタログから"
   }
 }

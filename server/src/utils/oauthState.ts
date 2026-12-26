@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken'
-import { randomUUID } from 'node:crypto'
+import { createHmac, randomUUID } from 'node:crypto'
 
 /*
   CSRF-защита для redirect-based OAuth (сейчас — только Яндекс, см.
@@ -22,6 +22,22 @@ const STATE_TTL = '10m'
 
 export function signOauthState(provider: string): string {
   return jwt.sign({ provider, nonce: randomUUID() }, JWT_SECRET, { expiresIn: STATE_TTL })
+}
+
+/** Одноразовая часть подписанного state (нужна VK для PKCE), либо null, если state недействителен. */
+export function oauthNonce(state: string, provider: string): string | null {
+  try {
+    const decoded = jwt.verify(state, JWT_SECRET)
+    if (typeof decoded === 'object' && decoded.provider === provider && typeof decoded.nonce === 'string') return decoded.nonce
+    return null
+  } catch {
+    return null
+  }
+}
+
+/** PKCE code_verifier, который выводится из nonce и секрета: хранить между /start и /callback ничего не надо. */
+export function pkceVerifier(nonce: string): string {
+  return createHmac('sha256', JWT_SECRET).update(`pkce:${nonce}`).digest('base64url')
 }
 
 export function verifyOauthState(state: string, provider: string): boolean {

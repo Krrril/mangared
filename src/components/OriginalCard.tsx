@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Eye, Heart } from 'lucide-react'
+import { Eye, Heart, Star } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { PublicManga } from '../services/originals/types'
 import { formatCount } from '../utils/formatCount'
@@ -26,6 +26,11 @@ export default function OriginalCard({ manga }: { manga: PublicManga }) {
           <span className={styles.originalBadge}>{t('originals.badge')}</span>
           <AgeRatingBadge rating={manga.ageRating} className={styles.ageBadge} />
         </div>
+        {typeof manga.rating === 'number' && (
+          <span className={styles.rating} title={t('originals.votes', { count: manga.votes ?? 0 }) ?? ''}>
+            <Star size={11} fill="currentColor" /> {manga.rating.toFixed(1)}
+          </span>
+        )}
         <LanguageBadge
           languages={manga.languages}
           primary={manga.primaryLanguage}
@@ -39,16 +44,16 @@ export default function OriginalCard({ manga }: { manga: PublicManga }) {
         {manga.author.displayName}
       </Link>
       <p className={styles.subtitle}>{t('common.chapter', { number: manga.chaptersCount })}</p>
-      {(manga.viewsCount > 0 || manga.favoritesCount > 0) && (
-        <p className={styles.statsRow}>
-          <span className={styles.statsItem} title={t('stats.views') ?? ''}>
-            <Eye size={12} /> {formatCount(manga.viewsCount)}
-          </span>
+      <p className={styles.statsRow}>
+        <span className={styles.statsItem} title={t('stats.views') ?? ''}>
+          <Eye size={12} /> {formatCount(manga.viewsCount)}
+        </span>
+        {manga.favoritesCount > 0 && (
           <span className={styles.statsItem} title={t('stats.favorites') ?? ''}>
             <Heart size={12} /> {formatCount(manga.favoritesCount)}
           </span>
-        </p>
-      )}
+        )}
+      </p>
     </div>
   )
 }

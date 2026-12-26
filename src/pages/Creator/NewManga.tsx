@@ -35,6 +35,8 @@ function NewMangaForm() {
   // загрузился — вопрос просто не показываем, форма от этого не зависит.
   const [isFirstPublication, setIsFirstPublication] = useState(false)
   const [heardFrom, setHeardFrom] = useState<HeardFromOption | null>(null)
+  // Контакт для связи (приватный): обязателен на первой публикации, дальше правится в профиле.
+  const [contact, setContact] = useState('')
 
   useEffect(() => {
     if (!token) return
@@ -65,6 +67,10 @@ function NewMangaForm() {
       setError(t('creator.new.needAgeRating'))
       return
     }
+    if (isFirstPublication && contact.trim().length < 3) {
+      setError(t('creator.contact.required'))
+      return
+    }
     if (!agreed) {
       setError(t('creator.new.mustAgree'))
       return
@@ -82,6 +88,7 @@ function NewMangaForm() {
         primaryLanguage,
         agreedToRules: true,
         heardFrom: isFirstPublication ? (heardFrom ?? undefined) : undefined,
+        contact: isFirstPublication ? contact.trim() : undefined,
       })
       // Это могла быть первая публикация пользователя — на бэкенде она
       // заодно создаёт AuthorProfile (см. getOrCreateAuthorProfile в
@@ -162,6 +169,24 @@ function NewMangaForm() {
             <CoverDropzone value={coverUrl} onChange={setCoverUrl} />
           </div>
         </div>
+
+        {isFirstPublication && (
+          <div>
+            <label className={styles.label} htmlFor="author-contact">
+              {t('creator.contact.label')}
+            </label>
+            <input
+              id="author-contact"
+              className={styles.input}
+              value={contact}
+              onChange={(e) => setContact(e.target.value)}
+              placeholder={t('creator.contact.placeholder') ?? ''}
+              maxLength={200}
+              required
+            />
+            <p className={styles.hint}>{t('creator.contact.hint')}</p>
+          </div>
+        )}
 
         {isFirstPublication && <HeardFromField value={heardFrom} onChange={setHeardFrom} />}
 

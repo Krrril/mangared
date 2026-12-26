@@ -4,24 +4,92 @@
   },
   "seo": {
     "home": {
-      "title": "MangaGreen — Manga y Manhwa para Leer o Publicar",
-      "description": "Lee manga y manhwa gratis, o publica aquí tu propia obra sin editorial ni trámites de más. En MangaGreen ya hay cómics de autor que no vas a encontrar en ningún otro sitio."
+      "title": "MangaGreen | Manga y Manhwa para Leer o Publicar",
+      "description": "Lee manga y manhwa gratis. Los autores publican aquí sus propios cómics sin editorial, y algunas de estas obras no están en ningún otro sitio."
     },
     "titlePage": {
-      "titleTemplate": "Leer {{name}} Online Gratis — MangaGreen",
-      "descriptionTemplate": "Lee {{name}} ({{genre}}) online gratis en MangaGreen — todos los capítulos, sin registro."
+      "titleTemplate": "Leer {{name}} Online Gratis | MangaGreen",
+      "descriptionTemplate": "Lee {{name}} ({{genre}}) online gratis en MangaGreen, todos los capítulos, sin registro."
     },
     "authorPage": {
-      "titleTemplate": "{{name}} (@{{username}}) — Autor en MangaGreen",
-      "descriptionTemplate": "Lee las obras originales de {{name}} gratis en MangaGreen y síguelo para no perderte los nuevos capítulos."
+      "titleTemplate": "{{name}} (@{{username}}): Autor en MangaGreen",
+      "descriptionTemplate": "Obras de {{name}} en MangaGreen. Léelas gratis y sigue al autor para ver los capítulos nuevos."
     },
     "search": {
-      "title": "Buscar Manga, Manhwa y Cómics — MangaGreen",
+      "title": "Buscar Manga, Manhwa y Cómics | MangaGreen",
       "description": "Busca miles de títulos de manga, manhwa y cómics por nombre, género o autor en MangaGreen."
     },
     "catalog": {
-      "title": "Catálogo de manga, manhwa y cómics — MangaGreen",
-      "description": "Explora todo el catálogo de MangaGreen: primero las obras originales de nuestros autores y después miles de manga, manhwa y cómics. Ordena por popularidad, valoración o fecha y filtra por género."
+      "title": "Catálogo de manga, manhwa y cómics | MangaGreen",
+      "description": "El catálogo de MangaGreen: primero las obras originales de nuestros autores, después miles de títulos de manga, manhwa y cómics. Ordena por popularidad, valoración o fecha y filtra por género."
+    },
+    "pages": {
+      "forum": {
+        "title": "Foro de MangaGreen: manga y obras originales",
+        "description": "Habla de manga, manhwa y de las obras de los autores de MangaGreen, haz preguntas y comparte lo que encuentres."
+      },
+      "originals": {
+        "title": "Manga, manhwa y cómics originales | MangaGreen",
+        "description": "Lee manga, manhwa y cómics originales de autores independientes en MangaGreen. Sigue a los autores y recibe avisos de capítulos nuevos."
+      },
+      "top": {
+        "title": "Los mejores manga, manhwa y cómics | MangaGreen",
+        "description": "Los manga, manhwa y cómics más populares de MangaGreen ahora mismo. Mira qué siguen más los lectores y elige tu próxima lectura."
+      },
+      "updates": {
+        "title": "Últimos capítulos de manga y manhwa | MangaGreen",
+        "description": "Los capítulos nuevos de manga, manhwa y cómics en cuanto salen. Ábrelos y empieza a leer."
+      },
+      "categories": {
+        "title": "Manga y manhwa por género | MangaGreen",
+        "description": "Explora manga, manhwa y cómics por género: romance, acción, fantasía, drama, isekai, terror y más. Elige un género y empieza a leer."
+      },
+      "terms": {
+        "title": "Términos del servicio | MangaGreen",
+        "description": "Los términos de uso de MangaGreen: derechos sobre el contenido publicado, eliminar o editar una publicación, datos personales y normas generales."
+      },
+      "privacy": {
+        "title": "Política de privacidad | MangaGreen",
+        "description": "Qué guarda MangaGreen sobre ti: datos de cuenta y lectura, cookies y almacenamiento local, servicios de terceros y tus opciones."
+      },
+      "publishingRules": {
+        "title": "Reglas de publicación para autores | MangaGreen",
+        "description": "Reglas para publicar en MangaGreen: contenido del autor, restricciones de edad, contenido prohibido, derechos y responsabilidad, y moderación."
+      },
+      "premium": {
+        "title": "MangaGreen Premium: marcos de avatar y colores",
+        "description": "Destaca con una corona, un marco de avatar animado, un efecto bajo tu nombre y un fondo de perfil grande. Premium es solo cosmético."
+      },
+      "authors": {
+        "title": "Autores de MangaGreen: manga y cómics originales",
+        "description": "Conoce a los autores que publican manga, manhwa y cómics originales en MangaGreen. Abre un perfil, lee su obra y síguelos."
+      }
+    },
+    "catalogType": {
+      "manga": {
+        "title": "Catálogo de manga: lee manga online | MangaGreen",
+        "description": "Manga en MangaGreen: primero obras originales de nuestros autores, luego miles de títulos. Ordena por popularidad, valoración o fecha y filtra por género.",
+        "h1": "Manga",
+        "intro": "El manga son cómics de Japón que tradicionalmente se leen de derecha a izquierda. Esta página muestra primero el manga original de los autores de MangaGreen y después los títulos del catálogo general. Ordena por popularidad, valoración o novedad y filtra por género: romance, acción, fantasía y más. En las obras originales también puedes filtrar por clasificación de edad, de 6+ a 16+. Abre cualquier título para ver sus capítulos y empezar a leer."
+      },
+      "manhwa": {
+        "title": "Catálogo de manhwa: lee manhwa online | MangaGreen",
+        "description": "Manhwa en MangaGreen: primero obras originales de nuestros autores, luego miles de títulos. Ordena por popularidad, valoración o fecha y filtra por género.",
+        "h1": "Manhwa",
+        "intro": "El manhwa son cómics de Corea. Muchos están hechos para hacer scroll: tiras verticales largas, a menudo a todo color. Esta página muestra primero el manhwa original de los autores de MangaGreen y después los títulos del catálogo general. Ordena por popularidad, valoración o novedad y filtra por género para encontrar fantasía, romance, thrillers y más. Las obras originales también se filtran por clasificación de edad, de 6+ a 16+. Abre un título para ver sus capítulos."
+      },
+      "manhua": {
+        "title": "Catálogo de manhua: lee manhua online | MangaGreen",
+        "description": "Manhua en MangaGreen: cómics publicados originalmente en chino. Ordena por popularidad, valoración o fecha y filtra por género para elegir tu próxima lectura.",
+        "h1": "Manhua",
+        "intro": "El manhua son cómics publicados originalmente en chino, de China continental, Hong Kong y Taiwán. Muchos son a todo color y se leen como tiras verticales. Ordena la lista por popularidad, valoración o novedad y filtra por género, por ejemplo artes marciales, fantasía o romance. Las obras originales de los autores de MangaGreen también se filtran por clasificación de edad, de 6+ a 16+. Abre un título para ver sus capítulos."
+      },
+      "comic": {
+        "title": "Catálogo de cómics: lee cómics online | MangaGreen",
+        "description": "Cómics en MangaGreen: obras publicadas originalmente en inglés, incluidos los webcómics. Ordena por popularidad, valoración o fecha y filtra por género.",
+        "h1": "Cómics",
+        "intro": "Aquí cómics son las obras publicadas originalmente en inglés, desde webcómics hasta novelas gráficas. Esta página muestra primero los cómics originales de los autores de MangaGreen y después los títulos del catálogo general. Ordena por popularidad, valoración o novedad y filtra por género para encontrar lo que quieres leer. Los cómics originales también se filtran por clasificación de edad, de 6+ a 16+. Abre un título para ver sus capítulos y empezar a leer."
+      }
     }
   },
   "nav": {
@@ -34,7 +102,11 @@
     "favorites": "Favoritos",
     "history": "Historial",
     "downloads": "Descargas",
-    "catalog": "Catálogo"
+    "catalog": "Catálogo",
+    "authors": "Autores",
+    "titlesGroup": "Títulos",
+    "discoverGroup": "Explorar",
+    "forum": "Foro"
   },
   "topbar": {
     "searchPlaceholder": "Buscar manga, autor o género...",
@@ -42,7 +114,7 @@
   },
   "premium": {
     "badge": "Premium",
-    "tryOnHint": "Pruébalo — hazte Premium para guardar tu estilo.",
+    "tryOnHint": "Pruébalo: hazte Premium para guardar tu estilo.",
     "learnMore": "Saber más",
     "frame": "Marco de avatar",
     "none": "Ninguno",
@@ -51,21 +123,55 @@
       "sakura": "Sakura",
       "cosmos": "Cosmos",
       "kitsune": "Kitsune",
-      "wanderer": "Viajero"
+      "wanderer": "Viajero",
+      "laurel": "Laurel",
+      "flame": "Llama",
+      "frost": "Escarcha",
+      "neon": "Neón",
+      "hearts": "Corazones",
+      "thunder": "Trueno",
+      "moon": "Luna",
+      "leaf": "Hojas",
+      "chains": "Cadenas",
+      "catears": "Orejas de gato",
+      "blade": "Katanas"
     },
     "framesHeading": "Marcos",
     "title": "MangaGreen Premium",
-    "pageIntro": "Destaca con una corona junto a tu nombre, un marco de avatar animado y tu propio color de acento.",
+    "pageIntro": "Destaca con una corona junto a tu nombre, un marco de avatar animado, tu propio color de acento y un fondo de perfil de color.",
     "featureBadge": "Corona junto a tu nombre",
     "featureFrame": "Marco de avatar animado",
     "featureAccent": "Color de acento para tu nombre",
     "comingSoon": "Próximamente",
-    "legalNote": "Premium es solo estético: tu perfil, comentarios y nombre. No afecta al catálogo de manga ni elimina la publicidad.",
+    "legalNote": "Premium solo cambia el aspecto de tu perfil, tus comentarios y tu nombre. No afecta al catálogo de manga ni quita la publicidad.",
     "description": "Destaca con una corona, un marco de avatar y tu propio color.",
     "cta": "Saber más",
     "statusPermanent": "Premium: permanente (administrador)",
     "statusForever": "Premium: para siempre",
-    "statusUntil": "Premium hasta {{date}}"
+    "statusUntil": "Premium hasta {{date}}",
+    "profileTheme": "Fondo del perfil",
+    "themesHeading": "Fondos de perfil",
+    "featureTheme": "Fondo de color en la cabecera del perfil",
+    "themes": {
+      "dawn": "Amanecer",
+      "ocean": "Océano",
+      "forest": "Bosque",
+      "aurora": "Aurora",
+      "ember": "Brasas",
+      "midnight": "Medianoche",
+      "sakura": "Pétalos",
+      "graphite": "Grafito",
+      "sakuraTree": "Sakura y luna",
+      "katanaMoon": "Katanas y luna",
+      "torii": "Puerta torii",
+      "seaStorm": "Tormenta en el mar",
+      "darkEnergy": "Energía oscura",
+      "snowBamboo": "Bambú nevado",
+      "neonCity": "Ciudad de neón",
+      "skyDragon": "Dragón del cielo",
+      "lanternLake": "Faroles en el agua",
+      "spiderLily": "Lirios rojos"
+    }
   },
   "sections": {
     "popularToday": "Popular hoy",
@@ -94,7 +200,8 @@
     "publishGuideLink": "Cómo Publicar",
     "save": "Guardar",
     "cancel": "Cancelar",
-    "loadFailed": "No se pudo cargar"
+    "loadFailed": "No se pudo cargar",
+    "blog": "Blog"
   },
   "settings": {
     "language": "Idioma",
@@ -104,7 +211,7 @@
     "title": "Ajustes del perfil",
     "lead": "Aquí cambias tu nombre de usuario (@usuario) y tu nombre. Son cosas distintas: el usuario forma parte de la dirección de tu perfil y el nombre es lo que ve la gente.",
     "errors": {
-      "invalid_username": "Usuario: de {{min}} a {{max}} caracteres — letras latinas, números y «_».",
+      "invalid_username": "Usuario: de {{min}} a {{max}} caracteres, letras latinas, números y «_».",
       "username_unavailable": "Este nombre de usuario no está disponible. Elige otro.",
       "invalid_name": "Nombre: de {{min}} a {{max}} caracteres, sin enlaces ni caracteres especiales.",
       "name_unavailable": "Este nombre no está disponible. Elige otro.",
@@ -116,7 +223,7 @@
       "title": "Usuario (@usuario)",
       "about": "Tu usuario forma parte de la dirección de tu perfil: mangagreen.com/author/{{username}}. Con él te encuentran mediante @.",
       "current": "Ahora: @{{username}}",
-      "none": "Aún no tienes nombre de usuario — créalo abajo.",
+      "none": "Aún no tienes nombre de usuario, créalo abajo.",
       "openProfile": "Abrir perfil",
       "label": "Nuevo usuario",
       "rules": "Letras latinas, números y «_», de {{min}} a {{max}} caracteres.",
@@ -141,7 +248,7 @@
     },
     "name": {
       "title": "Nombre",
-      "about": "Todos ven tu nombre: en comentarios, tarjetas, búsqueda de autores y notificaciones. Este mismo nombre se muestra como nombre de autor en Originals — no hay un «nombre de autor» aparte.",
+      "about": "Todos ven tu nombre: en comentarios, tarjetas, búsqueda de autores y notificaciones. Este mismo nombre se muestra como nombre de autor en Originals, no hay un «nombre de autor» aparte.",
       "label": "Tu nombre",
       "rules": "De {{min}} a {{max}} caracteres, sin enlaces. Puedes cambiarlo una vez cada {{days}} días.",
       "nextChange": "El próximo cambio es posible el {{date}}.",
@@ -149,7 +256,7 @@
       "saved": "Nombre actualizado"
     },
     "nickPrompt": {
-      "text": "Elige tu propio @usuario. Se te asignó @{{username}} automáticamente — puedes cambiarlo.",
+      "text": "Elige tu propio @usuario. Se te asignó @{{username}} automáticamente, puedes cambiarlo.",
       "action": "Elegir usuario",
       "dismiss": "Cerrar la sugerencia"
     }
@@ -160,7 +267,7 @@
     "similar": "Similares",
     "readExternal": "Leer en el sitio oficial",
     "chapterMissingSingle": "El capítulo 1 no está disponible en MangaDex para esta traducción",
-    "chaptersMissingRange": "Los capítulos 1–{{to}} no están disponibles en MangaDex para esta traducción",
+    "chaptersMissingRange": "Los capítulos 1-{{to}} no están disponibles en MangaDex para esta traducción",
     "mirrorsLabel": "Si el enlace no funcionó, prueba:",
     "noChaptersInLanguage": "No disponible en MangaDex en este idioma",
     "viewOnMangadex": "Ver en MangaDex",
@@ -175,12 +282,12 @@
     "prevChapter": "Capítulo anterior",
     "nextChapter": "Siguiente capítulo",
     "chapterEnd": "Capítulo {{number}} terminado",
-    "chapterSkipped": "Se omitió el capítulo {{skipped}} — sigue el capítulo {{next}}",
+    "chapterSkipped": "Se omitió el capítulo {{skipped}}, sigue el capítulo {{next}}",
     "readNextChapter": "Leer capítulo {{number}}",
     "lastChapterNotice": "Este es el último capítulo disponible",
     "backToTitle": "Volver al título",
     "backToPrevChapter": "Capítulo {{number}}",
-    "pageLoadFailed": "No se pudo cargar la página — toca para reintentar",
+    "pageLoadFailed": "No se pudo cargar la página, toca para reintentar",
     "pagesLoadFailed": "No se pudieron cargar las páginas de este capítulo",
     "retry": "Reintentar",
     "loadingPages": "Cargando páginas...",
@@ -211,10 +318,10 @@
     "allGenres": "Todos los géneros",
     "allRatingsOriginals": "Clasificación (Originales)",
     "mangadexSection": "Del catálogo de MangaDex",
-    "originalsSection": "Originales — de nuestros autores"
+    "originalsSection": "Originales: de nuestros autores"
   },
   "library": {
-    "empty": "Aún no hay nada aquí — empieza a leer algo y aparecerá aquí",
+    "empty": "Aún no hay nada aquí, empieza a leer algo y aparecerá aquí",
     "browse": "Ir al inicio"
   },
   "favorites": {
@@ -238,19 +345,23 @@
     "guest": "Invitado",
     "or": "o",
     "continueWithApple": "Continuar con Apple",
-    "appleSoonHint": "Requiere una cuenta de pago de Apple Developer — disponible más adelante",
+    "appleSoonHint": "Requiere una cuenta de pago de Apple Developer, disponible más adelante",
     "soon": "próximamente",
-    "wakingUp": "El servidor se está activando — puede tardar hasta un minuto…",
+    "wakingUp": "El servidor se está activando, puede tardar hasta un minuto…",
     "forgotPassword": "¿Olvidaste tu contraseña?",
     "username": "Nombre de usuario",
     "usernamePlaceholder": "usuario",
-    "usernameHint": "Letras, números y guion bajo, de 3 a 20 caracteres — así es como te encuentran (@usuario). Luego puedes cambiarlo en los ajustes del perfil",
+    "usernameHint": "Letras, números y guion bajo, de 3 a 20 caracteres, así es como te encuentran (@usuario). Luego puedes cambiarlo en los ajustes del perfil",
     "continueWithYandex": "Continuar con Yandex",
-    "yandexError": "No se pudo iniciar sesión con Yandex — inténtalo de nuevo."
+    "yandexError": "No se pudo iniciar sesión con Yandex, inténtalo de nuevo.",
+    "continueWithVk": "Continuar con VK",
+    "vkQrHint": "con contraseña o código QR de VK",
+    "orEmail": "o con correo",
+    "vkError": "No se pudo iniciar sesión con VK, inténtelo de nuevo."
   },
   "forgotPassword": {
     "title": "Restablecer contraseña",
-    "description": "Introduce el email con el que te registraste — si existe una cuenta, te enviaremos un enlace para restablecer la contraseña.",
+    "description": "Introduce el email con el que te registraste, si existe una cuenta, te enviaremos un enlace para restablecer la contraseña.",
     "submit": "Enviar enlace",
     "sent": "Si ese email está registrado, ya hemos enviado el enlace. Revisa la carpeta de spam si no lo ves en unos minutos.",
     "backToLogin": "Volver al inicio de sesión"
@@ -259,8 +370,8 @@
     "title": "Nueva contraseña",
     "newPassword": "Nueva contraseña",
     "submit": "Guardar contraseña",
-    "success": "Contraseña actualizada — ya puedes iniciar sesión con tu nueva contraseña.",
-    "invalidToken": "Este enlace no es válido o ha caducado — solicita uno nuevo.",
+    "success": "Contraseña actualizada: ya puedes iniciar sesión con tu nueva contraseña.",
+    "invalidToken": "Este enlace no es válido o ha caducado, solicita uno nuevo.",
     "goToLogin": "Ir a inicio de sesión"
   },
   "cookies": {
@@ -279,7 +390,7 @@
   },
   "randomFeed": {
     "title": "Selección aleatoria",
-    "subtitle": "Elegido pensando en ti — desliza a la izquierda o toca ✕ para ocultar un título por un tiempo",
+    "subtitle": "Elegido pensando en ti, desliza a la izquierda o toca ✕ para ocultar un título por un tiempo",
     "rollDice": "Tirar el dado",
     "hide": "Ocultar",
     "readFull": "Leer completo"
@@ -291,7 +402,7 @@
     "cta": "Publicar mi obra",
     "howItWorks": "Cómo funciona",
     "topbarCta": "Publicar",
-    "authNotice": "Inicia sesión o regístrate para publicar tu obra — toma un minuto."
+    "authNotice": "Inicia sesión o regístrate para publicar tu obra, toma un minuto."
   },
   "creator": {
     "genericError": "Algo salió mal, inténtalo de nuevo",
@@ -311,7 +422,21 @@
       "moveDown": "Bajar",
       "remove": "Eliminar página",
       "replace": "Reemplazar página",
-      "dragHandle": "Arrastrar para reordenar"
+      "dragHandle": "Arrastrar para reordenar",
+      "formats": "Puedes subir un ZIP o CBZ de Clip Studio, Krita, ibisPaint o Procreate. Las tiras largas de webtoon se dividen en páginas automáticamente.",
+      "preparing": "Preparando las páginas…",
+      "progress": "Subidas {{done}} de {{total}}",
+      "failed": "No se pudieron subir: {{total}}. Reinténtalo o elimina esas páginas.",
+      "sliced": "Tiras largas divididas en páginas: {{total}}. Revisa dónde quedaron los cortes.",
+      "compressed": "Imágenes pesadas comprimidas al límite de 10 MB: {{total}}.",
+      "skip": {
+        "unsupported": "formato no admitido, guárdalo como JPG, PNG o WebP",
+        "broken": "no se pudo leer el archivo",
+        "tooBig": "el archivo es demasiado grande",
+        "limit": "un capítulo admite hasta 300 páginas",
+        "archive": "no se pudo abrir el archivo comprimido (usa un ZIP o CBZ normal sin contraseña)",
+        "more": "y {{total}} archivos más"
+      }
     },
     "new": {
       "title": "Nueva obra",
@@ -342,7 +467,7 @@
     "home": {
       "title": "Mis obras",
       "newWork": "Nueva obra",
-      "empty": "Aún no has publicado nada — crea tu primera obra",
+      "empty": "Aún no has publicado nada, crea tu primera obra",
       "chaptersCount": "{{count}} capítulos"
     },
     "dashboard": {
@@ -369,15 +494,15 @@
       "pageCount": "{{count}} páginas",
       "submitForReview": "Enviar a revisión",
       "rejectedNotice": "Esta obra fue rechazada por moderación. Puedes editarla y enviarla de nuevo.",
-      "pendingNotice": "Esta obra está pendiente de moderación — todavía no aparece en el catálogo.",
+      "pendingNotice": "Esta obra está pendiente de moderación, todavía no aparece en el catálogo.",
       "removeDraft": "Quitar este formulario",
       "deleteManga": "Eliminar esta obra",
       "deleteConfirm": "¿Eliminar esta obra y todos sus capítulos? Esta acción no se puede deshacer.",
       "editGenresRating": "Editar géneros y clasificación",
       "managePages": "Gestionar páginas",
       "feedThumbnailLabel": "Miniatura del feed",
-      "feedThumbnailHint": "Se muestra para este capítulo en el feed de capítulos recientes de tu perfil — no cambia la portada del título en ningún otro sitio. Por defecto, la primera página del capítulo.",
-      "managePagesHint": "Reemplaza, reordena, añade o elimina páginas individuales — se guarda al pulsar «Guardar».",
+      "feedThumbnailHint": "Se muestra para este capítulo en el feed de capítulos recientes de tu perfil, no cambia la portada del título en ningún otro sitio. Por defecto, la primera página del capítulo.",
+      "managePagesHint": "Reemplaza, reordena, añade o elimina páginas individuales, se guarda al pulsar «Guardar».",
       "proposeNewCover": "Proponer nueva portada",
       "coverPending": "La nueva portada está pendiente de moderación.",
       "coverRejected": "Tu última portada propuesta fue rechazada. Puedes intentar subir otra.",
@@ -400,7 +525,9 @@
       "linkUrlPlaceholder": "Enlace",
       "addLink": "Añadir enlace",
       "save": "Guardar",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "presetAvatars": "O elige un avatar ya hecho",
+      "linksHint": "Pega un enlace a cualquier plataforma y el nombre se completa solo. Hasta {{max}} enlaces."
     },
     "heardFrom": {
       "title": "¿Cómo nos conociste?",
@@ -415,6 +542,36 @@
         "ai": "Asistente de IA",
         "other": "Otro"
       }
+    },
+    "contact": {
+      "label": "Cómo contactarte",
+      "placeholder": "Telegram (@usuario) u otro correo",
+      "hint": "Solo lo ven usted y el equipo del sitio. Sirve para escribirle sobre sus obras y pagos. No se muestra en su página de autor.",
+      "required": "Indique cómo contactarle: Telegram o correo"
+    },
+    "bulk": {
+      "button": "Varios capítulos a la vez",
+      "intro": "Sirve un ZIP o CBZ con cada capítulo en su carpeta, o un archivo por capítulo. El número sale del nombre y puedes corregirlo antes de subir.",
+      "publishedNow": "La obra ya está publicada: los capítulos salen en el sitio enseguida.",
+      "draftNote": "Los capítulos se añaden a la obra y se revisan junto con ella.",
+      "pickFiles": "Elegir archivos",
+      "pickFolder": "Elegir carpeta",
+      "reading": "Leyendo archivos…",
+      "nothing": "No se encontraron imágenes",
+      "tooMany": "Máximo {{max}} capítulos por vez, elige el resto después",
+      "skipped": "Archivos omitidos: {{count}}.",
+      "noNumber": "escribe el número",
+      "exists": "ya existe, se omite",
+      "duplicate": "número repetido",
+      "badPage": "El archivo {{name}} no se abre o no cabe, capítulo no subido",
+      "progress": "{{done}} de {{total}} páginas",
+      "done": "Subido",
+      "waiting": "El servidor admite 300 páginas cada 10 minutos. Esperaré y seguiré solo, no cierres la pestaña.",
+      "start": "Subir capítulos: {{count}}",
+      "stop": "Detener",
+      "stopped": "Subida detenida",
+      "close": "Cerrar",
+      "remove": "Quitar de la lista"
     }
   },
   "author": {
@@ -433,7 +590,8 @@
     "followingStat": "siguiendo",
     "followersHeading": "Seguidores",
     "followingHeading": "Siguiendo",
-    "followListEmpty": "Todavía no hay nadie aquí"
+    "followListEmpty": "Todavía no hay nadie aquí",
+    "updatesTab": "Novedades"
   },
   "originals": {
     "badge": "Original",
@@ -449,7 +607,21 @@
     "filterAllRatings": "Cualquier clasificación",
     "adminPreviewBanner": "Vista previa de administrador: esta obra tiene el estado “{{status}}” y los lectores normales no pueden verla.",
     "deleteMangaConfirm": "¿Eliminar “{{title}}” junto con sus {{count}} capítulos? Esta acción no se puede deshacer.",
-    "deleteChapterConfirm": "¿Eliminar el capítulo {{number}}? Esta acción no se puede deshacer."
+    "deleteChapterConfirm": "¿Eliminar el capítulo {{number}}? Esta acción no se puede deshacer.",
+    "tabComments": "Comentarios",
+    "votes": "{{count}} votos",
+    "noVotes": "Aún sin votos",
+    "rate": "Valorar",
+    "similar": "Similares",
+    "tabAbout": "Acerca de",
+    "infoAuthor": "Autor",
+    "infoType": "Tipo",
+    "infoAge": "Edad",
+    "infoLanguages": "Idiomas",
+    "infoGenres": "Géneros",
+    "searchChapters": "Buscar capítulos",
+    "sortNewest": "Más nuevos primero",
+    "sortOldest": "Más antiguos primero"
   },
   "admin": {
     "menuItem": "Panel de administración",
@@ -666,26 +838,35 @@
       "varToken": "token del bot de @BotFather (secreto)",
       "varChannel": "ID del canal: @nombre de un canal público o un número tipo -100… (ver abajo)",
       "varCron": "una cadena larga y aleatoria (secreto) que protege la llamada de cron-job.org",
-      "varEnabled": "true — activa la publicación automática (por defecto false)",
-      "varOriginals": "true — publicaciones de Originals: aprobación de títulos y capítulos nuevos (por defecto false)",
+      "varEnabled": "true: activa la publicación automática (por defecto false)",
+      "varOriginals": "true, publicaciones de Originals: aprobación de títulos y capítulos nuevos (por defecto false)",
       "varLang": "idioma de las publicaciones: ru o en (por defecto ru)",
-      "varCovers": "true — portadas de MangaDex en la selección (por defecto false)",
+      "varCovers": "true: portadas de MangaDex en la selección (por defecto false)",
       "channelTitle": "Cómo averiguar el ID numérico del canal",
       "channelStep1": "En un canal público no hace falta el ID: en TELEGRAM_CHANNEL_ID sirve @nombre_del_canal.",
       "channelStep2": "Añade el bot al canal como administrador con permiso para publicar mensajes.",
       "channelStep3": "Publica cualquier mensaje en el canal.",
       "channelStep4": "Abre en el navegador https://api.telegram.org/bot<TOKEN>/getUpdates (pon el token solo en tu equipo) y busca \"chat\":{\"id\":-100…} dentro de channel_post: ese es el ID. No muestres esta página a nadie.",
       "cronTitle": "Cron (cron-job.org)",
-      "cronText": "POST {{url}} con la cabecera X-Cron-Secret = el valor de CRON_SECRET, una vez al día, con un tiempo de espera de al menos 60 segundos. 2–3 minutos antes, un GET a /health (despierta el servidor)."
-    }
+      "cronText": "POST {{url}} con la cabecera X-Cron-Secret = el valor de CRON_SECRET, una vez al día, con un tiempo de espera de al menos 60 segundos. 2-3 minutos antes, un GET a /health (despierta el servidor)."
+    },
+    "colContact": "Contacto",
+    "subForumReports": "Denuncias del foro",
+    "noForumReports": "No hay denuncias del foro.",
+    "forumKindTopic": "Tema del foro",
+    "forumKindPost": "Respuesta del foro",
+    "deleteForumItem": "Eliminar",
+    "deleteForumConfirm": "¿Eliminar esta entrada del foro?"
   },
   "profileMenu": {
     "authorProfile": "Mi perfil de autor",
-    "settings": "Ajustes del perfil"
+    "settings": "Ajustes del perfil",
+    "myWorks": "Mis obras"
   },
   "stats": {
     "views": "Vistas",
-    "favorites": "En favoritos"
+    "favorites": "En favoritos",
+    "chapters": "Capítulos"
   },
   "notifications": {
     "heading": "Notificaciones",
@@ -695,7 +876,15 @@
     "newLike": "A {{name}} le gustó «{{title}}»",
     "newComment": "{{name}} comentó «{{title}}»",
     "empty": "Todavía no hay notificaciones",
-    "markAllRead": "Marcar todo como leído"
+    "markAllRead": "Marcar todo como leído",
+    "newForumReply": "{{name}} respondió en tu tema «{{title}}»",
+    "yourTopic": "tu tema",
+    "cardApproved": "Tu carta «{{title}}» fue aprobada y ya está a la venta",
+    "cardRejected": "Tu carta «{{title}}» fue rechazada",
+    "cardSold": "{{name}} compró tu carta «{{title}}»",
+    "cardRefunded": "La carta «{{title}}» se retiró y recuperaste tus monedas",
+    "cardPending": "{{name}} envió la carta «{{title}}» a revisión",
+    "newChapter": "{{name}} ha actualizado «{{title}}»"
   },
   "publishGuide": {
     "seo": {
@@ -703,41 +892,41 @@
       "description": "Te contamos paso a paso cómo subir tu manga o manhwa a MangaGreen: desde crear tu cuenta hasta tu primer capítulo en el catálogo, sin trámites de más."
     },
     "heading": "Cómo publicar tu manga en MangaGreen",
-    "intro": "¿Quieres subir tu manga, manhwa o cómic para que los lectores lo encuentren? MangaGreen es un sitio gratuito para leer manga con una sección dedicada a obras originales publicadas de forma independiente. Cualquiera puede publicar — sin editorial, sin portafolio, sin coste.",
+    "intro": "¿Quieres publicar tu manga, manhwa o cómic para que la gente lo lea? MangaGreen tiene una sección Originals para eso. Puede publicar cualquiera: no hace falta editorial ni portafolio, y no se cobra nada.",
     "stepsHeading": "Publicar en cuatro pasos",
     "step1Title": "1. Crea una cuenta",
-    "step1Text": "Regístrate con un email y contraseña, o con Google — lleva menos de un minuto.",
+    "step1Text": "Sirve un correo con contraseña o entrar con Google. Lleva alrededor de un minuto.",
     "step2Title": "2. Abre tu estudio de autor",
-    "step2Text": "Ve a tu estudio de autor y crea una nueva obra: título, descripción, géneros y una portada.",
+    "step2Text": "Abre el estudio de autor y crea una obra nueva: título, descripción, géneros y portada.",
     "step3Title": "3. Sube tus capítulos",
-    "step3Text": "Añade capítulos página por página (JPEG, PNG o WebP). Puedes preparar varios capítulos a la vez y añadir más en cualquier momento, incluso después de publicar.",
-    "step4Title": "4. Envíalo a revisión y estará en línea",
-    "step4Text": "Envía tu obra a una revisión rápida de moderación. Una vez aprobada, aparecerá en el catálogo de Originals para que cualquier visitante la lea.",
+    "step3Text": "Sube las páginas una a una o en lote (JPEG, PNG o WebP). Puedes preparar los capítulos con antelación y añadir más después de publicar.",
+    "step4Title": "4. Envíala a revisión",
+    "step4Text": "Un moderador revisa la obra, y es rápido. Cuando se aprueba, aparece en el catálogo Originals y todos los lectores pueden verla.",
     "benefitsHeading": "Por qué publicar aquí",
-    "benefit1": "Totalmente gratis — sin cuotas, sin subidas de pago.",
-    "benefit2": "Conservas todos los derechos de tu obra — MangaGreen solo la aloja para los lectores.",
-    "benefit3": "Un perfil público de autor con número de seguidores y estadísticas de lectura.",
-    "benefit4": "Añade enlaces a tus otras redes sociales y páginas de donaciones.",
+    "benefit1": "Gratis: publicar no cuesta nada.",
+    "benefit2": "Conservas todos los derechos de tu obra. MangaGreen solo la aloja para los lectores.",
+    "benefit3": "Tendrás un perfil de autor público con contador de seguidores y estadísticas de lectura.",
+    "benefit4": "En tu perfil puedes poner enlaces a tus redes sociales y a tus páginas de donaciones.",
     "ctaButton": "Publica tu obra",
-    "ctaSecondary": "¿Quieres ver primero el panorama general? Lee cómo es ser autor aquí."
+    "ctaSecondary": "Más sobre cómo es ser autor en MangaGreen"
   },
   "becomeAuthor": {
     "seo": {
-      "title": "Publica tu Manga Gratis — Conviértete en Autor de MangaGreen",
-      "description": "Sin editorial, sin portafolio, sin experiencia — solo sube tu manga, manhwa o cómic y empieza a conseguir lectores. Aquí ya se publican historias que no vas a encontrar en ningún otro lado."
+      "title": "Publica tu Manga Gratis. Conviértete en Autor de MangaGreen",
+      "description": "No hace falta editorial, portafolio ni experiencia. Sube tu manga, manhwa o cómic y los lectores podrán encontrarlo. Algunas de estas historias solo están aquí."
     },
-    "heading": "Dónde publicar tu manga o manhwa — sin necesitar una editorial",
-    "intro": "¿Buscas dónde publicar tu manga, manhwa o cómic? La sección Originals de MangaGreen es una plataforma gratuita donde los autores independientes suben su obra directamente y llegan a lectores reales — sin contrato editorial, sin agente, sin años de experiencia necesarios.",
+    "heading": "Dónde publicar tu manga o manhwa sin editorial",
+    "intro": "¿No sabes dónde poner tu manga, manhwa o cómic? En la sección Originals de MangaGreen los autores publican su propio trabajo y consiguen lectores. No necesitas contrato editorial, agente ni experiencia.",
     "whoHeading": "Esto es para ti si...",
     "who1": "Has terminado (o estás trabajando en) un manga, manhwa o cómic y no tienes dónde publicarlo.",
-    "who2": "Quieres lectores reales y comentarios, no solo una carpeta de archivos.",
+    "who2": "Quieres lectores y opiniones, no una carpeta de archivos en tu disco.",
     "who3": "Prefieres mantener la propiedad total de tu obra en vez de cedérsela a una editorial.",
     "whatYouGetHeading": "Qué obtienes como autor",
-    "get1": "Un perfil público de autor — seguidores, lecturas totales y todas tus obras en un solo lugar.",
-    "get2": "Propiedad total de tu obra, siempre — MangaGreen nunca reclama derechos sobre lo que publicas.",
+    "get1": "Un perfil público con seguidores, lecturas totales y todas tus obras en un solo sitio.",
+    "get2": "Todos los derechos de tu obra siguen siendo tuyos. MangaGreen no se queda con ninguno.",
     "get3": "Enlaces a tus redes sociales y páginas de donaciones, directamente en tu perfil.",
-    "get4": "Espacio para crecer junto a la plataforma y sus lectores, desde tu primer capítulo.",
-    "communityNote": "MangaGreen ya cuenta con obras originales de varios autores independientes — te unirías a un catálogo existente y en crecimiento, no empezarías de cero.",
+    "get4": "Tus obras se muestran en la página principal de MangaGreen y en el catálogo Originals.",
+    "communityNote": "Aquí ya publican varios autores independientes, así que no empezarías en un sitio vacío.",
     "ctaHeading": "¿Listo para publicar tu primer capítulo?",
     "ctaButton": "Empieza a publicar",
     "ctaSecondary": "¿Prefieres ver antes una guía paso a paso? Mira exactamente cómo funciona la publicación."
@@ -765,14 +954,24 @@
     "mystery": "Misterio",
     "horror": "Terror",
     "girlsLove": "Yuri",
-    "thriller": "Thriller"
+    "thriller": "Thriller",
+    "boysLove": "Boys’ Love",
+    "crime": "Crimen",
+    "historical": "Histórico",
+    "magicalGirls": "Chicas mágicas",
+    "mecha": "Mecha",
+    "medical": "Médico",
+    "philosophical": "Filosófico",
+    "sports": "Deportes",
+    "superhero": "Superhéroes",
+    "wuxia": "Wuxia"
   },
   "comments": {
     "heading": "Comentarios ({{count}})",
     "placeholder": "Escribe un comentario…",
     "submit": "Publicar",
     "loginToComment": "Inicia sesión para comentar",
-    "empty": "Aún no hay comentarios — sé el primero.",
+    "empty": "Aún no hay comentarios, sé el primero.",
     "delete": "Eliminar",
     "deleteConfirm": "¿Eliminar este comentario?",
     "report": "Denunciar",
@@ -814,7 +1013,10 @@
     "remove": "Quitar",
     "previousPage": "Página anterior",
     "nextPage": "Página siguiente",
-    "viewDetails": "Ver detalles"
+    "viewDetails": "Ver detalles",
+    "mainNav": "Menú principal",
+    "like": "Me gusta",
+    "dislike": "No me gusta"
   },
   "legal": {
     "terms": {
@@ -907,5 +1109,317 @@
   "covers": {
     "retry": "Reintentar",
     "retryAria": "Reintentar la carga de la portada: {{title}}"
+  },
+  "footer": {
+    "tagline": "Lee manga, manhwa y cómics. Publica tu propia obra gratis.",
+    "catalog": "Catálogo",
+    "forAuthors": "Para autores",
+    "about": "Acerca de",
+    "rights": "© {{year}} MangaGreen"
+  },
+  "home": {
+    "authorsTitle": "Autores de MangaGreen",
+    "authorsAll": "Todos los autores",
+    "worksCount": "Obras: {{count}}",
+    "ctaTitle": "¿Eres autor? Publica gratis",
+    "ctaText": "Sube tu manga, manhwa o cómic. Los derechos siguen siendo tuyos y tu perfil de autor se crea al instante.",
+    "ctaPoint1": "Publicar es gratis",
+    "ctaPoint2": "Todos los derechos son tuyos",
+    "ctaPoint3": "Perfil de autor con seguidores y estadísticas",
+    "popularOriginals": "Obras más leídas de nuestros autores",
+    "browseTitle": "Catálogo",
+    "browse": {
+      "manga": "Cómics de Japón",
+      "manhwa": "Cómics de Corea",
+      "manhua": "Cómics en chino",
+      "comic": "Cómics en inglés"
+    },
+    "blogTitle": "Del blog",
+    "blogAll": "Todos los artículos",
+    "genresNav": "Géneros",
+    "featuredLabel": "Selección de autores",
+    "feedTitle": "Novedades de autores",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "recentComments": "Lo que dicen los lectores",
+    "readingNow": "Leyendo ahora",
+    "recentReviews": "Últimas reseñas",
+    "forumTitle": "Últimos temas del foro"
+  },
+  "authors": {
+    "title": "Autores",
+    "intro": "Todos los que publican su trabajo en MangaGreen. Abre un perfil para leer y seguir.",
+    "empty": "Aún no hay autores con obras publicadas"
+  },
+  "level": {
+    "title": "Nivel de lector",
+    "levelN": "Nivel {{level}}",
+    "xp": "{{current}} / {{next}} puntos",
+    "read": "leídos",
+    "comments": "comentarios",
+    "favorites": "favoritos",
+    "reactions": "valoraciones",
+    "achievements": "Logros",
+    "ach": {
+      "first_read": "Primera lectura",
+      "reader_10": "Lector: 10 títulos",
+      "reader_50": "Ratón de biblioteca: 50 títulos",
+      "first_comment": "Primer comentario",
+      "commenter_25": "Conversador: 25 comentarios",
+      "collector_5": "Colección: 5 favoritos",
+      "collector_25": "Coleccionista: 25 favoritos",
+      "critic_10": "Crítico: 10 valoraciones"
+    }
+  },
+  "publishMenu": {
+    "title": "Añadir contenido",
+    "newWork": "Nueva obra",
+    "newWorkHint": "Manga, manhwa, cómic u otro",
+    "newChapter": "Nuevo capítulo",
+    "newChapterHint": "Elige una obra y sube las páginas",
+    "profile": "Perfil de autor",
+    "profileHint": "Enlaces, biografía, seguidores"
+  },
+  "articles": {
+    "howToPublish": "Cómo publicar tu manga o webcómic gratis",
+    "mangaVsManhwa": "Manga, manhwa y manhua: en qué se diferencian",
+    "whereToStart": "Por dónde empezar a leer manga"
+  },
+  "authorBadges": {
+    "title": "Insignias del autor",
+    "firstWork": "Primera obra",
+    "firstWorkHint": "Publicó su primera obra",
+    "threeWorks": "3 obras",
+    "threeWorksHint": "Publicó 3 obras",
+    "reads100": "100 lecturas",
+    "reads100Hint": "Sus obras se leyeron 100 veces",
+    "reads1000": "1000 lecturas",
+    "reads1000Hint": "Sus obras se leyeron 1000 veces",
+    "likes50": "50 me gusta",
+    "likes50Hint": "Sus obras recibieron 50 me gusta",
+    "followers10": "10 seguidores",
+    "followers10Hint": "10 personas lo siguen",
+    "followers100": "100 seguidores",
+    "followers100Hint": "100 personas lo siguen"
+  },
+  "reviews": {
+    "tab": "Reseñas",
+    "heading": "Reseñas ({{count}})",
+    "average": "nota media {{score}}",
+    "yourScore": "Tu nota",
+    "placeholder": "Cuenta qué te gustó y qué no (mínimo {{min}} caracteres)",
+    "submit": "Publicar reseña",
+    "update": "Actualizar reseña",
+    "empty": "Aún no hay reseñas. Sé el primero.",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar esta reseña?",
+    "loginToReview": "Inicia sesión para dejar una reseña",
+    "ownWork": "Los autores no pueden puntuar su propia obra.",
+    "scoreOf": "{{score}} de 10",
+    "genericError": "No se pudo enviar la reseña"
+  },
+  "forum": {
+    "title": "Foro",
+    "intro": "Hablamos de manga, manhwa y de las obras de nuestros autores.",
+    "newTopic": "Nuevo tema",
+    "loginToPost": "Inicia sesión para escribir",
+    "titlePlaceholder": "Título del tema (mínimo 5 caracteres)",
+    "bodyPlaceholder": "De qué quieres hablar (mínimo 10 caracteres)",
+    "publish": "Publicar",
+    "search": "Buscar temas",
+    "empty": "Aún no hay temas. Crea el primero.",
+    "nothingFound": "No se encontró nada",
+    "loadError": "No se pudo cargar el foro",
+    "replies": "Respuestas",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "backToList": "Todos los temas",
+    "topicNotFound": "Tema no encontrado o eliminado",
+    "repliesHeading": "Respuestas ({{count}})",
+    "replyPlaceholder": "Tu respuesta",
+    "reply": "Responder",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar esta respuesta?",
+    "deleteTopic": "Eliminar tema",
+    "deleteTopicConfirm": "¿Eliminar este tema?",
+    "genericError": "No se pudo enviar",
+    "allTopics": "Todos los temas",
+    "report": "Denunciar",
+    "reported": "Denuncia enviada"
+  },
+  "guestNudge": {
+    "heading": "Crea una cuenta",
+    "text": "Guarda marcadores, sigue leyendo en cualquier dispositivo y deja comentarios.",
+    "button": "Iniciar sesión o registrarse",
+    "close": "Cerrar"
+  },
+  "wallet": {
+    "title": "Monedero",
+    "balance": "Saldo",
+    "coins_one": "{{count}} moneda",
+    "coins_other": "{{count}} monedas",
+    "off": "El monedero aún no está abierto.",
+    "login": "Inicia sesión para continuar",
+    "soon": "Pronto",
+    "topupHeading": "Conseguir monedas",
+    "paymentsOff": "Los pagos aún no están activos. Podrás comprar monedas aquí cuando lo estén.",
+    "bonus": "+{{bonus}} de regalo",
+    "premiumHeading": "Premium con monedas",
+    "premiumAbout": "Qué incluye Premium",
+    "premiumBuy": "Comprar con monedas",
+    "premiumDays_one": "{{count}} día",
+    "premiumDays_other": "{{count}} días",
+    "buyFor": "Comprar por {{price}}",
+    "confirm": "¿Gastar {{price}}?",
+    "cardsHeading": "Colección de cartas",
+    "cardsProgress": "{{owned}} de {{total}} conseguidas",
+    "packButton": "Abrir un sobre por {{price}}",
+    "packOdds": "Una carta al azar que aún no tienes. Probabilidades: común {{common}}%, rara {{rare}}%, legendaria {{legendary}}%.",
+    "newCard": "¡Nueva carta en tu colección!",
+    "owned": "La tienes",
+    "historyHeading": "Historial",
+    "historyEmpty": "Todavía no hay nada.",
+    "telegram": "Noticias en nuestro Telegram",
+    "adminHeading": "Dar monedas (admin)",
+    "adminLogin": "Correo o apodo del autor",
+    "adminAmount": "Cantidad (negativa para restar)",
+    "adminGrant": "Dar",
+    "adminDone": "Listo. Saldo de {{name}}: {{balance}}",
+    "lockTitle": "Capítulo exclusivo",
+    "lockText": "El autor vende este capítulo por monedas. Lo compras una vez y lo lees cuando quieras.",
+    "lockOff": "Las compras no están disponibles ahora.",
+    "unlock": "Desbloquear por {{price}}",
+    "goWallet": "Ir al monedero",
+    "priceLabel": "Precio del capítulo en monedas",
+    "priceHint": "De 0 a {{max}}. 0 significa gratis.",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "earnings": "Capítulos vendidos: {{sales}}. Tu parte ({{percent}}%): {{earned}} monedas.",
+    "rarity": {
+      "common": "Común",
+      "rare": "Rara",
+      "legendary": "Legendaria"
+    },
+    "cardNames": {
+      "ember": "Ascua",
+      "frost": "Escarcha",
+      "leaf": "Hoja",
+      "wave": "Ola",
+      "stone": "Piedra",
+      "wind": "Viento",
+      "sakura": "Sakura",
+      "thunder": "Trueno",
+      "moon": "Luna",
+      "kitsune": "Kitsune",
+      "dragon": "Dragón",
+      "phoenix": "Fénix"
+    },
+    "kind": {
+      "topup": "Recarga",
+      "grant": "Añadido por el equipo",
+      "premium": "Premium",
+      "chapter": "Capítulo",
+      "card": "Carta",
+      "pack": "Sobre de cartas",
+      "frame": "Marco",
+      "artcard": "Carta de autor",
+      "artcard_fee": "Creación de carta",
+      "artcard_refund": "Reembolso de carta",
+      "unlock_refund": "Reembolso por un capítulo eliminado"
+    },
+    "errors": {
+      "insufficient": "No tienes suficientes monedas",
+      "price_changed": "El precio ha cambiado, recarga la página",
+      "free": "Este capítulo ya es gratis para ti",
+      "already_forever": "Ya tienes Premium para siempre",
+      "owned": "Ya tienes esta carta",
+      "collection_complete": "Ya tienes todas las cartas",
+      "retry": "Inténtalo de nuevo",
+      "user_not_found": "Usuario no encontrado",
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "claimed": "Ya recogiste la recompensa de hoy",
+      "no_sparks": "No tienes suficientes chispas",
+      "frame_owned": "Ya tienes este marco",
+      "frame_locked": "Primero compra este marco",
+      "card_author_only": "Solo los autores con una obra publicada pueden crear cartas",
+      "card_queue_full": "Espera a que revisen tus cartas anteriores",
+      "card_gone": "Esta carta no está a la venta",
+      "card_own": "Es tu propia carta",
+      "card_sold_out": "No quedan copias",
+      "card_image_taken": "Esta imagen ya se usa en la carta de otra persona",
+      "bad_request": "Comprueba que todo esté bien rellenado"
+    },
+    "sparks": "Chispas",
+    "sparksHint": "Las chispas son gratis por entrar cada día. Sirven para abrir sobres de cartas.",
+    "dailyHeading": "Recompensa diaria",
+    "dailyClaim": "Recoger recompensa",
+    "dailyDone": "Ya la tienes hoy. Vuelve mañana.",
+    "sparkPack": "Abrir sobre por {{price}} chispas",
+    "exclusiveTitle": "Exclusivas de autores",
+    "bulkHeading": "Obra exclusiva: un precio para todos los capítulos",
+    "bulkFree": "Primeros gratis",
+    "bulkApply": "Aplicar",
+    "bulkDone": "Listo. Capítulos de pago: {{number}}",
+    "framesHeading": "Marcos de perfil",
+    "framesHint": "El marco comprado es tuyo para siempre y cambia el aspecto de tu nombre en los comentarios. Premium incluye todos.",
+    "frameWear": "Usar",
+    "frameRemove": "Quitar",
+    "framesLink": "Comprar un marco con monedas",
+    "optionalNote": "Los capítulos son gratis hasta que pongas un precio. Los de pago solo sirven para ganar dinero.",
+    "optionalButton": "Capítulos de pago (opcional)",
+    "allFree": "Hacer todo gratis",
+    "freeNow": "gratis"
+  },
+  "artcards": {
+    "status": {
+      "pending": "En revisión",
+      "rejected": "Rechazada",
+      "hidden": "No está a la venta"
+    },
+    "heading": "Cartas del autor",
+    "create": "Crear carta",
+    "pageTitle": "Cartas de autores",
+    "seoTitle": "Cartas de autores de manga y cómic | MangaGreen",
+    "seoDescription": "Cartas coleccionables con dibujos de autores de MangaGreen: tiradas limitadas y copias numeradas.",
+    "intro": "Los autores de MangaGreen publican cartas con sus dibujos. La carta comprada queda en tu colección y el autor recibe el {{percent}}% del precio.",
+    "forAuthors": "¿Eres autor? Abre tu perfil y crea una carta: {{fee}} monedas por la revisión y tú pones el precio.",
+    "name": "Título",
+    "about": "Quién sale en la carta (opcional)",
+    "price": "Precio en monedas",
+    "supply": "Tirada (vacío: sin límite)",
+    "rights": "Es mi dibujo o tengo los derechos, y no incluye personajes ajenos.",
+    "feeNote": "Crear cuesta {{fee}} monedas, que se devuelven si se rechaza. Recibes el {{percent}}% de cada venta.",
+    "send": "Enviar a revisión",
+    "publish": "Publicar",
+    "sent": "La carta se envió a revisión.",
+    "yours": "En tu colección",
+    "left": "Quedan {{left}} de {{supply}}",
+    "soldOut": "Agotada",
+    "numberOf": "N.º {{serial}} de {{supply}}",
+    "number": "N.º {{serial}}",
+    "sales": "Vendidas: {{sold}}, precio {{price}}",
+    "hide": "Dejar de vender",
+    "show": "Volver a vender",
+    "changePrice": "Cambiar precio",
+    "empty": "Todavía no hay cartas.",
+    "moderation": "Cartas en revisión",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "reason": "Motivo del rechazo",
+    "queueEmpty": "La cola está vacía.",
+    "view": "Abrir el dibujo",
+    "needImage": "Añade tu dibujo",
+    "earnings": "Cartas: {{sales}} vendidas, tu parte {{earned}} monedas.",
+    "takedown": "Retirar del sitio",
+    "takedownAsk": "Motivo. Los compradores recuperan sus monedas.",
+    "rules": "No se aceptan personajes ajenos (tampoco fan art), dibujos de otros ni contenido +18. Si se incumple, la carta se retira y los compradores recuperan sus monedas.",
+    "all": "Todas las cartas"
+  },
+  "newChapters": {
+    "title": "Capítulos nuevos",
+    "range": "Capítulos {{from}}-{{to}}",
+    "several": "Capítulos nuevos: {{count}}",
+    "paid": "Incluye capítulos de pago",
+    "catalog": "Del catálogo de MangaDex"
   }
 }

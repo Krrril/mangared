@@ -55,6 +55,6 @@ export async function migrateGuestDataToAccount(token: string): Promise<void> {
     clearLocalFavorites()
     clearLocalProgress()
   } catch (err) {
-    console.error('Не удалось перенести гостевые данные в аккаунт — попробуем при следующем входе', err)
+    console.error('Не удалось перенести гостевые данные в аккаунт, попробуем при следующем входе', err)
   }
 }

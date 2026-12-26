@@ -79,3 +79,23 @@ export function changeUsername(token: string, username: string): Promise<Identit
 export function changeName(token: string, name: string): Promise<IdentityState> {
   return request('/profile/name', token, { method: 'PATCH', body: JSON.stringify({ name }) })
 }
+
+export interface LevelAchievement {
+  id: string
+  target: number
+  progress: number
+  unlocked: boolean
+}
+
+export interface LevelPayload {
+  level: number
+  xp: number
+  levelStartXp: number
+  nextLevelXp: number
+  stats: { titlesRead: number; comments: number; favorites: number; reactions: number }
+  achievements: LevelAchievement[]
+}
+
+export function getLevel(token: string): Promise<LevelPayload> {
+  return request('/profile/level', token)
+}

@@ -398,7 +398,7 @@ const truncate = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}
 /** detail 0 — всё; 1 — без жанров; 2 — без автора. Нужно, чтобы запись влезла в подпись 1024. */
 function entryHtml(n: number, item: DigestItem, lang: TelegramLang, detail: 0 | 1 | 2): string {
   const title = `<a href="${escapeHtml(item.url)}">${escapeHtml(truncate(item.title, 70))}</a>`
-  const author = detail < 2 && item.authors.length ? ` — ${escapeHtml(truncate(item.authors.join(', '), 40))}` : ''
+  const author = detail < 2 && item.authors.length ? ` (${escapeHtml(truncate(item.authors.join(', '), 40))})` : ''
   const meta = [pluralChapters(item.chapters, lang)]
   if (detail < 1 && item.genres.length) meta.push(escapeHtml(item.genres.join(', ')))
   if (item.languages.length) meta.push(item.languages.map((l) => l.toUpperCase()).join(', '))

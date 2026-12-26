@@ -4,24 +4,92 @@
   },
   "seo": {
     "home": {
-      "title": "MangaGreen — 看漫画、连载漫画，都在这里",
-      "description": "免费看漫画、韩漫，或者不用出版社、不用走繁琐流程，直接在这里连载你的作品。这里已经有别处找不到的原创漫画了。"
+      "title": "MangaGreen | 看漫画、连载漫画，都在这里",
+      "description": "免费阅读漫画和条漫。作者在这里不经出版社直接发布自己的作品，其中一些在别处看不到。"
     },
     "titlePage": {
-      "titleTemplate": "在线免费阅读{{name}} — MangaGreen",
-      "descriptionTemplate": "在MangaGreen免费在线阅读{{name}}（{{genre}}）——全部章节，无需注册。"
+      "titleTemplate": "在线免费阅读{{name}} | MangaGreen",
+      "descriptionTemplate": "在MangaGreen免费在线阅读{{name}}（{{genre}}），全部章节，无需注册。"
     },
     "authorPage": {
-      "titleTemplate": "{{name}}（@{{username}}）— MangaGreen作者",
-      "descriptionTemplate": "在MangaGreen免费阅读{{name}}的原创作品，关注以获取新章节更新。"
+      "titleTemplate": "{{name}}（@{{username}}），MangaGreen作者",
+      "descriptionTemplate": "{{name}} 在 MangaGreen 上的作品。免费阅读，关注作者即可看到新章节。"
     },
     "search": {
-      "title": "搜索漫画、韩漫和欧美漫画 — MangaGreen",
+      "title": "搜索漫画、韩漫和欧美漫画 | MangaGreen",
       "description": "在MangaGreen按名称、类型或作者搜索数千部漫画、韩漫和欧美漫画作品。"
     },
     "catalog": {
-      "title": "漫画、韩漫与美漫目录 — MangaGreen",
-      "description": "逛逛 MangaGreen 的完整目录:先看我们作者的原创作品,再看数千部日漫、韩漫和美漫。可按人气、评分或日期排序,还能按类型筛选。"
+      "title": "漫画、韩漫与美漫目录 | MangaGreen",
+      "description": "MangaGreen 目录：先是我们作者的原创作品，然后是数千部漫画、条漫和美漫。可按热度、评分或日期排序，也可按类型筛选。"
+    },
+    "pages": {
+      "forum": {
+        "title": "MangaGreen 论坛：漫画与原创作品讨论",
+        "description": "讨论漫画、条漫和 MangaGreen 作者的作品，提问并分享你的发现。"
+      },
+      "originals": {
+        "title": "原创漫画、条漫与美漫 | MangaGreen",
+        "description": "阅读 MangaGreen 独立作者发布的原创漫画、条漫和美漫。关注作者，新章节上线时收到通知。"
+      },
+      "top": {
+        "title": "热门漫画、条漫与美漫 | MangaGreen",
+        "description": "MangaGreen 当前最受欢迎的漫画、条漫和美漫。看看读者最关注哪些作品，挑选下一部要读的。"
+      },
+      "updates": {
+        "title": "漫画与条漫最新章节 | MangaGreen",
+        "description": "漫画、条漫和美漫的新章节一更新就能看到，点开即可阅读。"
+      },
+      "categories": {
+        "title": "按类型浏览漫画与条漫 | MangaGreen",
+        "description": "按类型浏览漫画、条漫和美漫：爱情、动作、奇幻、剧情、异世界、恐怖等。选一个类型，马上开始阅读。"
+      },
+      "terms": {
+        "title": "服务条款 | MangaGreen",
+        "description": "MangaGreen 使用条款：已发布内容的权利、删除或编辑作品、个人数据以及网站的一般规则。"
+      },
+      "privacy": {
+        "title": "隐私政策 | MangaGreen",
+        "description": "MangaGreen 会保存哪些关于你的信息：账号与阅读数据、Cookie 和本地存储、第三方服务，以及你可以做的选择。"
+      },
+      "publishingRules": {
+        "title": "作者发布规则 | MangaGreen",
+        "description": "MangaGreen 发布规则：作者内容、年龄限制、禁止内容、权利与责任以及审核。"
+      },
+      "premium": {
+        "title": "MangaGreen Premium：头像框与强调色",
+        "description": "用皇冠、动态头像框、昵称下的特效和大幅资料页背景让自己与众不同。Premium 仅是外观功能。"
+      },
+      "authors": {
+        "title": "MangaGreen 作者：原创漫画与美漫",
+        "description": "认识在 MangaGreen 发布原创漫画、条漫和美漫的作者。打开资料页阅读作品并关注他们。"
+      }
+    },
+    "catalogType": {
+      "manga": {
+        "title": "日式漫画目录：在线阅读漫画 | MangaGreen",
+        "description": "MangaGreen 日式漫画目录：先是我们作者的原创作品，然后是数千部作品。可按热度、评分或日期排序，也可按类型筛选。",
+        "h1": "日式漫画",
+        "intro": "日式漫画是来自日本的漫画，传统上从右往左阅读。本页先列出 MangaGreen 作者的原创漫画，再列出整个目录中的作品。可按热度、评分或最新排序，并用类型筛选缩小范围，例如爱情、动作、奇幻等。原创作品还可以按年龄分级筛选，从 6+ 到 16+。打开任意作品即可查看章节并开始阅读。"
+      },
+      "manhwa": {
+        "title": "韩式漫画目录：在线阅读条漫 | MangaGreen",
+        "description": "MangaGreen 韩式漫画目录：先是我们作者的原创作品，然后是数千部作品。可按热度、评分或日期排序，也可按类型筛选。",
+        "h1": "韩式漫画",
+        "intro": "韩式漫画来自韩国。很多作品为滑动阅读而做：长长的竖向条漫，常常是全彩。本页先列出 MangaGreen 作者的原创作品，再列出整个目录中的作品。可按热度、评分或最新排序，并按类型筛选，找到奇幻、爱情、惊悚等作品。原创作品还可以按年龄分级筛选，从 6+ 到 16+。打开作品即可查看章节。"
+      },
+      "manhua": {
+        "title": "国漫目录：在线阅读国漫 | MangaGreen",
+        "description": "MangaGreen 国漫：最初以中文发布的漫画。可按热度、评分或日期排序，按类型筛选，找到下一部要读的作品。",
+        "h1": "国漫",
+        "intro": "国漫是最初以中文发布的漫画，来自中国大陆、香港和台湾。许多作品是全彩的，以竖向条漫的形式阅读。可按热度、评分或最新排序，并按类型缩小范围，例如武侠、奇幻或爱情。MangaGreen 作者的原创作品还可以按年龄分级筛选，从 6+ 到 16+。打开作品即可查看章节。"
+      },
+      "comic": {
+        "title": "欧美漫画目录：在线阅读美漫 | MangaGreen",
+        "description": "MangaGreen 欧美漫画：最初以英文发布的作品，包括网络漫画。可按热度、评分或日期排序，也可按类型筛选。",
+        "h1": "欧美漫画",
+        "intro": "这里的欧美漫画指最初以英文发布的作品，从网络漫画到图像小说。本页先列出 MangaGreen 作者的原创漫画，再列出整个目录中的作品。可按热度、评分或最新排序，并按类型筛选，找到想读的作品。原创漫画还可以按年龄分级筛选，从 6+ 到 16+。打开作品即可查看章节并开始阅读。"
+      }
     }
   },
   "nav": {
@@ -34,7 +102,11 @@
     "favorites": "收藏",
     "history": "历史记录",
     "downloads": "下载",
-    "catalog": "目录"
+    "catalog": "目录",
+    "authors": "作者",
+    "titlesGroup": "作品",
+    "discoverGroup": "发现",
+    "forum": "论坛"
   },
   "topbar": {
     "searchPlaceholder": "搜索漫画、作者或类型...",
@@ -42,7 +114,7 @@
   },
   "premium": {
     "badge": "Premium",
-    "tryOnHint": "先试试看 — 升级 Premium 即可保存这个造型。",
+    "tryOnHint": "先试试看，升级 Premium 即可保存这个造型。",
     "learnMore": "了解更多",
     "frame": "头像边框",
     "none": "无",
@@ -51,21 +123,55 @@
       "sakura": "樱花",
       "cosmos": "宇宙",
       "kitsune": "狐仙",
-      "wanderer": "旅人"
+      "wanderer": "旅人",
+      "laurel": "月桂",
+      "flame": "火焰",
+      "frost": "冰霜",
+      "neon": "霓虹",
+      "hearts": "爱心",
+      "thunder": "雷电",
+      "moon": "月亮",
+      "leaf": "绿叶",
+      "chains": "锁链",
+      "catears": "猫耳",
+      "blade": "武士刀"
     },
     "framesHeading": "边框",
     "title": "MangaGreen Premium",
-    "pageIntro": "用昵称旁的皇冠徽章、动态头像边框和专属强调色展现与众不同。",
+    "pageIntro": "用昵称旁的皇冠徽章、动态头像边框、专属强调色和彩色资料背景展现与众不同。",
     "featureBadge": "昵称旁的皇冠徽章",
     "featureFrame": "动态头像边框",
     "featureAccent": "昵称专属强调色",
     "comingSoon": "即将推出",
-    "legalNote": "Premium 仅为外观功能：个人资料、评论和昵称，不影响漫画目录，也不会移除广告。",
+    "legalNote": "Premium 只改变你的主页、评论和昵称的外观。它不影响漫画目录，也不会去掉广告。",
     "description": "用皇冠、头像边框和专属颜色展现与众不同。",
     "cta": "了解更多",
     "statusPermanent": "Premium：永久（管理员）",
     "statusForever": "Premium：无限期",
-    "statusUntil": "Premium 至 {{date}}"
+    "statusUntil": "Premium 至 {{date}}",
+    "profileTheme": "资料背景",
+    "themesHeading": "资料背景",
+    "featureTheme": "彩色资料页头部背景",
+    "themes": {
+      "dawn": "黎明",
+      "ocean": "海洋",
+      "forest": "森林",
+      "aurora": "极光",
+      "ember": "余烬",
+      "midnight": "午夜",
+      "sakura": "花瓣",
+      "graphite": "石墨",
+      "sakuraTree": "樱花与月",
+      "katanaMoon": "武士刀与月",
+      "torii": "鸟居",
+      "seaStorm": "海上风暴",
+      "darkEnergy": "暗黑能量",
+      "snowBamboo": "雪中竹林",
+      "neonCity": "霓虹都市",
+      "skyDragon": "天空之龙",
+      "lanternLake": "水上灯笼",
+      "spiderLily": "红色彼岸花"
+    }
   },
   "sections": {
     "popularToday": "今日热门",
@@ -94,7 +200,8 @@
     "publishGuideLink": "如何发布",
     "save": "保存",
     "cancel": "取消",
-    "loadFailed": "加载失败"
+    "loadFailed": "加载失败",
+    "blog": "博客"
   },
   "settings": {
     "language": "语言",
@@ -104,9 +211,9 @@
     "title": "个人资料设置",
     "lead": "在这里修改用户名（@username）和昵称。两者不同：用户名是个人主页地址的一部分，昵称是别人看到的名字。",
     "errors": {
-      "invalid_username": "用户名：{{min}}–{{max}} 个字符，仅限拉丁字母、数字和“_”。",
+      "invalid_username": "用户名：{{min}}-{{max}} 个字符，仅限拉丁字母、数字和“_”。",
       "username_unavailable": "该用户名不可用，请换一个。",
-      "invalid_name": "昵称：{{min}}–{{max}} 个字符，不能包含链接或特殊字符。",
+      "invalid_name": "昵称：{{min}}-{{max}} 个字符，不能包含链接或特殊字符。",
       "name_unavailable": "该昵称不可用，请换一个。",
       "cooldown": "修改过于频繁。下次可修改时间：{{date}}。",
       "rate_limited": "尝试次数过多，请稍后再试。",
@@ -116,17 +223,17 @@
       "title": "用户名（@username）",
       "about": "用户名是个人主页地址的一部分：mangagreen.com/author/{{username}}。大家可通过 @ 找到你。",
       "current": "当前：@{{username}}",
-      "none": "你还没有用户名 —— 请在下方设置。",
+      "none": "你还没有用户名，请在下方设置。",
       "openProfile": "打开主页",
       "label": "新用户名",
-      "rules": "拉丁字母、数字和“_”，{{min}}–{{max}} 个字符。",
+      "rules": "拉丁字母、数字和“_”，{{min}}-{{max}} 个字符。",
       "firstFree": "第一次修改无需等待，之后每 {{days}} 天可修改一次。",
       "cooldownRule": "用户名每 {{days}} 天只能修改一次。",
       "locked": "用户名每 {{days}} 天只能修改一次。下次可修改时间：{{date}}。",
       "checking": "正在检查…",
       "available": "用户名可用",
       "same": "这是你当前的用户名",
-      "invalid": "仅限拉丁字母、数字和“_”，{{min}}–{{max}} 个字符",
+      "invalid": "仅限拉丁字母、数字和“_”，{{min}}-{{max}} 个字符",
       "unavailable": "该用户名不可用",
       "save": "修改用户名",
       "saved": "用户名已修改：@{{username}}"
@@ -141,9 +248,9 @@
     },
     "name": {
       "title": "昵称",
-      "about": "所有人都能看到你的昵称：评论、卡片、作者搜索和通知中。同一个昵称也会作为 Originals 的作者名显示 —— 没有单独的“作者名”。",
+      "about": "所有人都能看到你的昵称：评论、卡片、作者搜索和通知中。同一个昵称也会作为 Originals 的作者名显示，没有单独的“作者名”。",
       "label": "你的昵称",
-      "rules": "{{min}}–{{max}} 个字符，不含链接。每 {{days}} 天可修改一次。",
+      "rules": "{{min}}-{{max}} 个字符，不含链接。每 {{days}} 天可修改一次。",
       "nextChange": "下次可修改时间：{{date}}。",
       "save": "保存昵称",
       "saved": "昵称已更新"
@@ -160,7 +267,7 @@
     "similar": "相似作品",
     "readExternal": "前往官方网站阅读",
     "chapterMissingSingle": "第1话在MangaDex上没有该翻译版本",
-    "chaptersMissingRange": "第1–{{to}}话在MangaDex上没有该翻译版本",
+    "chaptersMissingRange": "第1-{{to}}话在MangaDex上没有该翻译版本",
     "mirrorsLabel": "如果链接无法打开，试试：",
     "noChaptersInLanguage": "此语言在MangaDex上不可用",
     "viewOnMangadex": "在MangaDex上查看",
@@ -175,12 +282,12 @@
     "prevChapter": "上一话",
     "nextChapter": "下一话",
     "chapterEnd": "第{{number}}话结束",
-    "chapterSkipped": "已跳过第{{skipped}}话 — 下一话是第{{next}}话",
+    "chapterSkipped": "已跳过第{{skipped}}话，下一话是第{{next}}话",
     "readNextChapter": "阅读第{{number}}话",
     "lastChapterNotice": "这是目前最新的一话",
     "backToTitle": "返回作品页",
     "backToPrevChapter": "第{{number}}话",
-    "pageLoadFailed": "页面加载失败 — 点击重试",
+    "pageLoadFailed": "页面加载失败，点击重试",
     "pagesLoadFailed": "无法加载本话内容",
     "retry": "重试",
     "loadingPages": "页面加载中...",
@@ -211,10 +318,10 @@
     "allGenres": "所有题材",
     "allRatingsOriginals": "分级（原创）",
     "mangadexSection": "来自 MangaDex 目录",
-    "originalsSection": "原创作品 — 来自我们的作者"
+    "originalsSection": "原创作品，来自我们的作者"
   },
   "library": {
-    "empty": "这里还没有内容——开始阅读后会显示在这里",
+    "empty": "这里还没有内容，开始阅读后会显示在这里",
     "browse": "返回首页"
   },
   "favorites": {
@@ -238,19 +345,23 @@
     "guest": "访客",
     "or": "或",
     "continueWithApple": "通过 Apple 继续",
-    "appleSoonHint": "需要付费的 Apple Developer 账户——稍后支持",
+    "appleSoonHint": "需要付费的 Apple Developer 账户，稍后支持",
     "soon": "即将推出",
-    "wakingUp": "服务器正在唤醒 — 最多可能需要一分钟…",
+    "wakingUp": "服务器正在唤醒，最多可能需要一分钟…",
     "forgotPassword": "忘记密码？",
     "username": "用户名",
     "usernamePlaceholder": "username",
-    "usernameHint": "字母、数字、下划线，3–20 个字符 —— 大家可以通过它找到你（@username）。之后可在个人资料设置中修改",
+    "usernameHint": "字母、数字、下划线，3-20 个字符，大家可以通过它找到你（@username）。之后可在个人资料设置中修改",
     "continueWithYandex": "使用 Yandex 继续",
-    "yandexError": "无法通过 Yandex 登录 — 请重试。"
+    "yandexError": "无法通过 Yandex 登录，请重试。",
+    "continueWithVk": "使用 VK 登录",
+    "vkQrHint": "通过密码或 VK 二维码",
+    "orEmail": "或使用邮箱",
+    "vkError": "无法使用 VK 登录，请重试。"
   },
   "forgotPassword": {
     "title": "重置密码",
-    "description": "输入注册时使用的邮箱 — 如果账户存在，我们会向该邮箱发送密码重置链接。",
+    "description": "输入注册时使用的邮箱，如果账户存在，我们会向该邮箱发送密码重置链接。",
     "submit": "发送链接",
     "sent": "如果该邮箱已注册，重置链接已发送。几分钟内没收到请检查垃圾邮件文件夹。",
     "backToLogin": "返回登录"
@@ -259,8 +370,8 @@
     "title": "新密码",
     "newPassword": "新密码",
     "submit": "保存密码",
-    "success": "密码已更新 — 现在可以用新密码登录了。",
-    "invalidToken": "此链接无效或已过期 — 请重新申请。",
+    "success": "密码已更新，现在可以用新密码登录了。",
+    "invalidToken": "此链接无效或已过期，请重新申请。",
     "goToLogin": "前往登录"
   },
   "cookies": {
@@ -279,7 +390,7 @@
   },
   "randomFeed": {
     "title": "随机推荐",
-    "subtitle": "为你精选 — 向左滑动或点击 ✕ 可暂时隐藏该作品",
+    "subtitle": "为你精选，向左滑动或点击 ✕ 可暂时隐藏该作品",
     "rollDice": "掷骰子",
     "hide": "隐藏",
     "readFull": "阅读全文"
@@ -291,7 +402,7 @@
     "cta": "发布作品",
     "howItWorks": "运作方式",
     "topbarCta": "发布",
-    "authNotice": "登录或注册即可发布作品 — 只需一分钟。"
+    "authNotice": "登录或注册即可发布作品，只需一分钟。"
   },
   "creator": {
     "genericError": "出了点问题,请重试",
@@ -311,7 +422,21 @@
       "moveDown": "下移",
       "remove": "删除页面",
       "replace": "替换页面",
-      "dragHandle": "拖动以重新排序"
+      "dragHandle": "拖动以重新排序",
+      "formats": "可以上传从 Clip Studio、Krita、ibisPaint 或 Procreate 导出的 ZIP 或 CBZ。条漫长图会自动切成多页。",
+      "preparing": "正在处理页面…",
+      "progress": "已上传 {{done}} / {{total}}",
+      "failed": "上传失败：{{total}}。请重试或删除这些页面。",
+      "sliced": "已切分的长图：{{total}}。请检查切分位置。",
+      "compressed": "已压缩到 10 MB 以内的大图：{{total}}。",
+      "skip": {
+        "unsupported": "格式不支持，请另存为 JPG、PNG 或 WebP",
+        "broken": "无法读取文件",
+        "tooBig": "文件过大",
+        "limit": "每话最多 300 页",
+        "archive": "无法打开压缩包（请使用不带密码的普通 ZIP 或 CBZ）",
+        "more": "另有 {{total}} 个文件"
+      }
     },
     "new": {
       "title": "新作品",
@@ -342,7 +467,7 @@
     "home": {
       "title": "我的作品",
       "newWork": "新作品",
-      "empty": "你还没有发布任何作品 — 创建你的第一部作品",
+      "empty": "你还没有发布任何作品，创建你的第一部作品",
       "chaptersCount": "共 {{count}} 话"
     },
     "dashboard": {
@@ -369,15 +494,15 @@
       "pageCount": "共 {{count}} 页",
       "submitForReview": "提交审核",
       "rejectedNotice": "该作品被审核拒绝,你可以修改后重新提交。",
-      "pendingNotice": "该作品正在等待审核 — 尚未在目录中显示。",
+      "pendingNotice": "该作品正在等待审核，尚未在目录中显示。",
       "removeDraft": "移除此表单",
       "deleteManga": "删除该作品",
       "deleteConfirm": "删除该作品及其所有章节？此操作无法撤销。",
       "editGenresRating": "编辑题材和分级",
       "managePages": "管理页面",
       "feedThumbnailLabel": "动态缩略图",
-      "feedThumbnailHint": "在你主页的「最新章节」动态中显示——不会改变该作品在其他地方的封面。默认使用本话第一页。",
-      "managePagesHint": "替换、重新排序、添加或删除单个页面——点击「保存」后生效。",
+      "feedThumbnailHint": "在你主页的「最新章节」动态中显示，不会改变该作品在其他地方的封面。默认使用本话第一页。",
+      "managePagesHint": "替换、重新排序、添加或删除单个页面，点击「保存」后生效。",
       "proposeNewCover": "提议更换封面",
       "coverPending": "新封面正在等待审核。",
       "coverRejected": "上次提议的封面被拒绝了，可以尝试上传另一张。",
@@ -400,7 +525,9 @@
       "linkUrlPlaceholder": "链接",
       "addLink": "添加链接",
       "save": "保存",
-      "cancel": "取消"
+      "cancel": "取消",
+      "presetAvatars": "或选择现成头像",
+      "linksHint": "粘贴任意平台的链接，名称会自动填写。最多 {{max}} 个链接。"
     },
     "heardFrom": {
       "title": "您是怎么知道我们的?",
@@ -415,6 +542,36 @@
         "ai": "AI 助手",
         "other": "其他"
       }
+    },
+    "contact": {
+      "label": "联系方式",
+      "placeholder": "Telegram（@用户名）或其他邮箱",
+      "hint": "只有您和网站团队可以看到。用于就作品和结算事宜联系您，不会显示在作者主页上。",
+      "required": "请填写联系方式：Telegram 或邮箱"
+    },
+    "bulk": {
+      "button": "一次上传多个章节",
+      "intro": "可以用一个 ZIP 或 CBZ（每章一个文件夹），或每章一个压缩包。章节号取自名称，上传前可以修改。",
+      "publishedNow": "作品已发布：章节会立即出现在网站上。",
+      "draftNote": "章节会加入作品，并和作品一起审核。",
+      "pickFiles": "选择压缩包",
+      "pickFolder": "选择文件夹",
+      "reading": "正在读取文件…",
+      "nothing": "没有找到图片",
+      "tooMany": "每次最多 {{max}} 章，其余请稍后选择",
+      "skipped": "跳过的文件：{{count}}。",
+      "noNumber": "请填写章节号",
+      "exists": "已存在，将跳过",
+      "duplicate": "章节号重复",
+      "badPage": "文件 {{name}} 打不开或放不下，该章节未上传",
+      "progress": "{{total}} 页中已上传 {{done}} 页",
+      "done": "已上传",
+      "waiting": "服务器每 10 分钟接收 300 页。我会等待并自动继续，请不要关闭标签页。",
+      "start": "上传章节：{{count}}",
+      "stop": "停止",
+      "stopped": "已停止上传",
+      "close": "关闭",
+      "remove": "从列表中移除"
     }
   },
   "author": {
@@ -433,7 +590,8 @@
     "followingStat": "关注",
     "followersHeading": "粉丝",
     "followingHeading": "关注",
-    "followListEmpty": "暂时还没有人"
+    "followListEmpty": "暂时还没有人",
+    "updatesTab": "更新"
   },
   "originals": {
     "badge": "原创",
@@ -447,14 +605,28 @@
     "notFound": "未找到该作品",
     "editButton": "编辑",
     "filterAllRatings": "所有分级",
-    "adminPreviewBanner": "管理员预览 — 这部作品当前状态为“{{status}}”，普通读者看不到。",
+    "adminPreviewBanner": "管理员预览，这部作品当前状态为“{{status}}”，普通读者看不到。",
     "deleteMangaConfirm": "确定删除“{{title}}”及其全部 {{count}} 话吗？此操作无法撤销。",
-    "deleteChapterConfirm": "确定删除第{{number}}话吗？此操作无法撤销。"
+    "deleteChapterConfirm": "确定删除第{{number}}话吗？此操作无法撤销。",
+    "tabComments": "评论",
+    "votes": "{{count}} 票",
+    "noVotes": "暂无评分",
+    "rate": "评分",
+    "similar": "相似作品",
+    "tabAbout": "作品信息",
+    "infoAuthor": "作者",
+    "infoType": "类型",
+    "infoAge": "年龄分级",
+    "infoLanguages": "语言",
+    "infoGenres": "类型标签",
+    "searchChapters": "搜索章节",
+    "sortNewest": "最新优先",
+    "sortOldest": "最早优先"
   },
   "admin": {
     "menuItem": "管理面板",
     "title": "管理后台",
-    "accessDenied": "拒绝访问 — 此页面仅限管理员。",
+    "accessDenied": "拒绝访问，此页面仅限管理员。",
     "tabUsers": "用户",
     "tabModeration": "审核",
     "tabContent": "内容",
@@ -534,7 +706,7 @@
     "errResolve": "处理失败",
     "errDelete": "删除失败",
     "byAuthorHandle": "作者：{{name}}(@{{username}}) · {{type}} ·",
-    "ageRatingNotSet": "尚未设置年龄分级 — 请在通过审核前后到公开的作品页面中编辑。",
+    "ageRatingNotSet": "尚未设置年龄分级，请在通过审核前后到公开的作品页面中编辑。",
     "chaptersHeading": "章节({{count}})",
     "noChaptersYet": "还没有上传章节。",
     "pagesCount": "{{count}} 页",
@@ -666,26 +838,35 @@
       "varToken": "来自 @BotFather 的机器人令牌(机密)",
       "varChannel": "频道 ID:公开频道的 @名称,或形如 -100… 的数字(见下方)",
       "varCron": "一长串随机字符串(机密),用于保护 cron-job.org 的调用",
-      "varEnabled": "true — 开启自动发布(默认 false)",
-      "varOriginals": "true — Originals 帖子:作品审核通过与新章节(默认 false)",
+      "varEnabled": "true，开启自动发布(默认 false)",
+      "varOriginals": "true，Originals 帖子:作品审核通过与新章节(默认 false)",
       "varLang": "帖子语言:ru 或 en(默认 ru)",
-      "varCovers": "true — 合集中使用 MangaDex 封面(默认 false)",
+      "varCovers": "true，合集中使用 MangaDex 封面(默认 false)",
       "channelTitle": "如何获取频道的数字 ID",
       "channelStep1": "公开频道无需查找 ID:TELEGRAM_CHANNEL_ID 可直接填 @频道名。",
       "channelStep2": "把机器人添加为频道管理员,并授予发布消息的权限。",
       "channelStep3": "在频道里发布任意一条消息。",
-      "channelStep4": "在浏览器中打开 https://api.telegram.org/bot<令牌>/getUpdates(令牌只在你自己这边填写),在 channel_post 中找到 \"chat\":{\"id\":-100…} —— 这就是 ID。请勿把此页面给任何人看。",
+      "channelStep4": "在浏览器中打开 https://api.telegram.org/bot<令牌>/getUpdates(令牌只在你自己这边填写),在 channel_post 中找到 \"chat\":{\"id\":-100…}，这就是 ID。请勿把此页面给任何人看。",
       "cronTitle": "Cron(cron-job.org)",
-      "cronText": "向 {{url}} 发送 POST,请求头 X-Cron-Secret = CRON_SECRET 的值,每天一次,超时不少于 60 秒。在此之前 2–3 分钟向 /health 发送 GET(唤醒服务器)。"
-    }
+      "cronText": "向 {{url}} 发送 POST,请求头 X-Cron-Secret = CRON_SECRET 的值,每天一次,超时不少于 60 秒。在此之前 2-3 分钟向 /health 发送 GET(唤醒服务器)。"
+    },
+    "colContact": "联系方式",
+    "subForumReports": "论坛举报",
+    "noForumReports": "暂无论坛举报。",
+    "forumKindTopic": "论坛主题",
+    "forumKindPost": "论坛回复",
+    "deleteForumItem": "删除",
+    "deleteForumConfirm": "要删除这条论坛内容吗?"
   },
   "profileMenu": {
     "authorProfile": "我的作者主页",
-    "settings": "个人资料设置"
+    "settings": "个人资料设置",
+    "myWorks": "我的作品"
   },
   "stats": {
     "views": "阅读量",
-    "favorites": "收藏数"
+    "favorites": "收藏数",
+    "chapters": "章节"
   },
   "notifications": {
     "heading": "通知",
@@ -695,49 +876,57 @@
     "newLike": "{{name}} 喜欢了《{{title}}》",
     "newComment": "{{name}} 评论了《{{title}}》",
     "empty": "暂无通知",
-    "markAllRead": "全部标记为已读"
+    "markAllRead": "全部标记为已读",
+    "newForumReply": "{{name}} 回复了你的主题“{{title}}”",
+    "yourTopic": "你的主题",
+    "cardApproved": "你的卡牌《{{title}}》已通过审核并开始出售",
+    "cardRejected": "你的卡牌《{{title}}》未通过审核",
+    "cardSold": "{{name}} 购买了你的卡牌《{{title}}》",
+    "cardRefunded": "卡牌《{{title}}》已下架，金币已退还给你",
+    "cardPending": "{{name}} 提交了卡牌《{{title}}》等待审核",
+    "newChapter": "{{name}} 更新了《{{title}}》"
   },
   "publishGuide": {
     "seo": {
       "title": "如何在MangaGreen连载漫画：作者指南",
-      "description": "从注册账号到第一章上线，手把手教你怎么把漫画或韩漫发布到MangaGreen——没有多余的繁琐流程。"
+      "description": "从注册账号到第一章上线，手把手教你怎么把漫画或韩漫发布到MangaGreen，没有多余的繁琐流程。"
     },
     "heading": "如何在MangaGreen发布你的漫画",
-    "intro": "想上传你的漫画、韩漫或欧美漫画，让读者找到它吗？MangaGreen是一个免费漫画阅读网站，设有独立发布原创作品的专区。任何人都可以发布——无需出版社、作品集或费用。",
+    "intro": "想把自己的漫画或条漫发布出来给人看？MangaGreen 为此设有 Originals 栏目。任何人都可以发布：不需要出版社或作品集，也不收费。",
     "stepsHeading": "四步完成发布",
     "step1Title": "1. 创建账号",
-    "step1Text": "用邮箱和密码注册，或用Google账号登录——不到一分钟。",
+    "step1Text": "用邮箱和密码，或用 Google 登录即可。大约需要一分钟。",
     "step2Title": "2. 打开作者工作室",
-    "step2Text": "进入作者工作室，创建新作品：标题、简介、类型和封面图片。",
+    "step2Text": "打开作者工作室，创建新作品：标题、简介、类型和封面。",
     "step3Title": "3. 上传章节",
-    "step3Text": "按页上传章节（支持JPEG、PNG或WebP）。你可以一次准备多个章节，发布后也可以随时添加新章节。",
-    "step4Title": "4. 提交审核，随即上线",
-    "step4Text": "将作品提交进行简单的审核。审核通过后，作品将出现在Originals目录中，供所有访客阅读。",
+    "step3Text": "可以逐页或批量上传页面（JPEG、PNG 或 WebP）。章节可以提前准备，发布后也能继续添加。",
+    "step4Title": "4. 提交审核",
+    "step4Text": "审核员会很快查看作品。通过后，它会出现在 Originals 目录中，所有读者都能看到。",
     "benefitsHeading": "为什么在这里发布",
-    "benefit1": "完全免费——没有费用，没有付费上传。",
-    "benefit2": "你保留作品的全部权利——MangaGreen只是为读者托管作品。",
-    "benefit3": "公开的作者主页，显示粉丝数和阅读数据。",
-    "benefit4": "添加你的社交媒体和赞助页面链接。",
+    "benefit1": "免费：发布不收任何费用。",
+    "benefit2": "你保留作品的全部权利，MangaGreen只是为读者托管作品。",
+    "benefit3": "你会得到一个公开的作者主页，带有关注者数量和阅读统计。",
+    "benefit4": "你可以在主页上放社交媒体和打赏页面的链接。",
     "ctaButton": "发布你的作品",
-    "ctaSecondary": "想先了解全貌？点此了解在这里当作者是什么感觉。"
+    "ctaSecondary": "了解更多：在 MangaGreen 当作者是什么样"
   },
   "becomeAuthor": {
     "seo": {
-      "title": "在MangaGreen当作者 — 免费连载你的漫画",
-      "description": "不需要出版社，不需要作品集，也不需要经验——上传你的漫画、韩漫或欧美漫画，开始积累读者。这里已经有别处找不到的原创作品在连载了。"
+      "title": "在MangaGreen当作者，免费连载你的漫画",
+      "description": "不需要出版社、作品集或经验。上传你的漫画或条漫，读者就能找到。其中有些故事只在这里才有。"
     },
-    "heading": "在哪里发布你的漫画或韩漫 — 无需出版社",
-    "intro": "想找地方发布你的漫画、韩漫或欧美漫画？MangaGreen的Originals专区是一个免费平台，独立作者可以直接上传作品，触达真正的读者——无需出版合同、经纪人，也不需要多年经验。",
+    "heading": "没有出版社，在哪里发布你的漫画或条漫",
+    "intro": "不知道把漫画或条漫放在哪里？在 MangaGreen 的 Originals 栏目，作者自己发布作品并获得读者。不需要出版合同、经纪人或经验。",
     "whoHeading": "如果你是这样的人...",
     "who1": "你已经完成（或正在创作）一部漫画、韩漫或欧美漫画，却没有地方发布。",
-    "who2": "你想要真正的读者和反馈，而不只是一个文件夹。",
+    "who2": "你想要的是读者和反馈，而不是硬盘里的一个文件夹。",
     "who3": "你更想保留作品的完整所有权，而不是交给出版社。",
     "whatYouGetHeading": "成为作者能获得什么",
-    "get1": "公开的作者主页——粉丝数、总阅读量和你所有的作品，一目了然。",
-    "get2": "始终拥有作品的完整所有权——MangaGreen绝不会对你发布的内容主张任何权利。",
+    "get1": "一个公开主页，关注者、总阅读量和你的所有作品都在一处。",
+    "get2": "作品的所有权利都归你。MangaGreen 不会拿走任何权利。",
     "get3": "在个人主页直接展示社交媒体和赞助页面链接。",
-    "get4": "从第一章开始，就能与平台和读者一起成长。",
-    "communityNote": "MangaGreen已经有多位独立作者在发布原创作品——你将加入一个已有且不断成长的作品库，而不是从零开始。",
+    "get4": "你的作品会显示在 MangaGreen 首页和 Originals 目录中。",
+    "communityNote": "这里已经有几位独立作者在发布作品，所以你不是从一个空站点开始。",
     "ctaHeading": "准备好发布第一章了吗？",
     "ctaButton": "开始发布",
     "ctaSecondary": "想先看分步指南？点此详细了解发布流程。"
@@ -765,14 +954,24 @@
     "mystery": "悬疑",
     "horror": "恐怖",
     "girlsLove": "百合",
-    "thriller": "惊悚"
+    "thriller": "惊悚",
+    "boysLove": "耽美",
+    "crime": "犯罪",
+    "historical": "历史",
+    "magicalGirls": "魔法少女",
+    "mecha": "机甲",
+    "medical": "医疗",
+    "philosophical": "哲学",
+    "sports": "运动",
+    "superhero": "超级英雄",
+    "wuxia": "武侠"
   },
   "comments": {
     "heading": "评论（{{count}}）",
     "placeholder": "写下你的评论…",
     "submit": "发布",
     "loginToComment": "登录后即可发表评论",
-    "empty": "还没有评论——来做第一个吧。",
+    "empty": "还没有评论，来做第一个吧。",
     "delete": "删除",
     "deleteConfirm": "删除这条评论？",
     "report": "举报",
@@ -814,7 +1013,10 @@
     "remove": "移除",
     "previousPage": "上一页",
     "nextPage": "下一页",
-    "viewDetails": "查看详情"
+    "viewDetails": "查看详情",
+    "mainNav": "主菜单",
+    "like": "喜欢",
+    "dislike": "不喜欢"
   },
   "legal": {
     "terms": {
@@ -907,5 +1109,317 @@
   "covers": {
     "retry": "重试",
     "retryAria": "重新加载封面:{{title}}"
+  },
+  "footer": {
+    "tagline": "阅读漫画、韩漫和漫画书。免费发布你自己的作品。",
+    "catalog": "目录",
+    "forAuthors": "作者专区",
+    "about": "关于",
+    "rights": "© {{year}} MangaGreen"
+  },
+  "home": {
+    "authorsTitle": "MangaGreen 作者",
+    "authorsAll": "全部作者",
+    "worksCount": "作品数:{{count}}",
+    "ctaTitle": "你是作者吗?免费发布",
+    "ctaText": "上传你的漫画或条漫。权利归你，作者主页会立即创建。",
+    "ctaPoint1": "发布免费",
+    "ctaPoint2": "权利全部归你",
+    "ctaPoint3": "带粉丝和统计的作者主页",
+    "popularOriginals": "作者作品阅读榜",
+    "browseTitle": "目录",
+    "browse": {
+      "manga": "日本漫画",
+      "manhwa": "韩国漫画",
+      "manhua": "中文漫画",
+      "comic": "英文漫画"
+    },
+    "blogTitle": "博客",
+    "blogAll": "全部文章",
+    "genresNav": "类型",
+    "featuredLabel": "作者精选",
+    "feedTitle": "作者动态",
+    "prev": "上一个",
+    "next": "下一个",
+    "recentComments": "读者说",
+    "readingNow": "正在阅读",
+    "recentReviews": "最新评价",
+    "forumTitle": "论坛最新话题"
+  },
+  "authors": {
+    "title": "作者",
+    "intro": "所有在 MangaGreen 发布作品的作者。打开主页即可阅读和关注。",
+    "empty": "暂时还没有发布作品的作者"
+  },
+  "level": {
+    "title": "读者等级",
+    "levelN": "等级 {{level}}",
+    "xp": "{{current}} / {{next}} 点",
+    "read": "已读",
+    "comments": "评论",
+    "favorites": "收藏",
+    "reactions": "评分",
+    "achievements": "成就",
+    "ach": {
+      "first_read": "初次阅读",
+      "reader_10": "读者：10部",
+      "reader_50": "书虫：50部",
+      "first_comment": "第一条评论",
+      "commenter_25": "话痨：25条评论",
+      "collector_5": "收藏：5部",
+      "collector_25": "收藏家：25部",
+      "critic_10": "评论家：10次评分"
+    }
+  },
+  "publishMenu": {
+    "title": "添加内容",
+    "newWork": "新作品",
+    "newWorkHint": "漫画、条漫、美漫或其他",
+    "newChapter": "新章节",
+    "newChapterHint": "选择作品并上传页面",
+    "profile": "作者主页",
+    "profileHint": "链接、简介、关注者"
+  },
+  "articles": {
+    "howToPublish": "如何免费发布你的漫画或网络漫画",
+    "mangaVsManhwa": "日漫、韩漫、国漫有什么区别",
+    "whereToStart": "从哪里开始读漫画"
+  },
+  "authorBadges": {
+    "title": "作者徽章",
+    "firstWork": "首部作品",
+    "firstWorkHint": "发布了第一部作品",
+    "threeWorks": "3部作品",
+    "threeWorksHint": "发布了3部作品",
+    "reads100": "100次阅读",
+    "reads100Hint": "作品被阅读100次",
+    "reads1000": "1000次阅读",
+    "reads1000Hint": "作品被阅读1000次",
+    "likes50": "50个赞",
+    "likes50Hint": "作品获得50个赞",
+    "followers10": "10位关注者",
+    "followers10Hint": "10人关注",
+    "followers100": "100位关注者",
+    "followers100Hint": "100人关注"
+  },
+  "reviews": {
+    "tab": "评价",
+    "heading": "评价（{{count}}）",
+    "average": "平均分 {{score}}",
+    "yourScore": "你的评分",
+    "placeholder": "说说喜欢和不喜欢的地方（至少 {{min}} 个字符）",
+    "submit": "发布评价",
+    "update": "更新评价",
+    "empty": "还没有评价，来写第一条吧。",
+    "delete": "删除",
+    "deleteConfirm": "删除这条评价吗？",
+    "loginToReview": "登录后可以留下评价",
+    "ownWork": "作者不能给自己的作品打分。",
+    "scoreOf": "{{score}} 分（满分 10）",
+    "genericError": "评价发送失败"
+  },
+  "forum": {
+    "title": "论坛",
+    "intro": "一起聊漫画、条漫和我们作者的作品。",
+    "newTopic": "发新帖",
+    "loginToPost": "登录后发言",
+    "titlePlaceholder": "标题（至少 5 个字符）",
+    "bodyPlaceholder": "想聊什么（至少 10 个字符）",
+    "publish": "发布",
+    "search": "搜索话题",
+    "empty": "还没有话题，来发第一帖吧。",
+    "nothingFound": "没有找到结果",
+    "loadError": "论坛加载失败",
+    "replies": "回复",
+    "prev": "上一页",
+    "next": "下一页",
+    "backToList": "全部话题",
+    "topicNotFound": "话题不存在或已删除",
+    "repliesHeading": "回复（{{count}}）",
+    "replyPlaceholder": "你的回复",
+    "reply": "回复",
+    "delete": "删除",
+    "deleteConfirm": "删除这条回复吗？",
+    "deleteTopic": "删除话题",
+    "deleteTopicConfirm": "删除这个话题吗？",
+    "genericError": "发送失败",
+    "allTopics": "全部话题",
+    "report": "举报",
+    "reported": "已举报"
+  },
+  "guestNudge": {
+    "heading": "创建账号",
+    "text": "保存书签，在任何设备上继续阅读，并发表评论。",
+    "button": "登录或注册",
+    "close": "关闭"
+  },
+  "wallet": {
+    "title": "钱包",
+    "balance": "余额",
+    "coins_one": "{{count}} 金币",
+    "coins_other": "{{count}} 金币",
+    "off": "钱包尚未开放。",
+    "login": "请登录后继续",
+    "soon": "即将推出",
+    "topupHeading": "充值金币",
+    "paymentsOff": "尚未接入支付。接入后即可在此购买金币。",
+    "bonus": "赠送 {{bonus}}",
+    "premiumHeading": "用金币开通 Premium",
+    "premiumAbout": "了解 Premium 权益",
+    "premiumBuy": "用金币购买",
+    "premiumDays_one": "{{count}} 天",
+    "premiumDays_other": "{{count}} 天",
+    "buyFor": "花 {{price}} 购买",
+    "confirm": "确认花费 {{price}}？",
+    "cardsHeading": "卡牌收藏",
+    "cardsProgress": "已收集 {{owned}}/{{total}}",
+    "packButton": "花 {{price}} 开卡包",
+    "packOdds": "随机获得一张你还没有的卡牌。概率：普通 {{common}}%，稀有 {{rare}}%，传说 {{legendary}}%。",
+    "newCard": "收藏中新增一张卡牌！",
+    "owned": "已拥有",
+    "historyHeading": "记录",
+    "historyEmpty": "暂无记录。",
+    "telegram": "关注 Telegram 获取消息",
+    "adminHeading": "发放金币（管理员）",
+    "adminLogin": "邮箱或作者昵称",
+    "adminAmount": "数量（负数为扣除）",
+    "adminGrant": "发放",
+    "adminDone": "完成。{{name}} 的余额：{{balance}}",
+    "lockTitle": "独家章节",
+    "lockText": "作者以金币出售本章。购买一次即可随时阅读。",
+    "lockOff": "目前无法购买。",
+    "unlock": "花 {{price}} 解锁",
+    "goWallet": "前往钱包",
+    "priceLabel": "章节价格（金币）",
+    "priceHint": "0 到 {{max}}。0 表示免费。",
+    "save": "保存",
+    "saved": "已保存",
+    "earnings": "已售章节：{{sales}}。你的分成（{{percent}}%）：{{earned}} 金币。",
+    "rarity": {
+      "common": "普通",
+      "rare": "稀有",
+      "legendary": "传说"
+    },
+    "cardNames": {
+      "ember": "火焰",
+      "frost": "寒霜",
+      "leaf": "绿叶",
+      "wave": "海浪",
+      "stone": "磐石",
+      "wind": "疾风",
+      "sakura": "樱花",
+      "thunder": "雷鸣",
+      "moon": "明月",
+      "kitsune": "狐仙",
+      "dragon": "神龙",
+      "phoenix": "凤凰"
+    },
+    "kind": {
+      "topup": "充值",
+      "grant": "管理员发放",
+      "premium": "Premium",
+      "chapter": "章节",
+      "card": "卡牌",
+      "pack": "卡包",
+      "frame": "头像框",
+      "artcard": "作者卡牌",
+      "artcard_fee": "制作卡牌",
+      "artcard_refund": "卡牌退款",
+      "unlock_refund": "已删除章节的退款"
+    },
+    "errors": {
+      "insufficient": "金币不足",
+      "price_changed": "价格已变动，请刷新页面",
+      "free": "本章对你免费",
+      "already_forever": "你已是永久 Premium",
+      "owned": "你已拥有这张卡牌",
+      "collection_complete": "你已集齐全部卡牌",
+      "retry": "请重试",
+      "user_not_found": "未找到用户",
+      "generic": "出错了，请重试。",
+      "claimed": "今日奖励已领取",
+      "no_sparks": "火花不足",
+      "frame_owned": "你已经拥有这个头像框",
+      "frame_locked": "请先购买这个头像框",
+      "card_author_only": "只有发布过作品的作者可以制作卡牌",
+      "card_queue_full": "请等待之前的卡牌审核完成",
+      "card_gone": "该卡牌未在出售",
+      "card_own": "这是你自己的卡牌",
+      "card_sold_out": "已全部售出",
+      "card_image_taken": "这张图片已用于他人的卡牌",
+      "bad_request": "请检查填写内容是否正确"
+    },
+    "sparks": "火花",
+    "sparksHint": "每天访问即可免费获得火花，用来开卡包。",
+    "dailyHeading": "每日奖励",
+    "dailyClaim": "领取奖励",
+    "dailyDone": "今日已领取，明天再来。",
+    "sparkPack": "花 {{price}} 火花开卡包",
+    "exclusiveTitle": "作者独家",
+    "bulkHeading": "设为独家：一次给所有章节定价",
+    "bulkFree": "前几章免费",
+    "bulkApply": "应用",
+    "bulkDone": "完成。付费章节：{{number}}",
+    "framesHeading": "头像框",
+    "framesHint": "购买的头像框永久拥有，并会改变评论中昵称的样式。Premium 包含全部头像框。",
+    "frameWear": "佩戴",
+    "frameRemove": "取下",
+    "framesLink": "用金币购买头像框",
+    "optionalNote": "在你自己定价之前，章节都是免费的。只有想赚钱时才需要付费章节。",
+    "optionalButton": "付费章节（可选）",
+    "allFree": "全部设为免费",
+    "freeNow": "免费"
+  },
+  "artcards": {
+    "status": {
+      "pending": "审核中",
+      "rejected": "未通过",
+      "hidden": "未出售"
+    },
+    "heading": "作者卡牌",
+    "create": "制作卡牌",
+    "pageTitle": "作者卡牌",
+    "seoTitle": "漫画作者卡牌 | MangaGreen",
+    "seoDescription": "MangaGreen 作者画作收藏卡：限量发行，编号收藏。",
+    "intro": "MangaGreen 的作者用自己的画作发行卡牌。购买后永久收藏，作者获得售价的 {{percent}}%。",
+    "forAuthors": "你是作者吗？打开个人主页制作卡牌：审核费 {{fee}} 金币，售价由你决定。",
+    "name": "名称",
+    "about": "卡牌上的角色（选填）",
+    "price": "价格（金币）",
+    "supply": "发行数量（留空为不限量）",
+    "rights": "这是我本人的画作或我拥有其权利，且不含他人的角色。",
+    "feeNote": "制作需 {{fee}} 金币，未通过会退还。每笔销售你获得 {{percent}}%。",
+    "send": "提交审核",
+    "publish": "发行",
+    "sent": "卡牌已提交审核。",
+    "yours": "已在你的收藏中",
+    "left": "剩余 {{left}} / {{supply}}",
+    "soldOut": "已售罄",
+    "numberOf": "第 {{serial}} 号，共 {{supply}} 张",
+    "number": "第 {{serial}} 号",
+    "sales": "已售 {{sold}}，价格 {{price}}",
+    "hide": "停止出售",
+    "show": "恢复出售",
+    "changePrice": "修改价格",
+    "empty": "还没有卡牌。",
+    "moderation": "待审核卡牌",
+    "approve": "通过",
+    "reject": "拒绝",
+    "reason": "拒绝原因",
+    "queueEmpty": "没有待审核内容。",
+    "view": "查看画作",
+    "needImage": "请添加画作",
+    "earnings": "卡牌：售出 {{sales}} 张，你的收入 {{earned}} 金币。",
+    "takedown": "从网站下架",
+    "takedownAsk": "原因。买家会收回金币。",
+    "rules": "不接受他人的角色（含同人图）、他人的画作以及 18+ 内容。违规卡牌将下架，并退还买家金币。",
+    "all": "全部卡牌"
+  },
+  "newChapters": {
+    "title": "最新章节",
+    "range": "第{{from}}-{{to}}话",
+    "several": "新增{{count}}话",
+    "paid": "含付费章节",
+    "catalog": "来自 MangaDex 目录"
   }
 }

@@ -1,5 +1,7 @@
 .card {
   display: block;
+  /* То же для сеток: ширину задаёт колонка, длинное название обрезается многоточием. */
+  min-width: 0;
 }
 
 .coverWrap {
@@ -42,6 +44,22 @@
   letter-spacing: 0.03em;
   padding: 3px 7px;
   border-radius: var(--radius-sm);
+}
+
+.rating {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.72);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
 }
 
 .ageBadge {

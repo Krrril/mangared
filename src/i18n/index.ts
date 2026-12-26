@@ -1,15 +1,6 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
-import ru from './locales/ru.json'
 import en from './locales/en.json'
-import kk from './locales/kk.json'
-import es from './locales/es.json'
-import fr from './locales/fr.json'
-import de from './locales/de.json'
-import tr from './locales/tr.json'
-import ko from './locales/ko.json'
-import zh from './locales/zh.json'
-import ja from './locales/ja.json'
 import { APP_LANGUAGES } from './languages'
 
 const STORAGE_KEY = 'mangared:lang'
@@ -34,28 +25,66 @@ function languageFromUrl(): string | null {
   языка — рабочие заготовки (структура ключей та же, часть текста пока
   на английском, см. docs/DESIGN_SYSTEM.md про добавление языков).
 */
-const savedLanguage = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null
+/*
+  Английский (запасной язык) лежит в основном файле сайта, остальные девять
+  подгружаются отдельными файлами только когда нужны: выбранный язык грузится
+  до первого показа страницы (см. i18nReady и main.tsx), остальные при
+  переключении. Так основной файл на ~500 КБ легче, а для человека ничего не
+  меняется. Все вызовы i18n.changeLanguage сами сначала догружают язык.
+*/
+const LOADERS: Record<string, () => Promise<{ default: Record<string, unknown> }>> = {
+  ru: () => import('./locales/ru.json'),
+  kk: () => import('./locales/kk.json'),
+  es: () => import('./locales/es.json'),
+  fr: () => import('./locales/fr.json'),
+  de: () => import('./locales/de.json'),
+  tr: () => import('./locales/tr.json'),
+  ko: () => import('./locales/ko.json'),
+  zh: () => import('./locales/zh.json'),
+  ja: () => import('./locales/ja.json'),
+}
+
+const rawSaved = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null
+const savedLanguage = rawSaved && SUPPORTED_CODES.has(rawSaved) ? rawSaved : null
+const initialLanguage = languageFromUrl() ?? savedLanguage ?? 'en'
 
 i18n.use(initReactI18next).init({
-  resources: {
-    ru: { translation: ru },
-    en: { translation: en },
-    kk: { translation: kk },
-    es: { translation: es },
-    fr: { translation: fr },
-    de: { translation: de },
-    tr: { translation: tr },
-    ko: { translation: ko },
-    zh: { translation: zh },
-    ja: { translation: ja },
-  },
-  lng: languageFromUrl() ?? savedLanguage ?? 'en',
+  resources: { en: { translation: en } },
+  lng: 'en',
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
 })
 
+async function ensureLanguage(code: string): Promise<void> {
+  if (code === 'en' || i18n.hasResourceBundle(code, 'translation')) return
+  const load = LOADERS[code]
+  if (!load) return
+  const mod = await load()
+  i18n.addResourceBundle(code, 'translation', mod.default, true, true)
+}
+
+// Любое переключение языка (шапка и т.д.) сначала догружает файл с переводом.
+const originalChangeLanguage = i18n.changeLanguage.bind(i18n)
+i18n.changeLanguage = async (lng, callback) => {
+  if (lng) {
+    try {
+      await ensureLanguage(lng)
+    } catch {
+      // нет сети или файл недоступен: остаёмся на запасном английском
+    }
+  }
+  return originalChangeLanguage(lng, callback)
+}
+
 i18n.on('languageChanged', (lng) => {
   localStorage.setItem(STORAGE_KEY, lng)
 })
+
+/** Резолвится, когда выбранный язык загружен; никогда не отклоняется (при сбое сайт покажется на английском). */
+export const i18nReady: Promise<void> =
+  initialLanguage === 'en' ? Promise.resolve() : i18n.changeLanguage(initialLanguage).then(
+    () => undefined,
+    () => undefined,
+  )
 
 export default i18n

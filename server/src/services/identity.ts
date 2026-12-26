@@ -184,7 +184,7 @@ export function validateName(raw: string, opts: { adminOverride?: boolean } = {}
   const name = raw.normalize('NFC').replace(/\s+/g, ' ').trim()
   const length = [...name].length
   if (length < NAME_MIN || length > NAME_MAX) {
-    throw new IdentityError('invalid_name', 400, `Имя — от ${NAME_MIN} до ${NAME_MAX} символов`)
+    throw new IdentityError('invalid_name', 400, `Имя: от ${NAME_MIN} до ${NAME_MAX} символов`)
   }
   if (LINK_RE.test(name)) {
     throw new IdentityError('invalid_name', 400, 'В имени нельзя указывать ссылки')
@@ -281,7 +281,7 @@ export async function changeUsername(userId: string, rawUsername: string, opts: 
 
   const problem = await usernameProblem(candidate, { exceptUserId: userId, adminOverride: bypass })
   if (problem === 'invalid') {
-    throw new IdentityError('invalid_username', 400, `Ник: ${USERNAME_MIN}–${USERNAME_MAX} символов, латиница, цифры и подчёркивание`)
+    throw new IdentityError('invalid_username', 400, `Ник: от ${USERNAME_MIN} до ${USERNAME_MAX} символов, латиница, цифры и подчёркивание`)
   }
   if (problem === 'unavailable') {
     throw new IdentityError('username_unavailable', 409, 'Этот ник недоступен')

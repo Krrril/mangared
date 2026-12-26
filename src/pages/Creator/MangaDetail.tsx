@@ -7,6 +7,11 @@ import RequireAuth from '../../components/RequireAuth'
 import CoverPlaceholder from '../../components/CoverPlaceholder'
 import CoverDropzone from '../../components/CoverDropzone'
 import PagesDropzone from '../../components/PagesDropzone'
+import ChapterPriceField from '../../components/ChapterPriceField'
+import BulkPrice from '../../components/BulkPrice'
+import { getEarnings, useWalletEnabled } from '../../services/wallet/api'
+import type { WalletEarnings } from '../../services/wallet/api'
+import BulkChapters from '../../components/BulkChapters'
 import GenreRatingFields from '../../components/GenreRatingFields'
 import AgeRatingBadge from '../../components/AgeRatingBadge'
 import LanguageFlag from '../../components/LanguageFlag'
@@ -53,6 +58,8 @@ function nextChapterNumber(chapters: MyMangaDetail['chapters'], drafts: ChapterD
   return String(Math.max(0, ...known) + 1)
 }
 
+const MAX_CHAPTER_PRICE = 200
+
 function MangaDetailContent() {
   const { t, i18n } = useTranslation()
   const uiLang = i18n.resolvedLanguage ?? i18n.language
@@ -61,6 +68,11 @@ function MangaDetailContent() {
   const navigate = useNavigate()
 
   const [manga, setManga] = useState<MyMangaDetail | null>(null)
+  const walletEnabled = useWalletEnabled()
+  const [earnings, setEarnings] = useState<WalletEarnings | null>(null)
+  useEffect(() => {
+    if (walletEnabled) getEarnings().then(setEarnings).catch(() => setEarnings(null))
+  }, [walletEnabled])
   const [error, setError] = useState<string | null>(null)
   const [drafts, setDrafts] = useState<ChapterDraft[]>([])
   const [submittingReview, setSubmittingReview] = useState(false)
@@ -91,6 +103,10 @@ function MangaDetailContent() {
   const [newLang, setNewLang] = useState<string | null>(null)
   const [newLangPages, setNewLangPages] = useState<string[]>([])
   const [savingNewLang, setSavingNewLang] = useState(false)
+  // Страницы ещё грузятся: сохранять нельзя, иначе глава уйдёт без них (см. PagesDropzone, onBusyChange).
+  const [busyDrafts, setBusyDrafts] = useState<Record<string, boolean>>({})
+  const [newLangBusy, setNewLangBusy] = useState(false)
+  const [editingBusy, setEditingBusy] = useState(false)
   const [newLangError, setNewLangError] = useState<string | null>(null)
   const [editingChapterPages, setEditingChapterPages] = useState<string[]>([])
   // Кастомная миниатюра для ленты "Последние главы" на профиле автора (см.
@@ -466,6 +482,8 @@ function MangaDetailContent() {
         </button>
       </div>
 
+      <BulkChapters mangaId={manga.id} existingNumbers={manga.chapters.map((c) => c.number)} published={manga.status === 'published'} onUploaded={reload} />
+
       {drafts.map((draft) => (
         <div key={draft.id} className={styles.chapterForm}>
           <button
@@ -496,15 +514,27 @@ function MangaDetailContent() {
           </div>
 
           <label className={styles.label}>{t('creator.detail.pagesLabel')}</label>
-          <PagesDropzone onChange={(pages) => updateDraftPages(draft.id, pages)} />
+          <PagesDropzone
+            onChange={(pages) => updateDraftPages(draft.id, pages)}
+            onBusyChange={(busy) => setBusyDrafts((prev) => ({ ...prev, [draft.id]: busy }))}
+          />
 
           {draft.error && <p className={styles.error}>{draft.error}</p>}
 
-          <button type="button" className={styles.primaryButton} onClick={() => handleSaveDraft(draft.id)} disabled={draft.saving}>
+          <button type="button" className={styles.primaryButton} onClick={() => handleSaveDraft(draft.id)} disabled={draft.saving || busyDrafts[draft.id]}>
             {draft.saving ? t('common.loading') : t('creator.detail.saveChapter')}
           </button>
         </div>
       ))}
+
+      {walletEnabled && earnings && (earnings.sales > 0 || earnings.cardSales > 0) && (
+        <p className={styles.hint}>
+          {t('wallet.earnings', { sales: earnings.sales, earned: earnings.earned, percent: earnings.sharePercent })}{' '}
+          {earnings.cardSales > 0 && t('artcards.earnings', { sales: earnings.cardSales, earned: earnings.cardEarned })}
+        </p>
+      )}
+
+      {walletEnabled && manga.chapters.length > 1 && <BulkPrice mangaId={manga.id} max={MAX_CHAPTER_PRICE} onApplied={reload} />}
 
       {manga.chapters.length > 0 && (
         <ul className={styles.chapterList}>
@@ -520,6 +550,8 @@ function MangaDetailContent() {
                   </button>
                 )}
               </div>
+
+              {walletEnabled && <ChapterPriceField key={c.priceCoins ?? 0} chapterId={c.id} initial={c.priceCoins ?? 0} max={MAX_CHAPTER_PRICE} />}
 
               <div className={styles.langRow}>
                 {[manga.primaryLanguage, ...c.translations.map((tr) => tr.language)].map((code) => (
@@ -561,9 +593,9 @@ function MangaDetailContent() {
                     ariaLabel={t('creator.detail.newLanguageLabel') ?? ''}
                   />
                   <label className={styles.label}>{t('creator.detail.pagesLabel')}</label>
-                  <PagesDropzone key={`new-${c.id}`} onChange={setNewLangPages} />
+                  <PagesDropzone key={`new-${c.id}`} onChange={setNewLangPages} onBusyChange={setNewLangBusy} />
                   {newLangError && <p className={styles.error}>{newLangError}</p>}
-                  <button type="button" className={styles.primaryButton} disabled={savingNewLang} onClick={() => handleSaveNewLanguage(c.id)}>
+                  <button type="button" className={styles.primaryButton} disabled={savingNewLang || newLangBusy} onClick={() => handleSaveNewLanguage(c.id)}>
                     {savingNewLang ? t('common.loading') : t('creator.detail.saveLanguageVersion')}
                   </button>
                 </div>
@@ -584,13 +616,18 @@ function MangaDetailContent() {
                   )}
 
                   <label className={styles.label}>{t('creator.detail.managePagesHint')}</label>
-                  <PagesDropzone key={`${c.id}-${editingLang}`} initialPages={pagesForLanguage(c, editingLang)} onChange={setEditingChapterPages} />
+                  <PagesDropzone
+                    key={`${c.id}-${editingLang}`}
+                    initialPages={pagesForLanguage(c, editingLang)}
+                    onChange={setEditingChapterPages}
+                    onBusyChange={setEditingBusy}
+                  />
                   {chapterPagesError && <p className={styles.error}>{chapterPagesError}</p>}
                   <div className={styles.headerRow}>
                     <button
                       type="button"
                       className={styles.primaryButtonSmall}
-                      disabled={savingChapterPages}
+                      disabled={savingChapterPages || editingBusy}
                       onClick={handleSaveChapterPages}
                     >
                       <Check size={14} /> {savingChapterPages ? t('common.loading') : t('common.save')}

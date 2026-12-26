@@ -1,3 +1,5 @@
+import i18n from '../../i18n'
+
 /*
   Раньше ходили напрямую на api.mangadex.org из браузера — но на реальном
   домене (Vercel) MangaDex перестал отдавать CORS-заголовок для наших
@@ -33,3 +35,19 @@ export const CONTENT_RATINGS = ['safe', 'suggestive'] as const
   на будущее (см. docs/ROADMAP.md).
 */
 export const CONTENT_LANGUAGE = 'en'
+
+/** Коды MangaDex, которые подходят языку интерфейса (остальные совпадают с нашими). */
+const MANGADEX_CODES: Record<string, string[]> = { es: ['es', 'es-la'], zh: ['zh', 'zh-hk'] }
+
+export function interfaceLanguageCodes(): string[] {
+  const lang = i18n.resolvedLanguage ?? i18n.language ?? CONTENT_LANGUAGE
+  return MANGADEX_CODES[lang] ?? [lang]
+}
+
+/**
+ * Тайтл попадает в каталог и топ, если у него есть главы на английском или на
+ * языке интерфейса: переведённые только на русский тоже должны быть видны.
+ */
+export function listLanguages(): string[] {
+  return [...new Set([CONTENT_LANGUAGE, ...interfaceLanguageCodes()])]
+}

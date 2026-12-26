@@ -14,12 +14,35 @@
   scrollbar-width: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .scroller {
+    cursor: grab;
+  }
+}
+
+/* Во время перетаскивания: без плавной докрутки (иначе лента отстаёт от мыши), без выделения текста. */
+.dragging {
+  cursor: grabbing !important;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+.dragging a {
+  pointer-events: none;
+}
+
+.scroller img {
+  -webkit-user-drag: none;
+}
+
 .scroller::-webkit-scrollbar {
   display: none;
 }
 
 .item {
   flex: 0 0 220px;
+  /* Без этого длинное название без переноса растягивает карточку, а с ней и обложку. */
+  min-width: 0;
 }
 
 .navButton {

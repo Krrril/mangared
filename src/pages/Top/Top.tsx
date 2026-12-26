@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
+import SeoHead from '../../components/SeoHead'
 import TitleCard from '../../components/TitleCard'
 import { getTopManga } from '../../services/content'
 import type { Title } from '../../services/content'
@@ -20,6 +21,7 @@ export default function Top() {
 
   return (
     <MainLayout>
+      <SeoHead title={t('seo.pages.top.title')} description={t('seo.pages.top.description')} />
       <h1 className={styles.heading}>{t('nav.top')}</h1>
       {loading ? (
         <p className={styles.loading}>{t('common.loading')}</p>

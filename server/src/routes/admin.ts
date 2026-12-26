@@ -11,6 +11,7 @@ import { telegramAdminRouter } from './telegramAdmin.js'
 import { postOriginalTitle } from '../services/telegramPosts.js'
 import { IdentityError, changeName, changeUsername, getIdentityState, resetIdentityLimits } from '../services/identity.js'
 import { deleteFile } from '../services/storage.js'
+import { refundRemoved } from '../services/wallet.js'
 import { isAppLanguage, orderLanguages } from '../constants/languages.js'
 import {
   PREMIUM_GRANT_DURATIONS,
@@ -80,7 +81,7 @@ adminRouter.get('/users', async (req, res) => {
       premiumUntil: true,
       usernameChangedAt: true,
       nameChangedAt: true,
-      authorProfile: { select: { heardFrom: true, username: true, displayName: true } },
+      authorProfile: { select: { heardFrom: true, username: true, displayName: true, contact: true } },
     },
   })
 
@@ -97,6 +98,7 @@ adminRouter.get('/users', async (req, res) => {
       premiumForever: isPremiumForever(u.premiumUntil),
       premiumUntil: u.premiumUntil,
       heardFrom: u.authorProfile?.heardFrom ?? null,
+      contact: u.authorProfile?.contact ?? null,
       username: u.authorProfile?.username ?? null,
       displayName: u.authorProfile?.displayName ?? u.name,
       usernameChangedAt: u.usernameChangedAt,
@@ -208,7 +210,7 @@ adminRouter.post('/users/:id/premium/grant', async (req, res) => {
     return
   }
   if (user.isAdmin) {
-    res.status(400).json({ error: 'У администратора Premium постоянный (по роли) — выдавать не нужно' })
+    res.status(400).json({ error: 'У администратора Premium постоянный (по роли), выдавать не нужно' })
     return
   }
 
@@ -241,7 +243,7 @@ adminRouter.post('/users/:id/premium/grant', async (req, res) => {
     'premium.grant',
     'user',
     user.id,
-    `${user.email} до ${isPremiumForever(until) ? 'навсегда' : until.toISOString()}${extended ? ' (продление)' : ''}${parsed.data.note ? ` — ${parsed.data.note}` : ''}`,
+    `${user.email} до ${isPremiumForever(until) ? 'навсегда' : until.toISOString()}${extended ? ' (продление)' : ''}${parsed.data.note ? `: ${parsed.data.note}` : ''}`,
   )
   res.json({ ok: true, premiumUntil: until, forever: isPremiumForever(until), extended })
 })
@@ -256,7 +258,7 @@ adminRouter.post('/users/:id/premium/revoke', async (req, res) => {
     return
   }
   if (user.isAdmin) {
-    res.status(400).json({ error: 'Нельзя снять Premium у администратора — он выдаётся ролью' })
+    res.status(400).json({ error: 'Нельзя снять Premium у администратора, он выдаётся ролью' })
     return
   }
   if (!isPremiumActive(user)) {
@@ -578,6 +580,80 @@ adminRouter.post('/comment-reports/:commentId/resolve', async (req, res) => {
   res.json({ ok: true })
 })
 
+/*
+  Жалобы на форум (тема или ответ). Как и у комментариев, несколько жалоб на
+  одну запись сворачиваются в одну карточку.
+*/
+adminRouter.get('/forum-reports', async (_req, res) => {
+  const reports = await prisma.forumReport.findMany({ where: { resolvedAt: null }, orderBy: { createdAt: 'asc' } })
+  const groups = new Map<string, { kind: string; targetId: string; topicId: string; count: number; first: Date }>()
+  for (const r of reports) {
+    const key = `${r.kind}:${r.targetId}`
+    const g = groups.get(key)
+    if (g) g.count += 1
+    else groups.set(key, { kind: r.kind, targetId: r.targetId, topicId: r.topicId, count: 1, first: r.createdAt })
+  }
+  const list = [...groups.values()]
+  const topicIds = list.filter((g) => g.kind === 'topic').map((g) => g.targetId)
+  const postIds = list.filter((g) => g.kind === 'post').map((g) => g.targetId)
+  const [topics, posts] = await Promise.all([
+    topicIds.length ? prisma.forumTopic.findMany({ where: { id: { in: topicIds } }, include: { user: { select: { name: true, authorProfile: { select: { displayName: true } } } } } }) : [],
+    postIds.length ? prisma.forumPost.findMany({ where: { id: { in: postIds } }, include: { user: { select: { name: true, authorProfile: { select: { displayName: true } } } } } }) : [],
+  ])
+  const topicById = new Map(topics.map((t) => [t.id, t]))
+  const postById = new Map(posts.map((p) => [p.id, p]))
+  const out = list.flatMap((g) => {
+    const rec = g.kind === 'topic' ? topicById.get(g.targetId) : postById.get(g.targetId)
+    // Запись уже удалена: тихо закрываем в следующем resolve, в очереди не показываем.
+    if (!rec || rec.deletedAt) return []
+    const text = 'title' in rec ? `${rec.title}\n${rec.body}` : rec.text
+    return [{ kind: g.kind, targetId: g.targetId, topicId: g.topicId, text: text.slice(0, 600), author: rec.user.authorProfile?.displayName ?? rec.user.name, reportCount: g.count, firstReportedAt: g.first }]
+  })
+  res.json(out)
+})
+
+adminRouter.post('/forum-reports/:kind/:targetId/resolve', async (req, res) => {
+  const { count } = await prisma.forumReport.updateMany({ where: { kind: req.params.kind, targetId: req.params.targetId, resolvedAt: null }, data: { resolvedAt: new Date() } })
+  if (count === 0) {
+    res.status(404).json({ error: 'Открытых жалоб на эту запись не найдено' })
+    return
+  }
+  res.json({ ok: true })
+})
+
+/** Удаляет тему или ответ форума (soft delete) и закрывает жалобы на них. */
+adminRouter.delete('/forum-reports/:kind/:targetId', async (req, res) => {
+  const { kind, targetId } = req.params
+  if (kind === 'topic') {
+    const t = await prisma.forumTopic.findUnique({ where: { id: targetId } })
+    if (!t || t.deletedAt) {
+      res.status(404).json({ error: 'Тема не найдена' })
+      return
+    }
+    await prisma.$transaction([
+      prisma.forumTopic.update({ where: { id: t.id }, data: { deletedAt: new Date() } }),
+      prisma.forumReport.updateMany({ where: { kind: 'topic', targetId, resolvedAt: null }, data: { resolvedAt: new Date() } }),
+    ])
+    await logAction(req.userId!, 'forum.topic.delete', 'forum_topic', t.id, t.title.slice(0, 100))
+  } else if (kind === 'post') {
+    const p = await prisma.forumPost.findUnique({ where: { id: targetId } })
+    if (!p || p.deletedAt) {
+      res.status(404).json({ error: 'Ответ не найден' })
+      return
+    }
+    await prisma.$transaction([
+      prisma.forumPost.update({ where: { id: p.id }, data: { deletedAt: new Date() } }),
+      prisma.forumTopic.update({ where: { id: p.topicId }, data: { repliesCount: { decrement: 1 } } }),
+      prisma.forumReport.updateMany({ where: { kind: 'post', targetId, resolvedAt: null }, data: { resolvedAt: new Date() } }),
+    ])
+    await logAction(req.userId!, 'forum.post.delete', 'forum_post', p.id, p.text.slice(0, 100))
+  } else {
+    res.status(400).json({ error: 'Неизвестный тип записи' })
+    return
+  }
+  res.json({ ok: true })
+})
+
 /** Удаляет комментарий (soft delete) и заодно закрывает все жалобы на него — сам факт удаления снимает вопрос. */
 adminRouter.delete('/comments/:id', async (req, res) => {
   const comment = await prisma.comment.findUnique({ where: { id: req.params.id } })
@@ -740,14 +816,20 @@ adminRouter.patch('/mangas/:id', async (req, res) => {
 adminRouter.delete('/mangas/:id', async (req, res) => {
   const manga = await prisma.userManga.findUnique({
     where: { id: req.params.id },
-    include: { author: true, _count: { select: { chapters: true } } },
+    include: { author: true, chapters: { select: { id: true } }, _count: { select: { chapters: true } } },
   })
   if (!manga) {
     res.status(404).json({ error: 'Тайтл не найден' })
     return
   }
 
-  await prisma.userManga.delete({ where: { id: manga.id } })
+  await prisma.$transaction(
+    async (tx) => {
+      await refundRemoved(tx, { chapterIds: manga.chapters.map((c) => c.id), note: manga.title })
+      await tx.userManga.delete({ where: { id: manga.id } })
+    },
+    { timeout: 30_000 },
+  )
   await logAction(
     req.userId!,
     'manga.delete',
@@ -766,7 +848,13 @@ adminRouter.delete('/chapters/:id', async (req, res) => {
     return
   }
 
-  await prisma.chapter.delete({ where: { id: chapter.id } })
+  await prisma.$transaction(
+    async (tx) => {
+      await refundRemoved(tx, { chapterIds: [chapter.id], note: chapter.manga.title })
+      await tx.chapter.delete({ where: { id: chapter.id } })
+    },
+    { timeout: 30_000 },
+  )
   await logAction(req.userId!, 'chapter.delete', 'chapter', chapter.id, `глава ${chapter.number} тайтла «${chapter.manga.title}»`)
   res.json({ ok: true })
 })
@@ -832,7 +920,15 @@ adminRouter.delete('/users/:id', async (req, res) => {
     return
   }
 
-  await prisma.user.delete({ where: { id: user.id } })
+  // Вместе с аккаунтом автора исчезают его главы и карты: купившим сначала возвращаем монеты.
+  const chapters = user.authorProfile ? await prisma.chapter.findMany({ where: { manga: { authorId: user.authorProfile.id } }, select: { id: true } }) : []
+  await prisma.$transaction(
+    async (tx) => {
+      await refundRemoved(tx, { chapterIds: chapters.map((c) => c.id), cardAuthorId: user.authorProfile?.id, note: user.name })
+      await tx.user.delete({ where: { id: user.id } })
+    },
+    { timeout: 30_000 },
+  )
   const worksNote = user.authorProfile ? `, включая ${user.authorProfile._count.mangas} тайтл(ов) автора` : ''
   await logAction(req.userId!, 'user.delete', 'user', user.id, `${user.email} (${user.name})${worksNote}`)
   res.json({ ok: true })

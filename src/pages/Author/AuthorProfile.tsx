@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Heart, ExternalLink, Pencil, X, Check } from 'lucide-react'
+import { Eye, Heart, ExternalLink, Pencil, X, Check } from 'lucide-react'
+import { formatCount } from '../../utils/formatCount'
 import MainLayout from '../../layouts/MainLayout'
 import CoverPlaceholder from '../../components/CoverPlaceholder'
 import LanguageBadge from '../../components/LanguageBadge'
@@ -10,24 +11,30 @@ import CoverDropzone from '../../components/CoverDropzone'
 import FollowListModal from '../../components/FollowListModal'
 import AvatarLightbox from '../../components/AvatarLightbox'
 import AuthorRecentChapters from '../../components/AuthorRecentChapters'
+import AuthorBadges from '../../components/AuthorBadges'
 import SeoHead from '../../components/SeoHead'
 import AgeRatingBadge from '../../components/AgeRatingBadge'
 import AvatarWithFrame from '../../components/AvatarWithFrame'
+import CardShowcase from '../../components/CardShowcase'
+import AuthorCards from '../../components/AuthorCards'
 import PremiumBadge from '../../components/PremiumBadge'
 import PremiumPicker from '../../components/PremiumPicker'
-import { ACCENT_TEXT_CLASS, accentVars, isPremiumActive } from '../../constants/premium'
+import { isHttpUrl } from '../../utils/safeUrl'
+import { AVATAR_PRESET_IDS, avatarPresetUrl } from '../../constants/avatarPresets'
+import { premiumNameClass, accentVars, isPremiumActive, profileThemeBackground } from '../../constants/premium'
 import { useAuth } from '../../services/auth/AuthContext'
-import { getAuthorProfile, toggleFollowAuthor, updateMyAuthorProfile } from '../../services/originals/api'
+import { getAuthorProfile, getMyAuthorProfile, toggleFollowAuthor, updateMyAuthorProfile } from '../../services/originals/api'
 import { customizePremium } from '../../services/premium/api'
 import type { PublicAuthorProfile, SocialLink } from '../../services/originals/types'
 import type { PremiumSelectionValue } from '../../components/PremiumPicker'
+import { autoLabel, normalizeUrl, platformOf } from '../../lib/socialPlatforms'
 import styles from './AuthorProfile.module.css'
 
 interface LinkRow extends SocialLink {
   id: string
 }
 
-const MAX_LINKS = 6
+const MAX_LINKS = 10
 
 export default function AuthorProfile() {
   const { t } = useTranslation()
@@ -43,11 +50,13 @@ export default function AuthorProfile() {
   const [premiumSaving, setPremiumSaving] = useState(false)
   const [notFound, setNotFound] = useState(false)
   const [followBusy, setFollowBusy] = useState(false)
+  const [tab, setTab] = useState<'works' | 'updates'>('works')
   const [followListMode, setFollowListMode] = useState<'followers' | 'following' | null>(null)
 
   const [editing, setEditing] = useState(false)
   const [profileAvatarUrl, setProfileAvatarUrl] = useState<string | null>(null)
   const [profileLinks, setProfileLinks] = useState<LinkRow[]>([])
+  const [profileContact, setProfileContact] = useState('')
   const [profileSaving, setProfileSaving] = useState(false)
   const [profileError, setProfileError] = useState<string | null>(null)
   const [avatarLightboxOpen, setAvatarLightboxOpen] = useState(false)
@@ -83,7 +92,10 @@ export default function AuthorProfile() {
     setProfileAvatarUrl(profile.avatarUrl)
     setProfileLinks(profile.socialLinks.map((l) => ({ id: crypto.randomUUID(), ...l })))
     setProfileError(null)
+    setProfileContact('')
     setEditing(true)
+    // Контакт приватный и в публичном профиле его нет: подгружаем из «моего» профиля.
+    if (token) getMyAuthorProfile(token).then((me) => setProfileContact(me.contact ?? '')).catch(() => {})
   }
 
   function addLinkRow() {
@@ -100,12 +112,15 @@ export default function AuthorProfile() {
 
   async function handleSaveProfile() {
     if (!token) return
-    const socialLinks = profileLinks.map((l) => ({ label: l.label.trim(), url: l.url.trim() })).filter((l) => l.label && l.url)
+    // Ссылку без названия не выбрасываем: название берём из адреса.
+    const socialLinks = profileLinks
+      .filter((l) => l.url.trim())
+      .map((l) => ({ url: normalizeUrl(l.url), label: l.label.trim() || autoLabel(l.url) || l.url.trim().slice(0, 30) }))
 
     setProfileSaving(true)
     setProfileError(null)
     try {
-      const updated = await updateMyAuthorProfile(token, { avatarUrl: profileAvatarUrl ?? '', socialLinks })
+      const updated = await updateMyAuthorProfile(token, { avatarUrl: profileAvatarUrl ?? '', socialLinks, contact: profileContact.trim() })
       setProfile((p) => (p ? { ...p, avatarUrl: updated.avatarUrl, socialLinks: updated.socialLinks } : p))
       setEditing(false)
       refreshUser()
@@ -124,6 +139,7 @@ export default function AuthorProfile() {
   const premiumCurrent: PremiumSelectionValue = premiumPreview ?? {
     avatarFrame: authUser?.avatarFrame ?? null,
     accentColor: authUser?.accentColor ?? null,
+    profileTheme: authUser?.profileTheme ?? null,
   }
 
   async function handleCustomizePremium(patch: Partial<PremiumSelectionValue>) {
@@ -152,7 +168,13 @@ export default function AuthorProfile() {
   const applied: PremiumSelectionValue =
     profile?.isOwnProfile && premiumPreview
       ? premiumPreview
-      : { avatarFrame: profile?.avatarFrame ?? null, accentColor: profile?.accentColor ?? null }
+      : {
+          avatarFrame: profile?.avatarFrame ?? null,
+          accentColor: profile?.accentColor ?? null,
+          profileTheme: profile?.profileTheme ?? null,
+        }
+
+  const themeBg = profileThemeBackground(applied.profileTheme)
 
   if (notFound) {
     return (
@@ -177,8 +199,12 @@ export default function AuthorProfile() {
         description={t('seo.authorPage.descriptionTemplate', { name: profile.displayName })}
       />
       <div
-        className={`${styles.header} ${applied.avatarFrame ? styles.headerFramed : ''} ${applied.accentColor ? styles.headerAccent : ''}`}
-        style={applied.accentColor ? { borderColor: applied.accentColor } : undefined}
+        className={`${styles.header} ${applied.avatarFrame ? styles.headerFramed : ''} ${applied.accentColor ? styles.headerAccent : ''} ${themeBg ? styles.headerThemed : ''}`}
+        style={
+          applied.accentColor || themeBg
+            ? ({ ...(applied.accentColor ? { borderColor: applied.accentColor } : null), ...(themeBg ? { '--pt-bg': themeBg } : null) } as CSSProperties)
+            : undefined
+        }
       >
         {(() => {
           const avatarUrl = editing ? profileAvatarUrl : profile.avatarUrl
@@ -196,7 +222,7 @@ export default function AuthorProfile() {
           )
         })()}
 
-        <h1 className={`${styles.name} ${applied.accentColor ? ACCENT_TEXT_CLASS : ''}`} style={accentVars(applied.accentColor)}>
+        <h1 className={`${styles.name} ${premiumNameClass(applied.avatarFrame, applied.accentColor)}`} style={accentVars(applied.accentColor)}>
           {profile.displayName}
           {profile.isPremium && <PremiumBadge size={18} className={styles.nameBadge} />}
         </h1>
@@ -208,24 +234,44 @@ export default function AuthorProfile() {
               <label className={styles.label}>{t('creator.profile.avatar')}</label>
               <CoverDropzone value={profileAvatarUrl} onChange={setProfileAvatarUrl} folder="avatars" />
 
+              <label className={styles.label}>{t('creator.profile.presetAvatars')}</label>
+              <div className={styles.presetRow}>
+                {AVATAR_PRESET_IDS.map((id, i) => {
+                  const url = avatarPresetUrl(id)
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      className={`${styles.presetBtn} ${profileAvatarUrl === url ? styles.presetBtnActive : ''}`}
+                      onClick={() => setProfileAvatarUrl(url)}
+                      aria-label={`${t('creator.profile.presetAvatars')} ${i + 1}`}
+                      aria-pressed={profileAvatarUrl === url}
+                    >
+                      <img src={url} alt="" width={44} height={44} loading="lazy" />
+                    </button>
+                  )
+                })}
+              </div>
+
               <label className={styles.label}>{t('creator.profile.links')}</label>
+              <p className={styles.contactHint}>{t('creator.profile.linksHint', { max: MAX_LINKS })}</p>
               <div className={styles.linkRows}>
                 {profileLinks.map((link) => (
                   <div key={link.id} className={styles.linkRow}>
                     <input
                       type="text"
                       className={styles.linkInput}
-                      placeholder={t('creator.profile.linkLabelPlaceholder') ?? ''}
-                      value={link.label}
-                      maxLength={30}
-                      onChange={(e) => updateLinkRow(link.id, { label: e.target.value })}
+                      placeholder={t('creator.profile.linkUrlPlaceholder') ?? ''}
+                      value={link.url}
+                      onChange={(e) => updateLinkRow(link.id, { url: e.target.value })}
                     />
                     <input
                       type="text"
                       className={styles.linkInput}
-                      placeholder={t('creator.profile.linkUrlPlaceholder') ?? ''}
-                      value={link.url}
-                      onChange={(e) => updateLinkRow(link.id, { url: e.target.value })}
+                      placeholder={autoLabel(link.url) || (t('creator.profile.linkLabelPlaceholder') ?? '')}
+                      value={link.label}
+                      maxLength={30}
+                      onChange={(e) => updateLinkRow(link.id, { label: e.target.value })}
                     />
                     <button
                       type="button"
@@ -245,6 +291,18 @@ export default function AuthorProfile() {
                 </button>
               )}
 
+              <label className={styles.label} htmlFor="author-contact">{t('creator.contact.label')}</label>
+              <input
+                id="author-contact"
+                type="text"
+                className={styles.linkInput}
+                placeholder={t('creator.contact.placeholder') ?? ''}
+                value={profileContact}
+                maxLength={200}
+                onChange={(e) => setProfileContact(e.target.value)}
+              />
+              <p className={styles.contactHint}>{t('creator.contact.hint')}</p>
+
               {profileError && <p className={styles.formError}>{profileError}</p>}
 
               <div className={styles.editFormActions}>
@@ -261,9 +319,9 @@ export default function AuthorProfile() {
             <>
               {profile.socialLinks.length > 0 && (
                 <div className={styles.socialLinks}>
-                  {profile.socialLinks.map((link, i) => (
-                    <a key={i} href={link.url} target="_blank" rel="noopener noreferrer" className={styles.socialLinkPill}>
-                      <ExternalLink size={13} />
+                  {profile.socialLinks.filter((link) => isHttpUrl(link.url)).map((link, i) => (
+                    <a key={i} href={link.url} target="_blank" rel="noopener noreferrer nofollow ugc" className={styles.socialLinkPill}>
+                      {platformOf(link.url) ? <span className={styles.platformDot} style={{ background: platformOf(link.url)!.color }} /> : <ExternalLink size={13} />}
                       {link.label}
                     </a>
                   ))}
@@ -271,6 +329,8 @@ export default function AuthorProfile() {
               )}
 
               {profile.bio && <p className={styles.bio}>{profile.bio}</p>}
+
+              <AuthorBadges profile={profile} />
 
               <div className={styles.statsRow}>
                 <span className={styles.statItem}>
@@ -303,7 +363,7 @@ export default function AuthorProfile() {
                     {profile.isFollowing ? t('author.following') : t('author.follow')}
                   </button>
                 )}
-                {profile.boostyUrl && (
+                {isHttpUrl(profile.boostyUrl) && (
                   <a href={profile.boostyUrl} target="_blank" rel="noopener noreferrer" className={styles.supportButton}>
                     <ExternalLink size={15} />
                     {t('author.support')}
@@ -333,13 +393,25 @@ export default function AuthorProfile() {
         />
       )}
 
-      <AuthorRecentChapters chapters={profile.recentChapters} />
+      <AuthorCards username={username!} />
+      <CardShowcase username={username!} />
 
-      <h2 className={styles.sectionHeading}>{t('author.worksHeading', { count: profile.mangas.length })}</h2>
+      <div className={styles.tabs} role="tablist">
+        <button type="button" role="tab" aria-selected={tab === 'works'} className={`${styles.tab} ${tab === 'works' ? styles.tabActive : ''}`} onClick={() => setTab('works')}>
+          {t('author.worksHeading', { count: profile.mangas.length })}
+        </button>
+        {profile.recentChapters.length > 0 && (
+          <button type="button" role="tab" aria-selected={tab === 'updates'} className={`${styles.tab} ${tab === 'updates' ? styles.tabActive : ''}`} onClick={() => setTab('updates')}>
+            {t('author.updatesTab')}
+          </button>
+        )}
+      </div>
 
-      {profile.mangas.length === 0 ? (
+      {tab === 'updates' && <AuthorRecentChapters chapters={profile.recentChapters} />}
+
+      {tab === 'works' && profile.mangas.length === 0 ? (
         <p className={styles.hint}>{t('author.noWorks')}</p>
-      ) : (
+      ) : tab === 'works' ? (
         <div className={styles.worksGrid}>
           {profile.mangas.map((m) => (
             <Link key={m.id} to={`/originals/${m.id}`} className={styles.workCard}>
@@ -358,11 +430,18 @@ export default function AuthorProfile() {
                 />
               </div>
               <p className={styles.workTitle}>{m.title}</p>
-              <span className={styles.workMeta}>{t('common.chapter', { number: m.chaptersCount })}</span>
+              <span className={styles.workMeta}>
+                {t('common.chapter', { number: m.chaptersCount })}
+                {m.viewsCount !== undefined && (
+                  <span className={styles.workViews} title={t('stats.views') ?? ''}>
+                    <Eye size={12} /> {formatCount(m.viewsCount)}
+                  </span>
+                )}
+              </span>
             </Link>
           ))}
         </div>
-      )}
+      ) : null}
 
       {followListMode && username && (
         <FollowListModal username={username} mode={followListMode} onClose={() => setFollowListMode(null)} />

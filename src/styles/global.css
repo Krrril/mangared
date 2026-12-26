@@ -61,8 +61,10 @@ img {
    теме чистые пресеты дают контраст 2.2–2.9:1, затемняем до ≥5:1. */
 .pg-accent-text {
   color: var(--pg-accent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--pg-accent) 38%, transparent);
 }
 
 :root[data-theme='light'] .pg-accent-text {
+  text-shadow: none;
   color: color-mix(in srgb, var(--pg-accent) 60%, #000);
 }

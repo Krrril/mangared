@@ -24,6 +24,8 @@ export interface AuthorSummary {
   isPremium: boolean
   avatarFrame: string | null
   accentColor: string | null
+  /** Фон шапки профиля (Premium). Старый бэкенд поля не присылает. */
+  profileTheme?: string | null
 }
 
 export interface AuthorWorkSummary {
@@ -36,6 +38,8 @@ export interface AuthorWorkSummary {
   /** Основной язык + языки, которые есть у глав (см. ChapterTranslation на бэкенде) */
   primaryLanguage: string
   languages: string[]
+  /** Нет, пока сервер старой версии. */
+  viewsCount?: number
 }
 
 /** Запись в ленте "Последние главы" на публичном профиле автора — см. AuthorRecentChapters.tsx. */
@@ -75,6 +79,7 @@ export interface CoverChangeRequest {
 
 export interface MyMangaChapter {
   id: string
+  priceCoins?: number
   number: number
   title: string | null
   pages: string[]
@@ -124,6 +129,8 @@ export interface CreateMangaInput {
   agreedToRules: true
   /** Необязательный ответ на «Как вы о нас узнали?» (только при первой публикации). */
   heardFrom?: string
+  /** Приватный контакт для связи с автором (только при первой публикации; видят автор и админы). */
+  contact?: string
 }
 
 export interface CreateChapterInput {
@@ -139,6 +146,9 @@ export interface TitleStatsFields {
 }
 
 export interface PublicManga extends TitleStatsFields {
+  /** Оценка 0..10 по лайкам и дизлайкам; null, пока голосов меньше трёх (или старый бэкенд не прислал). */
+  rating?: number | null
+  votes?: number
   id: string
   title: string
   description: string
@@ -155,6 +165,8 @@ export interface PublicManga extends TitleStatsFields {
 }
 
 export interface PublicMangaChapterSummary {
+  priceCoins?: number
+  unlocked?: boolean
   id: string
   number: number
   title: string | null
@@ -175,6 +187,9 @@ export interface PublicChapter {
   number: number
   title: string | null
   pages: string[]
+  /** Цена в монетах (0 = бесплатно) и закрыта ли глава для этого зрителя. */
+  priceCoins?: number
+  locked?: boolean
   /** Язык отданной версии (при отсутствии запрошенной — основной) */
   language: string
   languages: string[]

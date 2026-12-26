@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowDown, ArrowUp, Loader2, SearchX, SlidersHorizontal } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import SeoHead from '../../components/SeoHead'
+import ArticleLink from '../../components/ArticleLink'
 import CatalogCard, { type CatalogItem } from '../../components/CatalogCard'
 import { getCatalogPage } from '../../services/content'
 import type { Title } from '../../services/content'
@@ -14,10 +15,12 @@ import { AGE_RATINGS, type SelectableAgeRating } from '../../constants/ageRating
 import styles from './Catalog.module.css'
 
 type TypeTab = 'all' | 'manga' | 'manhwa' | 'manhua' | 'comic'
+type CatalogType = Exclude<TypeTab, 'all'>
 type SortKey = 'popular' | 'rating' | 'new'
 type Direction = 'asc' | 'desc'
 
 const TYPE_TABS: TypeTab[] = ['all', 'manga', 'manhwa', 'manhua', 'comic']
+const isCatalogType = (v: string | null | undefined): v is CatalogType => !!v && v !== 'all' && (TYPE_TABS as string[]).includes(v)
 const SORT_KEYS: SortKey[] = ['popular', 'rating', 'new']
 const MD_ORDER = { popular: 'followedCount', rating: 'rating', new: 'createdAt' } as const
 // MangaDex определяет тип по языку оригинала (см. typeFromLanguage в mappers.ts).
@@ -45,17 +48,38 @@ function sortOriginals(list: PublicManga[], sort: SortKey, dir: Direction): Publ
 }
 
 /**
+ * Адреса: /catalog — всё, /catalog/manga|manhwa|manhua|comic — один тип (свой
+ * title, H1 и вступление, их же для поисковика подставляет middleware.ts).
+ * Старые /catalog?type=… ведут на новые адреса, остальные параметры остаются.
+ */
+export default function CatalogRoute() {
+  const { type: segment } = useParams()
+  const [searchParams] = useSearchParams()
+
+  if (segment !== undefined && !isCatalogType(segment)) return <Navigate to="/catalog" replace />
+  if (segment === undefined) {
+    const legacy = searchParams.get('type')
+    if (isCatalogType(legacy)) {
+      const rest = new URLSearchParams(searchParams)
+      rest.delete('type')
+      const query = rest.toString()
+      return <Navigate to={`/catalog/${legacy}${query ? `?${query}` : ''}`} replace />
+    }
+  }
+  return <Catalog type={isCatalogType(segment) ? segment : 'all'} />
+}
+
+/**
  * Общий каталог: сначала все Originals (наши авторы), затем MangaDex с
  * бесконечной подгрузкой. Скролл сначала раскрывает оставшиеся Originals
  * (они целиком приходят одним запросом — их немного), и только потом
  * начинает листать страницы MangaDex по offset.
  */
-export default function Catalog() {
+function Catalog({ type }: { type: TypeTab }) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
 
-  const typeParam = searchParams.get('type') as TypeTab | null
-  const type: TypeTab = typeParam && TYPE_TABS.includes(typeParam) ? typeParam : 'all'
   const sortParam = searchParams.get('sort') as SortKey | null
   const sort: SortKey = sortParam && SORT_KEYS.includes(sortParam) ? sortParam : 'popular'
   const dir: Direction = searchParams.get('dir') === 'asc' ? 'asc' : 'desc'
@@ -197,8 +221,13 @@ export default function Catalog() {
 
   return (
     <MainLayout>
-      <SeoHead title={t('seo.catalog.title')} description={t('seo.catalog.description')} />
-      <h1 className={styles.heading}>{t('catalog.title')}</h1>
+      <SeoHead
+        title={type === 'all' ? t('seo.catalog.title') : t(`seo.catalogType.${type}.title`)}
+        description={type === 'all' ? t('seo.catalog.description') : t(`seo.catalogType.${type}.description`)}
+      />
+      <h1 className={styles.heading}>{type === 'all' ? t('catalog.title') : t(`seo.catalogType.${type}.h1`)}</h1>
+      {type !== 'all' && <p className={styles.intro}>{t(`seo.catalogType.${type}.intro`)}</p>}
+      {type !== 'all' && <ArticleLink slug="manga-vs-manhwa-vs-manhua" />}
 
       <div className={styles.controls}>
         <label className={styles.sortWrap}>
@@ -237,7 +266,11 @@ export default function Catalog() {
             key={tab}
             type="button"
             className={type === tab ? styles.tabActive : styles.tab}
-            onClick={() => updateParams({ type: tab === 'all' ? null : tab })}
+            onClick={() => {
+              // Вкладка — это адрес: /catalog или /catalog/<тип>; остальные параметры (жанр, сортировка) сохраняются.
+              const query = searchParams.toString()
+              navigate(`${tab === 'all' ? '/catalog' : `/catalog/${tab}`}${query ? `?${query}` : ''}`, { replace: true })
+            }}
           >
             {tab === 'all' ? t('catalog.tabAll') : t(`creator.contentType.${tab}`)}
           </button>
