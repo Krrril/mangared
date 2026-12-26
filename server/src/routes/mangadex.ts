@@ -164,7 +164,7 @@ mangadexRouter.get('/*', async (req, res) => {
     // открытие каталога, "назад"). Не кэшируем at-home (временные ссылки на
     // страницы), random и запросы с _fresh=1.
     if (entry.status === 200 && !fresh && !isRandom && !parsed.pathname.startsWith('/at-home/')) {
-      res.setHeader('Cache-Control', 'public, max-age=30')
+      res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=600')
     }
     if (entry.status === 429) res.setHeader('Retry-After', '5')
     res.status(entry.status).type('application/json').send(entry.body)
