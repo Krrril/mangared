@@ -14,6 +14,17 @@
   background: var(--bg-surface);
 }
 
+/* Плитка в ленте: рамка, чтобы соседние карточки не сливались. */
+.card {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  user-select: none;
+}
+
+.card:hover {
+  background: var(--bg-surface-hover);
+}
+
 .info {
   flex: 1;
   min-width: 0;

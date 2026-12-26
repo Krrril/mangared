@@ -51,12 +51,6 @@
   font-weight: 600;
 }
 
-.continueRow {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
 /* Заголовок для поиска и экранных дикторов, на экране не показывается. */
 .srOnly {
   position: absolute;

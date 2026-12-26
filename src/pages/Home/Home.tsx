@@ -21,6 +21,7 @@ import RecentComments from '../../components/RecentComments'
 import RecentReviews from '../../components/RecentReviews'
 import ForumRecent from '../../components/ForumRecent'
 import ContinueReadingRow from '../../components/ContinueReadingRow'
+import HorizontalScroller from '../../components/HorizontalScroller'
 import TelegramCta from '../../components/TelegramCta'
 import { getContinueReading } from '../../services/content'
 import { CURATED_GENRES } from '../../constants/genres'
@@ -39,7 +40,7 @@ export default function Home() {
   const [continueReading, setContinueReading] = useState<ContinueReadingEntry[]>([])
 
   useEffect(() => {
-    getContinueReading().then(setContinueReading)
+    getContinueReading(12).then(setContinueReading)
   }, [])
 
   return (
@@ -92,11 +93,11 @@ export default function Home() {
               {t('sections.seeAll')} <ChevronRight size={16} />
             </Link>
           </div>
-          <div className={styles.continueRow}>
+          <HorizontalScroller itemWidth={260}>
             {continueReading.map((entry) => (
-              <ContinueReadingRow key={entry.title.id} title={entry.title} progress={entry.progress} />
+              <ContinueReadingRow key={entry.title.id} title={entry.title} progress={entry.progress} card />
             ))}
-          </div>
+          </HorizontalScroller>
         </section>
       )}
 
