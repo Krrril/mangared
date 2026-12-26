@@ -2,7 +2,7 @@ import type { MDChapter, MDManga } from '../../api/mangadex/types'
 import { getCoverUrl } from '../../api/mangadex/covers'
 import i18n from '../../i18n'
 import { genreId } from '../../constants/genres'
-import { CONTENT_LANGUAGE } from '../../api/mangadex/constants'
+import { CONTENT_LANGUAGE, interfaceLanguageCodes } from '../../api/mangadex/constants'
 import type { Chapter, CoverStyle, MangaType, Title } from './types'
 
 /*
@@ -38,14 +38,10 @@ function pickLocalized(map: Record<string, string> | undefined, fallbackLang: st
   return map[fallbackLang] ?? map.en ?? Object.values(map)[0] ?? ''
 }
 
-/** Коды MangaDex, которые подходят языку интерфейса (остальные совпадают с нашими). */
-const MANGADEX_CODES: Record<string, string[]> = { es: ['es', 'es-la'], zh: ['zh', 'zh-hk'] }
-
 /** Текст на языке интерфейса из первого набора, где он есть. Для английского всё как раньше. */
 function inInterfaceLanguage(maps: (Record<string, string> | undefined)[]): string {
-  const lang = i18n.resolvedLanguage ?? i18n.language ?? 'en'
-  if (lang === 'en') return ''
-  for (const code of MANGADEX_CODES[lang] ?? [lang]) {
+  for (const code of interfaceLanguageCodes()) {
+    if (code === CONTENT_LANGUAGE) return ''
     for (const map of maps) if (map?.[code]) return map[code]
   }
   return ''

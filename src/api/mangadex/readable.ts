@@ -1,5 +1,4 @@
-import i18n from '../../i18n'
-import { API_BASE, CONTENT_LANGUAGE } from './constants'
+import { API_BASE, listLanguages } from './constants'
 import type { MDManga } from './types'
 
 /*
@@ -21,7 +20,7 @@ const sessionCache = new Map<string, boolean>()
 /** Языки для проверки: английский (язык контента сайта), язык интерфейса, затем остальные доступные. */
 function languagesToCheck(manga: MDManga): string[] {
   const available = manga.attributes.availableTranslatedLanguages ?? []
-  const preferred = [CONTENT_LANGUAGE, i18n.resolvedLanguage ?? i18n.language ?? 'en']
+  const preferred = listLanguages()
   const ordered = [...preferred.filter((l) => available.includes(l)), ...available]
   return [...new Set(ordered)].slice(0, MAX_LANGUAGES)
 }
