@@ -1,4 +1,6 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Fragment, type ReactNode } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Home from '../pages/Home/Home'
 import TitlePage from '../pages/TitlePage/TitlePage'
 import Reader from '../pages/Reader/Reader'
@@ -33,10 +35,23 @@ import CookieConsent from '../components/CookieConsent'
 import AnalyticsTracker from '../components/AnalyticsTracker'
 import ErrorBoundary from '../components/ErrorBoundary'
 
+/**
+ * Названия и описания с MangaDex выбираются по языку интерфейса в момент
+ * загрузки, поэтому при смене языка страница открывается заново. Там, где можно
+ * потерять набранный текст или загруженные файлы, ничего не перезагружаем.
+ */
+function ByLanguage({ children }: { children: ReactNode }) {
+  const { i18n } = useTranslation()
+  const { pathname } = useLocation()
+  const keep = /^\/(creator|forum|settings|feedback|auth)/.test(pathname)
+  return <Fragment key={keep ? 'keep' : i18n.resolvedLanguage}>{children}</Fragment>
+}
+
 export default function App() {
   return (
     <ErrorBoundary fullPage>
       <BrowserRouter>
+      <ByLanguage>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/title/:titleId" element={<TitlePage />} />
@@ -79,6 +94,7 @@ export default function App() {
         <Route path="/settings" element={<ProfileSettings />} />
         <Route path="*" element={<ComingSoon labelKey="comingSoon.notFound" />} />
       </Routes>
+      </ByLanguage>
       <AnalyticsTracker />
       <CookieConsent />
       </BrowserRouter>

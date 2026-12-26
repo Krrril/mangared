@@ -765,7 +765,17 @@
     "mystery": "Misterio",
     "horror": "Terror",
     "girlsLove": "Yuri",
-    "thriller": "Thriller"
+    "thriller": "Thriller",
+    "boysLove": "Boys’ Love",
+    "crime": "Crimen",
+    "historical": "Histórico",
+    "magicalGirls": "Chicas mágicas",
+    "mecha": "Mecha",
+    "medical": "Médico",
+    "philosophical": "Filosófico",
+    "sports": "Deportes",
+    "superhero": "Superhéroes",
+    "wuxia": "Wuxia"
   },
   "comments": {
     "heading": "Comentarios ({{count}})",

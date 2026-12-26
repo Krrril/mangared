@@ -41,3 +41,22 @@ export function findGenreBySlug(slug: string): CuratedGenre | undefined {
 export function findGenreByMangadexTagId(tagId: string): CuratedGenre | undefined {
   return CURATED_GENRES.find((g) => g.mangadexTagId === tagId)
 }
+
+/** Остальные жанры MangaDex: в фильтрах их нет, но в карточках название тоже переводим. */
+const OTHER_GENRE_IDS: Record<string, string> = {
+  "Boys' Love": 'boysLove',
+  Crime: 'crime',
+  Historical: 'historical',
+  'Magical Girls': 'magicalGirls',
+  Mecha: 'mecha',
+  Medical: 'medical',
+  Philosophical: 'philosophical',
+  Sports: 'sports',
+  Superhero: 'superhero',
+  Wuxia: 'wuxia',
+}
+
+/** Ключ перевода genres.<id> по английскому названию жанра; null — перевода нет, показываем как есть. */
+export function genreId(name: string): string | null {
+  return CURATED_GENRES.find((g) => g.slug === name)?.id ?? OTHER_GENRE_IDS[name] ?? null
+}

@@ -765,7 +765,17 @@
     "mystery": "Детектив",
     "horror": "Хоррор",
     "girlsLove": "Юри",
-    "thriller": "Триллер"
+    "thriller": "Триллер",
+    "boysLove": "Яой",
+    "crime": "Криминал",
+    "historical": "История",
+    "magicalGirls": "Махо-сёдзё",
+    "mecha": "Меха",
+    "medical": "Медицина",
+    "philosophical": "Философия",
+    "sports": "Спорт",
+    "superhero": "Супергерои",
+    "wuxia": "Уся"
   },
   "comments": {
     "heading": "Комментарии ({{count}})",

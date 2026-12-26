@@ -765,7 +765,17 @@
     "mystery": "Детектив",
     "horror": "Хоррор",
     "girlsLove": "Юри",
-    "thriller": "Триллер"
+    "thriller": "Триллер",
+    "boysLove": "Яой",
+    "crime": "Қылмыс",
+    "historical": "Тарихи",
+    "magicalGirls": "Сиқыршы қыздар",
+    "mecha": "Меха",
+    "medical": "Медицина",
+    "philosophical": "Философиялық",
+    "sports": "Спорт",
+    "superhero": "Супербатырлар",
+    "wuxia": "Уся"
   },
   "comments": {
     "heading": "Пікірлер ({{count}})",

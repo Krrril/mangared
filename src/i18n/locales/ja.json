@@ -765,7 +765,17 @@
     "mystery": "ミステリー",
     "horror": "ホラー",
     "girlsLove": "百合",
-    "thriller": "スリラー"
+    "thriller": "スリラー",
+    "boysLove": "BL",
+    "crime": "クライム",
+    "historical": "歴史",
+    "magicalGirls": "魔法少女",
+    "mecha": "メカ",
+    "medical": "医療",
+    "philosophical": "哲学",
+    "sports": "スポーツ",
+    "superhero": "スーパーヒーロー",
+    "wuxia": "武侠"
   },
   "comments": {
     "heading": "コメント（{{count}}）",
