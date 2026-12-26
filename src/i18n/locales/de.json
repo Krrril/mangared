@@ -569,7 +569,8 @@
       "start": "Kapitel hochladen: {{count}}",
       "stop": "Anhalten",
       "stopped": "Hochladen angehalten",
-      "close": "Schließen"
+      "close": "Schließen",
+      "remove": "Aus der Liste entfernen"
     }
   },
   "author": {

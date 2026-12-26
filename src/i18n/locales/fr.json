@@ -569,7 +569,8 @@
       "start": "Envoyer les chapitres : {{count}}",
       "stop": "Arrêter",
       "stopped": "Envoi arrêté",
-      "close": "Fermer"
+      "close": "Fermer",
+      "remove": "Retirer de la liste"
     }
   },
   "author": {

@@ -569,7 +569,8 @@
       "start": "Subir capítulos: {{count}}",
       "stop": "Detener",
       "stopped": "Subida detenida",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "remove": "Quitar de la lista"
     }
   },
   "author": {
