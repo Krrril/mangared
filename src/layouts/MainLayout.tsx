@@ -4,6 +4,7 @@ import SiteFooter from './SiteFooter'
 import MobileTabBar from '../components/MobileTabBar'
 import NicknamePrompt from '../components/NicknamePrompt'
 import GuestNudge from '../components/GuestNudge'
+import Snowfall from '../components/Snowfall'
 import styles from './MainLayout.module.css'
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 export default function MainLayout({ children }: Props) {
   return (
     <div className={styles.layout}>
+      <Snowfall />
       <Topbar />
       <main className={styles.body}>
         <div className={styles.content}>

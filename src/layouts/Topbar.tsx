@@ -15,6 +15,8 @@ import { BLOG_ENABLED } from '../config/blog'
 import CatalogMenu from './CatalogMenu'
 import PublishMenu from './PublishMenu'
 import MobileMenu from './MobileMenu'
+import Garland from '../components/Garland'
+import SantaHat from '../components/SantaHat'
 import styles from './Topbar.module.css'
 
 export default function Topbar() {
@@ -103,7 +105,10 @@ export default function Topbar() {
   return (
     <header className={styles.topbar}>
       <Link to="/" className={styles.brand} aria-label={t('app.name') ?? ''}>
-        <span className={styles.logoMark}>M</span>
+        <span className={styles.hatHolder}>
+          <span className={styles.logoMark}>M</span>
+          <SantaHat size={34} />
+        </span>
         <span className={styles.logoText}>{t('app.name')}</span>
       </Link>
 
@@ -233,8 +238,11 @@ export default function Topbar() {
         {user ? (
           <div className={styles.profileWrap}>
             <button type="button" className={styles.profile} title={user.name} aria-label={user.name} onClick={() => setMenuOpen((v) => !v)}>
-              <span className={styles.avatar}>
-                {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" /> : user.name.charAt(0).toUpperCase()}
+              <span className={styles.hatHolder}>
+                <span className={styles.avatar}>
+                  {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" /> : user.name.charAt(0).toUpperCase()}
+                </span>
+                <SantaHat size={32} />
               </span>
               <span className={styles.profileEmail}>{user.name}</span>
               <ChevronDown size={16} />
@@ -301,6 +309,7 @@ export default function Topbar() {
           </Link>
         )}
       </div>
+      <Garland />
     </header>
   )
 }

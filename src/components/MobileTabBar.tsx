@@ -3,6 +3,7 @@ import { NavLink, useNavigate, Link } from 'react-router-dom'
 import { Home, Search, Compass, BookOpen, LogOut, Lock, User, Heart, History, Settings } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../services/auth/AuthContext'
+import SantaHat from './SantaHat'
 import styles from './MobileTabBar.module.css'
 
 /*
@@ -45,8 +46,11 @@ export default function MobileTabBar() {
           onClick={() => (user ? setMenuOpen((v) => !v) : navigate('/auth'))}
         >
           {user ? (
-            <span className={styles.avatar}>
-              {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" /> : user.name.charAt(0).toUpperCase()}
+            <span className={styles.hatHolder}>
+              <span className={styles.avatar}>
+                {user.avatarUrl ? <img src={user.avatarUrl} alt="" referrerPolicy="no-referrer" /> : user.name.charAt(0).toUpperCase()}
+              </span>
+              <SantaHat size={22} />
             </span>
           ) : (
             <span className={styles.avatarEmpty} />

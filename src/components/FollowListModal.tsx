@@ -4,6 +4,7 @@ import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getAuthorFollowers, getAuthorFollowing } from '../services/originals/api'
 import type { AuthorSummary, FollowerEntry } from '../services/originals/types'
+import SantaHat from './SantaHat'
 import styles from './FollowListModal.module.css'
 
 interface Props {
@@ -77,8 +78,11 @@ export default function FollowListModal({ username, mode, onClose }: Props) {
 
 function FollowAvatar({ name, avatarUrl }: { name: string; avatarUrl: string | null }) {
   return (
-    <div className={styles.avatar}>
-      {avatarUrl ? <img src={avatarUrl} alt={name} referrerPolicy="no-referrer" /> : <span>{name.charAt(0).toUpperCase()}</span>}
+    <div className={styles.hatHolder}>
+      <div className={styles.avatar}>
+        {avatarUrl ? <img src={avatarUrl} alt={name} referrerPolicy="no-referrer" /> : <span>{name.charAt(0).toUpperCase()}</span>}
+      </div>
+      <SantaHat size={40} />
     </div>
   )
 }
