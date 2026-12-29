@@ -8,6 +8,7 @@ import styles from './ImageWithRetry.module.css'
 /** Полных проходов по всем адресам (основной + запасные) до показа ошибки. */
 const MAX_CYCLES = 2
 const BACKOFF_MS = 900
+const SLOW_FAILURE_MS = 5000
 
 /*
   Узел, на котором в этой сессии уже не открылась глава, помним по префиксу
@@ -236,7 +237,10 @@ export default function ImageWithRetry({ src, alt, className, fallbacks, eager =
   function handleError() {
     releaseSlot()
     reportImageResult(current, false, startedAt.current)
-    if (isHomeNode(current)) badNodes.set(nodeKey(current), Date.now())
+    // Быстрый отказ это обычно отсутствие одной страницы в кэше узла, остальные
+    // он отдаёт. Больным считаем только узел, который долго не отвечает: иначе
+    // вся глава пошла бы через наш прокси.
+    if (isHomeNode(current) && performance.now() - startedAt.current > SLOW_FAILURE_MS) badNodes.set(nodeKey(current), Date.now())
 
     if (state.index < sources.length - 1) {
       setState((s) => ({ ...s, index: s.index + 1 }))

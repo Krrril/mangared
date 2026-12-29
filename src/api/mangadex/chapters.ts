@@ -1,7 +1,7 @@
 import { mdFetch } from './client'
 import { CONTENT_RATINGS, CONTENT_LANGUAGE } from './constants'
 import type { MDAtHomeResponse, MDChapter, MDListResponse } from './types'
-import { MANGADEX_ORIGIN, registerPageFallbacks } from './pageSources'
+import { registerPageFallbacks } from './pageSources'
 
 const CHAPTER_INCLUDES = ['scanlation_group']
 
@@ -127,13 +127,16 @@ export async function getChapterPageUrls(chapterId: string, fresh = false): Prom
   const { baseUrl, chapter } = res
   const onOrigin = baseUrl.includes('mangadex.org')
   return chapter.data.map((fileName, i) => {
-    const url = `${baseUrl}/data/${chapter.hash}/${fileName}`
+    // Напрямую uploads.mangadex.org браузеру не отвечает (403), поэтому запасной
+    // путь к нему идёт через наш /pages (см. api/page.ts).
+    const proxied = `/pages/data/${chapter.hash}/${fileName}`
+    const url = onOrigin ? proxied : `${baseUrl}/data/${chapter.hash}/${fileName}`
     const saver = chapter.dataSaver[i]
     const fallbacks: string[] = []
-    if (!onOrigin) fallbacks.push(`${MANGADEX_ORIGIN}/data/${chapter.hash}/${fileName}`)
+    if (!onOrigin) fallbacks.push(proxied)
     if (saver) {
-      fallbacks.push(`${MANGADEX_ORIGIN}/data-saver/${chapter.hash}/${saver}`)
       if (!onOrigin) fallbacks.push(`${baseUrl}/data-saver/${chapter.hash}/${saver}`)
+      fallbacks.push(`/pages/data-saver/${chapter.hash}/${saver}`)
     }
     registerPageFallbacks(url, fallbacks)
     return url
