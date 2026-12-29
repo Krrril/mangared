@@ -856,7 +856,11 @@
     "forumKindTopic": "포럼 주제",
     "forumKindPost": "포럼 답글",
     "deleteForumItem": "삭제",
-    "deleteForumConfirm": "이 포럼 글을 삭제할까요?"
+    "deleteForumConfirm": "이 포럼 글을 삭제할까요?",
+    "tabBugs": "오류 신고",
+    "noBugReports": "새 메시지가 없습니다",
+    "bugGuest": "비회원",
+    "bugDone": "처리 완료"
   },
   "profileMenu": {
     "authorProfile": "내 작가 프로필",
@@ -1421,5 +1425,20 @@
     "several": "새 회차 {{count}}개",
     "paid": "유료 회차 포함",
     "catalog": "MangaDex 카탈로그"
+  },
+  "bugReport": {
+    "bar": "오류를 발견하셨나요? 알려 주세요",
+    "write": "보내기",
+    "title": "문제 신고",
+    "textLabel": "무엇이 잘못되었나요?",
+    "textPlaceholder": "무엇을 하다가 어떤 일이 생겼는지 적어 주세요",
+    "contactLabel": "연락받을 방법 (선택)",
+    "contactPlaceholder": "Telegram 또는 이메일",
+    "send": "전송",
+    "sending": "전송 중...",
+    "sent": "감사합니다! 메시지를 받았습니다.",
+    "tooShort": "{{min}}자 이상 입력해 주세요.",
+    "rateLimited": "메시지가 너무 많습니다. 10분 후에 다시 시도해 주세요.",
+    "failed": "전송하지 못했습니다. 잠시 후 다시 시도해 주세요."
   }
 }

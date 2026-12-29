@@ -919,7 +919,11 @@
     "forumKindTopic": "Forum topic",
     "forumKindPost": "Forum reply",
     "deleteForumItem": "Delete",
-    "deleteForumConfirm": "Delete this forum entry?"
+    "deleteForumConfirm": "Delete this forum entry?",
+    "tabBugs": "Bug reports",
+    "noBugReports": "No new messages",
+    "bugGuest": "Guest",
+    "bugDone": "Done"
   },
   "profileMenu": {
     "authorProfile": "My author profile",
@@ -1421,5 +1425,20 @@
     "several": "New chapters: {{count}}",
     "paid": "Includes paid chapters",
     "catalog": "From the MangaDex catalog"
+  },
+  "bugReport": {
+    "bar": "Found a bug? Write to us",
+    "write": "Write",
+    "title": "Report a problem",
+    "textLabel": "What went wrong?",
+    "textPlaceholder": "What you were doing and what happened",
+    "contactLabel": "How to reach you (optional)",
+    "contactPlaceholder": "Telegram or email",
+    "send": "Send",
+    "sending": "Sending...",
+    "sent": "Thank you! We got your message.",
+    "tooShort": "Please write at least {{min}} characters.",
+    "rateLimited": "Too many messages. Try again in 10 minutes.",
+    "failed": "Couldn't send it. Please try again a bit later."
   }
 }

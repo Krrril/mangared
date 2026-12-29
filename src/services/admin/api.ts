@@ -436,3 +436,21 @@ export function resolveForumReport(token: string, kind: string, targetId: string
 export function deleteForumReportTarget(token: string, kind: string, targetId: string) {
   return authorizedFetch(`/admin/forum-reports/${kind}/${targetId}`, token, { method: 'DELETE' })
 }
+
+export interface BugReportItem {
+  id: string
+  text: string
+  contact: string | null
+  page: string | null
+  userAgent: string | null
+  createdAt: string
+  user: { name: string; email: string } | null
+}
+
+export function fetchBugReports(token: string): Promise<BugReportItem[]> {
+  return authorizedFetch('/admin/bug-reports', token)
+}
+
+export function resolveBugReport(token: string, id: string) {
+  return authorizedFetch(`/admin/bug-reports/${id}/resolve`, token, { method: 'POST' })
+}

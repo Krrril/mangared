@@ -20,6 +20,7 @@ import { premiumRouter } from './routes/premium.js'
 import { walletRouter } from './routes/wallet.js'
 import { profileRouter } from './routes/profile.js'
 import { internalRouter } from './routes/internal.js'
+import { bugReportsRouter } from './routes/bugReports.js'
 import { startTelegramScheduler } from './services/telegramPosts.js'
 import rateLimit from 'express-rate-limit'
 import { clientKey } from './utils/clientKey.js'
@@ -118,6 +119,7 @@ app.use('/api/premium', premiumRouter)
 app.use('/api/wallet', walletRouter)
 app.use('/api/profile', profileRouter)
 app.use('/api/internal', internalRouter)
+app.use('/api/bug-reports', bugReportsRouter)
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 app.use((err: Error & { status?: number }, _req: express.Request, res: express.Response, next: express.NextFunction) => {

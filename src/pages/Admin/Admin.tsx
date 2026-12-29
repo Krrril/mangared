@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate } from 'react-router-dom'
-import { ArrowUpDown, Search, Check, X, BookOpen, Trash2, ScrollText, LibraryBig, Eye, EyeOff, BarChart3, Smartphone, Monitor, Globe, MapPin, Crown, UserCog, Send } from 'lucide-react'
+import { ArrowUpDown, Search, Check, X, BookOpen, Trash2, ScrollText, LibraryBig, Eye, EyeOff, BarChart3, Smartphone, Monitor, Globe, MapPin, Crown, UserCog, Send, Bug } from 'lucide-react'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import PremiumAdmin from './PremiumAdmin'
 import PremiumStatus from './PremiumStatus'
@@ -13,6 +13,7 @@ import {
   deleteAdminManga,
   deleteAdminUser,
   excludeMyVisits,
+  fetchBugReports,
   fetchAdminAnalytics,
   fetchAdminLogs,
   fetchAdminMangas,
@@ -25,6 +26,7 @@ import {
   rejectOriginal,
   resolveCommentReport,
   type AdminAnalytics,
+  type BugReportItem,
   type AdminLogEntry,
   type AdminManga,
   type AdminSort,
@@ -43,9 +45,10 @@ import AdminMangaDetailModal from './AdminMangaDetailModal'
 import AdminIdentityModal from './AdminIdentityModal'
 import TelegramAdmin from './TelegramAdmin'
 import ForumReportsAdmin from './ForumReportsAdmin'
+import BugReportsAdmin from './BugReportsAdmin'
 import styles from './Admin.module.css'
 
-type Tab = 'users' | 'moderation' | 'content' | 'analytics' | 'log' | 'premium' | 'telegram'
+type Tab = 'users' | 'moderation' | 'content' | 'analytics' | 'log' | 'premium' | 'telegram' | 'bugs'
 type ModerationSubTab = 'pending' | 'coverRequests' | 'commentReports' | 'forumReports' | 'approved' | 'rejected'
 
 const STATUS_FILTERS: (MangaStatus | 'all')[] = ['all', 'draft', 'pending', 'published', 'rejected']
@@ -96,6 +99,9 @@ export default function Admin() {
   const [commentReports, setCommentReports] = useState<PendingCommentReport[] | null>(null)
   const [commentReportsError, setCommentReportsError] = useState<string | null>(null)
 
+  const [bugReports, setBugReports] = useState<BugReportItem[] | null>(null)
+  const [bugReportsError, setBugReportsError] = useState<string | null>(null)
+
   const [mangas, setMangas] = useState<AdminManga[] | null>(null)
   const [mangasError, setMangasError] = useState<string | null>(null)
   const [statusFilter, setStatusFilter] = useState<MangaStatus | 'all'>('all')
@@ -122,6 +128,15 @@ export default function Admin() {
       .then(setUsers)
       .catch((err) => setError(err instanceof Error ? err.message : t('admin.errLoadUsers')))
   }, [token, user?.isAdmin, debouncedQuery, sort, tab, usersReload])
+
+  // Грузим сразу, а не по открытию вкладки: счётчик на ней и есть уведомление.
+  useEffect(() => {
+    if (!token || !user?.isAdmin) return
+    setBugReportsError(null)
+    fetchBugReports(token)
+      .then(setBugReports)
+      .catch((err) => setBugReportsError(err instanceof Error ? err.message : t('common.loadFailed')))
+  }, [token, user?.isAdmin, tab])
 
   function loadPending() {
     if (!token) return
@@ -401,11 +416,25 @@ export default function Admin() {
             <Send size={14} />
             {t('admin.tabTelegram')}
           </button>
+          <button type="button" className={tab === 'bugs' ? styles.tabButtonActive : styles.tabButton} onClick={() => setTab('bugs')}>
+            <Bug size={14} />
+            {t('admin.tabBugs')}
+            {bugReports && bugReports.length > 0 && <span className={styles.tabCount}>{bugReports.length}</span>}
+          </button>
           <button type="button" className={tab === 'log' ? styles.tabButtonActive : styles.tabButton} onClick={() => setTab('log')}>
             <ScrollText size={14} />
             {t('admin.tabLog')}
           </button>
         </div>
+
+        {tab === 'bugs' && token && (
+          <BugReportsAdmin
+            token={token}
+            items={bugReports}
+            error={bugReportsError}
+            onResolved={(id) => setBugReports((prev) => prev?.filter((r) => r.id !== id) ?? null)}
+          />
+        )}
 
         {tab === 'moderation' && (
           <>

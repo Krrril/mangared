@@ -856,7 +856,11 @@
     "forumKindTopic": "Tema del foro",
     "forumKindPost": "Respuesta del foro",
     "deleteForumItem": "Eliminar",
-    "deleteForumConfirm": "¿Eliminar esta entrada del foro?"
+    "deleteForumConfirm": "¿Eliminar esta entrada del foro?",
+    "tabBugs": "Fallos",
+    "noBugReports": "No hay mensajes nuevos",
+    "bugGuest": "Invitado",
+    "bugDone": "Resuelto"
   },
   "profileMenu": {
     "authorProfile": "Mi perfil de autor",
@@ -1421,5 +1425,20 @@
     "several": "Capítulos nuevos: {{count}}",
     "paid": "Incluye capítulos de pago",
     "catalog": "Del catálogo de MangaDex"
+  },
+  "bugReport": {
+    "bar": "¿Encontraste un fallo? Escríbenos",
+    "write": "Escribir",
+    "title": "Informar de un problema",
+    "textLabel": "¿Qué ha fallado?",
+    "textPlaceholder": "Qué estabas haciendo y qué pasó",
+    "contactLabel": "Cómo contactarte (opcional)",
+    "contactPlaceholder": "Telegram o correo",
+    "send": "Enviar",
+    "sending": "Enviando...",
+    "sent": "¡Gracias! Hemos recibido tu mensaje.",
+    "tooShort": "Escribe al menos {{min}} caracteres.",
+    "rateLimited": "Demasiados mensajes. Vuelve a intentarlo en 10 minutos.",
+    "failed": "No se pudo enviar. Inténtalo de nuevo un poco más tarde."
   }
 }
