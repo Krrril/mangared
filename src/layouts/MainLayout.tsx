@@ -5,6 +5,7 @@ import MobileTabBar from '../components/MobileTabBar'
 import NicknamePrompt from '../components/NicknamePrompt'
 import GuestNudge from '../components/GuestNudge'
 import Snowfall from '../components/Snowfall'
+import BugReportBar from '../components/BugReportBar'
 import styles from './MainLayout.module.css'
 
 interface Props {
@@ -17,6 +18,7 @@ export default function MainLayout({ children }: Props) {
     <div className={styles.layout}>
       <Snowfall />
       <Topbar />
+      <BugReportBar />
       <main className={styles.body}>
         <div className={styles.content}>
           <NicknamePrompt />

@@ -856,7 +856,11 @@
     "forumKindTopic": "Forum konusu",
     "forumKindPost": "Forum yanıtı",
     "deleteForumItem": "Sil",
-    "deleteForumConfirm": "Bu forum kaydı silinsin mi?"
+    "deleteForumConfirm": "Bu forum kaydı silinsin mi?",
+    "tabBugs": "Hata bildirimleri",
+    "noBugReports": "Yeni mesaj yok",
+    "bugGuest": "Misafir",
+    "bugDone": "Çözüldü"
   },
   "profileMenu": {
     "authorProfile": "Yazar profilim",
@@ -1421,5 +1425,20 @@
     "several": "Yeni bölüm: {{count}}",
     "paid": "Ücretli bölümler içerir",
     "catalog": "MangaDex kataloğundan"
+  },
+  "bugReport": {
+    "bar": "Bir hata mı buldunuz? Bize yazın",
+    "write": "Yaz",
+    "title": "Sorun bildir",
+    "textLabel": "Ne çalışmıyor?",
+    "textPlaceholder": "Ne yapıyordunuz ve ne oldu",
+    "contactLabel": "Size nasıl ulaşalım (isteğe bağlı)",
+    "contactPlaceholder": "Telegram veya e-posta",
+    "send": "Gönder",
+    "sending": "Gönderiliyor...",
+    "sent": "Teşekkürler! Mesajınız bize ulaştı.",
+    "tooShort": "En az {{min}} karakter yazın.",
+    "rateLimited": "Çok fazla mesaj. 10 dakika sonra tekrar deneyin.",
+    "failed": "Gönderilemedi. Biraz sonra tekrar deneyin."
   }
 }
