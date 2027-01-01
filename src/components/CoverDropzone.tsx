@@ -5,7 +5,9 @@ import { useAuth } from '../services/auth/AuthContext'
 import { uploadFile } from '../services/upload/api'
 import styles from './CoverDropzone.module.css'
 
-const MAX_SIZE = 10 * 1024 * 1024
+const MAX_SIZE_MB = 10
+// JPG и PNG перед отправкой сжимаются (см. upload/compress.ts), поэтому на входе принимаем крупнее.
+const MAX_COMPRESSIBLE_MB = 40
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp']
 
 interface Props {
@@ -42,8 +44,9 @@ export default function CoverDropzone({ value, onChange, folder = 'covers', prom
       setError(t('creator.cover.invalidType'))
       return
     }
-    if (file.size > MAX_SIZE) {
-      setError(t('creator.cover.tooLarge'))
+    const maxMb = file.type === 'image/webp' ? MAX_SIZE_MB : MAX_COMPRESSIBLE_MB
+    if (file.size > maxMb * 1024 * 1024) {
+      setError(t('creator.cover.tooLarge', { mb: maxMb }))
       return
     }
 

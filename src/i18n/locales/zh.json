@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "将封面图片拖到此处,或点击选择",
       "invalidType": "仅支持 JPG、PNG 和 WebP",
-      "tooLarge": "文件超过 10MB",
+      "tooLarge": "文件超过 {{mb}}MB",
       "uploadFailed": "上传失败",
       "remove": "移除封面"
     },
@@ -446,7 +446,7 @@
       "genresLabel": "题材",
       "genresPlaceholder": "输入题材后按回车",
       "addGenre": "添加",
-      "noCoverHint": "没有封面时，读者只能看到标题的第一个字。",
+      "noCoverHint": "如果没有封面，我们会用第一话的第一页代替。",
       "coverUploading": "封面仍在上传，请稍候。",
       "coverFailed": "封面上传失败。请重试或移除文件。",
       "coverLabel": "封面",

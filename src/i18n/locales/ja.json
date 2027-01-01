@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "表紙画像をここにドロップ、またはクリックして選択",
       "invalidType": "JPG、PNG、WebPのみ利用できます",
-      "tooLarge": "ファイルが10MBを超えています",
+      "tooLarge": "ファイルが{{mb}}MBを超えています",
       "uploadFailed": "アップロードに失敗しました",
       "remove": "表紙を削除"
     },
@@ -446,7 +446,7 @@
       "genresLabel": "ジャンル",
       "genresPlaceholder": "ジャンルを入力してEnterを押す",
       "addGenre": "追加",
-      "noCoverHint": "表紙がないと、読者にはタイトルの最初の1文字だけが表示されます。",
+      "noCoverHint": "表紙がない場合は、第1話の最初のページを代わりに表示します。",
       "coverUploading": "表紙をアップロード中です。しばらくお待ちください。",
       "coverFailed": "表紙をアップロードできませんでした。再試行するか、ファイルを削除してください。",
       "coverLabel": "表紙",

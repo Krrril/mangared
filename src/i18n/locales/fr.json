@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "Dépose la couverture ici ou clique pour choisir",
       "invalidType": "Seuls JPG, PNG et WebP sont autorisés",
-      "tooLarge": "Le fichier dépasse 10MB",
+      "tooLarge": "Le fichier dépasse {{mb}}MB",
       "uploadFailed": "Échec de l'envoi",
       "remove": "Retirer la couverture"
     },
@@ -446,7 +446,7 @@
       "genresLabel": "Genres",
       "genresPlaceholder": "Tape un genre et appuie sur Entrée",
       "addGenre": "Ajouter",
-      "noCoverHint": "Sans couverture, les lecteurs ne verront que la première lettre du titre.",
+      "noCoverHint": "Sans couverture, nous afficherons à la place la première page du premier chapitre.",
       "coverUploading": "La couverture est en cours d'envoi, patientez.",
       "coverFailed": "L'envoi de la couverture a échoué. Réessayez ou retirez le fichier.",
       "coverLabel": "Couverture",

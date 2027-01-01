@@ -473,7 +473,7 @@
     "cover": {
       "prompt": "Drop a cover image here or click to choose",
       "invalidType": "Only JPG, PNG and WebP are allowed",
-      "tooLarge": "File is larger than 10MB",
+      "tooLarge": "File is larger than {{mb}}MB",
       "uploadFailed": "Upload failed",
       "remove": "Remove cover"
     },
@@ -509,7 +509,7 @@
       "genresLabel": "Genres",
       "genresPlaceholder": "Type a genre and press Enter",
       "addGenre": "Add",
-      "noCoverHint": "Without a cover, readers will see only the first letter of the title.",
+      "noCoverHint": "Without a cover, we will show the first page of the first chapter instead.",
       "coverUploading": "The cover is still uploading, please wait.",
       "coverFailed": "The cover failed to upload. Retry or remove the file.",
       "coverLabel": "Cover",

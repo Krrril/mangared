@@ -14,6 +14,7 @@ import { IdentityError, changeName, lookupAuthorUsername, suggestUniqueUsername 
 import { deleteFile } from '../services/storage.js'
 import { refundRemoved } from '../services/wallet.js'
 import { getCategoryImages } from '../services/categoryImages.js'
+import { displayCovers } from '../services/covers.js'
 import { APP_LANGUAGE_CODES, orderLanguages } from '../constants/languages.js'
 import { isPremiumActive, visibleFrame } from '../constants/premium.js'
 import { isAvatarPresetPath } from '../constants/avatarPresets.js'
@@ -212,6 +213,7 @@ originalsRouter.get('/mangas', async (req, res) => {
   const stats = await titleStatsById(mangas.map((m) => m.id))
   const ratings = await ratingById(mangas.map((m) => m.id))
   const languages = await languagesByManga(mangas)
+  const covers = await displayCovers(mangas)
 
   res.json(
     mangas.map((m) => ({
@@ -220,7 +222,7 @@ originalsRouter.get('/mangas', async (req, res) => {
       description: m.description,
       primaryLanguage: m.primaryLanguage,
       languages: languages.get(m.id),
-      coverUrl: m.coverUrl,
+      coverUrl: covers.get(m.id),
       genres: m.genres,
       contentType: m.contentType,
       ageRating: m.ageRating,
@@ -287,6 +289,7 @@ originalsRouter.get('/updates', async (req, res) => {
     }),
   ])
   const byId = new Map(mangas.map((m) => [m.id, m]))
+  const covers = await displayCovers(mangas)
   res.json(
     latest.flatMap((l) => {
       const m = byId.get(l.mangaId)
@@ -297,7 +300,7 @@ originalsRouter.get('/updates', async (req, res) => {
         {
           mangaId: m.id,
           title: m.title,
-          coverUrl: m.coverUrl,
+          coverUrl: covers.get(m.id),
           author: publicAuthor(m.author),
           from: Math.min(...numbers),
           to: Math.max(...numbers),
@@ -350,7 +353,7 @@ originalsRouter.get('/mangas/:id', optionalAuth, async (req, res) => {
     id: manga.id,
     title: manga.title,
     description: manga.description,
-    coverUrl: manga.coverUrl,
+    coverUrl: (await displayCovers([manga])).get(manga.id),
     genres: manga.genres,
     contentType: manga.contentType,
     ageRating: manga.ageRating,
@@ -968,6 +971,7 @@ originalsRouter.get('/authors/:username', async (req, res) => {
   const mangaIds = author.mangas.map((m) => m.id)
   const worksLanguages = await languagesByManga(author.mangas)
   const worksStats = await titleStatsById(mangaIds)
+  const worksCovers = await displayCovers(author.mangas)
 
   // "Суммарные прочтения" — сумма viewsCount по всем главам всех
   // опубликованных тайтлов автора. Простой счётчик, не аналитика с
@@ -1043,7 +1047,7 @@ originalsRouter.get('/authors/:username', async (req, res) => {
     mangas: author.mangas.map((m) => ({
       id: m.id,
       title: m.title,
-      coverUrl: m.coverUrl,
+      coverUrl: worksCovers.get(m.id),
       contentType: m.contentType,
       ageRating: m.ageRating,
       chaptersCount: m._count.chapters,

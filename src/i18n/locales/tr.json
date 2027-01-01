@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "Kapak görselini buraya sürükle veya seçmek için tıkla",
       "invalidType": "Yalnızca JPG, PNG ve WebP kabul edilir",
-      "tooLarge": "Dosya 10MB'den büyük",
+      "tooLarge": "Dosya {{mb}}MB'den büyük",
       "uploadFailed": "Yükleme başarısız oldu",
       "remove": "Kapağı kaldır"
     },
@@ -446,7 +446,7 @@
       "genresLabel": "Türler",
       "genresPlaceholder": "Bir tür yaz ve Enter'a bas",
       "addGenre": "Ekle",
-      "noCoverHint": "Kapak olmadan okurlar yalnızca başlığın ilk harfini görür.",
+      "noCoverHint": "Kapak yoksa onun yerine ilk bölümün ilk sayfasını gösteririz.",
       "coverUploading": "Kapak hâlâ yükleniyor, lütfen bekleyin.",
       "coverFailed": "Kapak yüklenemedi. Tekrar deneyin veya dosyayı kaldırın.",
       "coverLabel": "Kapak",
