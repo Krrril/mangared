@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { MANGADEX_ENABLED, visibleTypes } from '../config/mangadex'
 import styles from './CatalogMenu.module.css'
 
-const TYPES = ['manga', 'manhwa', 'manhua', 'comic'] as const
+const TYPES = visibleTypes(['manga', 'manhwa', 'manhua', 'comic'] as const)
 
 /** Выпадающее меню «Каталог»: типы, популярное, обновления, жанры, авторы. Закрывается по клику вне меню, Escape и при смене страницы. */
 export default function CatalogMenu() {
@@ -48,7 +49,7 @@ export default function CatalogMenu() {
           </div>
           <div className={styles.group}>
             <p className={styles.groupTitle}>{t('nav.discoverGroup')}</p>
-            <Link to="/top">{t('nav.top')}</Link>
+            {MANGADEX_ENABLED && <Link to="/top">{t('nav.top')}</Link>}
             <Link to="/updates">{t('nav.updates')}</Link>
             <Link to="/categories">{t('nav.categories')}</Link>
             <Link to="/originals">{t('originals.catalogTitle')}</Link>

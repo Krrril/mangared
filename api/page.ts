@@ -12,7 +12,8 @@
     - сюда читалка идёт только за страницей, которая не открылась напрямую
       (см. src/api/mangadex/chapters.ts), весь трафик глав через нас не идёт;
     - белый список адресов: это не открытый прокси;
-    - чужим сайтам не отдаём (Sec-Fetch-Site: cross-site);
+    - чужим сайтам не отдаём (Sec-Fetch-Site: cross-site), а ответы из кэша CDN,
+      до которых функция не доходит, защищает Cross-Origin-Resource-Policy;
     - копий не храним, только кэш CDN Vercel;
     - к MangaDex одна попытка на запрос, мягкий лимит на IP.
 */
@@ -90,6 +91,6 @@ export default async function handler(request: Request): Promise<Response> {
 
   return new Response(upstream.body, {
     status: 200,
-    headers: { 'content-type': type, 'cache-control': SUCCESS_CACHE, 'x-content-type-options': 'nosniff' },
+    headers: { 'content-type': type, 'cache-control': SUCCESS_CACHE, 'x-content-type-options': 'nosniff', 'cross-origin-resource-policy': 'same-site' },
   })
 }

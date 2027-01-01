@@ -17,6 +17,7 @@ import { getPublicMangas, searchAuthors } from '../../services/originals/api'
 import type { AuthorSummary, PublicManga } from '../../services/originals/types'
 import { CURATED_GENRES, findGenreByMangadexTagId } from '../../constants/genres'
 import { AGE_RATINGS, type SelectableAgeRating } from '../../constants/ageRating'
+import { MANGADEX_ENABLED } from '../../config/mangadex'
 import styles from './Search.module.css'
 
 export default function Search() {
@@ -37,6 +38,8 @@ export default function Search() {
   const [stats, setStats] = useState<Record<string, TitleStats>>({})
   const [people, setPeople] = useState<AuthorSummary[]>([])
   const [originalsResults, setOriginalsResults] = useState<PublicManga[]>([])
+  // Без этого «ничего не найдено» мелькало бы, пока работы авторов ещё грузятся.
+  const [originalsLoading, setOriginalsLoading] = useState(false)
 
   useEffect(() => {
     if (!hasFilter) {
@@ -65,21 +68,31 @@ export default function Search() {
   // фильтр по жанру/рейтингу, охватывающий оба источника контента.
   useEffect(() => {
     const curated = genreId ? findGenreByMangadexTagId(genreId) : undefined
-    if (!curated && !ageRating) {
+    const needle = MANGADEX_ENABLED ? '' : query.trim().toLocaleLowerCase()
+    if (!curated && !ageRating && !needle) {
       setOriginalsResults([])
+      setOriginalsLoading(false)
       return
     }
     let cancelled = false
+    setOriginalsLoading(true)
     getPublicMangas({
       genres: curated ? [curated.slug] : undefined,
       ageRatings: ageRating ? [ageRating] : undefined,
-    }).then((mangas) => {
-      if (!cancelled) setOriginalsResults(mangas)
     })
+      .then((mangas) => {
+        if (!cancelled) setOriginalsResults(needle ? mangas.filter((m) => m.title.toLocaleLowerCase().includes(needle)) : mangas)
+      })
+      .catch(() => {
+        if (!cancelled) setOriginalsResults([])
+      })
+      .finally(() => {
+        if (!cancelled) setOriginalsLoading(false)
+      })
     return () => {
       cancelled = true
     }
-  }, [genreId, ageRating])
+  }, [query, genreId, ageRating])
 
   function handleGenreChange(mangadexTagId: string) {
     const next = new URLSearchParams(searchParams)
@@ -178,7 +191,7 @@ export default function Search() {
 
       {hasFilter && loading && <p className={styles.loading}>{t('common.loading')}</p>}
 
-      {hasAnyFilter && !loading && results.length === 0 && people.length === 0 && originalsResults.length === 0 && (
+      {hasAnyFilter && !loading && !originalsLoading && results.length === 0 && people.length === 0 && originalsResults.length === 0 && (
         <div className={styles.state}>
           <SearchX size={40} />
           <p>{t('search.noResults', { query: query || genreLabel || genreId })}</p>

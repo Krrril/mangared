@@ -13,6 +13,7 @@ import NotificationRow from '../components/NotificationRow'
 import { APP_LANGUAGES } from '../i18n/languages'
 import { BLOG_ENABLED } from '../config/blog'
 import CatalogMenu from './CatalogMenu'
+import { MANGADEX_ENABLED } from '../config/mangadex'
 import PublishMenu from './PublishMenu'
 import MobileMenu from './MobileMenu'
 import Garland from '../components/Garland'
@@ -117,9 +118,11 @@ export default function Topbar() {
         <Link to="/categories" className={styles.navLink}>
           {t('nav.categories')}
         </Link>
-        <Link to="/top" className={styles.navLink}>
-          {t('nav.top')}
-        </Link>
+        {MANGADEX_ENABLED && (
+          <Link to="/top" className={styles.navLink}>
+            {t('nav.top')}
+          </Link>
+        )}
         <Link to="/authors" className={styles.navLink}>
           {t('nav.authors')}
         </Link>

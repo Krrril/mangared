@@ -9,6 +9,7 @@ import ko from './src/i18n/locales/ko.json'
 import zh from './src/i18n/locales/zh.json'
 import ja from './src/i18n/locales/ja.json'
 import { genreId } from './src/constants/genres'
+import { MANGADEX_ENABLED, visibleTypes } from './src/config/mangadex'
 
 /*
   Сайт — чисто клиентский Vite/React SPA без SSR: без этого middleware
@@ -154,7 +155,7 @@ async function listLinks(kind: '/originals' | '/authors' | '/forum'): Promise<Pa
 function sectionLinks(lang: Lang): NonNullable<PageBody['links']> {
   return [
     { path: '/catalog', label: text(lang, 'catalog.title') },
-    ...CATALOG_TYPES.map((k) => ({ path: `/catalog/${k}`, label: text(lang, `seo.catalogType.${k}.h1`) })),
+    ...visibleTypes(CATALOG_TYPES).map((k) => ({ path: `/catalog/${k}`, label: text(lang, `seo.catalogType.${k}.h1`) })),
     { path: '/originals', label: text(lang, 'originals.catalogTitle') },
     { path: '/authors', label: text(lang, 'authors.title') },
     { path: '/forum', label: text(lang, 'forum.title') },
@@ -208,7 +209,7 @@ async function resolvePageMeta(pathname: string, lang: Lang): Promise<PageMeta> 
   return {
     ...meta,
     state: list === null ? 'down' : meta.state,
-    body: { h1: text(lang, keys[0]), paragraphs: [text(lang, keys[1])], links },
+    body: { h1: text(lang, keys[0]), paragraphs: [text(lang, !MANGADEX_ENABLED && pathname === '/catalog' ? 'seo.pages.originals.description' : keys[1])], links },
   }
 }
 
@@ -255,7 +256,7 @@ async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> 
   if (pathname === '/catalog') {
     return {
       title: t?.seo?.catalog?.title ?? tEn.seo.catalog.title,
-      description: t?.seo?.catalog?.description ?? tEn.seo.catalog.description,
+      description: MANGADEX_ENABLED ? (t?.seo?.catalog?.description ?? tEn.seo.catalog.description) : text(lang, 'seo.pages.originals.description'),
     }
   }
 
@@ -264,8 +265,8 @@ async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> 
     const pick = (field: string): string => t?.seo?.catalogType?.[k]?.[field] ?? tEn.seo.catalogType[k][field]
     return {
       title: pick('title'),
-      description: pick('description'),
-      body: { h1: pick('h1'), paragraphs: [pick('intro')] },
+      description: MANGADEX_ENABLED ? pick('description') : text(lang, 'seo.pages.originals.description'),
+      body: { h1: pick('h1'), paragraphs: [MANGADEX_ENABLED ? pick('intro') : text(lang, 'seo.pages.originals.description')] },
       jsonLd: [breadcrumbs(lang, [[text(lang, 'catalog.title'), '/catalog'], [pick('h1'), `/catalog/${k}`]])],
     }
   }
@@ -293,6 +294,7 @@ async function resolveHeadMeta(pathname: string, lang: Lang): Promise<PageMeta> 
   }
 
   if ((match = pathname.match(/^\/title\/([^/]+)$/))) {
+    if (!MANGADEX_ENABLED) return missing
     const id = match[1]
     const res = await fetchData(`https://api.mangadex.org/manga/${id}?includes[]=cover_art`, 2500)
     if (res === 'missing') return missing
@@ -520,6 +522,11 @@ export default async function middleware(request: Request): Promise<Response | u
       status: 301,
       headers: { location: `${SITE_ORIGIN}/catalog/${legacyType}${query ? `?${query}` : ''}`, 'cache-control': 'public, max-age=3600, s-maxage=86400' },
     })
+  }
+
+  // Без MangaDex этих разделов нет: старые адреса из поиска ведут в общий каталог.
+  if (!MANGADEX_ENABLED && (url.pathname === '/top' || url.pathname === '/catalog/manhua')) {
+    return new Response(null, { status: 302, headers: { location: `${SITE_ORIGIN}/catalog${url.search}`, 'cache-control': 'public, max-age=300' } })
   }
 
   const lang = langFromRequest(url)

@@ -5,6 +5,8 @@
   авторов и статьи блога) — MangaDex-каталог сюда не входит, это чужой контент, см. задачу.
 */
 
+import { MANGADEX_ENABLED } from '../src/config/mangadex'
+
 export const config = { runtime: 'edge' }
 
 const SITE_ORIGIN = 'https://www.mangagreen.com'
@@ -55,7 +57,7 @@ interface OriginalManga {
 }
 
 export default async function handler(): Promise<Response> {
-  const staticPaths = ['/', '/search', '/catalog', '/catalog/manga', '/catalog/manhwa', '/catalog/manhua', '/catalog/comic', '/originals', '/authors', '/forum', '/premium', '/categories', '/publish-guide', '/become-author', '/terms', '/privacy', '/publishing-rules']
+  const staticPaths = ['/', '/search', '/catalog', '/catalog/manga', '/catalog/manhwa', '/catalog/manhua', '/catalog/comic', '/originals', '/authors', '/forum', '/premium', '/categories', '/publish-guide', '/become-author', '/terms', '/privacy', '/publishing-rules'].filter((p) => MANGADEX_ENABLED || p !== '/catalog/manhua')
 
   let mangas: OriginalManga[] = []
   try {

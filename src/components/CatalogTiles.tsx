@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { visibleTypes } from '../config/mangadex'
 import styles from './CatalogTiles.module.css'
 
-const TYPES = ['manga', 'manhwa', 'manhua', 'comic'] as const
+const TYPES = visibleTypes(['manga', 'manhwa', 'manhua', 'comic'] as const)
 
 /** Входы в каталог по типам: ссылки на /catalog/<тип> (страницы с отдельными title и описанием для поиска). */
 export default function CatalogTiles() {
