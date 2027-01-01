@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "Titelbild hierher ziehen oder klicken zum Auswählen",
       "invalidType": "Nur JPG, PNG und WebP sind erlaubt",
-      "tooLarge": "Datei ist größer als 10MB",
+      "tooLarge": "Datei ist größer als {{mb}}MB",
       "uploadFailed": "Upload fehlgeschlagen",
       "remove": "Titelbild entfernen"
     },
@@ -446,7 +446,7 @@
       "genresLabel": "Genres",
       "genresPlaceholder": "Genre eingeben und Enter drücken",
       "addGenre": "Hinzufügen",
-      "noCoverHint": "Ohne Cover sehen die Leser nur den ersten Buchstaben des Titels.",
+      "noCoverHint": "Ohne Cover zeigen wir stattdessen die erste Seite des ersten Kapitels.",
       "coverUploading": "Das Cover wird noch hochgeladen, bitte warte.",
       "coverFailed": "Das Cover wurde nicht hochgeladen. Versuche es erneut oder entferne die Datei.",
       "coverLabel": "Titelbild",

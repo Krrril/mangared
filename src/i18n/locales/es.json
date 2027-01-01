@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "Arrastra la portada aquí o haz clic para elegir",
       "invalidType": "Solo se permiten JPG, PNG y WebP",
-      "tooLarge": "El archivo supera los 10MB",
+      "tooLarge": "El archivo supera los {{mb}}MB",
       "uploadFailed": "Error al subir el archivo",
       "remove": "Quitar portada"
     },
@@ -446,7 +446,7 @@
       "genresLabel": "Géneros",
       "genresPlaceholder": "Escribe un género y pulsa Enter",
       "addGenre": "Añadir",
-      "noCoverHint": "Sin portada, los lectores solo verán la primera letra del título.",
+      "noCoverHint": "Sin portada, mostraremos en su lugar la primera página del primer capítulo.",
       "coverUploading": "La portada aún se está subiendo, espera un momento.",
       "coverFailed": "No se pudo subir la portada. Vuelve a intentarlo o quita el archivo.",
       "coverLabel": "Portada",
