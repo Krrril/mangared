@@ -3,9 +3,10 @@ import { Crown, Send } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { BLOG_ENABLED } from '../config/blog'
 import { CONTACTS } from '../config/contacts'
+import { MANGADEX_ENABLED, visibleTypes } from '../config/mangadex'
 import styles from './SiteFooter.module.css'
 
-const TYPES = ['manga', 'manhwa', 'manhua', 'comic'] as const
+const TYPES = visibleTypes(['manga', 'manhwa', 'manhua', 'comic'] as const)
 
 /** Подвал сайта: колонки со ссылками, Premium, источник каталога и контакты. */
 export default function SiteFooter() {
@@ -35,7 +36,7 @@ export default function SiteFooter() {
             </Link>
           ))}
           <Link to="/categories">{t('nav.categories')}</Link>
-          <Link to="/top">{t('nav.top')}</Link>
+          {MANGADEX_ENABLED && <Link to="/top">{t('nav.top')}</Link>}
           <Link to="/updates">{t('nav.updates')}</Link>
         </nav>
 

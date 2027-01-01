@@ -3,9 +3,10 @@ import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { BLOG_ENABLED } from '../config/blog'
+import { MANGADEX_ENABLED, visibleTypes } from '../config/mangadex'
 import styles from './MobileMenu.module.css'
 
-const TYPES = ['manga', 'manhwa', 'manhua', 'comic'] as const
+const TYPES = visibleTypes(['manga', 'manhwa', 'manhua', 'comic'] as const)
 
 /**
  * Меню для узких экранов (до 900px), где верхняя навигация скрыта.
@@ -49,7 +50,7 @@ export default function MobileMenu() {
             ))}
             <p className={styles.title}>{t('nav.discoverGroup')}</p>
             <Link to="/categories">{t('nav.categories')}</Link>
-            <Link to="/top">{t('nav.top')}</Link>
+            {MANGADEX_ENABLED && <Link to="/top">{t('nav.top')}</Link>}
             <Link to="/updates">{t('nav.updates')}</Link>
             <Link to="/originals">{t('originals.catalogTitle')}</Link>
             <Link to="/authors">{t('nav.authors')}</Link>

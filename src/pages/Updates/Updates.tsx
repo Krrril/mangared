@@ -6,6 +6,7 @@ import NewChapters from '../../components/NewChapters'
 import UpdateRow from '../../components/UpdateRow'
 import { getUpdatesFeed } from '../../services/content'
 import type { UpdateFeedEntry } from '../../services/content'
+import { MANGADEX_ENABLED } from '../../config/mangadex'
 import styles from './Updates.module.css'
 
 export default function Updates() {
@@ -25,8 +26,8 @@ export default function Updates() {
       <SeoHead title={t('seo.pages.updates.title')} description={t('seo.pages.updates.description')} />
       <h1 className={styles.heading}>{t('nav.updates')}</h1>
       <NewChapters limit={40} />
-      <h2 className={styles.subheading}>{t('newChapters.catalog')}</h2>
-      {loading ? (
+      {MANGADEX_ENABLED && <h2 className={styles.subheading}>{t('newChapters.catalog')}</h2>}
+      {!MANGADEX_ENABLED ? null : loading ? (
         <p className={styles.loading}>{t('common.loading')}</p>
       ) : (
         <div className={styles.list}>

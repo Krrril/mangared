@@ -13,6 +13,7 @@ import {
   collectReadable,
 } from '../../api/mangadex'
 import type { CatalogPageParams, MDManga } from '../../api/mangadex'
+import { MANGADEX_ENABLED } from '../../config/mangadex'
 import { mapChapterToLocal, mapMangaToTitle } from './mappers'
 import { getAllProgress, getProgressForTitle } from '../progress'
 import type { Chapter, ReadingProgress, Title } from './types'
@@ -50,22 +51,26 @@ async function mapMangaListWithRatings(mangaList: MDManga[]): Promise<Title[]> {
   подгружается следующая порция (collectReadable).
 */
 export async function getFeaturedTitles(limit = 4): Promise<Title[]> {
+  if (!MANGADEX_ENABLED) return []
   const { data } = await collectReadable(async (offset, size) => ({ data: await getNewManga(size, offset) }), { target: limit, pageSize: limit })
   return mapMangaListWithRatings(data.slice(0, limit))
 }
 
 export async function getNewReleases(limit = 8): Promise<Title[]> {
+  if (!MANGADEX_ENABLED) return []
   const { data } = await collectReadable(async (offset, size) => ({ data: await getNewManga(size, offset) }), { target: limit, pageSize: limit })
   const titles = await mapMangaListWithRatings(data.slice(0, limit))
   return titles.map((t) => ({ ...t, isNew: true }))
 }
 
 export async function getTopManga(limit = 24): Promise<Title[]> {
+  if (!MANGADEX_ENABLED) return []
   const { data } = await collectReadable(async (offset, size) => ({ data: await mdGetTopManga(size, offset) }), { target: limit, pageSize: limit })
   return mapMangaListWithRatings(data.slice(0, limit))
 }
 
 export async function getTitleById(id: string): Promise<Title | undefined> {
+  if (!MANGADEX_ENABLED) return undefined
   const manga = await mdGetMangaById(id)
   if (!manga) return undefined
   const ratings = await getMangaStatistics([id])
@@ -74,18 +79,20 @@ export async function getTitleById(id: string): Promise<Title | undefined> {
 
 /** Пакетная загрузка тайтлов по id с рейтингами — используется избранным, историей и лентой обновлений. */
 export async function getTitlesByIds(ids: string[]): Promise<Title[]> {
-  if (ids.length === 0) return []
+  if (!MANGADEX_ENABLED || ids.length === 0) return []
   const mangaList = await getMangaByIds(ids)
   return mapMangaListWithRatings(mangaList)
 }
 
 /** language — язык чтения (translatedLanguage MangaDex); по умолчанию английский, как раньше. */
 export async function getChapters(titleId: string, language?: string): Promise<Chapter[]> {
+  if (!MANGADEX_ENABLED) return []
   const { chapters } = await getChapterFeed(titleId, language)
   return chapters.map(({ chapter, alternates }) => mapChapterToLocal(chapter, titleId, alternates))
 }
 
 export async function getChapterById(titleId: string, chapterId: string): Promise<Chapter | undefined> {
+  if (!MANGADEX_ENABLED) return undefined
   const chapter = await mdGetChapterById(chapterId)
   return chapter ? mapChapterToLocal(chapter, titleId) : undefined
 }
@@ -95,6 +102,7 @@ export async function getChapterById(titleId: string, chapterId: string): Promis
  * читалки, картинки нигде не скачиваются и не хранятся (см. ARCHITECTURE.md).
  */
 export async function getChapterPages(chapterId: string, fresh = false): Promise<string[]> {
+  if (!MANGADEX_ENABLED) return []
   return getChapterPageUrls(chapterId, fresh)
 }
 
@@ -105,6 +113,7 @@ export interface ContinueReadingEntry {
 
 /** limit: сколько последних тайтлов нужно; лишние даже не запрашиваются у каталога. */
 export async function getContinueReading(limit?: number): Promise<ContinueReadingEntry[]> {
+  if (!MANGADEX_ENABLED) return []
   const progressList = (await getAllProgress()).slice(0, limit)
   if (progressList.length === 0) return []
 
@@ -145,6 +154,7 @@ const MAX_FEED_PAGES = 6
  * уместна (см. TitlePage.tsx/Reader.tsx), а для этой ленты нет.
  */
 export async function getUpdatesFeed(limit = 5): Promise<UpdateFeedEntry[]> {
+  if (!MANGADEX_ENABLED) return []
   const pageSize = limit * 3
   const uniqueMangaIds: string[] = []
   const chapterByMangaId = new Map<string, Awaited<ReturnType<typeof getRecentChapters>>[number]>()
@@ -186,7 +196,7 @@ export interface SearchTitlesParams {
 }
 
 export async function searchTitles({ query, genreId }: SearchTitlesParams): Promise<Title[]> {
-  if (!query?.trim() && !genreId) return []
+  if (!MANGADEX_ENABLED || (!query?.trim() && !genreId)) return []
   const SEARCH_LIMIT = 20
   const { data } = await collectReadable(
     async (offset, size) => ({
@@ -199,6 +209,7 @@ export async function searchTitles({ query, genreId }: SearchTitlesParams): Prom
 
 /** Страница общего каталога MangaDex (/catalog) — уже с рейтингами (statistics API) для бейджей на карточках. */
 export async function getCatalogPage(params: CatalogPageParams): Promise<{ titles: Title[]; total: number; nextOffset: number }> {
+  if (!MANGADEX_ENABLED) return { titles: [], total: 0, nextOffset: params.offset }
   let total = 0
   // Достаточно половины страницы читаемых тайтлов — остальное подтянет следующая порция по скроллу.
   const { data, nextOffset } = await collectReadable(

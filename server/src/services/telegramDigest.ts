@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { prisma } from '../db.js'
 import { mdGetJson } from './mangadexClient.js'
+import { MANGADEX_ENABLED } from '../constants/mangadex.js'
 import {
   deleteMessage,
   escapeHtml,
@@ -500,6 +501,7 @@ export async function runDigest(opts: { test?: boolean; max?: number } = {}): Pr
   const test = opts.test === true
   const cfg = telegramConfig()
   const empty = (skipped: DigestRunResult['skipped']): DigestRunResult => ({ ok: false, skipped, titles: 0, messages: 0, failedMessages: 0, errors: [], warnings: [] })
+  if (!MANGADEX_ENABLED) return empty('disabled')
   if (!test && !isPostingEnabled(cfg)) return empty(isConfigured(cfg) ? 'disabled' : 'not_configured')
   if (test && !isConfigured(cfg)) return empty('not_configured')
   if (running) return empty('running')
