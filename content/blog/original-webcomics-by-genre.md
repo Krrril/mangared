@@ -1,6 +1,6 @@
 ---
 title: Original Webcomics on MangaGreen: Read by Genre
-description: Fourteen original manga, manhwa and comics by independent authors on MangaGreen, sorted by genre with language, chapter count and age rating.
+description: Fourteen original manga, manhwa and comics from independent authors on MangaGreen. Sorted by genre with language, chapters and age rating.
 slug: original-webcomics-by-genre
 lang: en
 h1: Original Webcomics on MangaGreen: Read by Genre
@@ -16,11 +16,11 @@ On 2 January 2027 MangaGreen has 14 original works by independent authors that a
 
 ## How this list was made
 
-The data comes from the MangaGreen catalog on 2 January 2027. Each work sits in the group that matches its main genres. Chapter counts grow, so the work page always has the latest number. We do not rate the works because most of them have too few votes to mean anything. Works with an 18+ age label are not listed.
+The data comes from the MangaGreen catalog on 2 January 2027. Each work sits in the group that matches its main genres. Chapter counts keep growing, and the work page always shows the latest number. We do not rate the works. Most have too few votes to mean anything. Works with an 18+ age label are not listed.
 
 ## Fantasy and adventure
 
-Magic, travel and danger. KAMIGAMI is the longest work in this group with 18 chapters.
+These works have magic, travel and danger. KAMIGAMI is the longest with 18 chapters.
 
 | Work | Author | Language | Chapters | Age | Genres on the site |
 |---|---|---|---|---|---|
@@ -51,7 +51,7 @@ A lighter pick. СИАМ has 19 chapters, the most of any original on the site.
 
 ## Sci-fi and action
 
-Four works with fast plots. Only one is in French.
+Four works with action or science fiction. Only one is in French.
 
 | Work | Author | Language | Chapters | Age | Genres on the site |
 |---|---|---|---|---|---|
@@ -62,9 +62,9 @@ Four works with fast plots. Only one is in French.
 
 ## How to pick one
 
-Start with language. English readers have four works to choose from: DEEP SKY, Petra, RAGS to RICHES and PHANTOM. For a longer read take KAMIGAMI or СИАМ. If you have ten minutes open any work with one chapter.
+Start with language. English readers have four works to choose from: DEEP SKY, Petra, RAGS to RICHES and PHANTOM. For a longer read take KAMIGAMI or СИАМ. For a quick try open any work with one chapter.
 
-The [Originals page](/originals) has filters for genre and age rating. If you are new to the formats, the guide on [manga, manhwa and manhua](/blog/manga-vs-manhwa-vs-manhua) explains the difference.
+The [Originals page](/originals) has filters for genre and age rating. New to the formats? The guide on [manga, manhwa and manhua](/blog/manga-vs-manhwa-vs-manhua) explains the difference.
 
 ## Want your work on this list?
 
