@@ -1,4 +1,5 @@
 import { authorizedFetch } from '../auth/api'
+import { cachedFetch } from '../cachedFetch'
 import { getStoredToken } from '../auth/token'
 import { API_BASE } from '../../config/api'
 import i18n from '../../i18n'
@@ -116,9 +117,8 @@ export function updateMyAuthorProfile(token: string, patch: UpdateAuthorProfileI
 
 /** Публичный профиль — доступен без входа, но с токеном сервер сразу вернёт isFollowing для этого зрителя. */
 export async function getAuthorProfile(username: string, token: string | null): Promise<PublicAuthorProfile> {
-  const res = await fetch(`${API_BASE}/originals/authors/${username}`, {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
-  })
+  const path = `/originals/authors/${username}`
+  const res = token ? await fetch(`${API_BASE}${path}`, { headers: { Authorization: `Bearer ${token}` } }) : await cachedFetch(path)
   const data = await res.json()
   if (!res.ok) throw new Error(data.error ?? i18n.t('errors.server', { status: res.status }))
   return data
@@ -153,7 +153,7 @@ export async function getAuthorFollowing(username: string): Promise<AuthorSummar
 // --- Публичный каталог Originals — без авторизации ---
 
 async function publicFetch<T>(path: string): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`)
+  const res = await cachedFetch(path)
   const data = await res.json()
   if (!res.ok) throw new Error(data.error ?? i18n.t('errors.server', { status: res.status }))
   return data
@@ -168,9 +168,7 @@ async function publicFetch<T>(path: string): Promise<T> {
 */
 async function publicFetchWithOptionalAuth<T>(path: string): Promise<T> {
   const token = getStoredToken()
-  const res = await fetch(`${API_BASE}${path}`, {
-    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-  })
+  const res = token ? await fetch(`${API_BASE}${path}`, { headers: { Authorization: `Bearer ${token}` } }) : await cachedFetch(path)
   const data = await res.json()
   if (!res.ok) throw new Error(data.error ?? i18n.t('errors.server', { status: res.status }))
   return data
@@ -245,7 +243,7 @@ export interface ChapterUpdate {
 /** Лента «Новые главы». Сбой или старый сервер без этого адреса дают пустой список: блок просто не показывается. */
 export async function getChapterUpdates(limit: number): Promise<ChapterUpdate[]> {
   try {
-    const res = await fetch(`${API_BASE}/originals/updates?limit=${limit}`)
+    const res = await cachedFetch(`/originals/updates?limit=${limit}`)
     if (!res.ok) return []
     const data: unknown = await res.json()
     return Array.isArray(data) ? (data as ChapterUpdate[]) : []
@@ -256,7 +254,7 @@ export async function getChapterUpdates(limit: number): Promise<ChapterUpdate[]>
 
 export async function getTrending(): Promise<TrendingEntry[]> {
   try {
-    const res = await fetch(`${API_BASE}/originals/trending`)
+    const res = await cachedFetch('/originals/trending')
     if (!res.ok) return []
     const data: unknown = await res.json()
     return Array.isArray(data) ? (data as TrendingEntry[]) : []

@@ -1,3 +1,4 @@
+import { cachedFetch } from '../../services/cachedFetch'
 import { API_BASE } from './constants'
 
 type QueryValue = string | number | boolean | string[] | Record<string, string>
@@ -33,9 +34,11 @@ function buildQueryString(params: QueryParams): string {
 
 export async function mdFetch<T>(path: string, params: QueryParams = {}): Promise<T> {
   const qs = buildQueryString(params)
-  const url = `${API_BASE}${path}${qs ? `?${qs}` : ''}`
+  const full = `${path}${qs ? `?${qs}` : ''}`
+  // API_BASE здесь это /api/mangadex нашего сервера (см. constants.ts).
+  const url = `${API_BASE}${full}`
 
-  const res = await fetch(url)
+  const res = await cachedFetch(`/mangadex${full}`)
   if (!res.ok) {
     throw new Error(`MangaDex API ${res.status} ${res.statusText}: ${url}`)
   }

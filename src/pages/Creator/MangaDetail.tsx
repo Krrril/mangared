@@ -28,6 +28,7 @@ import {
   submitManga,
   updateChapterPages,
   updateChapterTranslationPages,
+  updateManga,
   updateMangaClassification,
 } from '../../services/originals/api'
 import type { MyMangaDetail } from '../../services/originals/types'
@@ -327,6 +328,18 @@ function MangaDetailContent() {
     }
   }
 
+  // Черновик и отклонённый тайтл автор правит сам, без заявки на модерацию.
+  async function handleSetCover(coverUrl: string) {
+    if (!token || !mangaId) return
+    setCoverRequestError(null)
+    try {
+      await updateManga(token, mangaId, { coverUrl })
+      reload()
+    } catch (err) {
+      setCoverRequestError(err instanceof Error ? err.message : t('creator.genericError'))
+    }
+  }
+
   async function handleSubmitForReview() {
     if (!token || !mangaId) return
     setSubmittingReview(true)
@@ -375,6 +388,12 @@ function MangaDetailContent() {
             className={styles.detailCover}
           />
 
+          {canSubmit && (
+            <div className={styles.coverRequestBox}>
+              <CoverDropzone key={manga.coverUrl ?? ''} value={null} onChange={(url) => url && handleSetCover(url)} />
+              {coverRequestError && <p className={styles.error}>{coverRequestError}</p>}
+            </div>
+          )}
           {manga.status === 'published' && (
             <div className={styles.coverRequestBox}>
               {manga.latestCoverRequest?.status === 'pending' ? (

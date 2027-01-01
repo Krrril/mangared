@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "Titelbild hierher ziehen oder klicken zum Auswählen",
       "invalidType": "Nur JPG, PNG und WebP sind erlaubt",
-      "tooLarge": "Datei ist größer als 10MB",
+      "tooLarge": "Datei ist größer als {{mb}}MB",
       "uploadFailed": "Upload fehlgeschlagen",
       "remove": "Titelbild entfernen"
     },
@@ -446,6 +446,9 @@
       "genresLabel": "Genres",
       "genresPlaceholder": "Genre eingeben und Enter drücken",
       "addGenre": "Hinzufügen",
+      "noCoverHint": "Ohne Cover zeigen wir stattdessen die erste Seite des ersten Kapitels.",
+      "coverUploading": "Das Cover wird noch hochgeladen, bitte warte.",
+      "coverFailed": "Das Cover wurde nicht hochgeladen. Versuche es erneut oder entferne die Datei.",
       "coverLabel": "Titelbild",
       "agreeText": "Ich bestätige, die Rechte zur Veröffentlichung zu besitzen, und stimme den",
       "agreeLink": "Veröffentlichungsregeln zu",
@@ -856,7 +859,11 @@
     "forumKindTopic": "Forumsthema",
     "forumKindPost": "Forumsantwort",
     "deleteForumItem": "Löschen",
-    "deleteForumConfirm": "Diesen Forumsbeitrag löschen?"
+    "deleteForumConfirm": "Diesen Forumsbeitrag löschen?",
+    "tabBugs": "Fehlermeldungen",
+    "noBugReports": "Keine neuen Nachrichten",
+    "bugGuest": "Gast",
+    "bugDone": "Erledigt"
   },
   "profileMenu": {
     "authorProfile": "Mein Autorenprofil",
@@ -1421,5 +1428,20 @@
     "several": "Neue Kapitel: {{count}}",
     "paid": "Enthält kostenpflichtige Kapitel",
     "catalog": "Aus dem MangaDex-Katalog"
+  },
+  "bugReport": {
+    "bar": "Fehler gefunden? Schreib uns",
+    "write": "Schreiben",
+    "title": "Problem melden",
+    "textLabel": "Was funktioniert nicht?",
+    "textPlaceholder": "Was du gemacht hast und was passiert ist",
+    "contactLabel": "Wie wir dich erreichen (optional)",
+    "contactPlaceholder": "Telegram oder E-Mail",
+    "send": "Senden",
+    "sending": "Wird gesendet...",
+    "sent": "Danke! Deine Nachricht ist angekommen.",
+    "tooShort": "Bitte schreib mindestens {{min}} Zeichen.",
+    "rateLimited": "Zu viele Nachrichten. Versuch es in 10 Minuten erneut.",
+    "failed": "Senden fehlgeschlagen. Bitte versuch es etwas später noch einmal."
   }
 }

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../layouts/MainLayout'
 import RequireAuth from '../../components/RequireAuth'
-import CoverDropzone from '../../components/CoverDropzone'
+import CoverDropzone, { type UploadStatus } from '../../components/CoverDropzone'
 import GenreRatingFields from '../../components/GenreRatingFields'
 import LanguagePicker from '../../components/LanguagePicker'
 import HeardFromField, { type HeardFromOption } from '../../components/HeardFromField'
@@ -24,6 +24,7 @@ function NewMangaForm() {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [coverUrl, setCoverUrl] = useState<string | null>(null)
+  const [coverStatus, setCoverStatus] = useState<UploadStatus>('idle')
   const [contentType, setContentType] = useState<MangaContentType>('manga')
   // Без значения по умолчанию: язык обязателен и должен быть выбран осознанно.
   const [primaryLanguage, setPrimaryLanguage] = useState<string | null>(null)
@@ -166,7 +167,8 @@ function NewMangaForm() {
 
           <div>
             <label className={styles.label}>{t('creator.new.coverLabel')}</label>
-            <CoverDropzone value={coverUrl} onChange={setCoverUrl} />
+            <CoverDropzone value={coverUrl} onChange={setCoverUrl} onStatusChange={setCoverStatus} />
+            {coverStatus === 'idle' && !coverUrl && <p className={styles.coverHint}>{t('creator.new.noCoverHint')}</p>}
           </div>
         </div>
 
@@ -199,7 +201,13 @@ function NewMangaForm() {
 
         {error && <p className={styles.error}>{error}</p>}
 
-        <button type="submit" className={styles.primaryButton} disabled={submitting}>
+        {coverStatus !== 'idle' && (
+          <p className={styles.error} role="status">
+            {t(coverStatus === 'uploading' ? 'creator.new.coverUploading' : 'creator.new.coverFailed')}
+          </p>
+        )}
+
+        <button type="submit" className={styles.primaryButton} disabled={submitting || coverStatus !== 'idle'}>
           {submitting ? t('common.loading') : t('creator.new.submit')}
         </button>
       </form>

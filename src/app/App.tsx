@@ -1,5 +1,6 @@
 import { Fragment, Suspense, type ReactNode } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { MANGADEX_ENABLED } from '../config/mangadex'
 import { useTranslation } from 'react-i18next'
 import { lazyPage } from '../utils/lazyPage'
 import Home from '../pages/Home/Home'
@@ -63,13 +64,13 @@ export default function App() {
       <Suspense fallback={<div style={{ minHeight: '60vh' }} aria-busy="true" />}>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/title/:titleId" element={<TitlePage />} />
-        <Route path="/title/:titleId/read/:chapterId" element={<Reader />} />
+        <Route path="/title/:titleId" element={MANGADEX_ENABLED ? <TitlePage /> : <Navigate to="/catalog" replace />} />
+        <Route path="/title/:titleId/read/:chapterId" element={MANGADEX_ENABLED ? <Reader /> : <Navigate to="/catalog" replace />} />
         <Route path="/search" element={<Search />} />
         <Route path="/catalog" element={<Catalog />} />
         <Route path="/catalog/:type" element={<Catalog />} />
         <Route path="/categories" element={<Categories />} />
-        <Route path="/top" element={<Top />} />
+        <Route path="/top" element={MANGADEX_ENABLED ? <Top /> : <Navigate to="/catalog" replace />} />
         <Route path="/library" element={<Library />} />
         <Route path="/favorites" element={<Favorites />} />
         <Route path="/history" element={<History />} />

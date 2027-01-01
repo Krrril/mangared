@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "表紙画像をここにドロップ、またはクリックして選択",
       "invalidType": "JPG、PNG、WebPのみ利用できます",
-      "tooLarge": "ファイルが10MBを超えています",
+      "tooLarge": "ファイルが{{mb}}MBを超えています",
       "uploadFailed": "アップロードに失敗しました",
       "remove": "表紙を削除"
     },
@@ -446,6 +446,9 @@
       "genresLabel": "ジャンル",
       "genresPlaceholder": "ジャンルを入力してEnterを押す",
       "addGenre": "追加",
+      "noCoverHint": "表紙がない場合は、第1話の最初のページを代わりに表示します。",
+      "coverUploading": "表紙をアップロード中です。しばらくお待ちください。",
+      "coverFailed": "表紙をアップロードできませんでした。再試行するか、ファイルを削除してください。",
       "coverLabel": "表紙",
       "agreeText": "この作品を公開する権利を有することを確認し、",
       "agreeLink": "公開ルールに同意します",
@@ -856,7 +859,11 @@
     "forumKindTopic": "フォーラムのトピック",
     "forumKindPost": "フォーラムの返信",
     "deleteForumItem": "削除",
-    "deleteForumConfirm": "このフォーラム投稿を削除しますか?"
+    "deleteForumConfirm": "このフォーラム投稿を削除しますか?",
+    "tabBugs": "不具合の報告",
+    "noBugReports": "新しいメッセージはありません",
+    "bugGuest": "ゲスト",
+    "bugDone": "対応済み"
   },
   "profileMenu": {
     "authorProfile": "作者プロフィール",
@@ -1421,5 +1428,20 @@
     "several": "新着{{count}}話",
     "paid": "有料の話を含みます",
     "catalog": "MangaDexカタログから"
+  },
+  "bugReport": {
+    "bar": "不具合を見つけましたか？お知らせください",
+    "write": "送る",
+    "title": "不具合を報告",
+    "textLabel": "どんな不具合ですか？",
+    "textPlaceholder": "何をしていて、何が起きたかをご記入ください",
+    "contactLabel": "ご連絡先（任意）",
+    "contactPlaceholder": "Telegram またはメール",
+    "send": "送信",
+    "sending": "送信中...",
+    "sent": "ありがとうございます。メッセージを受け取りました。",
+    "tooShort": "{{min}}文字以上入力してください。",
+    "rateLimited": "メッセージが多すぎます。10分後にもう一度お試しください。",
+    "failed": "送信できませんでした。少し時間をおいてお試しください。"
   }
 }

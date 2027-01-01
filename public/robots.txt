@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /pages/
 Disallow: /creator
 Disallow: /auth
 Disallow: /forgot-password

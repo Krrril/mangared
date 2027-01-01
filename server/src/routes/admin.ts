@@ -1083,3 +1083,22 @@ adminRouter.delete('/exclude-visits', (_req, res) => {
   res.json({ ok: true })
 })
 
+
+adminRouter.get('/bug-reports', async (_req, res) => {
+  const reports = await prisma.bugReport.findMany({
+    where: { resolvedAt: null },
+    orderBy: { createdAt: 'desc' },
+    take: 200,
+    select: { id: true, text: true, contact: true, page: true, userAgent: true, createdAt: true, user: { select: { name: true, email: true } } },
+  })
+  res.json(reports)
+})
+
+adminRouter.post('/bug-reports/:id/resolve', async (req, res) => {
+  const { count } = await prisma.bugReport.updateMany({ where: { id: req.params.id, resolvedAt: null }, data: { resolvedAt: new Date() } })
+  if (count === 0) {
+    res.status(404).json({ error: 'Сообщение не найдено или уже закрыто' })
+    return
+  }
+  res.json({ ok: true })
+})

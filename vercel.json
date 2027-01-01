@@ -18,6 +18,10 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/pages/:q/:hash/:file",
+      "destination": "/api/page?q=:q&hash=:hash&file=:file"
+    },
+    {
       "source": "/covers/:id/:file",
       "destination": "/api/cover?id=:id&file=:file"
     },

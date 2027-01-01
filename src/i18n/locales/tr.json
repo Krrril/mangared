@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "Kapak görselini buraya sürükle veya seçmek için tıkla",
       "invalidType": "Yalnızca JPG, PNG ve WebP kabul edilir",
-      "tooLarge": "Dosya 10MB'den büyük",
+      "tooLarge": "Dosya {{mb}}MB'den büyük",
       "uploadFailed": "Yükleme başarısız oldu",
       "remove": "Kapağı kaldır"
     },
@@ -446,6 +446,9 @@
       "genresLabel": "Türler",
       "genresPlaceholder": "Bir tür yaz ve Enter'a bas",
       "addGenre": "Ekle",
+      "noCoverHint": "Kapak yoksa onun yerine ilk bölümün ilk sayfasını gösteririz.",
+      "coverUploading": "Kapak hâlâ yükleniyor, lütfen bekleyin.",
+      "coverFailed": "Kapak yüklenemedi. Tekrar deneyin veya dosyayı kaldırın.",
       "coverLabel": "Kapak",
       "agreeText": "Bu eseri yayınlama hakkına sahip olduğumu onaylıyor ve",
       "agreeLink": "yayın kurallarını kabul ediyorum",
@@ -856,7 +859,11 @@
     "forumKindTopic": "Forum konusu",
     "forumKindPost": "Forum yanıtı",
     "deleteForumItem": "Sil",
-    "deleteForumConfirm": "Bu forum kaydı silinsin mi?"
+    "deleteForumConfirm": "Bu forum kaydı silinsin mi?",
+    "tabBugs": "Hata bildirimleri",
+    "noBugReports": "Yeni mesaj yok",
+    "bugGuest": "Misafir",
+    "bugDone": "Çözüldü"
   },
   "profileMenu": {
     "authorProfile": "Yazar profilim",
@@ -1421,5 +1428,20 @@
     "several": "Yeni bölüm: {{count}}",
     "paid": "Ücretli bölümler içerir",
     "catalog": "MangaDex kataloğundan"
+  },
+  "bugReport": {
+    "bar": "Bir hata mı buldunuz? Bize yazın",
+    "write": "Yaz",
+    "title": "Sorun bildir",
+    "textLabel": "Ne çalışmıyor?",
+    "textPlaceholder": "Ne yapıyordunuz ve ne oldu",
+    "contactLabel": "Size nasıl ulaşalım (isteğe bağlı)",
+    "contactPlaceholder": "Telegram veya e-posta",
+    "send": "Gönder",
+    "sending": "Gönderiliyor...",
+    "sent": "Teşekkürler! Mesajınız bize ulaştı.",
+    "tooShort": "En az {{min}} karakter yazın.",
+    "rateLimited": "Çok fazla mesaj. 10 dakika sonra tekrar deneyin.",
+    "failed": "Gönderilemedi. Biraz sonra tekrar deneyin."
   }
 }

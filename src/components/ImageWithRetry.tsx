@@ -8,6 +8,9 @@ import styles from './ImageWithRetry.module.css'
 /** Полных проходов по всем адресам (основной + запасные) до показа ошибки. */
 const MAX_CYCLES = 2
 const BACKOFF_MS = 900
+const SLOW_FAILURE_MS = 5000
+/** Дольше этого узел @Home не ждём, если есть запасной адрес: бывает, что он молчит по 48 секунд и потом отказывает. */
+const NODE_TIMEOUT_MS = 15_000
 
 /*
   Узел, на котором в этой сессии уже не открылась глава, помним по префиксу
@@ -233,10 +236,22 @@ export default function ImageWithRetry({ src, alt, className, fallbacks, eager =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attemptKey])
 
+  // Отсчёт идёт с получения слота: очередь из соседних страниц в эти секунды не входит.
+  // Последний адрес в списке не обрываем: на медленной связи иначе не загрузилось бы ничего.
+  useEffect(() => {
+    if (variant !== 'page' || !granted || state.status !== 'loading' || state.index >= sources.length - 1 || !isHomeNode(current)) return
+    const id = window.setTimeout(() => handleError(), NODE_TIMEOUT_MS)
+    return () => window.clearTimeout(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attemptKey, granted, state.status])
+
   function handleError() {
     releaseSlot()
     reportImageResult(current, false, startedAt.current)
-    if (isHomeNode(current)) badNodes.set(nodeKey(current), Date.now())
+    // Быстрый отказ это обычно отсутствие одной страницы в кэше узла, остальные
+    // он отдаёт. Больным считаем только узел, который долго не отвечает: иначе
+    // вся глава пошла бы через наш прокси.
+    if (isHomeNode(current) && performance.now() - startedAt.current > SLOW_FAILURE_MS) badNodes.set(nodeKey(current), Date.now())
 
     if (state.index < sources.length - 1) {
       setState((s) => ({ ...s, index: s.index + 1 }))

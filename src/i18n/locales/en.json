@@ -473,7 +473,7 @@
     "cover": {
       "prompt": "Drop a cover image here or click to choose",
       "invalidType": "Only JPG, PNG and WebP are allowed",
-      "tooLarge": "File is larger than 10MB",
+      "tooLarge": "File is larger than {{mb}}MB",
       "uploadFailed": "Upload failed",
       "remove": "Remove cover"
     },
@@ -509,6 +509,9 @@
       "genresLabel": "Genres",
       "genresPlaceholder": "Type a genre and press Enter",
       "addGenre": "Add",
+      "noCoverHint": "Without a cover, we will show the first page of the first chapter instead.",
+      "coverUploading": "The cover is still uploading, please wait.",
+      "coverFailed": "The cover failed to upload. Retry or remove the file.",
       "coverLabel": "Cover",
       "agreeText": "I confirm I have the rights to publish this work and agree to the",
       "agreeLink": "publishing rules",
@@ -919,7 +922,11 @@
     "forumKindTopic": "Forum topic",
     "forumKindPost": "Forum reply",
     "deleteForumItem": "Delete",
-    "deleteForumConfirm": "Delete this forum entry?"
+    "deleteForumConfirm": "Delete this forum entry?",
+    "tabBugs": "Bug reports",
+    "noBugReports": "No new messages",
+    "bugGuest": "Guest",
+    "bugDone": "Done"
   },
   "profileMenu": {
     "authorProfile": "My author profile",
@@ -1421,5 +1428,20 @@
     "several": "New chapters: {{count}}",
     "paid": "Includes paid chapters",
     "catalog": "From the MangaDex catalog"
+  },
+  "bugReport": {
+    "bar": "Found a bug? Write to us",
+    "write": "Write",
+    "title": "Report a problem",
+    "textLabel": "What went wrong?",
+    "textPlaceholder": "What you were doing and what happened",
+    "contactLabel": "How to reach you (optional)",
+    "contactPlaceholder": "Telegram or email",
+    "send": "Send",
+    "sending": "Sending...",
+    "sent": "Thank you! We got your message.",
+    "tooShort": "Please write at least {{min}} characters.",
+    "rateLimited": "Too many messages. Try again in 10 minutes.",
+    "failed": "Couldn't send it. Please try again a bit later."
   }
 }

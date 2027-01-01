@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "표지 이미지를 여기에 끌어다 놓거나 클릭하여 선택하세요",
       "invalidType": "JPG, PNG, WebP만 허용됩니다",
-      "tooLarge": "파일이 10MB를 초과합니다",
+      "tooLarge": "파일이 {{mb}}MB를 초과합니다",
       "uploadFailed": "업로드에 실패했습니다",
       "remove": "표지 제거"
     },
@@ -446,6 +446,9 @@
       "genresLabel": "장르",
       "genresPlaceholder": "장르를 입력하고 Enter를 누르세요",
       "addGenre": "추가",
+      "noCoverHint": "표지가 없으면 첫 화의 첫 페이지를 대신 보여 드립니다.",
+      "coverUploading": "표지를 업로드하는 중입니다. 잠시 기다려 주세요.",
+      "coverFailed": "표지를 업로드하지 못했습니다. 다시 시도하거나 파일을 제거하세요.",
       "coverLabel": "표지",
       "agreeText": "이 작품을 게시할 권리가 있음을 확인하며",
       "agreeLink": "게시 규칙에 동의합니다",
@@ -856,7 +859,11 @@
     "forumKindTopic": "포럼 주제",
     "forumKindPost": "포럼 답글",
     "deleteForumItem": "삭제",
-    "deleteForumConfirm": "이 포럼 글을 삭제할까요?"
+    "deleteForumConfirm": "이 포럼 글을 삭제할까요?",
+    "tabBugs": "오류 신고",
+    "noBugReports": "새 메시지가 없습니다",
+    "bugGuest": "비회원",
+    "bugDone": "처리 완료"
   },
   "profileMenu": {
     "authorProfile": "내 작가 프로필",
@@ -1421,5 +1428,20 @@
     "several": "새 회차 {{count}}개",
     "paid": "유료 회차 포함",
     "catalog": "MangaDex 카탈로그"
+  },
+  "bugReport": {
+    "bar": "오류를 발견하셨나요? 알려 주세요",
+    "write": "보내기",
+    "title": "문제 신고",
+    "textLabel": "무엇이 잘못되었나요?",
+    "textPlaceholder": "무엇을 하다가 어떤 일이 생겼는지 적어 주세요",
+    "contactLabel": "연락받을 방법 (선택)",
+    "contactPlaceholder": "Telegram 또는 이메일",
+    "send": "전송",
+    "sending": "전송 중...",
+    "sent": "감사합니다! 메시지를 받았습니다.",
+    "tooShort": "{{min}}자 이상 입력해 주세요.",
+    "rateLimited": "메시지가 너무 많습니다. 10분 후에 다시 시도해 주세요.",
+    "failed": "전송하지 못했습니다. 잠시 후 다시 시도해 주세요."
   }
 }

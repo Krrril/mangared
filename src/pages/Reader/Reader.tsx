@@ -7,6 +7,7 @@ import type { Chapter, Title } from '../../services/content'
 import { saveProgress } from '../../services/progress'
 import { getStoredReadingLanguage, READ_PARAM } from '../../services/readingLanguage'
 import { reportLanguageProblem } from '../../api/mangadex/workingLanguages'
+import { reportBrokenChapter } from '../../services/bugReports/api'
 import { languageName } from '../../constants/languages'
 import { getPublicChapter, getPublicManga } from '../../services/originals/api'
 import { mapPublicChapterToChapter, mapPublicChapterSummaryToChapter, mapPublicMangaToTitle } from '../../services/reader/adapter'
@@ -80,6 +81,7 @@ export default function Reader() {
   const exhaustedPagesCount = useRef(0)
   const [showLanguageProblem, setShowLanguageProblem] = useState(false)
   const reportedLanguageProblem = useRef(false)
+  const reportedBrokenChapter = useRef(false)
 
   useEffect(() => {
     if (!titleId || !chapterId) return
@@ -91,6 +93,7 @@ export default function Reader() {
     sessionRefreshCount.current = 0
     exhaustedPagesCount.current = 0
     reportedLanguageProblem.current = false
+    reportedBrokenChapter.current = false
     setShowLanguageProblem(false)
 
     if (isOriginals) {
@@ -158,6 +161,7 @@ export default function Reader() {
     if (isOriginals || !chapter || !titleId || !pagesFailed || reportedLanguageProblem.current) return
     reportedLanguageProblem.current = true
     reportLanguageProblem(titleId, chapter.translatedLanguage)
+    reportBrokenChapter(titleId, chapter.id, chapter.translatedLanguage)
   }, [isOriginals, chapter, titleId, pagesFailed])
 
   useEffect(() => {
@@ -187,6 +191,10 @@ export default function Reader() {
     if (isOriginals || !chapter) return
 
     exhaustedPagesCount.current += 1
+    if (!reportedBrokenChapter.current) {
+      reportedBrokenChapter.current = true
+      reportBrokenChapter(titleId!, chapter.id, chapter.translatedLanguage)
+    }
     if (!reportedLanguageProblem.current && totalPages > 0 && exhaustedPagesCount.current / totalPages >= BROKEN_LANGUAGE_RATIO) {
       reportedLanguageProblem.current = true
       reportLanguageProblem(titleId!, chapter.translatedLanguage)

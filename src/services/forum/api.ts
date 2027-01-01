@@ -1,3 +1,4 @@
+import { cachedFetch } from '../cachedFetch'
 import { authorizedFetch } from '../auth/api'
 import { API_BASE } from '../../config/api'
 import type { CommentAuthor } from '../comments/api'
@@ -36,7 +37,7 @@ export async function getForumTopics(page: number, q: string): Promise<ForumTopi
   try {
     const qs = new URLSearchParams({ page: String(page) })
     if (q) qs.set('q', q)
-    const res = await fetch(`${API_BASE}/forum/topics?${qs}`)
+    const res = await cachedFetch(`/forum/topics?${qs}`)
     return res.ok ? ((await res.json()) as ForumTopicList) : null
   } catch {
     return null
@@ -45,7 +46,9 @@ export async function getForumTopics(page: number, q: string): Promise<ForumTopi
 
 export async function getForumTopic(id: string, token?: string | null): Promise<ForumTopicFull | null> {
   try {
-    const res = await fetch(`${API_BASE}/forum/topics/${id}`, { headers: token ? { Authorization: `Bearer ${token}` } : undefined })
+    const res = token
+      ? await fetch(`${API_BASE}/forum/topics/${id}`, { headers: { Authorization: `Bearer ${token}` } })
+      : await cachedFetch(`/forum/topics/${id}`)
     return res.ok ? ((await res.json()) as ForumTopicFull) : null
   } catch {
     return null
@@ -54,7 +57,7 @@ export async function getForumTopic(id: string, token?: string | null): Promise<
 
 export async function getRecentForumTopics(): Promise<ForumTopicCard[]> {
   try {
-    const res = await fetch(`${API_BASE}/forum/recent`)
+    const res = await cachedFetch('/forum/recent')
     if (!res.ok) return []
     const data: unknown = await res.json()
     return Array.isArray(data) ? (data as ForumTopicCard[]) : []

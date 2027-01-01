@@ -6,6 +6,7 @@ import CategoryCard from '../../components/CategoryCard'
 import { getCategoryImages } from '../../services/originals/api'
 import type { CategoryImage } from '../../services/originals/api'
 import { CURATED_GENRES } from '../../constants/genres'
+import { MANGADEX_ENABLED } from '../../config/mangadex'
 import styles from './Categories.module.css'
 
 export default function Categories() {
@@ -27,7 +28,8 @@ export default function Categories() {
             genreId={genre.id}
             mangadexTagId={genre.mangadexTagId}
             label={t(`genres.${genre.id}`)}
-            imageUrl={images.find((i) => i.genreId === genre.id)?.imageUrl}
+            // Картинки жанров это обложки MangaDex: без него остаётся цветной фон.
+            imageUrl={!MANGADEX_ENABLED ? undefined : images.find((i) => i.genreId === genre.id)?.imageUrl}
           />
         ))}
       </div>

@@ -410,7 +410,7 @@
     "cover": {
       "prompt": "Dépose la couverture ici ou clique pour choisir",
       "invalidType": "Seuls JPG, PNG et WebP sont autorisés",
-      "tooLarge": "Le fichier dépasse 10MB",
+      "tooLarge": "Le fichier dépasse {{mb}}MB",
       "uploadFailed": "Échec de l'envoi",
       "remove": "Retirer la couverture"
     },
@@ -446,6 +446,9 @@
       "genresLabel": "Genres",
       "genresPlaceholder": "Tape un genre et appuie sur Entrée",
       "addGenre": "Ajouter",
+      "noCoverHint": "Sans couverture, nous afficherons à la place la première page du premier chapitre.",
+      "coverUploading": "La couverture est en cours d'envoi, patientez.",
+      "coverFailed": "L'envoi de la couverture a échoué. Réessayez ou retirez le fichier.",
       "coverLabel": "Couverture",
       "agreeText": "Je confirme détenir les droits de publication de cette œuvre et j'accepte les",
       "agreeLink": "règles de publication",
@@ -856,7 +859,11 @@
     "forumKindTopic": "Sujet du forum",
     "forumKindPost": "Réponse du forum",
     "deleteForumItem": "Supprimer",
-    "deleteForumConfirm": "Supprimer ce message du forum ?"
+    "deleteForumConfirm": "Supprimer ce message du forum ?",
+    "tabBugs": "Bugs",
+    "noBugReports": "Aucun nouveau message",
+    "bugGuest": "Invité",
+    "bugDone": "Traité"
   },
   "profileMenu": {
     "authorProfile": "Mon profil d'auteur",
@@ -1421,5 +1428,20 @@
     "several": "Nouveaux chapitres : {{count}}",
     "paid": "Contient des chapitres payants",
     "catalog": "Du catalogue MangaDex"
+  },
+  "bugReport": {
+    "bar": "Vous avez trouvé un bug ? Écrivez-nous",
+    "write": "Écrire",
+    "title": "Signaler un problème",
+    "textLabel": "Qu'est-ce qui ne marche pas ?",
+    "textPlaceholder": "Ce que vous faisiez et ce qui s'est passé",
+    "contactLabel": "Comment vous joindre (facultatif)",
+    "contactPlaceholder": "Telegram ou e-mail",
+    "send": "Envoyer",
+    "sending": "Envoi...",
+    "sent": "Merci ! Nous avons bien reçu votre message.",
+    "tooShort": "Écrivez au moins {{min}} caractères.",
+    "rateLimited": "Trop de messages. Réessayez dans 10 minutes.",
+    "failed": "Envoi impossible. Réessayez un peu plus tard."
   }
 }

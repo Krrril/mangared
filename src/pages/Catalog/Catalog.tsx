@@ -12,6 +12,7 @@ import { getPublicMangas } from '../../services/originals/api'
 import type { MangaContentType, PublicManga } from '../../services/originals/types'
 import { CURATED_GENRES, findGenreByMangadexTagId } from '../../constants/genres'
 import { AGE_RATINGS, type SelectableAgeRating } from '../../constants/ageRating'
+import { MANGADEX_ENABLED, visibleTypes } from '../../config/mangadex'
 import styles from './Catalog.module.css'
 
 type TypeTab = 'all' | 'manga' | 'manhwa' | 'manhua' | 'comic'
@@ -19,7 +20,7 @@ type CatalogType = Exclude<TypeTab, 'all'>
 type SortKey = 'popular' | 'rating' | 'new'
 type Direction = 'asc' | 'desc'
 
-const TYPE_TABS: TypeTab[] = ['all', 'manga', 'manhwa', 'manhua', 'comic']
+const TYPE_TABS = visibleTypes<TypeTab>(['all', 'manga', 'manhwa', 'manhua', 'comic'])
 const isCatalogType = (v: string | null | undefined): v is CatalogType => !!v && v !== 'all' && (TYPE_TABS as string[]).includes(v)
 const SORT_KEYS: SortKey[] = ['popular', 'rating', 'new']
 const MD_ORDER = { popular: 'followedCount', rating: 'rating', new: 'createdAt' } as const
@@ -56,6 +57,7 @@ export default function CatalogRoute() {
   const { type: segment } = useParams()
   const [searchParams] = useSearchParams()
 
+  // isCatalogType смотрит в TYPE_TABS: скрытый без MangaDex тип тоже уводит на общий каталог.
   if (segment !== undefined && !isCatalogType(segment)) return <Navigate to="/catalog" replace />
   if (segment === undefined) {
     const legacy = searchParams.get('type')
@@ -91,7 +93,7 @@ function Catalog({ type }: { type: TypeTab }) {
   const [originals, setOriginals] = useState<PublicManga[] | null>(null)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [md, setMd] = useState<Title[]>([])
-  const [mdDone, setMdDone] = useState(false)
+  const [mdDone, setMdDone] = useState(!MANGADEX_ENABLED)
   const [loadingMore, setLoadingMore] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -118,7 +120,7 @@ function Catalog({ type }: { type: TypeTab }) {
     busy.current = false
     seen.current = new Set()
     setMd([])
-    setMdDone(false)
+    setMdDone(!MANGADEX_ENABLED)
     setFailed(false)
     setLoadingMore(false)
     setVisibleCount(PAGE_SIZE)
@@ -223,10 +225,11 @@ function Catalog({ type }: { type: TypeTab }) {
     <MainLayout>
       <SeoHead
         title={type === 'all' ? t('seo.catalog.title') : t(`seo.catalogType.${type}.title`)}
-        description={type === 'all' ? t('seo.catalog.description') : t(`seo.catalogType.${type}.description`)}
+        // Тексты каталога обещают тысячи тайтлов: без MangaDex берём описание раздела работ авторов.
+        description={!MANGADEX_ENABLED ? t('seo.pages.originals.description') : type === 'all' ? t('seo.catalog.description') : t(`seo.catalogType.${type}.description`)}
       />
       <h1 className={styles.heading}>{type === 'all' ? t('catalog.title') : t(`seo.catalogType.${type}.h1`)}</h1>
-      {type !== 'all' && <p className={styles.intro}>{t(`seo.catalogType.${type}.intro`)}</p>}
+      {MANGADEX_ENABLED && type !== 'all' && <p className={styles.intro}>{t(`seo.catalogType.${type}.intro`)}</p>}
       {type !== 'all' && <ArticleLink slug="manga-vs-manhwa-vs-manhua" />}
 
       <div className={styles.controls}>
