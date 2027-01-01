@@ -62,6 +62,12 @@ async function fetchData(url: string, ms: number): Promise<Fetched> {
   }
 }
 
+/** Публичные данные нашего сервера: сначала из кэша (отвечает, даже когда сервер спит), потом напрямую. */
+async function fetchOwn(path: string, ms: number): Promise<Fetched> {
+  const cached = await fetchData(`${SITE_ORIGIN}/api/cached?p=${encodeURIComponent(path)}`, ms)
+  return typeof cached === 'string' ? fetchData(`${API_ORIGIN}/api${path}`, ms) : cached
+}
+
 /** Ссылка на страницу на выбранном языке: у английского (основного) без ?lang=. */
 function pageUrl(path: string, lang: string): string {
   return lang === DEFAULT_LANG ? `${SITE_ORIGIN}${path}` : `${SITE_ORIGIN}${path}?lang=${lang}`
@@ -131,17 +137,28 @@ const PAGE_BODIES: Record<string, [h1: string, intro: string]> = {
 /** Ссылки на работы и авторов для страниц-списков. API молчит — страница остаётся без них. */
 async function listLinks(kind: '/originals' | '/authors' | '/forum'): Promise<PageBody['links'] | null> {
   if (kind === '/forum') {
-    const topics = await fetchData(`${API_ORIGIN}/api/forum/topics`, 2500)
+    const topics = await fetchOwn('/forum/topics', 2500)
     if (typeof topics === 'string' || !Array.isArray(topics.json?.topics)) return null
     return topics.json.topics.map((x: any) => ({ path: `/forum/${x.id}`, label: x.title }))
   }
-  const res = await fetchData(`${API_ORIGIN}/api/originals/mangas?sort=new`, 2500)
+  const res = await fetchOwn('/originals/mangas?sort=new', 2500)
   if (typeof res === 'string' || !Array.isArray(res.json)) return null
   const json: any[] = res.json
   if (kind === '/originals') return json.map((m) => ({ path: `/originals/${m.id}`, label: m.title }))
   const authors = new Map<string, string>()
   for (const m of json) if (m.author?.username) authors.set(m.author.username, m.author.displayName || m.author.username)
   return [...authors].map(([username, label]) => ({ path: `/author/${username}`, label }))
+}
+
+/** Разделы сайта ссылками: по ним поисковик находит каталог, авторов и форум с главной. */
+function sectionLinks(lang: Lang): NonNullable<PageBody['links']> {
+  return [
+    { path: '/catalog', label: text(lang, 'catalog.title') },
+    ...CATALOG_TYPES.map((k) => ({ path: `/catalog/${k}`, label: text(lang, `seo.catalogType.${k}.h1`) })),
+    { path: '/originals', label: text(lang, 'originals.catalogTitle') },
+    { path: '/authors', label: text(lang, 'authors.title') },
+    { path: '/forum', label: text(lang, 'forum.title') },
+  ]
 }
 
 function renderBody(body: PageBody, lang: Lang): string {
@@ -184,11 +201,14 @@ async function resolvePageMeta(pathname: string, lang: Lang): Promise<PageMeta> 
   const meta = await resolveHeadMeta(pathname, lang)
   const keys = PAGE_BODIES[pathname || '/']
   if (!keys) return meta
-  const links = pathname === '/originals' || pathname === '/authors' || pathname === '/forum' ? await listLinks(pathname) : undefined
+  const isHub = pathname === '/' || pathname === '' || pathname === '/catalog'
+  const kind = isHub ? '/originals' : pathname === '/originals' || pathname === '/authors' || pathname === '/forum' ? pathname : null
+  const list = kind ? await listLinks(kind) : undefined
+  const links = isHub ? [...sectionLinks(lang), ...(list ?? [])] : (list ?? undefined)
   return {
     ...meta,
-    state: links === null ? 'down' : meta.state,
-    body: { h1: text(lang, keys[0]), paragraphs: [text(lang, keys[1])], links: links ?? undefined },
+    state: list === null ? 'down' : meta.state,
+    body: { h1: text(lang, keys[0]), paragraphs: [text(lang, keys[1])], links },
   }
 }
 
