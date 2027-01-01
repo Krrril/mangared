@@ -38,7 +38,7 @@ GlobalComix says on its [publish page](https://globalcomix.com/publish) that pub
 
 You can earn in several ways: a share of the Gold subscription revenue, donations, PDF sales and an optional paywall. Payouts start at a $30 minimum. The publish page and the FAQ disagree on revenue shares and on payout methods, so confirm both before you plan around them.
 
-Uploads accept JPG and PNG images, PDF, and ZIP or CBZ archives. GIF and sound files are not supported. Explicitly sexual stories are not accepted. You may use AI-made comics only if you disclose it, and they cannot be monetized. These rules come from the FAQ; the full content policy is a separate page on the site.
+Uploads accept JPG and PNG images, PDF, and ZIP or CBZ archives. GIF and sound files are not supported. Explicitly sexual stories are not accepted. Its [AI policy](https://globalcomix.com/ai-policy), last updated on 20 March 2026, does not allow works made fully from AI prompts. AI as one tool among many is acceptable, with disclosure when it forms a meaningful part of the work. More in [what changed for AI in comics in 2026](/blog/ai-in-manga-news-2026).
 
 ## WEBTOON Canvas
 
