@@ -1,3 +1,4 @@
+import { cachedFetch } from '../cachedFetch'
 import { authorizedFetch } from '../auth/api'
 import { API_BASE } from '../../config/api'
 import type { CommentAuthor } from '../comments/api'
@@ -50,7 +51,7 @@ export function deleteReview(token: string, id: string): Promise<{ ok: true }> {
 /** Свежие отзывы для главной. Публично; при ошибке пусто. */
 export async function getRecentReviews(): Promise<RecentReview[]> {
   try {
-    const res = await fetch(`${API_BASE}/reviews/recent`)
+    const res = await cachedFetch('/reviews/recent')
     if (!res.ok) return []
     const data: unknown = await res.json()
     return Array.isArray(data) ? (data as RecentReview[]) : []

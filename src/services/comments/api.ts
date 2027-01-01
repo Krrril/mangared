@@ -1,3 +1,4 @@
+import { cachedFetch } from '../cachedFetch'
 import { authorizedFetch } from '../auth/api'
 import { API_BASE } from '../../config/api'
 
@@ -55,7 +56,7 @@ export interface RecentComment {
 /** Последние комментарии к работам авторов для главной. Публично; при ошибке пустой список. */
 export async function getRecentComments(): Promise<RecentComment[]> {
   try {
-    const res = await fetch(`${API_BASE}/comments/recent`)
+    const res = await cachedFetch('/comments/recent')
     if (!res.ok) return []
     const data: unknown = await res.json()
     return Array.isArray(data) ? (data as RecentComment[]) : []

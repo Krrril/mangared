@@ -16,11 +16,27 @@ function escapeXml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 }
 
+/** Языки, чьи адреса есть в карте отдельными строками: русский нужен Яндексу. */
+const LISTED_LANGS = [DEFAULT_LANG, 'ru']
+
+/** Из кэша, а если не вышло, напрямую: спящий сервер не должен оставлять карту без работ. */
+async function fetchOwn(path: string, ms: number): Promise<Response> {
+  try {
+    const res = await fetch(`${SITE_ORIGIN}/api/cached?p=${encodeURIComponent(path)}`, { signal: AbortSignal.timeout(ms) })
+    if (res.ok && (res.headers.get('content-type') ?? '').includes('json')) return res
+  } catch {
+    // ниже прямой запрос
+  }
+  return fetch(`${API_ORIGIN}/api${path}`, { signal: AbortSignal.timeout(ms) })
+}
+
 function urlEntry(path: string, lastmod?: string): string {
   const urlFor = (l: string) => (l === DEFAULT_LANG ? `${SITE_ORIGIN}${path}` : `${SITE_ORIGIN}${path}?lang=${l}`)
   const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${escapeXml(urlFor(l))}"/>`).join('\n')
   const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${SITE_ORIGIN}${path}`)}"/>`
-  return `  <url>\n    <loc>${escapeXml(urlFor(DEFAULT_LANG))}</loc>\n${alternates}\n${xDefault}${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </url>`
+  return LISTED_LANGS.map(
+    (l) => `  <url>\n    <loc>${escapeXml(urlFor(l))}</loc>\n${alternates}\n${xDefault}${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </url>`,
+  ).join('\n')
 }
 
 /** Страница без языковых версий (статьи блога: один язык, без ?lang=). */
@@ -43,7 +59,7 @@ export default async function handler(): Promise<Response> {
 
   let mangas: OriginalManga[] = []
   try {
-    const res = await fetch(`${API_ORIGIN}/api/originals/mangas?sort=new`, { signal: AbortSignal.timeout(8000) })
+    const res = await fetchOwn('/originals/mangas?sort=new', 8000)
     if (res.ok) mangas = await res.json()
   } catch {
     // Бэкенд на Render "спит" после простоя — если не успел проснуться за
@@ -72,7 +88,7 @@ export default async function handler(): Promise<Response> {
   const topics: { id: string; lastPostAt: string }[] = []
   try {
     for (let page = 1; page <= 5; page++) {
-      const res = await fetch(`${API_ORIGIN}/api/forum/topics?page=${page}`, { signal: AbortSignal.timeout(4000) })
+      const res = await fetchOwn(`/forum/topics?page=${page}`, 4000)
       if (!res.ok) break
       const data = (await res.json()) as { total: number; pageSize: number; topics: { id: string; lastPostAt: string }[] }
       topics.push(...data.topics)
